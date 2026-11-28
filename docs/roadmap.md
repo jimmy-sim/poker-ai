@@ -795,13 +795,20 @@ retry, reference audit or default promotion. A distinct bounded
 streaming-reader follow-up would require a new prospective protocol.
 [PR #123](https://github.com/jimmy-sim/poker-ai/pull/123) then passed
 all four final-head CI jobs and history-merged as `0328c8a4`; its
-separate postmerge main CI remains pending. The next
+separate postmerge main CI also passed. The next
 [prospective resource check](known-turn-streaming-preflight.md) fixes
 one child per known game, no suffix strength scoring, unchanged
 mass/window definition and 1.5-billion-byte/900-second caps, and
 separate source, proof and admission gates before real input. It asks
 whether the measured RSS blocker can be removed without rerunning
 PR #123. No new real preflight exists at protocol publication.
+[PR #124](https://github.com/jimmy-sim/poker-ai/pull/124)
+published isolated source `4ff37398` and passed both base and optional
+local Python versions, hooks and all four exact-source hosted jobs.
+The [source qualification receipt](../results/known-turn-streaming-preflight/source-checks/manifest.json)
+precedes the fictional proof, data-only admission and one real serial
+preflight. No strength score or reference comparison is permitted by
+this resource protocol.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four

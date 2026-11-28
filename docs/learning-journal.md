@@ -160,14 +160,22 @@ is **inconclusive**, not evidence that late averaging helps or hurts.
 The partial policy and memory failure remain retained, with no retry
 or reference audit. [PR #123](https://github.com/jimmy-sim/poker-ai/pull/123)
 then passed all four final-head CI jobs and history-merged as `0328c8a4`
-after Codex's attributed solo review; separate postmerge main CI remains
-pending. The [next prospective resource check](known-turn-streaming-preflight.md)
+after Codex's attributed solo review; separate postmerge main CI also passed.
+The [next prospective resource check](known-turn-streaming-preflight.md)
 will process one already known game per child and record memory and
 receipt correctness **without scoring its candidate**. A passing
 resource check would only enable a separately planned poker-strength
-comparison. **Next decision:** publish this fixed resource protocol
-before any new real-input preflight. Codex assisted; no human time or
-personal learning was reported.
+comparison. [PR #124](https://github.com/jimmy-sim/poker-ai/pull/124)
+published an isolated one-child reader and passed both local Python
+versions, both optional validation suites, hooks and all four hosted
+source-head jobs. The [source receipt](../results/known-turn-streaming-preflight/source-checks/manifest.json)
+keeps their exact logs. **Example:** one child can release its game tree
+before the next child's begins; the pending real preflight must still
+measure whether each child stays below 1.5 billion bytes. This is a
+resource hypothesis, not evidence of better poker choices. **Next
+decision:** publish and byte verify the qualification receipt, then run
+the fictional proof and separate forecast gate. Codex assisted; no
+human time or personal learning was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
