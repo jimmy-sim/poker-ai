@@ -124,6 +124,24 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**Next strength question, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
+history-merged its inconclusive missing-input diagnosis after all
+final-head CI jobs passed; its separate post-merge main CI is pending.
+The [new prospective protocol](known-turn-late-window-readout.md) asks
+whether the same signed exact-turn learner's final average plays better
+when it uses only saved linear strategy mass accumulated after the
+first 10m work crossing. **Example:** subtracting the 10m cumulative
+mass from the 40m cumulative mass keeps the 40m training path and its
+original iteration weights; only the reported average policy changes.
+An earlier signed suffix test on another sampled game was worse than
+its whole average, so this test fixes **one** cutoff and all four
+already known games before construction. It is a policy-strength
+question, not a rerun of PR #122's missing-vector ranking. No suffix
+policy or score has been computed. **Next decision:** publish/verify
+the protocol and exact input pins, then qualify the isolated reader
+before any real policy or outcome. Codex assisted; no human time or
+personal learning was reported.
+
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
 vectors for its signed controls but only street totals for clipped
