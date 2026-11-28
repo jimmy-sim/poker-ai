@@ -124,6 +124,19 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #122 compute admission, November 28:** After its fictional proof
+was published and byte verified, a separate reader checked the pinned
+197.818184-second clock from PR #121's complete report. The prospective
+rule rounds up to 197.819, doubles it for the new trace, and adds a
+120-second failure-save reserve: `515.638 < 900` seconds. The
+[admission archive](../results/exact-turn-residual-concentration/admission/manifest.json)
+records **admitted** in 1.097 whole seconds. **Example:** this bound is
+a conservative plan for how long it is safe to inspect the eight saved
+policies; it does not predict their decisions or make them better.
+**Next decision:** publish and verify admission, then perform the one
+fixed read-only trace under its cap. Codex assisted; no human time or
+personal learning was reported.
+
 **PR #122 fictional proof, November 28:** Its exact-source receipt is
 published and byte verified. The first bounded proof used fictional
 responder gains of 2.0 and 1.5 chips. Their sum is NashConv 3.5 chips;

@@ -759,6 +759,10 @@ The source receipt was published and GitHub byte verified at `41e77812`.
 The fictional-only tie/accounting proof passed in 1.076 seconds under
 its 180-second cap; publish and verify that separate proof checkpoint
 before the data-only admission. No saved poker policy was traced.
+The proof was published and GitHub byte verified at `c458169f`; the
+separate pinned-clock compute forecast admitted the one read-only trace
+at `515.638 < 900` seconds. Publish and verify its admission receipt
+before the fixed eight-policy trace. No policy strength outcome exists.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths
