@@ -182,7 +182,17 @@ used the retained failed-run clock, rounded each child allowance up to
 101.611 seconds and added a 120-second in-cap reserve. Its fixed
 526.444-second bound is below 900 seconds, so it admitted one serial
 real-input preflight; it does not predict better decisions. **Next
-decision:** publish admission before that one run. Codex assisted; no
+decision:** publish admission before that one run. The single admitted
+run then constructed all four unchanged known-game suffix policies,
+one child at a time, in 104.352 whole seconds. Its largest child used
+650,772,480 bytes, below the frozen 1.5-billion-byte limit; all four
+had zero recall violations. **Example:** the dry A child saved 8,340
+legal information rows, with positive late-window mass in 4,736;
+zero-mass rows still receive the existing legal fallback. None of the
+four policies has been scored, so this is a successful resource check,
+not a poker-strength improvement. **Next decision:** publish every raw
+policy and receipt before the fixed report; a future strength question
+would need a separate prospective protocol. Codex assisted; no
 human time or personal learning was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted

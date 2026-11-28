@@ -809,6 +809,14 @@ The [source qualification receipt](../results/known-turn-streaming-preflight/sou
 precedes the fictional proof, data-only admission and one real serial
 preflight. No strength score or reference comparison is permitted by
 this resource protocol.
+The fictional proof and separate conservative `526.444<900`-second
+admission passed and were published before the one
+[serial own run](../results/known-turn-streaming-preflight/own/manifest.json).
+All four fixed children saved unscored policies within the original
+memory and whole-time caps; maximum child peak RSS was 650,772,480
+bytes and launcher time 104.352 seconds. This resolves only the measured
+resource feasibility question. Publish raw evidence and the fixed report
+before considering a distinct prospective poker-strength comparison.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four
