@@ -124,6 +124,23 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #122 input-gate failure, November 28:** The first and only admitted
+trace found that the published PR #121 report has full turn/river row
+vectors for its signed controls but only street totals for clipped
+candidates. **Example:** a clipped case records how much best-response
+gain belongs to the turn overall, yet lacks the 8,340 individual row
+amounts needed to rank five turn decisions. The program stopped on the
+first missing key after 40.768 seconds, with no completed game or saved
+ranking. One signed ranking was calculated in memory before the error;
+it cannot establish the eight-stratum concentration result. The
+[failure report](exact-turn-residual-concentration-result.md) and [raw
+archive](../results/exact-turn-residual-concentration/failure/manifest.json)
+classify the diagnosis **inconclusive**, leaving PR #121's negative
+poker-strength result unchanged. **Next decision:** publish this failure
+without repairing the frozen input rule or retrying; a future full-vector
+analysis would need a distinct prospective protocol. Codex assisted;
+no human time or personal learning was reported.
+
 **PR #122 compute admission, November 28:** After its fictional proof
 was published and byte verified, a separate reader checked the pinned
 197.818184-second clock from PR #121's complete report. The prospective

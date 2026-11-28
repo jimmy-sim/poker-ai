@@ -763,6 +763,13 @@ The proof was published and GitHub byte verified at `c458169f`; the
 separate pinned-clock compute forecast admitted the one read-only trace
 at `515.638 < 900` seconds. Publish and verify its admission receipt
 before the fixed eight-policy trace. No policy strength outcome exists.
+The admission receipt was published and byte verified at `84eac4ef`.
+The one fixed [trace failed its frozen input gate](exact-turn-residual-concentration-result.md):
+PR #121's clipped cases have street totals but no published full row
+vectors. Zero complete games or row rankings were saved; the registered
+concentration result is **inconclusive**, with no retry or protocol
+change. Preserve the failed evidence and complete PR #122's review;
+choose a distinct prospectively fixed strength question afterward.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths
