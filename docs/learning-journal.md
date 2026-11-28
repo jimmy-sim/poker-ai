@@ -124,6 +124,45 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
+history-merged its inconclusive missing-input diagnosis after all
+final-head CI jobs passed; its separate post-merge main CI also passed.
+The [prospective protocol](known-turn-late-window-readout.md) asks
+whether the same signed exact-turn learner's final average plays better
+when it uses only saved linear strategy mass accumulated after the
+first 10m work crossing. **Example:** subtracting the 10m cumulative
+mass from the 40m cumulative mass keeps the 40m training path and its
+original iteration weights; only the reported average policy changes.
+An earlier signed suffix test on another sampled game was worse than
+its whole average, so this test fixes **one** cutoff and all four
+already known games before construction. It is a policy-strength
+question, not a rerun of PR #122's missing-vector ranking. At protocol
+publication, no suffix policy or score existed. [PR #123](https://github.com/jimmy-sim/poker-ai/pull/123)
+has now published its isolated reader and [exact-source qualification](../results/known-turn-late-window-readout/source-checks/manifest.json):
+both base Python versions, both optional environments, pinned hooks and
+all four hosted source-head checks passed. **Example:** a legal action row
+with zero late cumulative mass uses the existing uniform legal fallback;
+the fictional proof must verify this before reading a real candidate.
+The first runner had a stale expected source fingerprint and stopped
+before tests; its failure is retained. The source receipt is published
+and byte verified. The [fictional proof](../results/known-turn-late-window-readout/proof/manifest.json)
+passed in 0.917 seconds using only a sentinel tree and confirmed the
+zero-mass fallback. The [separate admission](../results/known-turn-late-window-readout/admission/manifest.json)
+accepted the conservative `515.638<900`-second bound using a prior
+published full-report clock; this predicts cost, not poker quality.
+The [one admitted run](known-turn-late-window-readout-result.md) then
+hit the strict 1.5-billion-byte RSS gate after about 102 whole seconds.
+**Example:** keeping four separate game trees and suffix arrays alive
+at once can consume more memory than checking and releasing one at a
+time; this is a plausible explanation, not a measured attribution.
+The program saved no complete game score, so the poker-strength result
+is **inconclusive**, not evidence that late averaging helps or hurts.
+The partial policy and memory failure remain retained, with no retry
+or reference audit. **Next decision:** finish publishing and reviewing
+this failed gate. A distinct streaming-reader study would need its own
+prospective protocol before any outcome. Codex assisted; no human
+time or personal learning was reported.
+
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
 vectors for its signed controls but only street totals for clipped

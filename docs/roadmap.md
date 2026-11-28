@@ -770,6 +770,36 @@ vectors. Zero complete games or row rankings were saved; the registered
 concentration result is **inconclusive**, with no retry or protocol
 change. Preserve the failed evidence and complete PR #122's review;
 choose a distinct prospectively fixed strength question afterward.
+[PR #122](https://github.com/jimmy-sim/poker-ai/pull/122) then passed all
+four final-head CI jobs and history-merged as `218b35d3` after Codex's
+attributed solo review; separate post-merge main CI is tracked on its
+own. The next [prospective late-window readout](known-turn-late-window-readout.md)
+uses only the immutable PR #116 signed exact-turn 10m and 40m cumulative
+strategy masses on the same four **known** games. It tests one fixed
+10m-to-40m suffix against each 40m whole-average control at equal
+training work, without retraining or selecting a cutoff from outcomes.
+Earlier signed suffixes worsened a different sampled game, so this
+question is a bounded strength test with unfavorable prior evidence,
+not a presumed repair. No suffix policy or score exists at protocol
+publication.
+Its isolated source is published at `38960d70`; the
+[source receipt](../results/known-turn-late-window-readout/source-checks/manifest.json)
+records passing base/optional local checks, pinned hooks, and all four
+hosted source-head jobs. The fictional-only proof passed under its
+180-second cap. Separate own admission accepted the frozen
+`515.638<900`-second forecast. The [one own run](known-turn-late-window-readout-result.md)
+then failed its strict 1.5-billion-byte RSS gate after 101.611 whole
+seconds, with zero completed games/no saved score; the outcome is
+**inconclusive**. Its partial policy and failure are retained. No
+retry, reference audit or default promotion. A distinct bounded
+streaming-reader follow-up would require a new prospective protocol.
+**Late-window definition of done:** publish/verify the fixed mass and
+control contract, qualify isolated source locally and hosted, pass
+fictional proof and separate conservative own admission, score the four
+fixed candidates once under cap, publish own before separate native
+admission/comparison, report every paired result and 42 fixed decision
+rows, pass final qualification and review. Stop on any required gate
+failure; preserve partials and do not promote a default.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths

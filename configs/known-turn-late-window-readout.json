@@ -1,0 +1,170 @@
+{
+  "candidate": "normalize(40m cumulative linear strategy mass minus 10m cumulative linear strategy mass) with existing legal-row uniform fallback, unchanged iteration weights",
+  "compute": {
+    "audit_admission_cap_seconds": 180,
+    "audit_cap_seconds": 900,
+    "audit_reserve_inside_cap_seconds": 120,
+    "own_admission_cap_seconds": 180,
+    "own_cap_seconds": 900,
+    "own_reserve_inside_cap_seconds": 120,
+    "prior_audit_clock_seconds": 174.21538,
+    "prior_audit_upward_seconds": 174.216,
+    "prior_report_clock_seconds": 197.818184,
+    "prior_report_upward_seconds": 197.819,
+    "proof_cap_seconds": 180,
+    "strict_audit_forecast_seconds": 468.432,
+    "strict_own_forecast_seconds": 515.638,
+    "strict_worker_rss_bytes": 1500000000
+  },
+  "control": "pinned PR116 signed exact-turn 40m linear-average policy",
+  "date": "2026-11-28",
+  "gates": {
+    "absolute_final_fraction_max": 0.01,
+    "at_least_improved": 3,
+    "inconclusive": "all other complete outcomes or a required correctness/compute/publication/reference gate failure",
+    "negative": "any absolute/coverage/recall failure or paired regression > +0.001",
+    "paired_improvement_max": -0.001,
+    "recall_violations_max": 0,
+    "remaining_paired_regression_max": 0.001,
+    "require_dry_and_wet_improvement": true,
+    "whole_coverage_min": 0.95,
+    "worst_final_fraction_max": 0.025
+  },
+  "hypothesis": "Earlier 0-to-10m average mass may dilute the later learned response; prior sampled signed suffixes worsened, so this is a bounded test rather than an assumed improvement.",
+  "inputs": [
+    {
+      "arm": "signed_full_exact_turn_river",
+      "control_policy_sha256": "35349adc7fc398bec9a9ae35eb1bcf1e4b1ce9f3727ddc073e2d85934856430b",
+      "files": {
+        "10000000-linear-mass.json.gz": "66c209f91f0ec7c24ffd9f800835b9cf6714bd91152c5c2bba89d24387c1f8bf",
+        "40000000-linear-mass.json.gz": "39db289de3ebdd890226795856adb96eb2f7628270859eb8570487c80e572dfc",
+        "40000000-linear_average.json.gz": "79192efc12344991b01381f7decc3326feaab09d0d37adeb177863656b5de0f6",
+        "events.jsonl": "64f5b6adf2f8edb76456702c29130d020d53a1e8aca7b1889ab356749b335c8a",
+        "summary.json": "59e9bd343066dd667bb8edcb626732952552c529e00d32e63d3a8b1b4ba6c9ea"
+      },
+      "final_actual_work": 40205562,
+      "final_label": 40000000,
+      "game": "collision_medium_dry_oop_a",
+      "path_index": 1,
+      "prefix_actual_work": 10117956,
+      "prefix_label": 10000000,
+      "seed": 0
+    },
+    {
+      "arm": "signed_full_exact_turn_river",
+      "control_policy_sha256": "9f7a4d28ed1b5edd5bd0f84d637f24d71ceb742fbd7747332899c26cdd8c84e1",
+      "files": {
+        "10000000-linear-mass.json.gz": "3e53606d12d6d4b3f459377cd0fbaef7227f9b6087a3451b4bea030b75af8ae8",
+        "40000000-linear-mass.json.gz": "13d7ff1607837c1a02dd2060110d191ea59fa629d1449034f34b38865ae82405",
+        "40000000-linear_average.json.gz": "d75d827356f35d262660018b5597ea0e8475a328fe4f982ff252cbe9be27ee95",
+        "events.jsonl": "b03ac99c8a0e8440e9f937d96caa0330ff3982ba5bcd9a248b07656b0f807a60",
+        "summary.json": "b997a49b54d0cb48b83695a5a82cf20ab80f1204f519b05dbe2f2bad5343a2a9"
+      },
+      "final_actual_work": 40205562,
+      "final_label": 40000000,
+      "game": "collision_medium_wet_oop_a",
+      "path_index": 3,
+      "prefix_actual_work": 10117956,
+      "prefix_label": 10000000,
+      "seed": 0
+    },
+    {
+      "arm": "signed_full_exact_turn_river",
+      "control_policy_sha256": "30cb873a1b71d3afee6c8e359ee8a62d75164dfcf9f6b4ce716d8c30aff4dcd1",
+      "files": {
+        "10000000-linear-mass.json.gz": "63931f5c7a853c169b8eda08c5c379a048c6cd93a665adff866d60548f462127",
+        "40000000-linear-mass.json.gz": "fb63399aafc60ed97b7fc55d9d7055a9b79045af83995f9fc93806bebbf69d2f",
+        "40000000-linear_average.json.gz": "52b2d523c69f6a1ce58ac9de5e59e2dbcdff6bc933110698c1aa9b39b386eba2",
+        "events.jsonl": "1a088c907e52b5fa79f42b6111480f4018adc322fd17fbbb848591a2636b9da9",
+        "summary.json": "e867e7113385003a47e1879fe4c25e62120f0a64e920a336ad2c9859e52f4a58"
+      },
+      "final_actual_work": 40205562,
+      "final_label": 40000000,
+      "game": "collision_medium_dry_oop_b",
+      "path_index": 5,
+      "prefix_actual_work": 10117956,
+      "prefix_label": 10000000,
+      "seed": 0
+    },
+    {
+      "arm": "signed_full_exact_turn_river",
+      "control_policy_sha256": "f21fa032165edc7cdb89af1647dd5c762c272900444a9b5caeb365f832b0498c",
+      "files": {
+        "10000000-linear-mass.json.gz": "d88eddbcf5ef96121d487a2435737335bd8ac7bf2808ee0b6d28e718167feb19",
+        "40000000-linear-mass.json.gz": "3ad7d83b72f2cc8421f93a774be4ad27873a3f8c52663d0b08f18e10d8afcf70",
+        "40000000-linear_average.json.gz": "7795775e0a532da4acc299b77d2609f9186ccc030e5592a819b5daeab5dc220b",
+        "events.jsonl": "b54587de6c0439059bdd2ea516bfb4586d095e8e7d55b29d571d7510d86360c4",
+        "summary.json": "b3041bd4163e887b69ef79a020cfb826c211f7df1c55247a560ba586ffb44a32"
+      },
+      "final_actual_work": 40205562,
+      "final_label": 40000000,
+      "game": "collision_medium_wet_oop_b",
+      "path_index": 7,
+      "prefix_actual_work": 10117956,
+      "prefix_label": 10000000,
+      "seed": 0
+    }
+  ],
+  "issue": 4,
+  "known_games": [
+    "collision_medium_dry_oop_a",
+    "collision_medium_wet_oop_a",
+    "collision_medium_dry_oop_b",
+    "collision_medium_wet_oop_b"
+  ],
+  "metrics": [
+    "exact NashConv/2 chips and fraction of 36-chip initial pot at fixed 40m final work",
+    "all four paired candidate-minus-control fractions and deterministic range/median/worst",
+    "turn and river additive gain totals and fixed PR119 42 decision rows",
+    "whole and suffix positive-mass coverage, recall, table bytes, runtime and peak RSS"
+  ],
+  "native": {
+    "comparison_only": true,
+    "installed_license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "license": "Apache-2.0",
+    "maximum_scalar_error_chips": 1e-09,
+    "version": "OpenSpiel 2.0.2"
+  },
+  "no_default_promotion": true,
+  "no_new_seed": true,
+  "no_new_training": true,
+  "phase": "prospective_saved_mass_strength",
+  "pins": {
+    "configs/known-turn-collision-medium-transfer.json": "22dd4920162ffaa4edced960f9f4ec2a00784b5319041195c3899b8c1f428fde",
+    "results/known-mixture-residual-map/report/manifest.json": "c7e73d7df48d6a6be10432ddc59cacb40a355b5e102a3bd543ee7ff30448d87f",
+    "results/known-mixture-residual-map/report/report.json": "acfb5d9dde3af27d390901177619002ea8a1b009750ce0c5d9d8555148043caf",
+    "results/known-turn-clipped-transfer/native/manifest.json": "255c6f1a9abc68e6afe85c78c609584a440f6e7cfcb254c69d5374bedbc76a13",
+    "results/known-turn-clipped-transfer/report/manifest.json": "03d7df30fa67cc5877ef7e0d3388cdfcc6b66f7091f42da199c98830625f7ca2",
+    "results/known-turn-collision-medium-transfer/own/manifest.json": "97c5bb7e2ca749cbb91262d4f73faa392ee4e63cf469efae18801b018f5ba533",
+    "results/known-turn-collision-medium-transfer/report/manifest.json": "47e19c4903c47c4116adfad46607046811b94ab0eddfa0e6732a437c0a509130",
+    "uv.lock": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c"
+  },
+  "publication": [
+    "prospective protocol",
+    "qualified isolated source",
+    "fictional proof",
+    "separate data-only own admission",
+    "one own suffix-policy evaluation",
+    "separate data-only reference admission",
+    "candidate-only comparison audit after own publication",
+    "fixed report",
+    "final local/optional/hosted checks and review"
+  ],
+  "question": "Does one fixed 10m-to-40m suffix linear average of the immutable signed exact-turn trajectory improve four known restricted-game decisions at equal 40m work?",
+  "selection": {
+    "case_rule": "all four PR116 signed exact-turn collision-containing medium OOP games in published order; no replacement",
+    "decision_rows": "all 42 preselected PR119 rows, no new outcome-ranked rows",
+    "window_rule": "only the first 10m crossing to final 40m crossing; no cutoff search"
+  },
+  "stopping": "one fixed complete own run; stop on missing mass, negative subtraction, source/coverage/memory/time/reference gate failure; no scientific retry, budget extension or alternative cutoff",
+  "timezone": "America/Los_Angeles",
+  "work": {
+    "final_actual": 40205562,
+    "final_label": 40000000,
+    "first_complete_iteration_boundaries": true,
+    "matched_work": true,
+    "one_candidate_per_game": true,
+    "prefix_actual": 10117956,
+    "prefix_label": 10000000
+  }
+}
