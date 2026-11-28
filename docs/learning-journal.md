@@ -124,6 +124,17 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #121 independent scalar audit, November 28:** the
+[raw comparison](../results/known-turn-clipped-transfer/native/manifest.json)
+checked all 24 new saved current and average candidate policies with
+pinned OpenSpiel 2.0.2 after own publication. The largest difference in
+exploitability was `1.2434497875801753e-14` chips, far below the
+declared `1e-9`-chip tolerance. This supports the numerical validity of
+the negative own result, while the remaining fixed report must still
+show the matched controls and representative decisions. OpenSpiel
+strategies were comparison-only and never entered training. Codex
+assisted; no human time or personal learning was reported.
+
 **PR #121 reference-audit admission, November 28:** after the negative
 own evidence was published, a separate
 [decision](../results/known-turn-clipped-transfer/audit-admission/manifest.json)

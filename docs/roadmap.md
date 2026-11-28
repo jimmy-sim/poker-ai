@@ -720,6 +720,11 @@ All own evidence is published and byte-verified. The separate
 [native-audit admission](../results/known-turn-clipped-transfer/audit-admission/manifest.json)
 passed its fixed 886.088 < 900-second bound. Publish and verify that
 decision before the one candidate-only comparison audit.
+The one [candidate-only OpenSpiel audit](../results/known-turn-clipped-transfer/native/manifest.json)
+passed all 24 saved-policy scalar comparisons in 174.215 seconds with
+maximum error `1.24345e-14` chips (<`1e-9`). Publish its raw rows, then
+run the fixed report and decision-row accounting; the own strength gate
+remains negative.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths
