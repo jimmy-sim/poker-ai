@@ -20,10 +20,13 @@ and how much from training?
 full house on two boards, yet the best reply to the same saved opponent switches
 between folding and calling. A hand-category label misses the distinction. The
 experiments test richer descriptions at fixed training work, then inspect the
-remaining mistakes. The [latest fixed-work full-expectation study](docs/medium-dry-full-expectation-result.md)
-improves two already known river spots against its sampled control under the
-same charged work and frozen update rule. Its one deterministic candidate
-does not establish performance across unseen situations or full-game play.
+remaining mistakes. The [full-expectation study](docs/medium-dry-full-expectation-result.md)
+improved two already known river spots against its sampled control. The later
+[four-game clipped-regret test](docs/known-turn-clipped-transfer-result.md)
+was negative under its frozen strength gates. A
+[prospective saved-policy diagnosis](docs/exact-turn-residual-concentration.md)
+will inspect where the remaining exact-turn decision losses concentrate.
+These finite known-game results do not establish unseen or full-game strength.
 
 ## What currently works
 

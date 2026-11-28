@@ -736,6 +736,20 @@ passed at `6b0666ac`; the
 binds their logs and negative classification. Publish and verify the
 receipt, then complete solo review and history-preserving merge if
 eligible. Post-merge main CI is a separate outcome.
+[PR #121](https://github.com/jimmy-sim/poker-ai/pull/121) then passed all
+four receipt-head CI jobs and history-merged as `ae8f8867` after a Codex
+solo review. Its four-game clipped-regret comparison remains **negative**;
+post-merge main CI is tracked separately. The next
+[prospective exact-turn residual map](exact-turn-residual-concentration.md)
+uses the already published signed and clipped final policies on all four
+known games. It fixes all-row ranking, top-five concentration shares,
+decision details, conservative compute admission and stopping rules
+before new diagnostic outcomes. It changes no policy or trainer.
+**Residual-map definition of done:** publish and verify its frozen input
+contract, qualify isolated source locally and hosted, pass fictional
+ranking/accounting proof and separate compute admission, trace the
+fixed rows once under cap, publish the complete diagnostic, pass final
+qualification and review. No default is promoted.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths

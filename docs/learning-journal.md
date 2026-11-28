@@ -124,6 +124,21 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**Next diagnostic question, November 28:** [PR #121](https://github.com/jimmy-sim/poker-ai/pull/121)
+history-merged after all receipt-head CI jobs passed. Its clipped-regret
+test remains negative on four known games. The
+[new prospective plan](exact-turn-residual-concentration.md) asks whether
+the signed baseline's remaining best-response gains mostly come from a
+few exact turn or river decisions. **Example:** if five rows account for
+most of a street's gain, inspecting their cards, reaches and legal
+actions could motivate one focused future change; if losses are spread
+across thousands of rows, a narrow local fix has weaker support. The
+plan freezes all eight saved policies, ranking ties and thresholds
+before opening the all-row ranking. It produces no new training or
+poker-strength improvement by itself. Post-merge main CI remains a
+separate pending check. Codex assisted; no human time or personal
+learning was reported.
+
 **PR #121 final qualification, November 28:** the exact negative-report
 head passed both complete base suites, both optional suites, strict
 typing, lint, format, pinned hooks and all four hosted CI jobs. The
