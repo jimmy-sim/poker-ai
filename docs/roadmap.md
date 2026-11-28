@@ -786,8 +786,9 @@ Its isolated source is published at `38960d70`; the
 [source receipt](../results/known-turn-late-window-readout/source-checks/manifest.json)
 records passing base/optional local checks, pinned hooks, and all four
 hosted source-head jobs. The fictional-only proof passed under its
-180-second cap; separate own admission is next. No real suffix has
-been scored.
+180-second cap. Separate own admission accepted the frozen
+`515.638<900`-second forecast; one fixed own readout is next. No real
+suffix has been scored.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four
