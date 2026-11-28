@@ -192,7 +192,14 @@ zero-mass rows still receive the existing legal fallback. None of the
 four policies has been scored, so this is a successful resource check,
 not a poker-strength improvement. **Next decision:** publish every raw
 policy and receipt before the fixed report; a future strength question
-would need a separate prospective protocol. Codex assisted; no
+would need a separate prospective protocol. The
+[fixed report](known-turn-streaming-preflight-result.md) confirmed the
+resource pass from all four published rows and their receipts. The
+earlier one-process failure is useful context, but it was not a matched
+rerun and says nothing about whether these unscored policies beat their
+whole-average controls. **Next decision:** finish report publication
+and final checks, then prospectively register a separate strength
+comparison if justified. Codex assisted; no
 human time or personal learning was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted

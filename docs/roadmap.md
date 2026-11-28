@@ -817,6 +817,10 @@ memory and whole-time caps; maximum child peak RSS was 650,772,480
 bytes and launcher time 104.352 seconds. This resolves only the measured
 resource feasibility question. Publish raw evidence and the fixed report
 before considering a distinct prospective poker-strength comparison.
+The raw archive was published and byte verified before the
+[fixed resource-only report](known-turn-streaming-preflight-result.md),
+which classifies `resource_pass_only`. Complete final qualification and
+review PR #124; no late-window poker-strength effect has been measured.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four
