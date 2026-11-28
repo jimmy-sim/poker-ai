@@ -787,8 +787,12 @@ Its isolated source is published at `38960d70`; the
 records passing base/optional local checks, pinned hooks, and all four
 hosted source-head jobs. The fictional-only proof passed under its
 180-second cap. Separate own admission accepted the frozen
-`515.638<900`-second forecast; one fixed own readout is next. No real
-suffix has been scored.
+`515.638<900`-second forecast. The [one own run](known-turn-late-window-readout-result.md)
+then failed its strict 1.5-billion-byte RSS gate after 101.611 whole
+seconds, with zero completed games/no saved score; the outcome is
+**inconclusive**. Its partial policy and failure are retained. No
+retry, reference audit or default promotion. A distinct bounded
+streaming-reader follow-up would require a new prospective protocol.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four
