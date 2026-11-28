@@ -124,6 +124,17 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #121 reference-audit admission, November 28:** after the negative
+own evidence was published, a separate
+[decision](../results/known-turn-clipped-transfer/audit-admission/manifest.json)
+used the pinned 383.043403-second prior reference clock to produce a
+conservative 886.088-second bound under the 900-second audit cap. This
+admits a check of the 24 new saved candidate policies against an
+independent OpenSpiel scalar, with reference outputs used only for
+comparison. It does not change the negative own result or authorize
+retraining. Codex assisted; no human time or personal learning was
+reported.
+
 **PR #121 own result, November 28:** the one capped four-game comparison
 saved [all candidate policies and scores](../results/known-turn-clipped-transfer/own/manifest.json).
 At the final matched 40m work crossing, clipping improved dry B by

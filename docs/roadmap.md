@@ -716,6 +716,10 @@ the 0.01-pot absolute gate, and two paired regressions exceed +0.001.
 Dry B improves, but this does not meet the frozen acceptance rule.
 Publish every own policy and score before the comparison-only native
 audit and fixed report; no scientific retry or default promotion.
+All own evidence is published and byte-verified. The separate
+[native-audit admission](../results/known-turn-clipped-transfer/audit-admission/manifest.json)
+passed its fixed 886.088 < 900-second bound. Publish and verify that
+decision before the one candidate-only comparison audit.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths
