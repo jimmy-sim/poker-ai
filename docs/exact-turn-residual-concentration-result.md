@@ -52,8 +52,9 @@ strength result and all of its acceptance failures remain unchanged.
   commits were GitHub byte verified.
 - The one trace at clean `84eac4ef` failed in 40.768 seconds with zero
   complete games and no persisted ranking. Its hard 900-second cap and
-  strict 1,500,000,000-byte RSS limit were not hit. The raw traceback
-  and failed input inventory are retained; no scientific retry occurred.
+  strict 1,500,000,000-byte RSS limit remain unchanged; peak RSS was not
+  recorded before this failure. The raw traceback and failed input
+  inventory are retained; no scientific retry occurred.
 
 An independently preregistered future study would need to specify how
 each candidate's full row vector is obtained and checked *before* reading
