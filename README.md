@@ -24,8 +24,9 @@ remaining mistakes. The [full-expectation study](docs/medium-dry-full-expectatio
 improved two already known river spots against its sampled control. The later
 [four-game clipped-regret test](docs/known-turn-clipped-transfer-result.md)
 was negative under its frozen strength gates. A
-[prospective saved-policy diagnosis](docs/exact-turn-residual-concentration.md)
-will inspect where the remaining exact-turn decision losses concentrate.
+[saved-policy diagnosis](docs/exact-turn-residual-concentration-result.md)
+stopped at its input gate before it could classify where exact-turn
+decision losses concentrate.
 These finite known-game results do not establish unseen or full-game strength.
 
 ## What currently works
