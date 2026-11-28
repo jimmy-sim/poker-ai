@@ -725,6 +725,11 @@ passed all 24 saved-policy scalar comparisons in 174.215 seconds with
 maximum error `1.24345e-14` chips (<`1e-9`). Publish its raw rows, then
 run the fixed report and decision-row accounting; the own strength gate
 remains negative.
+The fixed [negative report](known-turn-clipped-transfer-result.md)
+preserves 48 policy cases, 24 matched-work contrasts and all 42
+preselected decision rows. Complete final exact-report local, optional
+and hosted checks, source-bound receipt and review before merging PR
+#121. Its negative known-game result cannot promote a default.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths

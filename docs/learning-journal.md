@@ -124,6 +124,17 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #121 fixed report, November 28:** the [complete result](known-turn-clipped-transfer-result.md)
+shows all four 40m paired scores and every preselected decision row.
+Clipping helped dry B but worsened dry A and wet A; all four candidate
+absolute exploitability scores miss the frozen 0.01-pot limit. For one
+dry A turn, clipped saved more mass on checking and the largest raise,
+with a higher additive best-response contribution under its own saved
+opponent. That row is diagnostic accounting, not proof that changing
+only that action would improve play. The full negative classification
+is retained; final exact-report qualification and PR review remain.
+Codex assisted; no human time or personal learning was reported.
+
 **PR #121 independent scalar audit, November 28:** the
 [raw comparison](../results/known-turn-clipped-transfer/native/manifest.json)
 checked all 24 new saved current and average candidate policies with
