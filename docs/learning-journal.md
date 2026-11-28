@@ -172,9 +172,12 @@ source-head jobs. The [source receipt](../results/known-turn-streaming-preflight
 keeps their exact logs. **Example:** one child can release its game tree
 before the next child's begins; the pending real preflight must still
 measure whether each child stays below 1.5 billion bytes. This is a
-resource hypothesis, not evidence of better poker choices. **Next
-decision:** publish and byte verify the qualification receipt, then run
-the fictional proof and separate forecast gate. Codex assisted; no
+resource hypothesis, not evidence of better poker choices. The source
+receipt was published and byte verified; a separate fictional proof
+ran four sequential toy child processes, checked the unchanged mass
+subtraction and legal zero-mass fallback, and completed under its
+180-second cap without opening a real input. **Next decision:** publish
+the proof before the separate forecast gate. Codex assisted; no
 human time or personal learning was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted
