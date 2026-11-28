@@ -124,6 +124,16 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #121 final qualification, November 28:** the exact negative-report
+head passed both complete base suites, both optional suites, strict
+typing, lint, format, pinned hooks and all four hosted CI jobs. The
+[final receipt](../results/known-turn-clipped-transfer/final-checks/manifest.json)
+preserves their source-bound logs and the unchanged failed strength
+thresholds. Publishing the receipt and reviewing the PR are separate
+steps before merge. The result remains negative on four known games;
+passing software checks cannot turn it into a poker-strength gain.
+Codex assisted; no human time or personal learning was reported.
+
 **PR #121 fixed report, November 28:** the [complete result](known-turn-clipped-transfer-result.md)
 shows all four 40m paired scores and every preselected decision row.
 Clipping helped dry B but worsened dry A and wet A; all four candidate

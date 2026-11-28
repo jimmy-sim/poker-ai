@@ -730,6 +730,12 @@ preserves 48 policy cases, 24 matched-work contrasts and all 42
 preselected decision rows. Complete final exact-report local, optional
 and hosted checks, source-bound receipt and review before merging PR
 #121. Its negative known-game result cannot promote a default.
+Exact-report local base/optional, pinned hooks and all four hosted jobs
+passed at `6b0666ac`; the
+[final receipt](../results/known-turn-clipped-transfer/final-checks/manifest.json)
+binds their logs and negative classification. Publish and verify the
+receipt, then complete solo review and history-preserving merge if
+eligible. Post-merge main CI is a separate outcome.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths
