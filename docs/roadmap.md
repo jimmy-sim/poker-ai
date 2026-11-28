@@ -709,6 +709,13 @@ The separate [admission](../results/known-turn-clipped-transfer/admission/manife
 recomputed the complete published profile and returned **admitted** at
 2,772.105923 < 7,200 seconds. Publish and verify that decision before
 the one fixed four-path own candidate run.
+The one capped own run completed with all four candidate paths. Its
+[saved evidence](../results/known-turn-clipped-transfer/own/manifest.json)
+shows a provisional **negative** result: all four final candidates miss
+the 0.01-pot absolute gate, and two paired regressions exceed +0.001.
+Dry B improves, but this does not meet the frozen acceptance rule.
+Publish every own policy and score before the comparison-only native
+audit and fixed report; no scientific retry or default promotion.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths

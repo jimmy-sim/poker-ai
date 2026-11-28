@@ -124,6 +124,19 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #121 own result, November 28:** the one capped four-game comparison
+saved [all candidate policies and scores](../results/known-turn-clipped-transfer/own/manifest.json).
+At the final matched 40m work crossing, clipping improved dry B by
+0.003484453 initial pots, but worsened dry A by 0.003683871 and wet A by
+0.001935795; wet B changed by +0.000053776. Every clipped candidate
+still exceeded the fixed 0.01-pot absolute exploitability limit. Thus
+the own evidence is **negative**, despite the older favorable medium
+game result. These are four known dependent games and one deterministic
+path each, not unseen transfer or seed replication. Publish these own
+results before the comparison-only independent audit; do not retry
+unfavorable cases. Codex assisted; no human time or personal learning
+was reported.
+
 **PR #121 compute admission, November 28:** a separate
 [decision](../results/known-turn-clipped-transfer/admission/manifest.json)
 recomputed the twelve published timing paths. The rule takes the
