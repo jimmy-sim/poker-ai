@@ -124,6 +124,24 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #122 source qualification, November 28:** The next question is how
+many exact turn and river decisions account for the signed learner's
+remaining best-response gains on four already known games. The isolated
+reader keeps the eight saved 40m policies fixed and ranks an additive
+gain for each decision: a best response's improvement against that
+policy, allocated to rows along its optimized continuation. **Example:**
+if five turn rows supply half of a game's turn gain, that is a useful
+diagnostic concentration; it does not mean changing one row alone would
+remove half the exploitability. The [source receipt](../results/exact-turn-residual-concentration/source-checks/manifest.json)
+records six focused tests, both full base suites (5,907 passed each),
+both optional suites (2,601 and 2,599 passed), strict typing, Ruff,
+format, pinned hooks and four passed hosted jobs. Early formatting,
+typing, global-uv and detached-launch errors remain visible as software
+failures. No real row ranking, trace or new strength score has run.
+**Next decision:** publish and verify the source receipt, then prove the
+fictional accounting under cap before the separate compute admission.
+Codex assisted; no human time or personal learning was reported.
+
 **Next diagnostic question, November 28:** [PR #121](https://github.com/jimmy-sim/poker-ai/pull/121)
 history-merged after all receipt-head CI jobs passed. Its clipped-regret
 test remains negative on four known games. The
@@ -135,8 +153,8 @@ actions could motivate one focused future change; if losses are spread
 across thousands of rows, a narrow local fix has weaker support. The
 plan freezes all eight saved policies, ranking ties and thresholds
 before opening the all-row ranking. It produces no new training or
-poker-strength improvement by itself. Post-merge main CI remains a
-separate pending check. Codex assisted; no human time or personal
+poker-strength improvement by itself. Separate post-merge main CI later
+passed all four jobs. Codex assisted; no human time or personal
 learning was reported.
 
 **PR #121 final qualification, November 28:** the exact negative-report
