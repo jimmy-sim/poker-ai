@@ -736,6 +736,40 @@ passed at `6b0666ac`; the
 binds their logs and negative classification. Publish and verify the
 receipt, then complete solo review and history-preserving merge if
 eligible. Post-merge main CI is a separate outcome.
+[PR #121](https://github.com/jimmy-sim/poker-ai/pull/121) then passed all
+four receipt-head CI jobs and history-merged as `ae8f8867` after a Codex
+solo review. Its four-game clipped-regret comparison remains **negative**;
+post-merge main CI passed all four jobs separately. The next
+[prospective exact-turn residual map](exact-turn-residual-concentration.md)
+uses the already published signed and clipped final policies on all four
+known games. It fixes all-row ranking, top-five concentration shares,
+decision details, conservative compute admission and stopping rules
+before new diagnostic outcomes. It changes no policy or trainer.
+**Residual-map definition of done:** publish and verify its frozen input
+contract, qualify isolated source locally and hosted, pass fictional
+ranking/accounting proof and separate compute admission, trace the
+fixed rows once under cap, publish the complete diagnostic, pass final
+qualification and review. No default is promoted.
+PR #122's isolated source at `ecf08753` passed both complete local base
+suites, both optional suites, pinned hooks and all four hosted CI jobs.
+The source receipt preserves prequalification failures and precedes any
+real row ranking. Next: publish and byte-verify that receipt, then run
+the bounded fictional proof and separate compute admission.
+The source receipt was published and GitHub byte verified at `41e77812`.
+The fictional-only tie/accounting proof passed in 1.076 seconds under
+its 180-second cap; publish and verify that separate proof checkpoint
+before the data-only admission. No saved poker policy was traced.
+The proof was published and GitHub byte verified at `c458169f`; the
+separate pinned-clock compute forecast admitted the one read-only trace
+at `515.638 < 900` seconds. Publish and verify its admission receipt
+before the fixed eight-policy trace. No policy strength outcome exists.
+The admission receipt was published and byte verified at `84eac4ef`.
+The one fixed [trace failed its frozen input gate](exact-turn-residual-concentration-result.md):
+PR #121's clipped cases have street totals but no published full row
+vectors. Zero complete games or row rankings were saved; the registered
+concentration result is **inconclusive**, with no retry or protocol
+change. Preserve the failed evidence and complete PR #122's review;
+choose a distinct prospectively fixed strength question afterward.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths

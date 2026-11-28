@@ -124,6 +124,82 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #122 input-gate failure, November 28:** The first and only admitted
+trace found that the published PR #121 report has full turn/river row
+vectors for its signed controls but only street totals for clipped
+candidates. **Example:** a clipped case records how much best-response
+gain belongs to the turn overall, yet lacks the 8,340 individual row
+amounts needed to rank five turn decisions. The program stopped on the
+first missing key after 40.768 seconds, with no completed game or saved
+ranking. One signed ranking was calculated in memory before the error;
+it cannot establish the eight-stratum concentration result. The
+[failure report](exact-turn-residual-concentration-result.md) and [raw
+archive](../results/exact-turn-residual-concentration/failure/manifest.json)
+classify the diagnosis **inconclusive**, leaving PR #121's negative
+poker-strength result unchanged. **Next decision:** publish this failure
+without repairing the frozen input rule or retrying; a future full-vector
+analysis would need a distinct prospective protocol. Codex assisted;
+no human time or personal learning was reported.
+
+**PR #122 compute admission, November 28:** After its fictional proof
+was published and byte verified, a separate reader checked the pinned
+197.818184-second clock from PR #121's complete report. The prospective
+rule rounds up to 197.819, doubles it for the new trace, and adds a
+120-second failure-save reserve: `515.638 < 900` seconds. The
+[admission archive](../results/exact-turn-residual-concentration/admission/manifest.json)
+records **admitted** in 1.097 whole seconds. **Example:** this bound is
+a conservative plan for how long it is safe to inspect the eight saved
+policies; it does not predict their decisions or make them better.
+**Next decision:** publish and verify admission, then perform the one
+fixed read-only trace under its cap. Codex assisted; no human time or
+personal learning was reported.
+
+**PR #122 fictional proof, November 28:** Its exact-source receipt is
+published and byte verified. The first bounded proof used fictional
+responder gains of 2.0 and 1.5 chips. Their sum is NashConv 3.5 chips;
+the project's two-seat exploitability convention divides by two to
+get 1.75 chips. A fictional 1.5-chip turn contribution and 0.25-chip
+river contribution add to the same 1.75. The tie rule selected exact
+rows `[2, 8, 3, 9, 10]` in 1.076 whole seconds, below 180. This
+checks diagnostic arithmetic, **not** whether a saved poker policy is
+strong. The [proof archive](../results/exact-turn-residual-concentration/proof/manifest.json)
+has no real policy. **Next decision:** publish and verify this proof,
+then independently admit the fixed compute bound before tracing rows.
+Codex assisted; no human time or personal learning was reported.
+
+**PR #122 source qualification, November 28:** The next question is how
+many exact turn and river decisions account for the signed learner's
+remaining best-response gains on four already known games. The isolated
+reader keeps the eight saved 40m policies fixed and ranks an additive
+gain for each decision: a best response's improvement against that
+policy, allocated to rows along its optimized continuation. **Example:**
+if five turn rows supply half of a game's turn gain, that is a useful
+diagnostic concentration; it does not mean changing one row alone would
+remove half the exploitability. The [source receipt](../results/exact-turn-residual-concentration/source-checks/manifest.json)
+records six focused tests, both full base suites (5,907 passed each),
+both optional suites (2,601 and 2,599 passed), strict typing, Ruff,
+format, pinned hooks and four passed hosted jobs. Early formatting,
+typing, global-uv and detached-launch errors remain visible as software
+failures. No real row ranking, trace or new strength score has run.
+**Next decision:** publish and verify the source receipt, then prove the
+fictional accounting under cap before the separate compute admission.
+Codex assisted; no human time or personal learning was reported.
+
+**Next diagnostic question, November 28:** [PR #121](https://github.com/jimmy-sim/poker-ai/pull/121)
+history-merged after all receipt-head CI jobs passed. Its clipped-regret
+test remains negative on four known games. The
+[new prospective plan](exact-turn-residual-concentration.md) asks whether
+the signed baseline's remaining best-response gains mostly come from a
+few exact turn or river decisions. **Example:** if five rows account for
+most of a street's gain, inspecting their cards, reaches and legal
+actions could motivate one focused future change; if losses are spread
+across thousands of rows, a narrow local fix has weaker support. The
+plan freezes all eight saved policies, ranking ties and thresholds
+before opening the all-row ranking. It produces no new training or
+poker-strength improvement by itself. Separate post-merge main CI later
+passed all four jobs. Codex assisted; no human time or personal
+learning was reported.
+
 **PR #121 final qualification, November 28:** the exact negative-report
 head passed both complete base suites, both optional suites, strict
 typing, lint, format, pinned hooks and all four hosted CI jobs. The

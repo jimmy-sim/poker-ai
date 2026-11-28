@@ -1,0 +1,32 @@
+{
+  "failures": [
+    {
+      "resolution": "Ruff organize imports and formatter, then one long literal split; focused Ruff/format passed",
+      "result": "31 lint/format findings on newly drafted source; six auto-fixable, 22 line-length after auto-fix",
+      "stage": "initial focused Ruff check"
+    },
+    {
+      "resolution": "explicit mapping cast and bool mask; strict mypy passed",
+      "result": "two trace typing errors: Any return and NumPy legal-mask inversion",
+      "stage": "initial strict mypy"
+    },
+    {
+      "resolution": "source ../poker-env.sh selected pinned uv0.13.5; both hooks passed and commit ecf08753 created",
+      "result": "global uv 0.13.9 did not meet required ==0.13.5",
+      "stage": "first git commit hook"
+    },
+    {
+      "resolution": "managed session 96429/PID1093 launched once; inspect before any recovery",
+      "result": "PID1073 ended without job state or role output; zero-byte runner.log retained",
+      "stage": "first detached qualification launch"
+    },
+    {
+      "resolution": "invoke identical ignored packager with PYTHONPATH=src:scripts; qualification results unchanged",
+      "result": "system python had no editable poker_ai package on sys.path; package source import failed before output directory creation",
+      "stage": "first source-receipt packaging invocation"
+    }
+  ],
+  "scientific_stage_started": false,
+  "source_head": "ecf08753f507889c7591ed8b43bf17afc09e6697",
+  "status": "retained_prequalification_failures"
+}
