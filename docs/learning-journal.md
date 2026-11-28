@@ -177,7 +177,12 @@ receipt was published and byte verified; a separate fictional proof
 ran four sequential toy child processes, checked the unchanged mass
 subtraction and legal zero-mass fallback, and completed under its
 180-second cap without opening a real input. **Next decision:** publish
-the proof before the separate forecast gate. Codex assisted; no
+the proof before the separate forecast gate. That data-only gate then
+used the retained failed-run clock, rounded each child allowance up to
+101.611 seconds and added a 120-second in-cap reserve. Its fixed
+526.444-second bound is below 900 seconds, so it admitted one serial
+real-input preflight; it does not predict better decisions. **Next
+decision:** publish admission before that one run. Codex assisted; no
 human time or personal learning was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted
