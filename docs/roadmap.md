@@ -782,6 +782,11 @@ Earlier signed suffixes worsened a different sampled game, so this
 question is a bounded strength test with unfavorable prior evidence,
 not a presumed repair. No suffix policy or score exists at protocol
 publication.
+Its isolated source is published at `38960d70`; the
+[source receipt](../results/known-turn-late-window-readout/source-checks/manifest.json)
+records passing base/optional local checks, pinned hooks, and all four
+hosted source-head jobs. The next required stage is fictional proof,
+then separate own admission; no real suffix has been scored.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four

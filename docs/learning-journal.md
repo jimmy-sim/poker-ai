@@ -126,8 +126,8 @@ not a record of completed practice.
 
 **Next strength question, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
 history-merged its inconclusive missing-input diagnosis after all
-final-head CI jobs passed; its separate post-merge main CI is pending.
-The [new prospective protocol](known-turn-late-window-readout.md) asks
+final-head CI jobs passed; its separate post-merge main CI also passed.
+The [prospective protocol](known-turn-late-window-readout.md) asks
 whether the same signed exact-turn learner's final average plays better
 when it uses only saved linear strategy mass accumulated after the
 first 10m work crossing. **Example:** subtracting the 10m cumulative
@@ -137,10 +137,17 @@ An earlier signed suffix test on another sampled game was worse than
 its whole average, so this test fixes **one** cutoff and all four
 already known games before construction. It is a policy-strength
 question, not a rerun of PR #122's missing-vector ranking. No suffix
-policy or score has been computed. **Next decision:** publish/verify
-the protocol and exact input pins, then qualify the isolated reader
-before any real policy or outcome. Codex assisted; no human time or
-personal learning was reported.
+policy or score has been computed. [PR #123](https://github.com/jimmy-sim/poker-ai/pull/123)
+has now published its isolated reader and [exact-source qualification](../results/known-turn-late-window-readout/source-checks/manifest.json):
+both base Python versions, both optional environments, pinned hooks and
+all four hosted source-head checks passed. **Example:** a legal action row
+with zero late cumulative mass uses the existing uniform legal fallback;
+the fictional proof must verify this before reading a real candidate.
+The first runner had a stale expected source fingerprint and stopped
+before tests; its failure is retained. **Next decision:** publish and
+verify the source receipt, then run fictional proof and separate compute
+admission before constructing any suffix. Codex assisted; no human time
+or personal learning was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row

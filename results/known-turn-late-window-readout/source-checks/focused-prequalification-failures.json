@@ -1,0 +1,26 @@
+{
+  "first_detached_launch": {
+    "job_created": false,
+    "log": "results/runs/known-turn-late-window-source-20261128/runner.log",
+    "log_bytes": 0,
+    "pid": 13062
+  },
+  "stale_fingerprint_runner": {
+    "corrected_qualification": "results/runs/known-turn-late-window-source-qualification-20261128/runner.py",
+    "receipt": {
+      "elapsed_seconds": 0.836603458999889,
+      "failure": {
+        "reason": "Command '['uv', 'run', '--locked', 'python', '-c', \"import hashlib,json,pathlib,subprocess,sys,numpy,poker_ai\\nr=pathlib.Path.cwd();sys.path.insert(0,str(r/'scripts'))\\nfrom known_turn_late_window.gate import clean_head,source_fingerprint,source_files,PARENT_FINGERPRINT\\nfrom known_turn_late_window.plan import contract\\nfrom known_turn_collision_medium_transfer.gate import source_fingerprint as parent_source\\nfrom known_turn_clipped_transfer.gate import source_fingerprint as clipped_source, REPORT as OLD_REPORT,FINAL as OLD_FINAL\\nfrom river_generalization.gate import require_archive\\nassert clean_head(r)=='38960d70fce2f583bbbefac4fdaf8df7133355a1' and source_fingerprint(r)=='dca609c23addabbd9aab333d86add6405eee73e4cb33aff5d678e76a9c357d4b' and len(source_files(r))==16\\nassert contract(r)['issue']==4 and parent_source(r)==PARENT_FINGERPRINT\\nassert clipped_source(r)=='97db9310f7f0941111bce2c982fce455b94af3d1413f83703fde958bf9a21af8'\\nrequire_archive(r,r/OLD_REPORT,'report_negative','97db9310f7f0941111bce2c982fce455b94af3d1413f83703fde958bf9a21af8')\\nrequire_archive(r,r/OLD_FINAL,'final_qualified','97db9310f7f0941111bce2c982fce455b94af3d1413f83703fde958bf9a21af8')\\nassert hashlib.sha256((r/'uv.lock').read_bytes()).hexdigest()=='db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c'\\nassert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')\\nassert 'PYTHONPATH' not in __import__('os').environ\\nprint(json.dumps(dict(head='38960d70fce2f583bbbefac4fdaf8df7133355a1',source_fingerprint='dca609c23addabbd9aab333d86add6405eee73e4cb33aff5d678e76a9c357d4b',python=sys.version.split()[0],numpy=numpy.__version__,dirty=False)))\\n\"]' returned non-zero exit status 1.",
+        "type": "CalledProcessError"
+      },
+      "head": "38960d70fce2f583bbbefac4fdaf8df7133355a1",
+      "log_sha256": "3eeb986877d2057e616664306852d848f7a33745276d9dfe22365c8e5d85601d",
+      "role": "base311",
+      "source_fingerprint": "dca609c23addabbd9aab333d86add6405eee73e4cb33aff5d678e76a9c357d4b",
+      "status": "failed"
+    },
+    "runner_log": "results/runs/known-turn-late-window-source-20261128/runner-attempt1.log",
+    "source_head_unchanged": "38960d70fce2f583bbbefac4fdaf8df7133355a1"
+  },
+  "status": "retained_prequalification_failure"
+}
