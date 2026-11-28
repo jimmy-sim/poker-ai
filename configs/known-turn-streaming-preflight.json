@@ -1,0 +1,92 @@
+{
+  "candidate": "serial one-child-per-game frozen PR123 normalize(M40-M10) construction; no candidate score",
+  "compute": {
+    "admission_cap_seconds": 180,
+    "forecast_rule": "4*101.611+120<900",
+    "inside_cap_reserve_seconds": 120,
+    "internal_stop_seconds": 780,
+    "prior_failed_wall_seconds": 101.610671709,
+    "prior_upward_seconds": 101.611,
+    "proof_cap_seconds": 180,
+    "strict_child_rss_bytes": 1500000000,
+    "strict_forecast_seconds": 526.444,
+    "whole_cap_seconds": 900
+  },
+  "control": "published PR123 one-process failed run; descriptive only, never rerun",
+  "date": "2026-11-28",
+  "failure": "any required mismatch, incomplete grid, RSS/time cap or software failure stops inconclusive for resource feasibility; retain partials; no retry",
+  "inputs": [
+    {
+      "final_actual_work": 40205562,
+      "game": "collision_medium_dry_oop_a",
+      "prefix_actual_work": 10117956,
+      "seed": 0,
+      "source_path_index": 1
+    },
+    {
+      "final_actual_work": 40205562,
+      "game": "collision_medium_wet_oop_a",
+      "prefix_actual_work": 10117956,
+      "seed": 0,
+      "source_path_index": 3
+    },
+    {
+      "final_actual_work": 40205562,
+      "game": "collision_medium_dry_oop_b",
+      "prefix_actual_work": 10117956,
+      "seed": 0,
+      "source_path_index": 5
+    },
+    {
+      "final_actual_work": 40205562,
+      "game": "collision_medium_wet_oop_b",
+      "prefix_actual_work": 10117956,
+      "seed": 0,
+      "source_path_index": 7
+    }
+  ],
+  "issue": 4,
+  "known_games": [
+    "collision_medium_dry_oop_a",
+    "collision_medium_wet_oop_a",
+    "collision_medium_dry_oop_b",
+    "collision_medium_wet_oop_b"
+  ],
+  "metrics": [
+    "four fixed path completions and source receipt/hash identities",
+    "each child peak RSS bytes and elapsed seconds; parent whole wall seconds",
+    "policy hash, legal normalization, zero recall and mass coverage overall/river",
+    "zero candidate-score calls and zero reference outputs"
+  ],
+  "no_candidate_strength_score": true,
+  "no_default_promotion": true,
+  "no_partial_policy_selection": true,
+  "no_reference": true,
+  "no_training": true,
+  "parent_failure": "inconclusive strict RSS at 1,608,187,904 observed bytes; zero completed games; no saved or inspected score",
+  "parent_merge": "0328c8a48bf4e65c88ea12330f567d43dc061eca",
+  "phase": "prospective_resource_correctness",
+  "pins": {
+    "configs/known-turn-late-window-readout.json": "039ca075d9ec3cdfb46edb2ebb6439b1635e47dc0546ab3c4cb23c49e7d6e656",
+    "docs/known-turn-late-window-readout.md": "3e8e8b4960da23ddaf01869b1b54253d931f0acfc7d163ad40625eb77ce8b333",
+    "results/known-turn-collision-medium-transfer/own/manifest.json": "97c5bb7e2ca749cbb91262d4f73faa392ee4e63cf469efae18801b018f5ba533",
+    "results/known-turn-collision-medium-transfer/report/manifest.json": "47e19c4903c47c4116adfad46607046811b94ab0eddfa0e6732a437c0a509130",
+    "results/known-turn-late-window-readout/failure/job-state.json": "dc6ef8682414a2a9a6f194e31e42a8fe374f124f6873d73047a8bfd05cb4b0df",
+    "results/known-turn-late-window-readout/failure/manifest.json": "ace66dd765a2a356525d99ea841704e0f279e3c28aca9dd0a7a3a532556653a1",
+    "results/known-turn-late-window-readout/source-checks/manifest.json": "f399bce3fd0c99d86359b86b463365922a3dc341f68effb276f6e7f49b247c56",
+    "uv.lock": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c"
+  },
+  "publication": [
+    "prospective protocol",
+    "qualified isolated source local/optional/hosted",
+    "fictional-only proof",
+    "separate data-only admission",
+    "one serial real preflight",
+    "raw resource/policy publication",
+    "fixed report and final checks/review"
+  ],
+  "question": "Can one fresh child per fixed known game construct and receipt-check the unchanged signed exact-turn late-window policy under original memory/time caps without scoring it?",
+  "resource_pass": "exactly four children completed in order, one at a time, every pinned/legal/recall/no-score check passed, each peak RSS <1500000000, whole wall <900",
+  "source_parent_fingerprint": "5cbe18bfd34ec28a94afdd417b8185dd7d3c7852378cce6de34124bf0a050345",
+  "timezone": "America/Los_Angeles"
+}
