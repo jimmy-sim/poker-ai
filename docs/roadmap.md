@@ -755,6 +755,10 @@ suites, both optional suites, pinned hooks and all four hosted CI jobs.
 The source receipt preserves prequalification failures and precedes any
 real row ranking. Next: publish and byte-verify that receipt, then run
 the bounded fictional proof and separate compute admission.
+The source receipt was published and GitHub byte verified at `41e77812`.
+The fictional-only tie/accounting proof passed in 1.076 seconds under
+its 180-second cap; publish and verify that separate proof checkpoint
+before the data-only admission. No saved poker policy was traced.
 **Clipped-transfer definition of done:** publish its frozen protocol before candidate
 outcomes, qualify isolated source, prove the tiny-game update, profile
 and admit a conservative capped run, compare four new candidate paths

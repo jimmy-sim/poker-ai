@@ -124,6 +124,19 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**PR #122 fictional proof, November 28:** Its exact-source receipt is
+published and byte verified. The first bounded proof used fictional
+responder gains of 2.0 and 1.5 chips. Their sum is NashConv 3.5 chips;
+the project's two-seat exploitability convention divides by two to
+get 1.75 chips. A fictional 1.5-chip turn contribution and 0.25-chip
+river contribution add to the same 1.75. The tie rule selected exact
+rows `[2, 8, 3, 9, 10]` in 1.076 whole seconds, below 180. This
+checks diagnostic arithmetic, **not** whether a saved poker policy is
+strong. The [proof archive](../results/exact-turn-residual-concentration/proof/manifest.json)
+has no real policy. **Next decision:** publish and verify this proof,
+then independently admit the fixed compute bound before tracing rows.
+Codex assisted; no human time or personal learning was reported.
+
 **PR #122 source qualification, November 28:** The next question is how
 many exact turn and river decisions account for the signed learner's
 remaining best-response gains on four already known games. The isolated
