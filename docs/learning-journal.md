@@ -144,10 +144,13 @@ all four hosted source-head checks passed. **Example:** a legal action row
 with zero late cumulative mass uses the existing uniform legal fallback;
 the fictional proof must verify this before reading a real candidate.
 The first runner had a stale expected source fingerprint and stopped
-before tests; its failure is retained. **Next decision:** publish and
-verify the source receipt, then run fictional proof and separate compute
-admission before constructing any suffix. Codex assisted; no human time
-or personal learning was reported.
+before tests; its failure is retained. The source receipt is published
+and byte verified. The [fictional proof](../results/known-turn-late-window-readout/proof/manifest.json)
+passed in 0.917 seconds using only a sentinel tree and confirmed the
+zero-mass fallback. **Next decision:** publish and verify proof, then
+use the separately pinned compute admission before constructing any
+real suffix. Codex assisted; no human time or personal learning was
+reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
