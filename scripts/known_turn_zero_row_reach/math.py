@@ -45,14 +45,14 @@ def changed_rows(
     if bool(np.any(late_mass[~mask] != 0)):
         raise ArithmeticError("nonlegal late mass changed")
     zero = cast(BoolArray, np.sum(late_mass, axis=1) == 0)
-    changed = cast(BoolArray, np.any(candidate != control, axis=1))
+    changed = np.asarray(np.any(candidate != control, axis=1), dtype=np.bool_)
     if (
         bool(np.any(changed & ~zero))
         or not np.array_equal(candidate[~zero], control[~zero])
         or not np.array_equal(candidate[zero], whole[zero])
     ):
         raise ArithmeticError("candidate differs outside frozen zero-row anchor")
-    tv = cast(FloatArray, 0.5 * np.sum(np.abs(candidate - control), axis=1))
+    tv = np.asarray(0.5 * np.sum(np.abs(candidate - control), axis=1), dtype=np.float64)
     if bool(np.any(tv[~changed] != 0)) or bool(np.any(~np.isfinite(tv))):
         raise ArithmeticError("invalid exact row total variation")
     return changed, zero, tv

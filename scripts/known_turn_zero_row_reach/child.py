@@ -264,7 +264,10 @@ def run(root: Path, index: int, output: Path) -> None:
         save(output / "examples.json", dict(rows=examples))
         metrics: dict[str, Any] = {}
         for street in ("TURN", "RIVER"):
-            mask = np.asarray([label == street for label in streets]) & changed
+            mask = (
+                np.asarray([label == street for label in streets], dtype=np.bool_)
+                & changed
+            )
             metrics[street.lower()] = dict(
                 changed_rows=int(np.count_nonzero(mask)),
                 changed_positive_saved_reach=int(
