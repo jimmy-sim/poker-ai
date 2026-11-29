@@ -13,6 +13,10 @@ only when reported, separately from experiment runtime. Entries retain their
 original context and attribution; an earlier next step may already be complete.
 The [contribution workflow](../CONTRIBUTING.md) describes publication.
 
+## 2026-11-29 — Independently audit the standard DCFR own scores
+
+- The one pinned comparison-only [OpenSpiel 2.0.2 audit](../results/known-turn-standard-dcfr/native/manifest.json) completed all 24 candidate current/average scalars, six per each known game, in 176.936 whole seconds under its 900-second cap. The maximum independent difference from the own exact scorer was `8.881784197001252e-15` chips, below the frozen `1e-9`-chip tolerance. The installed Apache-2.0 license SHA-256 matched `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`; no reference strategy entered training. The seven-member audit archive was hash verified. Next: publish/byte verify it before the fixed paired-score and 42-decision report. Audit validates arithmetic, not transfer to unseen boards or a default. Codex assisted; human time and personal learning were not reported.
+
 ## 2026-11-29 — Admit comparison-only scalar audit
 
 - All 71 changed [own-evidence](../results/known-turn-standard-dcfr/own/manifest.json) blobs matched GitHub at `c61595ea`, and the normal-clone own gate passed before any reference call. The separate data-only [audit admission](../results/known-turn-standard-dcfr/audit-admission/manifest.json) used the pinned PR #116 48-case `383.043403`-second clock; `2*ceil_millis(clock)+120=886.088<900` seconds, so the 24 candidate scalar cases are **admitted** under the unchanged native cap. This is a conservative compute gate, not independent confirmation of the provisional own scores. Next: publish/byte verify this receipt, then run one pinned OpenSpiel 2.0.2 comparison-only audit. Codex assisted; human time and personal learning were not reported.

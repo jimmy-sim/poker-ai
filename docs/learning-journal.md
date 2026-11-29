@@ -177,6 +177,13 @@ The separate [audit admission](../results/known-turn-standard-dcfr/audit-admissi
 recomputed `886.088<900` seconds from the pinned prior audit clock for the
 24 new scalar checks. **Next decision:** publish this audit admission before
 one pinned comparison-only OpenSpiel run, then inspect the fixed 42 decisions.
+That [audit](../results/known-turn-standard-dcfr/native/manifest.json)
+completed all 24 scalars in 176.936 seconds; its largest difference from
+the own exact scorer was `8.88e-15` chips, far below the fixed `1e-9`-chip
+tolerance. **Example:** agreement on one saved score checks the scoring
+calculation independently; it does not show the policy generalizes. No
+reference strategy entered training. The next decision is to publish the
+audit before the fixed paired-score and decision report.
 Codex assisted; human time and personal learning were not reported.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)

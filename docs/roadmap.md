@@ -971,9 +971,11 @@ completed four known deterministic paths and all 24 readouts; its
 provisional own final-average scores are `0.105389/0.163257/0.123110/0.139637`
 chips in dry A/wet A/dry B/wet B order. Own evidence was published and
 byte verified. Separate [audit admission](../results/known-turn-standard-dcfr/audit-admission/manifest.json)
-accepted the pinned `886.088<900`-second conservative bound. A comparison-only
-independent scalar audit and fixed decision report remain required before
-a strength classification.
+accepted the pinned `886.088<900`-second conservative bound. The pinned comparison-only
+[24-case audit](../results/known-turn-standard-dcfr/native/manifest.json)
+has now passed with maximum `8.88e-15`-chip difference under the unchanged
+`1e-9` tolerance; it must be published before the fixed decision report
+and strength classification.
 
 ## Phase 0 — Setup
 
