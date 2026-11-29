@@ -963,8 +963,10 @@ preserves the first receipt and proof. A new
 bound to this source passed and was published. The repaired
 [fixed profile](../results/known-turn-standard-dcfr/profile/manifest.json)
 completed all 12 prescribed repeats; its strict conservative forecast is
-`2,786.642<7,200` seconds, with no candidate strength result. Separate
-compute admission and own-before-reference publication remain required.
+`2,786.642<7,200` seconds, with no candidate strength result. The separate
+[data-only admission](../results/known-turn-standard-dcfr/admission/manifest.json)
+recomputed and accepted that strict bound; its publication must precede the
+one registered own study. Own-before-reference publication remains required.
 
 ## Phase 0 — Setup
 

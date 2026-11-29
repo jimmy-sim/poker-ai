@@ -159,9 +159,13 @@ then completed all 12 paths in 151.095 whole seconds, under its 900-second
 cap. **Example:** the slowest scaled dry A repeat predicts 199.359 seconds
 at 40m work; the fixed dry-worker sum is 396.661 seconds. The strict
 two-worker forecast is `2,786.642<7,200` seconds. This estimates compute
-only; it says nothing about candidate decisions. **Next decision:** publish
-and byte-verify the profile before the separate admission and any 40m study.
-There is no
+only; it says nothing about candidate decisions. The published profile's
+96 changed blobs matched GitHub. The separate
+[admission](../results/known-turn-standard-dcfr/admission/manifest.json)
+recomputed the same bound from that immutable archive and admitted one
+registered study; this is a time gate, not evidence of better play.
+**Next decision:** publish and byte-verify admission before the one fixed
+10m/20m/40m candidate run. There is no
 admitted candidate outcome yet. Codex assisted; human time and personal
 learning were not reported.
 

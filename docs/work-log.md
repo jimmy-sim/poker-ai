@@ -13,6 +13,10 @@ only when reported, separately from experiment runtime. Entries retain their
 original context and attribution; an earlier next step may already be complete.
 The [contribution workflow](../CONTRIBUTING.md) describes publication.
 
+## 2026-11-29 — Admit one fixed standard DCFR own study
+
+- The complete [PR #129 profile](../results/known-turn-standard-dcfr/profile/manifest.json) was published at `cf0d401a`; all 96 changed GitHub blobs matched, and the normal-clone archive gate passed. The separate data-only [admission](../results/known-turn-standard-dcfr/admission/manifest.json) recomputed the frozen `2*(2*T+600)` rule from all 12 paths and returned **admitted**: `T=396.660597`, bound `2,786.642386<7,200` seconds, in 1.006 whole seconds. This is compute permission for the one registered four-game path, not a strength finding. Next: publish/byte verify the seven-member admission receipt before the fixed 10m/20m/40m candidate study. Codex assisted; human time and personal learning were not reported.
+
 ## 2026-11-29 — Complete the repaired fixed DCFR profile
 
 - The one [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129) repaired-source profile completed all 12 prescribed 5m paths, three repeats per four known games, in 151.095 whole seconds under the 900-second cap. The maximum recorded worker RSS was 983,138,304 bytes, below 1,500,000,000. The frozen maximum-per-path, fixed-partition forecast gives `T=396.660597` seconds and strict own bound `2,786.642386<7,200` seconds. All 92 [profile archive](../results/known-turn-standard-dcfr/profile/manifest.json) members passed hash checks. The forecast is a cost estimate, not a poker-strength result or its separate admission receipt. Next: publish/byte verify the complete profile, then run the separate data-only compute admission before one candidate study. The first failed profile remains separate software evidence. Codex assisted; human time and personal learning were not reported.
