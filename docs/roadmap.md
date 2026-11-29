@@ -1016,6 +1016,13 @@ before the [four-input freeze](../configs/turn-dcfr-physical-transfer-freeze.jso
 copied its first-eligible raw inputs byte for byte. Publish and verify that
 freeze before fictional proof; no profile, training, best-response score or
 reference audit has begun.
+The first capped fictional proof at the frozen-source head exited after
+1.083 seconds with a retained [software failure](../results/turn-dcfr-physical-transfer/failed-proof-initial/manifest.json):
+its report construction supplied `status` twice to `dict()`. Both toy
+captures and the failure log are retained; no real policy or poker score
+was opened. This is no proof pass or strength result. Publish the failure,
+then correct only the isolated report construction and fully requalify the
+new source before a new fictional proof. Do not launch the profile.
 
 ## Phase 0 — Setup
 

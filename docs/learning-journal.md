@@ -215,6 +215,20 @@ a poker-strength result. **Next decision:** publish and byte-verify the
 freeze before the fictional proof. Codex assisted; human time and
 personal learning were not reported.
 
+**November 29 first fictional-proof failure.** The frozen learner
+arithmetic and two toy captures ran, but the final proof record failed
+because the code supplied a `status` field twice when building a
+dictionary. **Example:** combining a math record that already says
+`proof_passed` with another `status="completed"` raises a Python
+`TypeError` before saving a pass receipt. The [failed archive](../results/turn-dcfr-physical-transfer/failed-proof-initial/manifest.json)
+retains both toy paths, the 1.083-second job state and traceback. No real
+policy or strength score was involved. **Next decision:** publish this
+failure, make the narrow isolated construction fix with a regression
+test, then repeat all required exact-source qualification on the changed
+bytes before a new proof. This is a software correction with retained
+evidence, not a retry of an unfavorable poker result. Codex assisted;
+human time and personal learning were not reported.
+
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
 the decayed warm contribution to diagnose post-warm coverage produced tiny
