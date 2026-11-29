@@ -39,6 +39,7 @@ def fictional_math() -> dict[str, Any]:
         raise ArithmeticError("fictional uniform initialization differs")
     expected_regrets = candidate.regrets.copy()
     expected_mass = candidate.strategy_sum.copy()
+    expected_post = np.zeros_like(expected_mass)
     expected_mass[tree.legal > 0] *= (2.0 / 3.0) ** 2
     positive_factor = 2.0**1.5 / (1.0 + 2.0**1.5)
     for target in (0, 1):
@@ -56,14 +57,18 @@ def fictional_math() -> dict[str, Any]:
         for key, values in updates.averages.items():
             row = candidate.lookup[key]
             expected_mass[row, : len(values)] += values
+            expected_post[row, : len(values)] += values
     candidate.step()
     control.step()
     regret_error = float(np.max(np.abs(candidate.regrets - expected_regrets)))
     average_error = float(np.max(np.abs(candidate.strategy_sum - expected_mass)))
+    post_warm_error = float(
+        np.max(np.abs(candidate.post_warm_strategy_sum - expected_post))
+    )
     tree.validate_policy(candidate.current_policy)
     tree.validate_policy(candidate.average_policy)
     if (
-        max(regret_error, average_error) > 1e-12
+        max(regret_error, average_error, post_warm_error) > 1e-12
         or candidate.iteration != control.iteration
         or candidate.nodes_visited != control.nodes_visited
         or candidate.rng.bit_generator.state != control.rng.bit_generator.state
@@ -79,6 +84,7 @@ def fictional_math() -> dict[str, Any]:
         prior_average_factor_iteration_2=(2.0 / 3.0) ** 2,
         regret_error=regret_error,
         average_error=average_error,
+        post_warm_error=post_warm_error,
         charged_nodes_each=candidate.nodes_visited,
         rng_equal=True,
         real_policy_opened=False,

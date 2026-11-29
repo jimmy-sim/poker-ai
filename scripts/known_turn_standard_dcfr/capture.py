@@ -10,8 +10,9 @@ from medium_dry_full.learning import FullPoint
 from turn_exact_transfer.learning import PathSpec
 
 from known_turn_standard_dcfr.learning import train
+from known_turn_standard_dcfr.learning_kernel import DiscountedTrainer
 from poker_ai.evaluation.averaging_history_artifacts import decode_mass, write_mass
-from poker_ai.evaluation.averaging_history_math import coverage, window_mass
+from poker_ai.evaluation.averaging_history_math import coverage
 from poker_ai.finite import FloatArray
 from poker_ai.postflop.controlled_checkpoints import read_snapshot, write_snapshot
 from poker_ai.postflop.controlled_scoring import ScoringContext
@@ -85,6 +86,8 @@ def capture_path(
             solver: ControlledTrainer,
             policies: dict[str, FloatArray],
         ) -> None:
+            if not isinstance(solver, DiscountedTrainer):
+                raise ArithmeticError("isolated DCFR mass tracker required")
             for label in point.labels:
                 common = dict(
                     path_index=index,
@@ -113,6 +116,21 @@ def capture_path(
                         receipt=mass_receipt,
                     ),
                 )
+                post_mass = solver.post_warm_strategy_sum.copy()
+                post_meta = dict(**common, readout="post_warm_average_mass")
+                post_name = f"{label}-post-warm-mass.json.gz"
+                post_receipt = write_mass(
+                    folder / post_name, tree, post_mass, post_meta
+                )
+                _event(
+                    events,
+                    dict(
+                        kind="mass",
+                        file=post_name,
+                        metadata=post_meta,
+                        receipt=post_receipt,
+                    ),
+                )
                 for name in READOUTS:
                     deadline.check()
                     policy = policies[name]
@@ -133,17 +151,14 @@ def capture_path(
                                 metadata_sha256=sha(warm["metadata"]),
                             ),
                         )
+                        expected = (
+                            warm_mass * (2 / (point.iteration + 1)) ** 2 + post_mass
+                        )
+                        if not np.allclose(mass, expected, rtol=0, atol=1e-12):
+                            raise ArithmeticError("DCFR mass recurrence changed")
                         support = dict(
                             whole=coverage(tree, mass, river),
-                            post_warm=coverage(
-                                tree,
-                                window_mass(
-                                    tree,
-                                    warm_mass * (2 / (point.iteration + 1)) ** 2,
-                                    mass,
-                                ),
-                                river,
-                            ),
+                            post_warm=coverage(tree, post_mass, river),
                         )
                     row = dict(
                         file=filename,
@@ -203,7 +218,8 @@ def replay_path(scoring: ScoringContext, folder: Path) -> dict[str, Any]:
         or events[0]["kind"] != "started"
         or events[-1] != dict(kind="completed", summary_sha256=sha(summary))
         or sum(event["kind"] == "capture" for event in events) != len(rows)
-        or sum(event["kind"] == "mass" for event in events) != len(summary["labels"])
+        or sum(event["kind"] == "mass" for event in events)
+        != 2 * len(summary["labels"])
         or sum(event["kind"] == "warm" for event in events) != 1
     ):
         raise ArithmeticError("full-pass event inventory changed")
@@ -244,14 +260,31 @@ def replay_path(scoring: ScoringContext, folder: Path) -> dict[str, Any]:
             tree,
             dict(**mass_meta, receipt=matches[0], metadata_sha256=sha(mass_meta)),
         )
-        whole = coverage(tree, mass, river)
-        post = coverage(
+        post_file = folder / f"{meta['work_label']}-post-warm-mass.json.gz"
+        post_matches = [
+            event["receipt"]
+            for event in events
+            if event["kind"] == "mass" and event["file"] == post_file.name
+        ]
+        if len(post_matches) != 1:
+            raise ArithmeticError("missing or duplicate post-warm mass")
+        post_meta = dict(meta, readout="post_warm_average_mass")
+        post = decode_mass(
+            post_file.read_bytes(),
             tree,
-            window_mass(tree, warm * (2 / (meta["iteration"] + 1)) ** 2, mass),
-            river,
+            dict(
+                **post_meta,
+                receipt=post_matches[0],
+                metadata_sha256=sha(post_meta),
+            ),
         )
+        expected = warm * (2 / (meta["iteration"] + 1)) ** 2 + post
+        if not np.allclose(mass, expected, rtol=0, atol=1e-12):
+            raise ArithmeticError("saved DCFR mass recurrence changed")
+        whole = coverage(tree, mass, river)
+        post_support = coverage(tree, post, river)
         if not same(whole, row["support"]["whole"]) or not same(
-            post, row["support"]["post_warm"]
+            post_support, row["support"]["post_warm"]
         ):
             raise ArithmeticError("full-pass coverage changed on replay")
     return summary

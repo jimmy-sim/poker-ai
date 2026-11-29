@@ -950,8 +950,13 @@ promotion or unseen-transfer claim is authorized by this known cohort.
 [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129) has published
 its isolated source after exact local base/optional, hooks and hosted
 qualification passed. Its [source receipt](../results/known-turn-standard-dcfr/source-checks/manifest.json)
-binds those checks and prior software/tool failures. Fictional proof,
-profile, admission and candidate outcomes remain pending.
+binds those checks and prior software/tool failures. The first
+[fictional proof](../results/known-turn-standard-dcfr/own-proof/manifest.json)
+passed, then the first fixed profile stopped on a retained
+[diagnostic mass-cancellation defect](../results/known-turn-standard-dcfr/failed-profile-initial/manifest.json)
+with zero complete paths. The isolated repair must pass full new-source
+qualification and proof before the fixed profile can be attempted again.
+No admission or candidate strength outcome exists.
 
 ## Phase 0 — Setup
 

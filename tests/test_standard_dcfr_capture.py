@@ -41,6 +41,13 @@ def test_fictional_proof_and_capture_replay(tmp_path: Path) -> None:
     )
     assert replay_path(scoring, folder) == summary
     assert len(summary["captures"]) == 6
+    assert (
+        sum(
+            '"readout": "post_warm_average_mass"' in line
+            for line in (folder / "events.jsonl").read_text().splitlines()
+        )
+        == 3
+    )
     assert {row["metadata"]["readout"] for row in summary["captures"]} == {
         "current",
         "average",

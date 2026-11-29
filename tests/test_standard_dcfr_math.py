@@ -24,10 +24,12 @@ def test_complete_second_iteration_matches_manual_two_target_reference() -> None
     solver.initialize_exact()
     first_regrets = solver.regrets.copy()
     first_mass = solver.strategy_sum.copy()
+    assert not np.any(solver.post_warm_strategy_sum)
     first_rng = copy.deepcopy(solver.rng.bit_generator.state)
     expected_regrets = first_regrets.copy()
     expected_mass = first_mass.copy()
     expected_mass[tree.legal > 0] *= (2.0 / 3.0) ** 2
+    expected_post = np.zeros_like(first_mass)
     positive = 2.0**1.5 / (1.0 + 2.0**1.5)
     for target in (0, 1):
         policy = tree.normalize(np.maximum(expected_regrets, 0.0))
@@ -45,9 +47,14 @@ def test_complete_second_iteration_matches_manual_two_target_reference() -> None
         for key, value in updates.averages.items():
             row = solver.lookup[key]
             expected_mass[row, : len(value)] += value
+            expected_post[row, : len(value)] += value
     solver.step()
     np.testing.assert_allclose(solver.regrets, expected_regrets, rtol=0, atol=1e-12)
     np.testing.assert_allclose(solver.strategy_sum, expected_mass, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(
+        solver.post_warm_strategy_sum, expected_post, rtol=0, atol=1e-12
+    )
+    assert np.all(solver.post_warm_strategy_sum >= 0)
     assert solver.iteration == 2
     assert solver.nodes_visited == 4 * len(tree.player)
     assert solver.rng.bit_generator.state == first_rng

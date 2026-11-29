@@ -277,6 +277,21 @@ publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
 
+**November 29 first DCFR profile software failure.** The first real-input
+profile stopped with no complete path because a diagnostic tried to
+subtract the small decayed uniform-start mass from a larger cumulative
+mass. **Example:** mathematically zero entries became
+`-2.168404344971009e-19` in floating point, and the existing
+nonnegative-weight guard rejected them. The [failed profile archive](../results/known-turn-standard-dcfr/failed-profile-initial/manifest.json)
+keeps both partial path captures and the 20.392-second launcher result.
+Directly accumulating the post-start mass in a separate diagnostic
+array avoids that subtraction without changing the candidate's policy
+update. Eight fictional focused tests, Ruff and strict mypy pass on the
+repair; full source requalification and a fresh fictional proof are
+required before any new profile. This failure is not a poker-strength
+result or compute admission. Codex assisted; no human time or personal
+learning was reported.
+
 **November 29 isolated DCFR source qualification.** The fictional
 update check showed how the fixed second iteration discounts an old
 positive regret by `2^1.5/(1+2^1.5)`, a negative regret by one half,
