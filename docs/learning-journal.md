@@ -204,6 +204,17 @@ new physical inputs on a known public template, not untouched public
 game validation. Codex assisted; human time and personal learning were
 not reported.
 
+**November 29 frozen transfer cohort.** The full score-free screen was
+published before the four selected inputs were copied into a fixed
+[freeze](../configs/turn-dcfr-physical-transfer-freeze.json). Every spot
+hash matches its published raw attempt, and the freeze binds the complete
+screen-result hash. **Example:** dry A cannot be replaced by a later dry
+draw if its eventual policy is weak; the first-eligible raw file is now
+the only allowed dry A input. This is a reproducibility checkpoint, not
+a poker-strength result. **Next decision:** publish and byte-verify the
+freeze before the fictional proof. Codex assisted; human time and
+personal learning were not reported.
+
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
 the decayed warm contribution to diagnose post-warm coverage produced tiny

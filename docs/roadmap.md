@@ -1011,8 +1011,11 @@ then completed four first-attempt dry/wet A/B inputs in 38.751 whole seconds,
 peak RSS 853,819,392 bytes. All four have **zero turn collisions** and were
 retained because the preregistered learner-transfer selection did not
 condition on collisions. No policy, best response or strength score was read.
-Publish and verify this complete screen before freezing its cohort; no
-proof, profile, training or reference audit has begun.
+The complete screen was published and GitHub-byte-verified at `d717af70`
+before the [four-input freeze](../configs/turn-dcfr-physical-transfer-freeze.json)
+copied its first-eligible raw inputs byte for byte. Publish and verify that
+freeze before fictional proof; no profile, training, best-response score or
+reference audit has begun.
 
 ## Phase 0 — Setup
 
