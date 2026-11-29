@@ -1,9 +1,16 @@
 """Fictional masks, exact row copies and rejection of invalid inputs."""
 
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
-from known_turn_zero_mass_anchor.policy import anchor
-from known_turn_zero_mass_anchor.proof import fictional_proof
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from known_turn_zero_mass_anchor.policy import anchor  # noqa: E402
+from known_turn_zero_mass_anchor.proof import fictional_proof  # noqa: E402
 
 
 def test_exact_fallback_without_epsilon() -> None:

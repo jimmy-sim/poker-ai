@@ -1,13 +1,17 @@
 """Frozen four-case protocol and conservative data-only admission."""
 
+import sys
 from pathlib import Path
 
-from known_turn_zero_mass_anchor.forecast import (
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from known_turn_zero_mass_anchor.forecast import (  # noqa: E402
     audit_forecast,
     own_forecast,
     prior_profile,
 )
-from known_turn_zero_mass_anchor.plan import contract
+from known_turn_zero_mass_anchor.plan import contract  # noqa: E402
 
 
 def test_fixed_paths_controls_and_caps() -> None:

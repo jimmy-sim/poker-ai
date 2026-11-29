@@ -2,14 +2,20 @@
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
 import pytest
-from known_turn_late_window.plan import GAMES
-from known_turn_zero_mass_anchor import child, own
-from known_turn_zero_mass_anchor.own import child_command
-from known_turn_zero_mass_anchor.report import decision
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import known_turn_zero_mass_anchor.child as child  # noqa: E402
+import known_turn_zero_mass_anchor.own as own  # noqa: E402
+from known_turn_late_window.plan import GAMES  # noqa: E402
+from known_turn_zero_mass_anchor.own import child_command  # noqa: E402
+from known_turn_zero_mass_anchor.report import decision  # noqa: E402
 
 
 def _cases(
