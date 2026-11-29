@@ -1,5 +1,6 @@
 """Check frozen learner math, paired readouts and strict compute admission."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -8,6 +9,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import study_turn_dcfr_physical_transfer as stage  # noqa: E402
+import turn_dcfr_physical_transfer.gate as gate  # noqa: E402
 from known_turn_standard_dcfr.capture import (  # noqa: E402
     capture_path as capture_candidate,
 )
@@ -15,7 +18,12 @@ from known_turn_standard_dcfr.capture import (  # noqa: E402
     replay_path as replay_candidate,
 )
 from known_turn_standard_dcfr.proof import fictional_math  # noqa: E402
+from river_generalization.gate import require_archive  # noqa: E402
 from turn_dcfr_physical_transfer.forecast import forecast  # noqa: E402
+from turn_dcfr_physical_transfer.gate import (  # noqa: E402
+    FAILED_PROOF_INITIAL,
+    INITIAL_FINGERPRINT,
+)
 from turn_dcfr_physical_transfer.plan import (  # noqa: E402
     CANDIDATE,
     CONTROL,
@@ -92,6 +100,32 @@ def test_both_frozen_capture_adapters_replay_one_fictional_game(tmp_path: Path) 
     assert summaries[0]["final_work"] == summaries[1]["final_work"]
     assert summaries[0]["captures"][-1]["metadata"]["readout"] == "linear_average"
     assert summaries[1]["captures"][-1]["metadata"]["readout"] == "average"
+
+
+def test_fictional_stage_writes_one_complete_proof_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Exercise the integration record that the initial capped proof failed to build."""
+    monkeypatch.setattr(stage, "contract", lambda root: {})
+    monkeypatch.setattr(stage, "clean_revision", lambda root: "FICTIONAL_HEAD")
+    monkeypatch.setattr(stage, "source_fingerprint", lambda root: "0" * 64)
+    monkeypatch.setattr(stage, "require_archive", lambda *args: {})
+    monkeypatch.setattr(gate, "require_frozen", lambda *args: {})
+    output = tmp_path / "fictional-proof"
+    stage.run_stage("proof", ROOT, output)
+    result = json.loads((output / "result.json").read_bytes())
+    assert result["status"] == "completed"
+    assert result["captures_per_arm"] == 6
+    assert result["real_policy_opened"] is False
+    assert result["regret_error"] <= 1e-12
+    assert not (output / "failure.json").exists()
+
+
+def test_initial_failed_proof_remains_a_published_ancestor() -> None:
+    archive = require_archive(
+        ROOT, ROOT / FAILED_PROOF_INITIAL, "failed_retained", INITIAL_FINGERPRINT
+    )
+    assert len(archive["files"]) == 34
 
 
 def test_paired_readout_mapping_and_original_thresholds() -> None:

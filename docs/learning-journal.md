@@ -229,6 +229,21 @@ bytes before a new proof. This is a software correction with retained
 evidence, not a retry of an unfavorable poker result. Codex assisted;
 human time and personal learning were not reported.
 
+**November 29 isolated proof-record correction.** The retained failure
+showed that the arithmetic and toy snapshots completed; only the final
+Python dictionary construction failed. The correction builds that
+dictionary with `**math_record` followed by the intended completed
+status, and a new toy-stage test now reads the actual saved `result.json`.
+**Example:** the test would have failed on the original duplicate-keyword
+call even though the pure DCFR math test passed. The repaired stage also
+requires the original [failed archive](../results/turn-dcfr-physical-transfer/failed-proof-initial/manifest.json)
+as an ancestor. Nine focused tests, Ruff, formatting and strict mypy pass;
+the full source qualification remains pending. **Next decision:** publish
+the corrected source only after its full local checks, then hosted checks
+and a separate source receipt before another proof. This changes no
+learner, board, threshold or compute cap. Codex assisted; human time and
+personal learning were not reported.
+
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
 the decayed warm contribution to diagnose post-warm coverage produced tiny

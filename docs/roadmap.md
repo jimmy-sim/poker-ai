@@ -1023,6 +1023,11 @@ captures and the failure log are retained; no real policy or poker score
 was opened. This is no proof pass or strength result. Publish the failure,
 then correct only the isolated report construction and fully requalify the
 new source before a new fictional proof. Do not launch the profile.
+The isolated correction now uses a dictionary literal to override the
+already-present math `status`, with a toy-stage regression that writes the
+complete record and a guard that requires the old failed archive as an
+ancestor. Focused Ruff/format/strict mypy and nine tests pass; full exact
+local/optional/hosted requalification is pending on the changed source.
 
 ## Phase 0 — Setup
 

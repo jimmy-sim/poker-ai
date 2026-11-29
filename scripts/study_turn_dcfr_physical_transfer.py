@@ -172,15 +172,15 @@ def run_stage(stage: str, root: Path, output: Path) -> None:
                 len(row["captures"]) != 6 for row in summaries
             ):
                 raise ArithmeticError("fictional paired work/readouts differ")
-            record = dict(
+            record = {
                 **math_record,
-                status="completed",
-                fixture="fictional signal game",
-                arms=(paths()[0].arm, paths()[1].arm),
-                captures_per_arm=6,
-                final_work=summaries[0]["final_work"],
-                real_policy_opened=False,
-            )
+                "status": "completed",
+                "fixture": "fictional signal game",
+                "arms": (paths()[0].arm, paths()[1].arm),
+                "captures_per_arm": 6,
+                "final_work": summaries[0]["final_work"],
+                "real_policy_opened": False,
+            }
         else:
             count = len(paths()) * 3 if stage == "profile" else len(paths())
             payload = dict(

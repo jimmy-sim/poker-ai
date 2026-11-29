@@ -34,6 +34,8 @@ AUDIT_ADMISSION = OUTPUT / "audit-admission"
 NATIVE = OUTPUT / "native"
 REPORT = OUTPUT / "report"
 FINAL = OUTPUT / "final-checks"
+FAILED_PROOF_INITIAL = OUTPUT / "failed-proof-initial"
+INITIAL_FINGERPRINT = "8e36f4b4c0e74e7e678196a26ea022f42c4504973f197bee04fe949f1e01c7da"
 FREEZE = Path("configs/turn-dcfr-physical-transfer-freeze.json")
 ENTRYPOINTS = (
     "scripts/prepare_turn_dcfr_physical_transfer.py",
@@ -108,6 +110,9 @@ def source_fingerprint(root: Path) -> str:
 
 def require_frozen(root: Path, fingerprint: str) -> dict[str, Any]:
     """Bind new physical inputs to the full first-eligible screen archive."""
+    require_archive(
+        root, root / FAILED_PROOF_INITIAL, "failed_retained", INITIAL_FINGERPRINT
+    )
     require_archive(root, root / SOURCE, "source_qualified", fingerprint)
     require_archive(root, root / SCREEN, "screen_selected", fingerprint)
     data: dict[str, Any] = json.loads((root / FREEZE).read_bytes())
