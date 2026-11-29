@@ -935,6 +935,19 @@ state the test before running it, validate the implementation and math, and
 record the result and three interview questions at each phase's end. Advance only
 after tests and mathematical checks pass.
 
+[PR #128](https://github.com/jimmy-sim/poker-ai/pull/128) passed receipt-head CI
+and history-merged as `6f00940e`; its separate post-merge main CI is
+tracked independently. The zero-row reach result is explanatory, not a
+strength improvement. The next [prospective standard DCFR comparison](known-turn-standard-dcfr.md)
+asks whether a coherent published regret-and-average discount can
+reduce the remaining reached turn/river weaknesses at matched 40m work
+on all four already known PR #116 medium games. Its complete update,
+control, decision rows, 10m/20m/40m budgets, unchanged absolute and
+paired gates, conservative profile/admission, strict caps and
+publication order are fixed before any candidate outcome. Prior PR
+#112/#120/#121 negative learning variants remain unchanged; no default
+promotion or unseen-transfer claim is authorized by this known cohort.
+
 ## Phase 0 — Setup
 
 Approved: repository structure, AGENTS.md, Makefile, and CI.

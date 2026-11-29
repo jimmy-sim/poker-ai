@@ -278,6 +278,24 @@ publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
 
+**November 29 prospective DCFR question.** PR #128's reached-row
+explanation leaves substantial turn and river best-response gains in
+previously inspected exact-turn games. The [new protocol](known-turn-standard-dcfr.md)
+asks whether one fixed, paper-motivated Discounted Counterfactual Regret
+Minimization (DCFR) update can reduce those gains at the same charged
+work. It discounts old positive and negative regret differently and
+weights later policy contributions more heavily; [Brown and Sandholm's
+2019 paper](https://rlg.mlanctot.info/2019/papers/AAAI19-RLG-Paper40.pdf)
+is the source of the fixed 1.5/0/2 choice. **Example:** PR #112 only
+discounted regrets while retaining the old `t`-weighted update and
+linear average, then regressed on wet play. A complete coherent update
+is a new test, not a revision of that failure. Four known dependent
+games, immutable controls, work, gates, caps and stop rules are fixed
+before candidate outcomes. **Next decision:** publish/verify the
+protocol, qualify isolated source and compute admission before one
+candidate study. No new strength claim or default change. Codex
+assisted; no human time or personal learning was reported.
+
 **November 29 final report qualification.** Both full base Python
 versions, both pinned optional suites, source/archive and license guards,
 Ruff, strict typing, hooks and all four hosted report-head jobs passed.
