@@ -1,0 +1,141 @@
+"""Seal PR128 recovery source only after exact local and hosted checks."""
+
+import gzip
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[3]
+raw = Path(__file__).resolve().parent
+first = root / "results/runs/known-turn-zero-row-reach-recovery-source-20261129"
+protocol_remote = root / "results/runs/known-turn-zero-row-reach-final-20261128"
+out = root / "results/known-turn-zero-row-reach-recovery/source-checks"
+sys.path.insert(0, str(root / "scripts"))
+from known_turn_zero_row_reach_recovery.gate import (  # noqa: E402
+    clean_head,
+    source_files,
+    source_fingerprint,
+)
+from known_turn_zero_row_reach.gate import source_fingerprint as previous_source  # noqa: E402
+from river_generalization.gate import require_archive  # noqa: E402
+
+head = "857717dc8d41407a8db2e7ea3f5d6c69c7b21378"
+protocol_head = "8d9f1c8f0ffd2d92e383b8f3667d2a5be5b4960c"
+fp = "b775abe49fdf4bab0351ddd24374b5d0b52919ea80b021b4ffde182f9d442598"
+old_fp = "7e67135d51ba1d2370acb56691acf20506feec8d23a21a2133a7a419eaae730b"
+assert not out.exists() and clean_head(root) == head and source_fingerprint(root) == fp
+assert previous_source(root) == old_fp and len(source_files(root)) == 15
+require_archive(
+    root,
+    root / "results/known-turn-zero-row-reach/own-failure",
+    "failed_retained",
+    old_fp,
+)
+require_archive(
+    root,
+    root / "results/known-turn-zero-row-reach/final-checks",
+    "final_qualified",
+    old_fp,
+)
+job = json.loads((raw / "job.json").read_bytes())
+assert job["status"] == "passed" and job["source_head"] == head
+assert job["source_fingerprint"] == fp and (raw / "hooks.exit").read_text().strip() == "0"
+prior_job = json.loads((first / "job.json").read_bytes())
+prior_role = json.loads((first / "base311.json").read_bytes())
+assert prior_job["source_head"] == "9ff2b8ae0e3ee991aa92c060d669767e613a79da"
+assert prior_role["status"] == "failed" and "base311 failed" in (first / "runner.log").read_text()
+roles = ("base311", "base312", "optional311", "optional312")
+records = {}
+for role in roles:
+    record = json.loads((raw / f"{role}.json").read_bytes())
+    assert (
+        record["role"] == role
+        and record["head"] == head
+        and record["source_fingerprint"] == fp
+        and record["status"] == "passed"
+        and record["failure"] is None
+        and hashlib.sha256((raw / f"{role}.log").read_bytes()).hexdigest()
+        == record["log_sha256"]
+    )
+    records[role] = record
+expected = {
+    "Python 3.11 shard A": "success",
+    "Python 3.11 shard B": "success",
+    "Python 3.12": "success",
+    "Python 3.11": "success",
+}
+for name, sha in (("protocol-hosted.json", protocol_head), ("source-hosted.json", head)):
+    hosted = json.loads((raw / name).read_bytes())
+    assert hosted["headSha"] == sha and hosted["status"] == "completed"
+    assert hosted["conclusion"] == "success"
+    assert {item["name"]: item["conclusion"] for item in hosted["jobs"]} == expected
+    assert (raw / name.replace(".json", ".log")).is_file()
+assert (raw / "github-source-tree.json").is_file()
+assert (protocol_remote / "github-recovery-protocol-tree.json").is_file()
+main_ci = json.loads((raw / "pr126-postmerge-hosted.json").read_bytes())
+assert main_ci["headSha"] == "110386bdefbd70b7337edb0a67dc8ddce1827505"
+assert main_ci["status"] == "completed" and main_ci["conclusion"] == "success"
+assert {item["name"]: item["conclusion"] for item in main_ci["jobs"]} == expected
+assert (raw / "pr126-postmerge-hosted.log").is_file()
+out.mkdir(parents=True)
+
+
+def copy(name: str, source: Path) -> None:
+    assert source.is_file()
+    if source.suffix == ".log" or name.endswith("-tree.json"):
+        (out / (name + ".gz")).write_bytes(gzip.compress(source.read_bytes(), mtime=0))
+    elif source.suffix == ".py":
+        (out / (name + ".txt")).write_bytes(source.read_bytes())
+    else:
+        (out / name).write_bytes(source.read_bytes())
+
+
+for name in (
+    "job.json", "runner.log", "runner.py", "package_source.py", "optional-suites.json",
+    "hooks.exit", "hooks.log", "protocol-hosted.json", "protocol-hosted.log",
+    "source-hosted.json", "source-hosted.log", "github-source-tree.json",
+    "pr126-postmerge-hosted.json", "pr126-postmerge-hosted.log",
+    "base312-ready", "base312-ready.json",
+):
+    copy(name, raw / name)
+for role in roles:
+    for suffix in ("json", "log"):
+        copy(f"{role}.{suffix}", raw / f"{role}.{suffix}")
+for name in (
+    "job.json", "runner.log", "runner.py", "base311.json", "base311.log",
+    "first-commit-hook-failure.json", "focused-fake-process-failure.json",
+    "focused-first-pytest-failure.json", "focused-first-ruff.exit", "focused-first-ruff.log",
+):
+    copy("first-" + name, first / name)
+copy("github-protocol-tree.json", protocol_remote / "github-recovery-protocol-tree.json")
+copy(
+    "protocol-byte-verify-first-failure.json",
+    protocol_remote / "recovery-protocol-byte-verify-first-failure.json",
+)
+(out / "source-files.json").write_text(json.dumps(source_files(root), sort_keys=True, indent=2) + "\n")
+(out / "result.json").write_text(
+    json.dumps(
+        {
+            "status": "source_qualified",
+            "source_head": head,
+            "source_fingerprint": fp,
+            "parent_pr126_fingerprint": old_fp,
+            "roles": records,
+            "hooks_exit": 0,
+            "protocol_ci": json.loads((raw / "protocol-hosted.json").read_bytes())["url"],
+            "source_ci": json.loads((raw / "source-hosted.json").read_bytes())["url"],
+            "new_changed_row_outcome_collected": False,
+        },
+        sort_keys=True,
+        indent=2,
+    ) + "\n"
+)
+files = []
+for path in sorted(out.iterdir()):
+    blob = path.read_bytes()
+    files.append({"file": path.name, "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest()})
+(out / "manifest.json").write_text(
+    json.dumps({"status": "source_qualified", "source_fingerprint": fp, "files": files}, sort_keys=True, indent=2) + "\n"
+)
+print("source_qualified", len(files), hashlib.sha256((out / "manifest.json").read_bytes()).hexdigest())

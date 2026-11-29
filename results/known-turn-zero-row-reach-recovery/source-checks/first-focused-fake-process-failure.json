@@ -1,0 +1,8 @@
+{
+  "status": "focused_test_failed",
+  "test": "test_first_failed_child_is_retained_without_retry",
+  "earliest_cause": "fictional FakeProcess fixture omitted subprocess.STDOUT, causing AttributeError before child launch",
+  "production_process_executed": false,
+  "real_policy_opened": false,
+  "resolution": "patch stdlib subprocess.Popen only in the fictional test; focused checks then passed on Python 3.11 and 3.12"
+}
