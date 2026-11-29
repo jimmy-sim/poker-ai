@@ -10549,6 +10549,18 @@ publish and verify that receipt from a normal clone before another
 fictional proof. Passing software checks makes no claim about poker
 strength. Codex assisted; human time and personal learning were not reported.
 
+**November 29 repaired fictional proof.** The published repaired source
+passed a fresh normal-clone gate, then one capped toy proof completed in
+1.379 seconds. **Example:** both the signed-linear control and unchanged
+DCFR candidate produced six saved toy captures at equal charged work;
+independent regret, average and post-warm mass checks were exactly zero.
+The [proof archive](../results/turn-dcfr-physical-transfer/own-proof/manifest.json)
+retains every snapshot and the launcher record. This verifies a software
+path, not a real poker decision. **Next decision:** publish and byte-verify
+this proof before profiling the four frozen physical inputs. The first
+failed toy proof stays visible. Codex assisted; human time and personal
+learning were not reported.
+
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both
 [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/45205774174).

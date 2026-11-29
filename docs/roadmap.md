@@ -1054,6 +1054,12 @@ all-file hooks and four [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/a
 The [repaired source receipt](../results/turn-dcfr-physical-transfer/repaired-source-checks/manifest.json)
 retains both the successful and failed checks. Its publication, byte
 verification and normal-clone gate remain required before a new proof.
+Those source-publication gates passed at `9df1be15`; one repaired
+[fictional proof](../results/turn-dcfr-physical-transfer/own-proof/manifest.json)
+then passed in 1.379 seconds under the original 180-second cap, with no
+real policy opened. Publish and byte-verify this proof before the fixed
+profile and separate compute admission. The first failed proof remains
+retained, and no strength result exists yet.
 
 ## Phase 0 — Setup
 
