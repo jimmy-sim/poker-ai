@@ -10524,6 +10524,17 @@ bytes, then publish the new source receipt before the proof. No real
 poker policy has been scored. Codex assisted; human time and personal
 learning were not reported.
 
+**November 29 optional qualification timeout.** Three exact-source local
+roles passed on the final repaired source, but an older saved-report
+reproduction test timed out inside its fresh Python 3.12 process during
+the fourth role. **Example:** that test reads retained profiling data and
+compares five exported files; its 120-second watchdog failed before a
+result, so the [full failed check](../results/turn-dcfr-physical-transfer/failed-final-source-qualification/manifest.json)
+cannot be counted as source qualification. It did not run a real poker
+policy. **Next decision:** identify why this historical read-only check
+waited, keep its existing timeout, and requalify before the next fictional
+proof. Codex assisted; human time and personal learning were not reported.
+
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both
 [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/45205774174).

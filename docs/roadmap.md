@@ -1041,6 +1041,13 @@ the new repaired-source receipt. A focused regression checks that exact
 archive order and fingerprint routing. Ten focused tests, Ruff, format
 and strict mypy pass; full exact-source local/optional/hosted requalification
 on these final bytes is pending before any new proof.
+The first full local qualification on that final source passed both base
+Python versions and optional Python 3.11, but optional Python 3.12 failed
+an older saved-report fresh-process test at its unchanged 120-second
+watchdog. Its [complete failed archive](../results/turn-dcfr-physical-transfer/failed-final-source-qualification/manifest.json)
+is retained. Diagnose the software timeout and complete all required
+source checks before another fictional proof; no poker-strength result
+was collected from this failure.
 
 ## Phase 0 — Setup
 
