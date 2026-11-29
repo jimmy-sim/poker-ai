@@ -267,6 +267,25 @@ publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
 
+**November 28 zero-mass fallback own result.** One fixed serial run
+scored both the saved unanchored suffix and the new zero-row-anchored
+policy on all four known games. The candidate file hashes differ, yet
+the own exact exploitability score equals the unanchored score in every
+case, and all four candidate scores exceed the prospectively fixed
+0.01-pot absolute target. **Example:** dry A changes its fallback on
+3,604 of 8,340 information rows, but both saved policies score
+0.4986936306617853 chips. A different saved policy need not change
+the game-level best-response gain; whether these rows are unreachable
+under the relevant continuations remains a hypothesis until the fixed
+decision trace. The [raw own archive](../results/known-turn-zero-mass-anchor/own/manifest.json)
+retains all policies, both new scores per game, child logs, runtime and
+memory. This is a provisional **negative** own result on four dependent
+known games with deterministic source paths, not seed replication or
+unseen transfer. **Next decision:** publish and byte verify the own
+evidence, then run only the separately admitted pinned reference audit
+to check the scalars before the fixed report. No default is promoted.
+Codex assisted; no human time or personal learning was reported.
+
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
 vectors for its signed controls but only street totals for clipped
