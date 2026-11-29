@@ -164,10 +164,17 @@ only; it says nothing about candidate decisions. The published profile's
 [admission](../results/known-turn-standard-dcfr/admission/manifest.json)
 recomputed the same bound from that immutable archive and admitted one
 registered study; this is a time gate, not evidence of better play.
-**Next decision:** publish and byte-verify admission before the one fixed
-10m/20m/40m candidate run. There is no
-admitted candidate outcome yet. Codex assisted; human time and personal
-learning were not reported.
+Admission was published and byte verified before the
+[one own study](../results/known-turn-standard-dcfr/own/manifest.json), which
+completed all four paths at matched final charged work with full
+coverage and zero recall violations. **Example:** on known dry A, its saved
+40m DCFR average scores `0.105389236` chips by the own exact scorer,
+versus `1.334463746` chips for its saved current policy. The four final
+average scores range from `0.105389236` to `0.163257118` chips. These
+are provisional own values, not independently audited or a final paired
+decision. **Next decision:** publish all own policies and raw scores before
+the pinned comparison-only audit, then inspect the fixed 42 decisions.
+Codex assisted; human time and personal learning were not reported.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
 history-merged its inconclusive missing-input diagnosis after all

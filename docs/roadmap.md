@@ -966,7 +966,12 @@ completed all 12 prescribed repeats; its strict conservative forecast is
 `2,786.642<7,200` seconds, with no candidate strength result. The separate
 [data-only admission](../results/known-turn-standard-dcfr/admission/manifest.json)
 recomputed and accepted that strict bound; its publication must precede the
-one registered own study. Own-before-reference publication remains required.
+one registered own study. That [own study](../results/known-turn-standard-dcfr/own/manifest.json)
+completed four known deterministic paths and all 24 readouts; its
+provisional own final-average scores are `0.105389/0.163257/0.123110/0.139637`
+chips in dry A/wet A/dry B/wet B order. Own-before-reference publication,
+independent scalar audit and fixed decision report remain required before
+a strength classification.
 
 ## Phase 0 — Setup
 

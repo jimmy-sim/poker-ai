@@ -13,6 +13,10 @@ only when reported, separately from experiment runtime. Entries retain their
 original context and attribution; an earlier next step may already be complete.
 The [contribution workflow](../CONTRIBUTING.md) describes publication.
 
+## 2026-11-29 — Retain four fixed standard DCFR own paths
+
+- The one admitted [PR #129 own study](../results/known-turn-standard-dcfr/own/manifest.json) completed all four deterministic paths, each with 10m/20m/40m current and average readouts and exact final charged work `40,205,562`, in 137.680 whole seconds under 7,200. Peak worker RSS was 978,862,080 bytes, whole coverage 1.000 and recall violations zero on all four. The own scorer's **provisional, unaudited** final DCFR-average exploitability is dry A `0.105389236`, wet A `0.163257118`, dry B `0.123110472`, wet B `0.139637445` chips (`0.002927479/0.004534920/0.003419735/0.003878818` of 36-chip initial pot). All 24 policy/score readouts and partial-event records are retained in the 67-member hash-verified archive. These are known dependent development games; no independent reference check or final paired classification yet. Next: publish and GitHub byte-verify **all own evidence before** comparison-only OpenSpiel admission/audit. Codex assisted; human time and personal learning were not reported.
+
 ## 2026-11-29 — Admit one fixed standard DCFR own study
 
 - The complete [PR #129 profile](../results/known-turn-standard-dcfr/profile/manifest.json) was published at `cf0d401a`; all 96 changed GitHub blobs matched, and the normal-clone archive gate passed. The separate data-only [admission](../results/known-turn-standard-dcfr/admission/manifest.json) recomputed the frozen `2*(2*T+600)` rule from all 12 paths and returned **admitted**: `T=396.660597`, bound `2,786.642386<7,200` seconds, in 1.006 whole seconds. This is compute permission for the one registered four-game path, not a strength finding. Next: publish/byte verify the seven-member admission receipt before the fixed 10m/20m/40m candidate study. Codex assisted; human time and personal learning were not reported.
