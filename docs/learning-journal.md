@@ -130,9 +130,31 @@ all 7,675 changed rows had zero saved-policy prefix reach, and no saved
 score improved. PR #125 remains **negative**; PR #126 remains
 **inconclusive**. [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129)
 has a prospective [standard DCFR protocol](known-turn-standard-dcfr.md)
-and qualified isolated source, with no new candidate strength outcome
-yet. All four games are known and dependent, seed 0 is a deterministic
+and fully requalified isolated repaired source, with no new candidate strength
+outcome yet. The first real-input profile exposed a floating point diagnostic
+mass subtraction defect; its two partial paths are retained. The repaired
+source passed both local Python versions, both optional suites, hooks and all
+four [exact-source hosted jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46286317202).
+All four games are known and dependent, seed 0 is a deterministic
 path label, and no default changed.
+
+**November 29 repaired-source checkpoint.** The candidate's saved average
+strategy has a warm uniform contribution and later strategy mass. Subtracting
+the decayed warm contribution to diagnose post-warm coverage produced tiny
+negative roundoff entries (`-2.168404344971009e-19`) on the first fixed
+profile, which the nonnegative guard rejected. **Example:** a mathematically
+zero post-warm action mass can look negative when two nearly equal floating
+point totals are subtracted. The isolated repair accumulates post-warm mass
+directly; it does not alter the action probabilities or frozen DCFR update.
+The [failed profile](../results/known-turn-standard-dcfr/failed-profile-initial/manifest.json)
+retains its two partial paths and zero complete paths. The separate
+[repaired source receipt](../results/known-turn-standard-dcfr/repaired-source-checks/manifest.json)
+binds four exact local roles, hooks and the four passing hosted jobs to
+`ccf4cb2b`; the original receipt and fictional proof remain intact.
+**Next decision:** run a new fictional proof on the repaired source, then
+the unchanged 12-path profile and strict compute admission. There is no
+admitted candidate outcome yet. Codex assisted; human time and personal
+learning were not reported.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
 history-merged its inconclusive missing-input diagnosis after all

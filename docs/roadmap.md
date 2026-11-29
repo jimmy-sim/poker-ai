@@ -954,9 +954,13 @@ binds those checks and prior software/tool failures. The first
 [fictional proof](../results/known-turn-standard-dcfr/own-proof/manifest.json)
 passed, then the first fixed profile stopped on a retained
 [diagnostic mass-cancellation defect](../results/known-turn-standard-dcfr/failed-profile-initial/manifest.json)
-with zero complete paths. The isolated repair must pass full new-source
-qualification and proof before the fixed profile can be attempted again.
-No admission or candidate strength outcome exists.
+with zero complete paths. The isolated repair at `ccf4cb2b` passed full
+new-source local base and optional qualification, all-file hooks and all four
+[hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46286317202).
+Its separate [repaired source receipt](../results/known-turn-standard-dcfr/repaired-source-checks/manifest.json)
+preserves the first receipt and proof. A new fictional proof bound to this
+source must be published before the unchanged fixed profile. No admission
+or candidate strength outcome exists.
 
 ## Phase 0 — Setup
 
