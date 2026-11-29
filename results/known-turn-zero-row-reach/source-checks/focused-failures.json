@@ -1,0 +1,19 @@
+{
+  "failures": [
+    {
+      "cause": "initial import order, unused imports and line lengths; corrected before source qualification",
+      "check": "ruff lint"
+    },
+    {
+      "cause": "examples JSON list passed to dict-only save; corrected before source qualification",
+      "check": "strict mypy"
+    },
+    {
+      "cause": "floating equality for 4*54.210+120 versus frozen decimal 336.840; correction uses strict absolute 1e-9 arithmetic comparison without changing forecast or cap",
+      "check": "focused pytest"
+    }
+  ],
+  "protocol_head": "2920c93da91b2efc0e1cb84d50c6c8d6502725d0",
+  "scientific_outcome_collected": false,
+  "stage": "prequalification focused implementation checks"
+}

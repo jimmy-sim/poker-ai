@@ -885,6 +885,7 @@ run one four-child read-only trace within strict memory/time caps,
 publish all own row vectors and fixed selected decisions, report a
 bounded explanatory classification and limitations, then pass final
 qualification and attributed review. Stop on a required gate failure.
+The final PR #126 complete-row source at `6deaeff8` passed exact local base/optional checks, hooks and all four source-head hosted jobs; its [source receipt](../results/known-turn-zero-row-reach/source-checks/manifest.json) retains the failed first type check and superseded source pass. No fictional proof, profile, admission or changed-row outcome has run at this checkpoint. Verify the receipt's GitHub bytes and normal-clone archive gate before continuing the frozen sequence.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four
