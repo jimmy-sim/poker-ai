@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-29",
+  "issue": 4,
+  "phase": "known_turn_zero_row_reach_recovery",
+  "question": "After an isolated duplicate-key serializer fix, do PR125 changed zero-late-mass rows have saved-policy reach or additive best-response gain on all four known games?",
+  "prior_result": "PR126 inconclusive implementation defect, zero completed games; no PR126 retry",
+  "parent_pr": 126,
+  "parent_merge": "110386bdefbd70b7337edb0a67dc8ddce1827505",
+  "parent_source_fingerprint": "7e67135d51ba1d2370acb56691acf20506feec8d23a21a2133a7a419eaae730b",
+  "pins": {
+    "pr126_contract_sha256": "b1403fb87de49327b2c73e97e47f4e080f2028792f44adc5a11fdb1248116597",
+    "pr126_protocol_sha256": "0d60169a455ff57bea39dee0081664629df3af8cdb02d4dd06075f28f98524ed",
+    "pr126_failure_manifest_sha256": "2171f746ad116e1e793498e6a1492d9bf431db8cbf7699521a57f24e95b8fdfa",
+    "pr126_final_manifest_sha256": "4429b524d7bd622dfc1fabd3c35a967eab0f8a66ec1510bdf3ebb8c5ca3b7574",
+    "uv_lock_sha256": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c"
+  },
+  "inputs": {
+    "source": "all four PR126 contract inputs, files, hashes, scores and deterministic seed 0 unchanged",
+    "order": [
+      "collision_medium_dry_oop_a",
+      "collision_medium_wet_oop_a",
+      "collision_medium_dry_oop_b",
+      "collision_medium_wet_oop_b"
+    ],
+    "training_work_per_saved_path": 40205562,
+    "new_training_work": 0,
+    "seed_meaning": "historical deterministic seed 0, not independent replication"
+  },
+  "ranking": {
+    "primary": "max(saved_prefix_reach_candidate,saved_prefix_reach_unanchored) * total_variation",
+    "tie_break": "exact information index ascending",
+    "turn_per_game": 3,
+    "river_per_game": 5,
+    "separate_completeness": "highest counterfactual-reach changed row per street if outside fixed selection"
+  },
+  "metrics": {
+    "changed": "legal probability bitwise inequality, only at exactly zero late mass",
+    "reach": "both saved-prefix and counterfactual, per arm, full vectors and selected rows",
+    "gain": "additive two-seat best-response contribution, sums within 1e-9 chips",
+    "independent_scalar": "published PR125 OpenSpiel error strictly below 1e-9 chips",
+    "reach_zero_tolerance": 1e-12,
+    "all_row_absolute_gain_tolerance_chips": 1e-9,
+    "score": "published exact NashConv/2 chips and fraction of 36-chip initial pot",
+    "classification": [
+      "saved-path unreachable",
+      "trace-insensitive within tolerance",
+      "offsetting trace changes",
+      "not resolved",
+      "inconclusive on gate failure"
+    ]
+  },
+  "compute": {
+    "parent_report_clock_seconds": 54.209329791992786,
+    "rounded_clock_seconds": 54.21,
+    "forecast_seconds": 336.84,
+    "inside_cap_reserve_seconds": 120,
+    "proof_whole_cap_seconds": 180,
+    "profile_whole_cap_seconds": 180,
+    "admission_whole_cap_seconds": 180,
+    "whole_cap_seconds": 900,
+    "internal_stop_seconds": 780,
+    "child_peak_rss_strict_bytes": 1500000000
+  },
+  "reference": "no new reference run or strategy; pinned PR125 OpenSpiel 2.0.2 Apache-2.0 scalar audit comparison-only",
+  "publication": [
+    "protocol",
+    "qualified_source",
+    "fictional_proof",
+    "data_only_profile",
+    "compute_admission",
+    "own_diagnostic",
+    "report",
+    "final_qualification"
+  ],
+  "stop": "one new fixed four-game read-only recovery attempt or first required gate failure; no PR126 retry, no restart, no cap extension",
+  "no_training": true,
+  "no_new_policy": true,
+  "no_new_reference_run": true,
+  "no_unseen_transfer_claim": true,
+  "no_default_promotion": true,
+  "timezone": "America/Los_Angeles"
+}

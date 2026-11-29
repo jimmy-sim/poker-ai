@@ -124,17 +124,19 @@ not a record of completed practice.
 
 ## Where the project stands
 
-**Current, November 28:** [PR #125](https://github.com/jimmy-sim/poker-ai/pull/125)
-history-merged after passing local, optional, hosted and receipt-head
-checks. Its [zero-mass fallback](known-turn-zero-mass-anchor-result.md)
-changed saved policy hashes but did not change exact exploitability in
-any of four dependent known games; all candidate scores missed the fixed
-absolute target. No default changed. The [next prospective read-only
-question](known-turn-zero-row-reach.md) will examine all changed rows'
-reach and best-response gain before another policy intervention. Its
-rules are fixed before collecting those new outcomes; the games remain
-known and deterministic seed 0 is not replication. Separate post-merge
-main CI for PR #125 is pending.
+**Current, November 29:** [PR #125](https://github.com/jimmy-sim/poker-ai/pull/125)
+remains **negative** on four dependent known games: its zero-mass
+fallback changed saved policy hashes without changing exact
+exploitability, and all candidate scores missed the fixed absolute
+target. [PR #126](https://github.com/jimmy-sim/poker-ai/pull/126)
+history-merged **inconclusive** after its first diagnostic child failed
+to serialize a selected example; zero games completed. Its local,
+optional and hosted report checks passed, but they cannot supply the
+missing reach evidence. The [next prospective recovery](known-turn-zero-row-reach-recovery.md)
+fixes that specific software defect in isolated code while keeping the
+four known policies, selection, thresholds and compute caps fixed. No
+default changed, and deterministic seed 0 is not replication. PR #126's
+post-merge main CI remains separate from its passed PR checks.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
 history-merged its inconclusive missing-input diagnosis after all
@@ -278,6 +280,8 @@ retain the exact source and measured stage clocks. **Next decision:**
 publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
+
+**November 29 prospective recovery after an inconclusive defect.** PR #126 passed its receipt-head CI and history-merged without a second diagnostic run. The [new protocol](known-turn-zero-row-reach-recovery.md) holds the four known games and saved policies fixed while requiring an isolated correction to selected-example serialization. **Example:** the failed `dict(exact_info=0, **{"exact_info": 0})` path needs a fictional regression test before any real row trace; passing that test would establish only that the duplicate field is gone, not that the zero-mass fallback improves play. **Next decision:** publish and byte verify this protocol, fully qualify the new adapter, then attempt one bounded read-only diagnosis if admitted. PR #125 stays negative and PR #126 stays inconclusive. Codex assisted; no human time or personal learning was reported.
 
 **November 29 failure-report qualification.** The exact PR #126 report head passed both base Python versions, both pinned optional versions, source and archive guards, hooks and all four hosted jobs. The [final receipt](../results/known-turn-zero-row-reach/final-checks/manifest.json) retains those logs and separately labels four canceled intermediate CI runs. **Example:** green checks confirm that the published failure report and its retained traceback can be reproduced from the pinned source; they do not turn the zero-completed-game attempt into a poker finding. **Next decision:** close PR #126 as inconclusive without a second run, then prospectively qualify a separate fix if the reach question remains important. Codex assisted; no human time or personal learning was reported.
 
