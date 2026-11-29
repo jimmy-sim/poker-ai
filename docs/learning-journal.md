@@ -187,6 +187,23 @@ receipt before the one score-free screen. No new physical input or strength
 outcome exists. Codex assisted; no human time or personal learning was
 reported.
 
+**November 29 one-time physical-input screen.** **Question:** which four
+new physical boards and ranges meet the fixed dry/wet rules without using
+poker-strength outcomes to select cases? **Change/result:** the single
+PCG64(20261630) stream selected the first eligible candidate in each of
+the four strata; the [raw screen](../results/turn-dcfr-physical-transfer/screen/manifest.json)
+retains every attempt and its 38.751-second launcher record. Each selected
+game has zero turn collisions. **Example:** dry A's turn rank structure
+`(4, 9, 12; turn 11)` was selected on its first attempt even though it
+has no collided exact-turn rows. The question is learner transfer, so the
+protocol deliberately does not require those collisions. Independent
+structural checks passed; no policy or best-response score was read.
+**Next decision:** publish/byte-verify the screen, freeze these four
+cases, then run the fictional proof and fixed compute gates. These are
+new physical inputs on a known public template, not untouched public
+game validation. Codex assisted; human time and personal learning were
+not reported.
+
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
 the decayed warm contribution to diagnose post-warm coverage produced tiny

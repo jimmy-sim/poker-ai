@@ -1003,8 +1003,16 @@ Full exact-source local/optional/hosted qualification and the source receipt
 then passed at `e4bc6921`: both base Python versions, both optional suites,
 all-file hooks and all four hosted jobs. The [source receipt](../results/turn-dcfr-physical-transfer/source-checks/manifest.json)
 binds the same fingerprint and retains two corrected tool-environment hook
-failures. It is the next publication gate before any real selection; **no
-new board, policy or strength measurement has begun**.
+failures. It was published and GitHub-byte-verified before any real
+selection. At that source checkpoint, no new board, policy or strength
+measurement existed.
+The single score-free [screen](../results/turn-dcfr-physical-transfer/screen/manifest.json)
+then completed four first-attempt dry/wet A/B inputs in 38.751 whole seconds,
+peak RSS 853,819,392 bytes. All four have **zero turn collisions** and were
+retained because the preregistered learner-transfer selection did not
+condition on collisions. No policy, best response or strength score was read.
+Publish and verify this complete screen before freezing its cohort; no
+proof, profile, training or reference audit has begun.
 
 ## Phase 0 — Setup
 
