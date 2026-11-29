@@ -974,8 +974,14 @@ byte verified. Separate [audit admission](../results/known-turn-standard-dcfr/au
 accepted the pinned `886.088<900`-second conservative bound. The pinned comparison-only
 [24-case audit](../results/known-turn-standard-dcfr/native/manifest.json)
 has now passed with maximum `8.88e-15`-chip difference under the unchanged
-`1e-9` tolerance; it must be published before the fixed decision report
-and strength classification.
+`1e-9` tolerance and was published before the fixed
+[decision report](known-turn-standard-dcfr-result.md). All four known-game
+40m candidate averages meet the original absolute and paired gates; the
+classification is **positive on this dependent known cohort only**. Finish
+exact report-head qualification and review. The next justified question is
+whether the same frozen DCFR learner improves genuinely uninspected board
+and range inputs at matched work under a separately prospective protocol;
+no new default or full-game claim follows from this result.
 
 ## Phase 0 — Setup
 

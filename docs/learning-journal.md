@@ -124,19 +124,16 @@ not a record of completed practice.
 
 ## Where the project stands
 
-**Current, November 29:** [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
-history-merged its [four-game read-only report](known-turn-zero-row-reach-recovery-result.md):
-all 7,675 changed rows had zero saved-policy prefix reach, and no saved
-score improved. PR #125 remains **negative**; PR #126 remains
-**inconclusive**. [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129)
-has a prospective [standard DCFR protocol](known-turn-standard-dcfr.md)
-and fully requalified isolated repaired source, with no new candidate strength
-outcome yet. The first real-input profile exposed a floating point diagnostic
-mass subtraction defect; its two partial paths are retained. The repaired
-source passed both local Python versions, both optional suites, hooks and all
-four [exact-source hosted jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46286317202).
-All four games are known and dependent, seed 0 is a deterministic
-path label, and no default changed.
+**Current, November 29:** [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129)
+completed its fixed [standard DCFR comparison](known-turn-standard-dcfr-result.md):
+all four known dependent exact-turn games meet the unchanged absolute and
+paired exploitability gates at matched 40m work. The independent 24-case
+scalar audit passed. This is **positive on known development games only**;
+deterministic seed metadata gives no independent replication, unseen transfer
+or full-game claim, and no default changed. The first profile's diagnostic
+software failure and two partials remain retained. [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
+previously explained why a zero-row fallback did not improve saved scores;
+PR #125 remains **negative** and PR #126 **inconclusive**.
 
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
@@ -170,20 +167,34 @@ completed all four paths at matched final charged work with full
 coverage and zero recall violations. **Example:** on known dry A, its saved
 40m DCFR average scores `0.105389236` chips by the own exact scorer,
 versus `1.334463746` chips for its saved current policy. The four final
-average scores range from `0.105389236` to `0.163257118` chips. These
-are provisional own values, not independently audited or a final paired
-decision. All 71 own publication blobs matched GitHub before reference use.
+average scores range from `0.105389236` to `0.163257118` chips. At the
+own publication checkpoint these values were provisional; the later audit
+checked their arithmetic independently. All 71 own publication blobs
+matched GitHub before reference use.
 The separate [audit admission](../results/known-turn-standard-dcfr/audit-admission/manifest.json)
 recomputed `886.088<900` seconds from the pinned prior audit clock for the
-24 new scalar checks. **Next decision:** publish this audit admission before
-one pinned comparison-only OpenSpiel run, then inspect the fixed 42 decisions.
-That [audit](../results/known-turn-standard-dcfr/native/manifest.json)
+24 new scalar checks. It was published before the one pinned comparison-only
+OpenSpiel [audit](../results/known-turn-standard-dcfr/native/manifest.json), which
 completed all 24 scalars in 176.936 seconds; its largest difference from
 the own exact scorer was `8.88e-15` chips, far below the fixed `1e-9`-chip
 tolerance. **Example:** agreement on one saved score checks the scoring
 calculation independently; it does not show the policy generalizes. No
-reference strategy entered training. The next decision is to publish the
-audit before the fixed paired-score and decision report.
+reference strategy entered training. The audit was published before the
+[fixed report](known-turn-standard-dcfr-result.md), which compares the pinned
+control with DCFR at every checkpoint and preserves the same 42 PR #119
+decisions. **Example:** on known wet B with `Ad Kc Jd 9s`, seat 1's `9d Qs`
+at pot 36 has saved `check / raise_to 36 / raise_to 182` probabilities
+`0.412351 / 0.587369 / 0.000280` under DCFR, versus control
+`0.335777 / 0.660295 / 0.003928`. Its candidate best-reply accounting
+still contributes `0.029774` chips at this fixed row. Each arm has its own
+saved opponent and optimized reply continuation, so this is diagnostic,
+not universal action advice. The four final candidate pot fractions are
+`0.002927479/0.004534920/0.003419735/0.003878818`, and all paired
+deltas improve beyond the frozen `−0.001` threshold. **Result:** positive
+on these four dependent known games, with no seed interval or unseen-board
+claim. **Next decision:** publish and qualify the exact report head, then
+consider a separately preregistered transfer test without changing this
+candidate or promoting a default.
 Codex assisted; human time and personal learning were not reported.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
