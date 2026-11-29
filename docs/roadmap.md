@@ -980,10 +980,21 @@ has now passed with maximum `8.88e-15`-chip difference under the unchanged
 classification is **positive on this dependent known cohort only**. Exact
 report-head base/optional local checks and all four hosted CI jobs passed;
 the [final receipt](../results/known-turn-standard-dcfr/final-checks/manifest.json)
-must be published before review/history merge. The next justified question is
-whether the same frozen DCFR learner improves genuinely uninspected board
-and range inputs at matched work under a separately prospective protocol;
-no new default or full-game claim follows from this result.
+was published and byte verified. All four receipt-head hosted jobs passed,
+and [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129) history-merged
+as `56f102f5` after attributed solo review. Its separate post-merge main CI
+is tracked independently. The next [prospective physical-input transfer
+comparison](turn-dcfr-physical-transfer.md) asks whether the same frozen
+DCFR learner improves newly selected boards and ranges at matched work on
+the previously known medium OOP public template. **Definition of done:**
+publish and verify the fixed 83-input exclusion inventory and score-free
+selection rule; qualify isolated source before one selection; complete
+proof, strict profile/admission, one admitted eight-path own comparison,
+own-before-reference audit, fixed decision report and exact final checks;
+classify under unchanged absolute/paired rules and preserve failures.
+No new board draw, collision, policy or score exists at this protocol
+checkpoint. This test cannot establish unseen public-template or full-game
+strength, and no default promotion follows from PR #129.
 
 ## Phase 0 — Setup
 

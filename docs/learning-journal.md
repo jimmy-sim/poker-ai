@@ -132,9 +132,30 @@ scalar audit and exact report-head local/optional/hosted checks passed.
 This is **positive on known development games only**;
 deterministic seed metadata gives no independent replication, unseen transfer
 or full-game claim, and no default changed. The first profile's diagnostic
-software failure and two partials remain retained. [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
+software failure and two partials remain retained. PR #129 history-merged
+as `56f102f5` after receipt-head checks and solo review; separate post-merge
+CI is tracked independently. The next [prospective physical-input transfer
+test](turn-dcfr-physical-transfer.md) keeps the same learner and selects new
+physical boards/ranges without using strength or collision scores. No new
+input has been drawn at protocol publication. [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
 previously explained why a zero-row fallback did not improve saved scores;
 PR #125 remains **negative** and PR #126 **inconclusive**.
+
+**November 29 prospective physical transfer.** **Question:** does the fixed
+DCFR improvement persist on different physical cards and ranges using the
+same known medium OOP public game? **Change:** the new protocol pins all
+83 previously inspected physical input files and fixes a first-eligible,
+score-free dry/wet selection. The original signed learner is the fresh
+matched-work control; the PR #129 DCFR learner is the sole unchanged
+candidate. **Example:** a newly drawn dry board may have no turn-key
+collisions at all; the study keeps it if it meets the declared structural
+rules, because the learning-update question is not conditional on collisions.
+**Checks/result:** all 83 local input hashes matched the pinned inventory;
+no new selection, training or strength outcome exists yet. **Next decision:**
+publish and verify the protocol before implementing isolated adapters and
+qualifying their exact source. This tests new physical inputs on a known
+public template, not unseen public games or full-game play. Codex assisted;
+human time and personal learning were not reported.
 
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
