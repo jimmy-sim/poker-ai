@@ -1,6 +1,7 @@
 """A failed new child remains retained without a retry."""
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -30,7 +31,7 @@ def test_first_failed_child_is_retained_without_retry(
     monkeypatch.setattr(process, "clean_head", lambda root: "fictional-head")
     monkeypatch.setattr(process, "source_fingerprint", lambda root: "fictional-source")
     monkeypatch.setattr(process, "require_admission", lambda root, source: None)
-    monkeypatch.setattr(process.subprocess, "Popen", FailedChild)
+    monkeypatch.setattr(subprocess, "Popen", FailedChild)
     output = tmp_path / "one-run"
     with pytest.raises(ArithmeticError, match="no retry"):
         process.run(tmp_path, output)

@@ -41,21 +41,17 @@ def test_selected_identity_rejects_wrong_index(monkeypatch: pytest.MonkeyPatch) 
 def test_adapter_binds_new_guards_and_restores_old_module(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    previous = (
-        prior_child.row_identity,
-        prior_child.clean_head,
-        prior_child.source_fingerprint,
-        prior_child.require_admission,
-    )
+    names = ("row_identity", "clean_head", "source_fingerprint", "require_admission")
+    previous = tuple(getattr(prior_child, name) for name in names)
     observed: list[dict[str, Any]] = []
 
     def fictional_run(root: Path, index: int, output: Path) -> None:
         observed.append(
             {
-                "identity": prior_child.row_identity,
-                "head": prior_child.clean_head,
-                "source": prior_child.source_fingerprint,
-                "admission": prior_child.require_admission,
+                "identity": vars(prior_child)["row_identity"],
+                "head": vars(prior_child)["clean_head"],
+                "source": vars(prior_child)["source_fingerprint"],
+                "admission": vars(prior_child)["require_admission"],
                 "index": index,
             }
         )
@@ -71,9 +67,4 @@ def test_adapter_binds_new_guards_and_restores_old_module(
             "index": 0,
         }
     ]
-    assert (
-        prior_child.row_identity,
-        prior_child.clean_head,
-        prior_child.source_fingerprint,
-        prior_child.require_admission,
-    ) == previous
+    assert tuple(getattr(prior_child, name) for name in names) == previous
