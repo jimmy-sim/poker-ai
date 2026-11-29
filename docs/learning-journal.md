@@ -278,6 +278,18 @@ publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
 
+**November 29 final report qualification.** Both full base Python
+versions, both pinned optional suites, source/archive and license guards,
+Ruff, strict typing, hooks and all four hosted report-head jobs passed.
+The [final receipt](../results/known-turn-zero-row-reach-recovery/final-checks/manifest.json)
+retains the exact logs. **Example:** the first receipt-packaging command
+used system Python without the installed project package and failed before
+creating an archive; the pinned Python 3.11 environment packaged the same
+passed checks successfully. This operational failure was retained and
+changed no scientific result. **Next decision:** publish and verify the
+receipt, then solo-review and history-merge if its own CI passes. Codex
+assisted; no human time or personal learning was reported.
+
 **November 29 completed zero-row diagnosis.** The one corrected, qualified
 trace finished all four saved-policy pairs within its 900-second and
 1.5-billion-byte limits; its [complete vectors](../results/known-turn-zero-row-reach-recovery/own/manifest.json)

@@ -901,6 +901,13 @@ failed attempt remain separate. Complete report-head checks and review
 before closing this milestone. A future strength question should target
 reachable decisions under a new prospective protocol, without treating
 these dependent known games as unseen transfer.
+PR #128's exact report head passed both full base and both pinned
+optional local Python suites, hooks and all four hosted jobs; the
+[final receipt](../results/known-turn-zero-row-reach-recovery/final-checks/manifest.json)
+retains the checks and first system-Python packaging failure. Publish
+and verify the receipt, then complete attributed solo review and
+history-preserving merge if receipt-head CI passes. No strength
+threshold or default changes.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four
