@@ -158,10 +158,60 @@ time; this is a plausible explanation, not a measured attribution.
 The program saved no complete game score, so the poker-strength result
 is **inconclusive**, not evidence that late averaging helps or hurts.
 The partial policy and memory failure remain retained, with no retry
-or reference audit. **Next decision:** finish publishing and reviewing
-this failed gate. A distinct streaming-reader study would need its own
-prospective protocol before any outcome. Codex assisted; no human
-time or personal learning was reported.
+or reference audit. [PR #123](https://github.com/jimmy-sim/poker-ai/pull/123)
+then passed all four final-head CI jobs and history-merged as `0328c8a4`
+after Codex's attributed solo review; separate postmerge main CI also passed.
+The [next prospective resource check](known-turn-streaming-preflight.md)
+will process one already known game per child and record memory and
+receipt correctness **without scoring its candidate**. A passing
+resource check would only enable a separately planned poker-strength
+comparison. [PR #124](https://github.com/jimmy-sim/poker-ai/pull/124)
+published an isolated one-child reader and passed both local Python
+versions, both optional validation suites, hooks and all four hosted
+source-head jobs. The [source receipt](../results/known-turn-streaming-preflight/source-checks/manifest.json)
+keeps their exact logs. **Example:** one child can release its game tree
+before the next child's begins; the pending real preflight must still
+measure whether each child stays below 1.5 billion bytes. This is a
+resource hypothesis, not evidence of better poker choices. The source
+receipt was published and byte verified; a separate fictional proof
+ran four sequential toy child processes, checked the unchanged mass
+subtraction and legal zero-mass fallback, and completed under its
+180-second cap without opening a real input. **Next decision:** publish
+the proof before the separate forecast gate. That data-only gate then
+used the retained failed-run clock, rounded each child allowance up to
+101.611 seconds and added a 120-second in-cap reserve. Its fixed
+526.444-second bound is below 900 seconds, so it admitted one serial
+real-input preflight; it does not predict better decisions. **Next
+decision:** publish admission before that one run. The single admitted
+run then constructed all four unchanged known-game suffix policies,
+one child at a time, in 104.352 whole seconds. Its largest child used
+650,772,480 bytes, below the frozen 1.5-billion-byte limit; all four
+had zero recall violations. **Example:** the dry A child saved 8,340
+legal information rows, with positive late-window mass in 4,736;
+zero-mass rows still receive the existing legal fallback. None of the
+four policies has been scored, so this is a successful resource check,
+not a poker-strength improvement. **Next decision:** publish every raw
+policy and receipt before the fixed report; a future strength question
+would need a separate prospective protocol. The
+[fixed report](known-turn-streaming-preflight-result.md) confirmed the
+resource pass from all four published rows and their receipts. The
+earlier one-process failure is useful context, but it was not a matched
+rerun and says nothing about whether these unscored policies beat their
+whole-average controls. **Next decision:** finish report publication
+and final checks, then prospectively register a separate strength
+comparison if justified. Codex assisted; no
+human time or personal learning was reported.
+Final local source-bound checks passed in both base and optional Python
+versions. The first report-head hosted Python 3.12 run reached 97% of
+tests but was canceled by its unchanged 35-minute limit, so its
+aggregate check failed. That failure and its logs remain in the
+[final receipt](../results/known-turn-streaming-preflight/final-checks/manifest.json).
+One same-source operational recheck passed all hosted jobs. **Example:**
+a nearly complete test run is still a failure until it finishes; the
+second pass does not erase the first timeout. **Next decision:** publish
+the final receipt and complete attributed solo review before merging.
+Neither check outcome changes the unscored poker-strength status.
+Codex assisted; no human time or personal learning was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row

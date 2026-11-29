@@ -793,6 +793,40 @@ seconds, with zero completed games/no saved score; the outcome is
 **inconclusive**. Its partial policy and failure are retained. No
 retry, reference audit or default promotion. A distinct bounded
 streaming-reader follow-up would require a new prospective protocol.
+[PR #123](https://github.com/jimmy-sim/poker-ai/pull/123) then passed
+all four final-head CI jobs and history-merged as `0328c8a4`; its
+separate postmerge main CI also passed. The next
+[prospective resource check](known-turn-streaming-preflight.md) fixes
+one child per known game, no suffix strength scoring, unchanged
+mass/window definition and 1.5-billion-byte/900-second caps, and
+separate source, proof and admission gates before real input. It asks
+whether the measured RSS blocker can be removed without rerunning
+PR #123. No new real preflight exists at protocol publication.
+[PR #124](https://github.com/jimmy-sim/poker-ai/pull/124)
+published isolated source `4ff37398` and passed both base and optional
+local Python versions, hooks and all four exact-source hosted jobs.
+The [source qualification receipt](../results/known-turn-streaming-preflight/source-checks/manifest.json)
+precedes the fictional proof, data-only admission and one real serial
+preflight. No strength score or reference comparison is permitted by
+this resource protocol.
+The fictional proof and separate conservative `526.444<900`-second
+admission passed and were published before the one
+[serial own run](../results/known-turn-streaming-preflight/own/manifest.json).
+All four fixed children saved unscored policies within the original
+memory and whole-time caps; maximum child peak RSS was 650,772,480
+bytes and launcher time 104.352 seconds. This resolves only the measured
+resource feasibility question. Publish raw evidence and the fixed report
+before considering a distinct prospective poker-strength comparison.
+The raw archive was published and byte verified before the
+[fixed resource-only report](known-turn-streaming-preflight-result.md),
+which classifies `resource_pass_only`. Complete final qualification and
+review PR #124; no late-window poker-strength effect has been measured.
+Final local base/optional checks and all-file hooks passed. The first
+report-head hosted Python 3.12 run timed out at 97% under the unchanged
+35-minute limit; its aggregate failure and logs are retained. One
+same-source operational recheck passed all four hosted jobs. Publish
+and verify the [final receipt](../results/known-turn-streaming-preflight/final-checks/manifest.json),
+then review and history-merge PR #124 if receipt-head CI passes.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four
