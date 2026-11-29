@@ -936,8 +936,8 @@ record the result and three interview questions at each phase's end. Advance onl
 after tests and mathematical checks pass.
 
 [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128) passed receipt-head CI
-and history-merged as `6f00940e`; its separate post-merge main CI is
-tracked independently. The zero-row reach result is explanatory, not a
+and history-merged as `6f00940e`; its separate post-merge main CI
+passed. The zero-row reach result is explanatory, not a
 strength improvement. The next [prospective standard DCFR comparison](known-turn-standard-dcfr.md)
 asks whether a coherent published regret-and-average discount can
 reduce the remaining reached turn/river weaknesses at matched 40m work
@@ -947,6 +947,11 @@ paired gates, conservative profile/admission, strict caps and
 publication order are fixed before any candidate outcome. Prior PR
 #112/#120/#121 negative learning variants remain unchanged; no default
 promotion or unseen-transfer claim is authorized by this known cohort.
+[PR #129](https://github.com/jimmy-sim/poker-ai/pull/129) has published
+its isolated source after exact local base/optional, hooks and hosted
+qualification passed. Its [source receipt](../results/known-turn-standard-dcfr/source-checks/manifest.json)
+binds those checks and prior software/tool failures. Fictional proof,
+profile, admission and candidate outcomes remain pending.
 
 ## Phase 0 — Setup
 

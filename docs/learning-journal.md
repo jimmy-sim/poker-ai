@@ -125,15 +125,14 @@ not a record of completed practice.
 ## Where the project stands
 
 **Current, November 29:** [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
-completed the bounded read-only recovery after PR #126's isolated
-serialization failure. The [fixed four-game report](known-turn-zero-row-reach-recovery-result.md)
-finds that all 7,675 changed rows have zero saved-policy prefix reach;
-thus neither saved policy's exploitability changes at those rows. PR #125
-remains **negative** on its fixed strength thresholds, while PR #126
-remains **inconclusive** because its original attempt completed no game.
-The four inputs are known and dependent, not unseen validation; seed 0 is
-a deterministic path label, not independent replication. No default
-changed. PR #128 final qualification and review remain pending.
+history-merged its [four-game read-only report](known-turn-zero-row-reach-recovery-result.md):
+all 7,675 changed rows had zero saved-policy prefix reach, and no saved
+score improved. PR #125 remains **negative**; PR #126 remains
+**inconclusive**. [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129)
+has a prospective [standard DCFR protocol](known-turn-standard-dcfr.md)
+and qualified isolated source, with no new candidate strength outcome
+yet. All four games are known and dependent, seed 0 is a deterministic
+path label, and no default changed.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
 history-merged its inconclusive missing-input diagnosis after all
@@ -277,6 +276,23 @@ retain the exact source and measured stage clocks. **Next decision:**
 publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
+
+**November 29 isolated DCFR source qualification.** The fictional
+update check showed how the fixed second iteration discounts an old
+positive regret by `2^1.5/(1+2^1.5)`, a negative regret by one half,
+and old strategy mass by `(2/3)^2` before adding new mass. **Example:**
+a row with no new regret increment still decays if it belongs to the
+target; padded illegal actions remain untouched. This tests the update
+order, not poker strength. Eight focused tests passed, as did both full
+base Python suites, both pinned optional suites, strict typing, Ruff,
+all-file hooks and [all four source-head hosted jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46268021103).
+The [source receipt](../results/known-turn-standard-dcfr/source-checks/manifest.json)
+retains exact logs and earlier implementation/tool failures. PR #116's
+historical source pin stayed unchanged. **Next decision:** publish and
+verify the receipt, then run the one capped fictional proof before the
+complete real-input profile. No candidate strength claim follows from
+source checks. Codex assisted; no human time or personal learning was
+reported.
 
 **November 29 prospective DCFR question.** PR #128's reached-row
 explanation leaves substantial turn and river best-response gains in
