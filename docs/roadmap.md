@@ -1060,6 +1060,11 @@ then passed in 1.379 seconds under the original 180-second cap, with no
 real policy opened. Publish and byte-verify this proof before the fixed
 profile and separate compute admission. The first failed proof remains
 retained, and no strength result exists yet.
+The one fixed [24-path profile](../results/turn-dcfr-physical-transfer/profile/manifest.json)
+completed in 298.364 seconds under 900 with all three 5m repeats per
+path and peak worker RSS 977,371,136 bytes under 1.5 billion. Publish
+and byte-verify its complete archive before the separate conservative
+admission; no 40m comparison has run.
 
 ## Phase 0 — Setup
 

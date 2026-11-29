@@ -1,0 +1,45 @@
+"""Seal all fixed 24-path PR130 profile bytes before admission."""
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[3]
+work = Path(__file__).resolve().parent
+raw = work / "raw"
+out = root / "results/turn-dcfr-physical-transfer/profile"
+sys.path[:0] = [str(root / "scripts"), str(root / "src")]
+from turn_dcfr_physical_transfer.gate import clean_revision, source_fingerprint, require_frozen, PROOF
+from river_generalization.gate import require_archive
+head = "fd21c96cc8769c389a140f736351216d649e3244"
+fp = "58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476"
+assert not out.exists() and clean_revision(root) == head and source_fingerprint(root) == fp
+require_frozen(root, fp)
+assert len(require_archive(root, root / PROOF, "proof_passed", fp)["files"]) == 34
+job = json.loads((work / "job-state.json").read_bytes())
+result = json.loads((raw / "result.json").read_bytes())
+assert job["status"] == "passed" and job["stage"] == "profile" and job["exit_code"] == 0
+assert job["source_head"] == head and job["source_fingerprint"] == fp
+assert 0 < job["observed_wall_seconds"] < job["cap_seconds"] == 900
+assert result["status"] == "completed" and result["stage"] == "profile" and result["head"] == head
+assert result["source_fingerprint"] == fp and result["failure"] is None
+assert result["worker_count"] == 2 and result["assignments"] == [list(range(0, 24, 2)), list(range(1, 24, 2))]
+assert 0 < result["seconds"] < 900
+rows = [row for worker in result["workers"] for message in worker["messages"] if message["kind"] == "done" for row in message["summary"]["summaries"]]
+assert len(rows) == 24 and {row["index"] for row in rows} == set(range(24))
+assert all(row["captures"] == 2 and row["final_work"] >= 5_000_000 and 0 < row["worker_peak_rss_bytes"] < 1_500_000_000 for row in rows)
+assert len(list(raw.glob("repeat*/path*/summary.json"))) == 24
+assert not (raw / "failure.json").exists()
+shutil.copytree(raw, out)
+for name in ("job-state.json", "launch.log", "launch.exit"):
+    shutil.copyfile(work / name, out / name)
+shutil.copyfile(root / "results/runs/turn-dcfr-physical-transfer-repaired-stage-launcher.py", out / "stage-launcher.py.txt")
+shutil.copyfile(work / "package-profile.py", out / "package-profile.py.txt")
+files = []
+for path in sorted(out.rglob("*")):
+    if path.is_file():
+        blob = path.read_bytes()
+        files.append(dict(file=path.relative_to(out).as_posix(), bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest()))
+(out / "manifest.json").write_text(json.dumps(dict(status="profile_published", source_fingerprint=fp, files=files), sort_keys=True, indent=2) + "\n")
+print("profile_published", len(files), hashlib.sha256((out / "manifest.json").read_bytes()).hexdigest())

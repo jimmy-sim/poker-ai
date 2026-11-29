@@ -10561,6 +10561,18 @@ this proof before profiling the four frozen physical inputs. The first
 failed toy proof stays visible. Codex assisted; human time and personal
 learning were not reported.
 
+**November 29 fixed profile.** The eight frozen physical-input paths each
+completed three 5m-work repetitions inside one 298.364-second capped
+profile. **Example:** the smallest completed path crossed at 5,058,978
+charged nodes; all 24 paths finished and peak worker memory stayed below
+the fixed 1.5-billion-byte limit. The [complete profile archive](../results/turn-dcfr-physical-transfer/profile/manifest.json)
+contains the snapshots, scores, timing, worker messages and job record.
+These are cost observations for a preregistered forecast, not a claim
+that either learner plays better. **Next decision:** publish and verify
+the profile, then calculate the separate conservative admission bound
+without changing the 7,200-second own cap. Codex assisted; human time
+and personal learning were not reported.
+
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both
 [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/45205774174).
