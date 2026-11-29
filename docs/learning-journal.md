@@ -10573,6 +10573,17 @@ the profile, then calculate the separate conservative admission bound
 without changing the 7,200-second own cap. Codex assisted; human time
 and personal learning were not reported.
 
+**November 29 conservative compute admission.** After the complete profile
+was published, a separate data-only check recomputed the protocol's
+worst-repeat estimate. **Example:** the slower fixed worker sums to
+`T=788.280` projected seconds; doubling that work estimate, adding the
+fixed 600-second reserve, then applying the twofold safety factor gives
+`4,353.119<7,200` seconds. The [admission receipt](../results/turn-dcfr-physical-transfer/admission/manifest.json)
+binds the exact profile and unchanged rule. **Next decision:** publish
+and byte-verify admission before one eight-path matched-work study.
+Resource admission says nothing about which policy is less exploitable.
+Codex assisted; human time and personal learning were not reported.
+
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both
 [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/45205774174).

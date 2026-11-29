@@ -1065,6 +1065,11 @@ completed in 298.364 seconds under 900 with all three 5m repeats per
 path and peak worker RSS 977,371,136 bytes under 1.5 billion. Publish
 and byte-verify its complete archive before the separate conservative
 admission; no 40m comparison has run.
+The separate [compute admission](../results/turn-dcfr-physical-transfer/admission/manifest.json)
+recomputed `T=788.2798301005581` and the strict fixed bound
+`4353.119320402233<7200`; the single eight-path own run is admitted
+subject to publication and byte verification of this receipt. This is
+not a poker-strength result or a change to the 7,200-second cap.
 
 ## Phase 0 — Setup
 
