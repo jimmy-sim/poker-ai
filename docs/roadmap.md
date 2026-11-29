@@ -995,6 +995,12 @@ classify under unchanged absolute/paired rules and preserve failures.
 No new board draw, collision, policy or score exists at this protocol
 checkpoint. This test cannot establish unseen public-template or full-game
 strength, and no default promotion follows from PR #129.
+Draft [PR #130](https://github.com/jimmy-sim/poker-ai/pull/130) published and
+GitHub-byte-verified the protocol at `f9d42e51`. Its isolated selector,
+paired capture, forecast, native-audit and report adapters have passed
+focused synthetic tests on the published inventory and a fictional game.
+Full exact-source local/optional/hosted qualification and the source receipt
+remain pending; **no real selection or strength measurement has begun**.
 
 ## Phase 0 — Setup
 

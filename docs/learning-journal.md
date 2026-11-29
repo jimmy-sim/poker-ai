@@ -157,6 +157,22 @@ qualifying their exact source. This tests new physical inputs on a known
 public template, not unseen public games or full-game play. Codex assisted;
 human time and personal learning were not reported.
 
+**November 29 isolated transfer source.** **Question:** can both unchanged
+learners be compared on the same newly selected game without altering their
+historical source? **Change:** new adapters call the published control and
+DCFR capture paths, share the exact-turn game, and require the same actual
+charged work at every checkpoint. **Example:** the selector's fictional test
+accepts the first structurally valid dry input even when it has zero turn
+collisions; a later choice fails. A fictional signal game saves and replays
+both learners at the same work, with control `linear_average` and candidate
+DCFR `average` readouts. **Checks/result:** seven focused tests, Ruff,
+format and strict mypy pass on the isolated files; the PR #116/#129
+historical source fingerprints are still unchanged. No physical input or
+poker-strength outcome was collected. **Next decision:** commit the source
+and complete exact-source local, optional and hosted qualification before
+selection. Codex assisted; human time and personal learning were not
+reported.
+
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
 the decayed warm contribution to diagnose post-warm coverage produced tiny
