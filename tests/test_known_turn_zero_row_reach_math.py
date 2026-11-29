@@ -12,6 +12,7 @@ from known_turn_zero_row_reach.math import (  # noqa: E402
     changed_rows,
     descriptive_class,
     fixed_selection,
+    legal_row_vectors,
 )
 
 
@@ -70,3 +71,13 @@ def test_descriptive_classes_keep_reach_and_gain_separate() -> None:
         descriptive_class(changed, reach, zero, np.array([0.5, 0.2]), gain)
         == "not resolved"
     )
+
+
+def test_complete_legal_row_vectors_preserve_every_row_and_reject_nonfinite() -> None:
+    values = np.array([[0.25, 0.75, 0.0], [-2.0, 3.0, 5.0]])
+    assert legal_row_vectors(values, [2, 3]) == [[0.25, 0.75], [-2.0, 3.0, 5.0]]
+    with pytest.raises(ArithmeticError, match="shape changed"):
+        legal_row_vectors(values, [2])
+    values[1, 2] = np.nan
+    with pytest.raises(ArithmeticError, match="nonfinite"):
+        legal_row_vectors(values, [2, 3])

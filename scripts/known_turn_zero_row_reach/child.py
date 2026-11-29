@@ -31,6 +31,7 @@ from known_turn_zero_row_reach.math import (
     changed_rows,
     descriptive_class,
     fixed_selection,
+    legal_row_vectors,
 )
 from poker_ai.evaluation.averaging_history_math import window_mass
 from poker_ai.postflop.controlled_checkpoints import read_snapshot
@@ -190,6 +191,7 @@ def run(root: Path, index: int, output: Path) -> None:
         identities = [row_identity(scoring.exact, i) for i in range(8340)]
         owners = [int(row["seat"]) for row in identities]
         streets = [str(row["street"]) for row in identities]
+        widths = [len(row["legal_actions"]) for row in identities]
         prefix = {
             arm: _record(detail, owners, "saved_reach_mass")
             for arm, detail in details.items()
@@ -250,9 +252,27 @@ def run(root: Path, index: int, output: Path) -> None:
         rows = dict(
             exact_info_count=8340,
             street=streets,
+            legal_action_count=widths,
             changed=changed.tolist(),
             zero=zero.tolist(),
             total_variation=tv.tolist(),
+            saved_probabilities={
+                arm: legal_row_vectors(detail["expanded"], widths)
+                for arm, detail in details.items()
+            },
+            alternative_action_values_chips={
+                arm: legal_row_vectors(
+                    np.asarray(
+                        [
+                            detail["traces"][owner].conditional_values[info]
+                            for info, owner in enumerate(owners)
+                        ],
+                        dtype=np.float64,
+                    ),
+                    widths,
+                )
+                for arm, detail in details.items()
+            },
             saved_prefix_reach={arm: values.tolist() for arm, values in prefix.items()},
             counterfactual_reach={
                 arm: values.tolist() for arm, values in counterfactual.items()

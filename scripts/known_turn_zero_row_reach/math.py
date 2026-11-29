@@ -134,3 +134,17 @@ def descriptive_class(
     if abs(signed) <= 1e-9:
         return "offsetting trace changes"
     return "not resolved"
+
+
+def legal_row_vectors(values: FloatArray, widths: list[int]) -> list[list[float]]:
+    """Retain every exact row's concrete legal action values in index order."""
+    if (
+        values.ndim != 2
+        or len(widths) != values.shape[0]
+        or any(width < 1 or width > values.shape[1] for width in widths)
+    ):
+        raise ArithmeticError("complete legal row-vector shape changed")
+    rows = [values[index, :width].tolist() for index, width in enumerate(widths)]
+    if any(not math.isfinite(value) for row in rows for value in row):
+        raise ArithmeticError("complete legal row-vector value nonfinite")
+    return rows
