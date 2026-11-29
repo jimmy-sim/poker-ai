@@ -1,0 +1,63 @@
+"""Seal PR126 exact-source qualification only after local and hosted gates pass."""
+import gzip
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(root/'scripts'))
+from known_turn_zero_row_reach.gate import clean_head,source_fingerprint,source_files
+
+raw=Path(__file__).resolve().parent
+out=root/'results/known-turn-zero-row-reach/source-checks'
+head='6deaeff850876f4fb28266de11f963c3eddca7c7'
+fp='7e67135d51ba1d2370acb56691acf20506feec8d23a21a2133a7a419eaae730b'
+assert not out.exists() and clean_head(root)==head and source_fingerprint(root)==fp
+job=json.loads((raw/'job.json').read_bytes())
+assert job['status']=='passed' and job['source_head']==head and job['source_fingerprint']==fp
+assert (raw/'hooks.exit').read_text().strip()=='0'
+roles=('base311','base312','optional311','optional312')
+records={}
+for role in roles:
+    d=json.loads((raw/f'{role}.json').read_bytes())
+    assert d['role']==role and d['head']==head and d['source_fingerprint']==fp and d['status']=='passed' and d['failure'] is None
+    assert hashlib.sha256((raw/f'{role}.log').read_bytes()).hexdigest()==d['log_sha256']
+    records[role]=d
+expected={'Python 3.11 shard A':'success','Python 3.11 shard B':'success','Python 3.12':'success','Python 3.11':'success'}
+for name,sha in [('protocol-hosted.json','2920c93da91b2efc0e1cb84d50c6c8d6502725d0'),('source-hosted.json',head)]:
+    d=json.loads((raw/name).read_bytes())
+    assert d['headSha']==sha and d['status']=='completed' and d['conclusion']=='success'
+    assert {j['name']:j['conclusion'] for j in d['jobs']}==expected
+assert (raw/'protocol-hosted.log').is_file() and (raw/'source-hosted.log').is_file() and (raw/'github-source-tree.json').is_file()
+out.mkdir(parents=True)
+def copy(name,source):
+    assert source.is_file()
+    compress=source.suffix=='.log' or name.endswith('github-source-tree.json')
+    target=out/(name+'.gz' if compress else name+'.txt' if source.suffix=='.py' else name)
+    if compress:target.write_bytes(gzip.compress(source.read_bytes(),mtime=0))
+    else:target.write_bytes(source.read_bytes())
+for name in ('job.json','runner.log','runner.py','package_source.py','optional-suites.json','focused-failures.json','hooks.exit','hooks.log','protocol-hosted.json','protocol-hosted.log','source-hosted.json','source-hosted.log','github-source-tree.json'):
+    copy(name,raw/name)
+for role in roles:
+    for suffix in ('json','log'):copy(f'{role}.{suffix}',raw/f'{role}.{suffix}')
+prior=root/'results/runs/known-turn-zero-row-reach-source-20261128'
+for name in ('job.json','runner.log','runner.py','base311.json','base311.log','base312.json','base312.log'):
+    copy('first-'+name,prior/name)
+superseded=root/'results/runs/known-turn-zero-row-reach-source2-20261128'
+old=json.loads((superseded/'job.json').read_bytes())
+assert old['status']=='passed' and old['source_head']=='a84aef8a306173b8ab21b7de46aa6d5ed1c4276e'
+old_ci=json.loads((superseded/'source-hosted.json').read_bytes())
+assert old_ci['headSha']==old['source_head'] and old_ci['status']=='completed'
+for name in ('job.json','runner.log','runner.py','hooks.exit','hooks.log','source-hosted.json','source-hosted.log','github-source-tree.json'):
+    copy('superseded-'+name,superseded/name)
+for role in roles:
+    for suffix in ('json','log'):
+        copy(f'superseded-{role}.{suffix}',superseded/f'{role}.{suffix}')
+(out/'source-files.json').write_text(json.dumps(source_files(root),sort_keys=True,indent=2)+'\n')
+(out/'result.json').write_text(json.dumps({'status':'source_qualified','source_head':head,'source_fingerprint':fp,'roles':records,'hooks_exit':0,'protocol_ci':json.loads((raw/'protocol-hosted.json').read_bytes())['url'],'source_ci':json.loads((raw/'source-hosted.json').read_bytes())['url'],'new_changed_row_outcome_collected':False},sort_keys=True,indent=2)+'\n')
+files=[]
+for path in sorted(out.iterdir()):
+    blob=path.read_bytes();files.append({'file':path.name,'bytes':len(blob),'sha256':hashlib.sha256(blob).hexdigest()})
+(out/'manifest.json').write_text(json.dumps({'status':'source_qualified','source_fingerprint':fp,'files':files},sort_keys=True,indent=2)+'\n')
+print('source_qualified',len(files),hashlib.sha256((out/'manifest.json').read_bytes()).hexdigest())
