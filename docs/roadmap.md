@@ -827,6 +827,24 @@ report-head hosted Python 3.12 run timed out at 97% under the unchanged
 same-source operational recheck passed all four hosted jobs. Publish
 and verify the [final receipt](../results/known-turn-streaming-preflight/final-checks/manifest.json),
 then review and history-merge PR #124 if receipt-head CI passes.
+[PR #124](https://github.com/jimmy-sim/poker-ai/pull/124) subsequently
+passed all four receipt-head CI jobs and history-merged as `96cc2250`;
+its separate postmerge main CI is tracked independently. The four
+saved late-window policies remain **unscored**, and their positive-mass
+uniform-reach coverage is below PR #123's frozen 0.95 criterion on dry
+A and wet B. The [next prospective fallback intervention](known-turn-zero-mass-anchor.md)
+changes only exactly zero-late-mass rows to the pinned 40m whole
+average and compares that candidate with both the unanchored suffix
+and whole controls. All four cases remain known/dependent. No new
+policy or score exists at this protocol checkpoint.
+**Zero-mass anchor definition of done:** publish/verify the fixed
+contract, qualify isolated source on both local/optional and hosted
+Python versions, pass fictional proof and published-clock profile,
+pass separate conservative own admission, run one serial eight-score
+comparison within strict memory/time caps, publish own before separate
+reference admission/audit, report all four paired results and 42 fixed
+rows, then pass final exact-source checks and attributed review. Stop
+on any required gate failure; do not promote a default from known games.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four

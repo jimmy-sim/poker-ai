@@ -212,6 +212,20 @@ second pass does not erase the first timeout. **Next decision:** publish
 the final receipt and complete attributed solo review before merging.
 Neither check outcome changes the unscored poker-strength status.
 Codex assisted; no human time or personal learning was reported.
+PR #124 then passed all four receipt-head CI jobs and history-merged as
+`96cc2250`; separate postmerge main CI remains pending. **Question for
+the next milestone:** when late strategy mass is exactly zero, would
+using the already learned whole-average action probabilities play
+better than the uniform legal fallback? **Example:** on dry A, 3,604
+of 8,340 information rows have no positive late mass; the proposed
+candidate would change only those rows and copy every supported row
+exactly. The [prospective comparison](known-turn-zero-mass-anchor.md)
+fixes all four known cases and both controls before any new score. It
+tests a different fallback policy and does not turn PR #123's failed
+resource attempt into a positive result. **Next decision:** publish
+and verify the protocol, then qualify isolated source and its proof
+before scoring. Codex assisted; no human time or personal learning
+was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
