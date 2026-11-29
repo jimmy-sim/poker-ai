@@ -1000,7 +1000,11 @@ GitHub-byte-verified the protocol at `f9d42e51`. Its isolated selector,
 paired capture, forecast, native-audit and report adapters have passed
 focused synthetic tests on the published inventory and a fictional game.
 Full exact-source local/optional/hosted qualification and the source receipt
-remain pending; **no real selection or strength measurement has begun**.
+then passed at `e4bc6921`: both base Python versions, both optional suites,
+all-file hooks and all four hosted jobs. The [source receipt](../results/turn-dcfr-physical-transfer/source-checks/manifest.json)
+binds the same fingerprint and retains two corrected tool-environment hook
+failures. It is the next publication gate before any real selection; **no
+new board, policy or strength measurement has begun**.
 
 ## Phase 0 — Setup
 

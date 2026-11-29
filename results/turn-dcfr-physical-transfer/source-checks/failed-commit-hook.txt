@@ -1,0 +1,4 @@
+2026-11-29 PST PR #130 source commit attempt
+Command: git commit -m 'Implement isolated matched-work DCFR transfer adapters'
+Status: rejected before commit by local pre-commit hooks.
+Both Ruff lint and Ruff format hooks exited 2 because uv 0.13.9 was on PATH, while repository requires uv ==0.13.5. No scientific stage ran and no source commit was created. The staged source and prior focused Ruff/format/mypy/seven tests remain intact. The next attempt uses source ../poker-env.sh to select pinned uv 0.13.5.

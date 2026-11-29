@@ -173,6 +173,20 @@ and complete exact-source local, optional and hosted qualification before
 selection. Codex assisted; human time and personal learning were not
 reported.
 
+**November 29 transfer source qualification.** The isolated source passed
+both full local Python versions, both optional validation suites, all-file
+hooks and four hosted jobs while the PR #116/#129 fingerprints remained
+unchanged. **Example:** the candidate's saved `average` and control's saved
+`linear_average` are paired by the same charged work even though their
+internal weighting differs. This checks comparison wiring; it does not show
+which plays better. The [source receipt](../results/turn-dcfr-physical-transfer/source-checks/manifest.json)
+retains exact counts, guards and a first uv-version hook failure plus a
+first cache-permission hook failure; both were corrected without changing
+source or scientific rules. **Next decision:** publish and byte-verify the
+receipt before the one score-free screen. No new physical input or strength
+outcome exists. Codex assisted; no human time or personal learning was
+reported.
+
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
 the decayed warm contribution to diagnose post-warm coverage produced tiny
