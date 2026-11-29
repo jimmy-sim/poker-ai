@@ -153,9 +153,15 @@ binds four exact local roles, hooks and the four passing hosted jobs to
 `ccf4cb2b`; the original receipt and fictional proof remain intact.
 The new [fictional proof](../results/known-turn-standard-dcfr/repaired-proof/manifest.json)
 passed in 0.953 seconds with zero regret, average and post-warm arithmetic
-error, six toy captures and no real policy opened. **Next decision:** publish
-and byte-verify this proof before the unchanged 12-path profile and strict
-compute admission. There is no
+error, six toy captures and no real policy opened. The repaired
+[fixed profile](../results/known-turn-standard-dcfr/profile/manifest.json)
+then completed all 12 paths in 151.095 whole seconds, under its 900-second
+cap. **Example:** the slowest scaled dry A repeat predicts 199.359 seconds
+at 40m work; the fixed dry-worker sum is 396.661 seconds. The strict
+two-worker forecast is `2,786.642<7,200` seconds. This estimates compute
+only; it says nothing about candidate decisions. **Next decision:** publish
+and byte-verify the profile before the separate admission and any 40m study.
+There is no
 admitted candidate outcome yet. Codex assisted; human time and personal
 learning were not reported.
 

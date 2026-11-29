@@ -1,0 +1,217 @@
+{
+  "binding": "65e92eb5ee697e9391952b5b34a7fd4d612d2dc88000bde06f0b598ece732feb",
+  "captures": [
+    {
+      "file": "5000000-current.json.gz",
+      "information_rows": 8340,
+      "metadata": {
+        "arm": "standard_dcfr_1p5_0_2_exact_turn_river",
+        "binding": "65e92eb5ee697e9391952b5b34a7fd4d612d2dc88000bde06f0b598ece732feb",
+        "game": "collision_medium_dry_oop_b",
+        "guard_sha256": "09090b5a2d64c9fa547c9835b1c5836bbe8a56d1714d11f84c56fd39e4974771",
+        "iteration": 19,
+        "overshoot": 58978,
+        "path_index": 2,
+        "previous_work": 4792716,
+        "readout": "current",
+        "rng_state": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 87136372517582989555478159403783844777,
+            "state": 35399562948360463058890781895381311971
+          },
+          "uinteger": 0
+        },
+        "seed": 0,
+        "total_work": 5058978,
+        "work_label": 5000000
+      },
+      "padded_width": 44,
+      "receipt": {
+        "bytes": 45853,
+        "policy_sha256": "2752b70f9c24907146a418f3a1d564977ca20f89bcf5bd146f4c6cb9ac51530c",
+        "sha256": "329cdb379093289fb00abbd21d206a6a4b392dbf8de4536e905a1852b9a2c3fb"
+      },
+      "score": {
+        "maximum_accounting_error": 0.0,
+        "metrics": {
+          "exact_exploitability_chips": 10.548206346968678,
+          "extra_information_gap_chips": 0.0,
+          "river_only_gain_exact_prefix_chips": 0.0,
+          "value_player_zero_chips": 3.1898250488522946,
+          "within_partition_gain_chips": 10.548206346968678
+        },
+        "reply_sha256": [
+          {
+            "exact": "3a695a26cfe67e1ce618175b2aac46f4d923fe138be4ce3fd6c0764e6b9adde8",
+            "restricted": "3a695a26cfe67e1ce618175b2aac46f4d923fe138be4ce3fd6c0764e6b9adde8",
+            "river_before": "3a695a26cfe67e1ce618175b2aac46f4d923fe138be4ce3fd6c0764e6b9adde8"
+          },
+          {
+            "exact": "a10bbdf1773ab3b70efc31d112491da35161a65f56d57204071078c36a8dfc21",
+            "restricted": "a10bbdf1773ab3b70efc31d112491da35161a65f56d57204071078c36a8dfc21",
+            "river_before": "a10bbdf1773ab3b70efc31d112491da35161a65f56d57204071078c36a8dfc21"
+          }
+        ],
+        "responses": [
+          {
+            "baseline_value_chips": 3.1898250488522946,
+            "exact_reply_value_chips": 16.76915774844865,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": 16.76915774844865,
+            "river_before_value_chips": 16.76915774844865,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 0,
+            "within_partition_gain_chips": 13.579332699596353
+          },
+          {
+            "baseline_value_chips": -3.1898250488522946,
+            "exact_reply_value_chips": 4.3272549454887095,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": 4.3272549454887095,
+            "river_before_value_chips": 4.3272549454887095,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 1,
+            "within_partition_gain_chips": 7.517079994341004
+          }
+        ]
+      },
+      "support": null,
+      "tree_nodes": 133131
+    },
+    {
+      "file": "5000000-average.json.gz",
+      "information_rows": 8340,
+      "metadata": {
+        "arm": "standard_dcfr_1p5_0_2_exact_turn_river",
+        "binding": "65e92eb5ee697e9391952b5b34a7fd4d612d2dc88000bde06f0b598ece732feb",
+        "game": "collision_medium_dry_oop_b",
+        "guard_sha256": "09090b5a2d64c9fa547c9835b1c5836bbe8a56d1714d11f84c56fd39e4974771",
+        "iteration": 19,
+        "overshoot": 58978,
+        "path_index": 2,
+        "previous_work": 4792716,
+        "readout": "average",
+        "rng_state": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 87136372517582989555478159403783844777,
+            "state": 35399562948360463058890781895381311971
+          },
+          "uinteger": 0
+        },
+        "seed": 0,
+        "total_work": 5058978,
+        "work_label": 5000000
+      },
+      "padded_width": 44,
+      "receipt": {
+        "bytes": 96374,
+        "policy_sha256": "7c2c7a92e63835798cc277faa3cc26cd58b580ea6310640f34eba75789ec2065",
+        "sha256": "af060cf6db501bf21c8dda969c2c41cd3bcf22cf7ddfbcb389299fddb8602dbb"
+      },
+      "score": {
+        "maximum_accounting_error": 0.0,
+        "metrics": {
+          "exact_exploitability_chips": 3.7629347187369633,
+          "extra_information_gap_chips": 0.0,
+          "river_only_gain_exact_prefix_chips": 0.0,
+          "value_player_zero_chips": 3.5464310488346467,
+          "within_partition_gain_chips": 3.7629347187369633
+        },
+        "reply_sha256": [
+          {
+            "exact": "98017b7be2eb9cf3e1479d7b8c72f63e5f3a558336c4d3aa570ad779f497375a",
+            "restricted": "98017b7be2eb9cf3e1479d7b8c72f63e5f3a558336c4d3aa570ad779f497375a",
+            "river_before": "98017b7be2eb9cf3e1479d7b8c72f63e5f3a558336c4d3aa570ad779f497375a"
+          },
+          {
+            "exact": "e5f13b43343384f7ea27c6c44a7edf87f708be3aec34aa4127d904b20c8ca72f",
+            "restricted": "e5f13b43343384f7ea27c6c44a7edf87f708be3aec34aa4127d904b20c8ca72f",
+            "river_before": "e5f13b43343384f7ea27c6c44a7edf87f708be3aec34aa4127d904b20c8ca72f"
+          }
+        ],
+        "responses": [
+          {
+            "baseline_value_chips": 3.5464310488346467,
+            "exact_reply_value_chips": 8.184173985303952,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": 8.184173985303952,
+            "river_before_value_chips": 8.184173985303952,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 0,
+            "within_partition_gain_chips": 4.637742936469305
+          },
+          {
+            "baseline_value_chips": -3.5464310488346467,
+            "exact_reply_value_chips": -0.6583045478300251,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": -0.6583045478300251,
+            "river_before_value_chips": -0.6583045478300251,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 1,
+            "within_partition_gain_chips": 2.8881265010046215
+          }
+        ]
+      },
+      "support": {
+        "post_warm": {
+          "all": {
+            "positive_rows": 7815,
+            "row_fraction": 0.9370503597122302,
+            "rows": 8340,
+            "uniform_reach_fraction": 0.9846803341669932
+          },
+          "river": {
+            "positive_rows": 7756,
+            "row_fraction": 0.9367149758454106,
+            "rows": 8280,
+            "uniform_reach_fraction": 0.9369926746806913
+          }
+        },
+        "whole": {
+          "all": {
+            "positive_rows": 8340,
+            "row_fraction": 1.0,
+            "rows": 8340,
+            "uniform_reach_fraction": 1.0
+          },
+          "river": {
+            "positive_rows": 8280,
+            "row_fraction": 1.0,
+            "rows": 8280,
+            "uniform_reach_fraction": 1.0
+          }
+        }
+      },
+      "tree_nodes": 133131
+    }
+  ],
+  "final_iteration": 19,
+  "final_work": 5058978,
+  "labels": [
+    5000000
+  ],
+  "path": {
+    "arm": "standard_dcfr_1p5_0_2_exact_turn_river",
+    "game": "collision_medium_dry_oop_b",
+    "index": 2,
+    "seed": 0
+  },
+  "recall_violations": 0,
+  "status": "completed",
+  "warm": {
+    "metadata": {
+      "binding": "65e92eb5ee697e9391952b5b34a7fd4d612d2dc88000bde06f0b598ece732feb",
+      "origin": "warm",
+      "path_index": 2
+    },
+    "receipt": {
+      "bytes": 7829,
+      "mass_sha256": "2471bdd5d9010fafddcf14801d1c4f97a27b4fc3cde6a1d75ba6a7287319d67a",
+      "sha256": "fae57204e7c992ab021627d36c90cd85b4a5819a03ecc927a282763abc0f9676"
+    }
+  }
+}

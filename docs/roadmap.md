@@ -960,8 +960,11 @@ new-source local base and optional qualification, all-file hooks and all four
 Its separate [repaired source receipt](../results/known-turn-standard-dcfr/repaired-source-checks/manifest.json)
 preserves the first receipt and proof. A new
 [fictional proof](../results/known-turn-standard-dcfr/repaired-proof/manifest.json)
-bound to this source passed and must be published before the unchanged fixed profile. No admission
-or candidate strength outcome exists.
+bound to this source passed and was published. The repaired
+[fixed profile](../results/known-turn-standard-dcfr/profile/manifest.json)
+completed all 12 prescribed repeats; its strict conservative forecast is
+`2,786.642<7,200` seconds, with no candidate strength result. Separate
+compute admission and own-before-reference publication remain required.
 
 ## Phase 0 — Setup
 
