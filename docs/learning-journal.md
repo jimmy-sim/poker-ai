@@ -250,6 +250,23 @@ profile and separate compute admission. Passing software checks does not
 yet say whether the fallback improves play. Codex assisted; no human
 time or personal learning was reported.
 
+**November 28 fallback compute admission.** The fictional proof checked
+bitwise row copies without opening a real policy. A separate data-only
+profile then read published clocks, and the own admission applied the
+unchanged conservative formula `2*99.004+4*23.728+120=412.920<900`
+seconds. **Example:** two prior four-policy scoring clocks are included
+because this test must score both the unanchored control and the new
+fallback candidate; the four construction clocks and 120-second
+in-cap reserve leave room to save a failure. This admits one bounded
+run, not a claim that the new policy is stronger or that it will finish
+in 412.920 seconds. The [proof](../results/known-turn-zero-mass-anchor/proof/manifest.json),
+[profile](../results/known-turn-zero-mass-anchor/profile/manifest.json) and
+[admission](../results/known-turn-zero-mass-anchor/admission/manifest.json)
+retain the exact source and measured stage clocks. **Next decision:**
+publish and byte verify the admission, then run the fixed four known
+games once with strict child memory and whole time caps. Codex
+assisted; no human time or personal learning was reported.
+
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
 vectors for its signed controls but only street totals for clipped
