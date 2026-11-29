@@ -845,6 +845,13 @@ comparison within strict memory/time caps, publish own before separate
 reference admission/audit, report all four paired results and 42 fixed
 rows, then pass final exact-source checks and attributed review. Stop
 on any required gate failure; do not promote a default from known games.
+The isolated [PR #125](https://github.com/jimmy-sim/poker-ai/pull/125)
+source at `c201ba3` passed both exact-source base and optional local
+Python versions, pinned hooks and all four hosted source-head jobs;
+the [qualification receipt](../results/known-turn-zero-mass-anchor/source-checks/manifest.json)
+retains the earlier interrupted import-path check and operational
+packaging failures. This source checkpoint precedes the official
+fictional proof, data-only profile, admission and every new score.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four

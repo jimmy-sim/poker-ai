@@ -1,0 +1,22 @@
+{
+  "affected_hooks": [
+    "ruff-check",
+    "ruff-format"
+  ],
+  "correction": "Sourced ../poker-env.sh; uv 0.13.5; same staged code committed with both hooks passed",
+  "earlier_focused_math_failure": {
+    "cause": "MatrixTree.legal is numeric 0/1; initial mask code applied bitwise invert to it",
+    "correction": "Require numeric legal exactly 0/1 and form legal_mask = legal == 1 before indexing",
+    "error": "TypeError at ~legal during anchor input validation",
+    "scientific_game_opened": false,
+    "stage": "fictional test before source commit",
+    "test_after_correction": "fictional proof passed six zero rows and four serial toy children"
+  },
+  "earliest_error": "Required uv version ==0.13.5 does not match the running version 0.13.9",
+  "failed_attempt": "git commit -m Implement isolated zero-mass fallback comparison without sourcing ../poker-env.sh",
+  "kind": "operational_commit_hook_environment_failure",
+  "note": "The failure output is also in the Codex tool transcript; this record preserves its cause without claiming a test assertion failed.",
+  "observed_exit_code": 1,
+  "scientific_run_started": false,
+  "source_commit_intended": "6ce2cb5ea3477f0e20c2f9d70360a181ff237a2e"
+}

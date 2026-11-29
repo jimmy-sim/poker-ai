@@ -1,0 +1,10 @@
+{
+  "attempt": "python3 results/runs/known-turn-zero-mass-anchor-source2-20261128/package_source.py",
+  "corrected_attempt": "uv run --locked python under pinned base311 environment",
+  "corrected_result": "source receipt 23 files, manifest SHA256 f8742e0ab037e36887e4ee5481f7fced2590523e0eeb1c21cddf88e5ba432101",
+  "exit_code": 1,
+  "kind": "operational_package_environment_failure",
+  "raw_traceback_location": "Codex tool transcript",
+  "root_cause": "System Python 3.13 lacked NumPy; import stopped before source receipt directory creation",
+  "scientific_stage_started": false
+}

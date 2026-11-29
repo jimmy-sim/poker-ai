@@ -227,6 +227,29 @@ and verify the protocol, then qualify isolated source and its proof
 before scoring. Codex assisted; no human time or personal learning
 was reported.
 
+**November 28 isolated fallback source and qualification.** The question
+remains whether choosing the saved whole-average probabilities only at
+exactly zero late-strategy-mass rows changes poker decisions for the
+better. The new isolated adapter copies every positive-mass suffix row
+bit for bit and substitutes the whole-average row at zero mass; it
+reads the same pinned four saved paths without new training. **Example:**
+the fictional mask test uses a tiny positive `1e-300` mass to show that
+"almost zero" is still a supported row and must remain unchanged. The
+nine focused tests passed during implementation. The
+[source receipt](../results/known-turn-zero-mass-anchor/source-checks/manifest.json)
+records full base Python 3.11/3.12 checks, both pinned optional suites,
+hooks and all four hosted jobs passing on the same source.
+An initial local run was interrupted when the new tests needed the
+repository's established explicit `scripts` import path; its partial
+log remains, and the corrected source was fully requalified. A separate
+first commit hook attempt used the wrong uv version, and a receipt
+packaging attempt used system Python without NumPy; both were corrected
+without a poker run. **Next decision:** publish and byte verify the
+qualified-source receipt before one official fictional proof, data-only
+profile and separate compute admission. Passing software checks does not
+yet say whether the fallback improves play. Codex assisted; no human
+time or personal learning was reported.
+
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
 vectors for its signed controls but only street totals for clipped
