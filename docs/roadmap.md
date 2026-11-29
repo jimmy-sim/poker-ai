@@ -969,7 +969,9 @@ recomputed and accepted that strict bound; its publication must precede the
 one registered own study. That [own study](../results/known-turn-standard-dcfr/own/manifest.json)
 completed four known deterministic paths and all 24 readouts; its
 provisional own final-average scores are `0.105389/0.163257/0.123110/0.139637`
-chips in dry A/wet A/dry B/wet B order. Own-before-reference publication,
+chips in dry A/wet A/dry B/wet B order. Own evidence was published and
+byte verified. Separate [audit admission](../results/known-turn-standard-dcfr/audit-admission/manifest.json)
+accepted the pinned `886.088<900`-second conservative bound. A comparison-only
 independent scalar audit and fixed decision report remain required before
 a strength classification.
 

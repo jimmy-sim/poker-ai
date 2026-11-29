@@ -172,8 +172,11 @@ coverage and zero recall violations. **Example:** on known dry A, its saved
 versus `1.334463746` chips for its saved current policy. The four final
 average scores range from `0.105389236` to `0.163257118` chips. These
 are provisional own values, not independently audited or a final paired
-decision. **Next decision:** publish all own policies and raw scores before
-the pinned comparison-only audit, then inspect the fixed 42 decisions.
+decision. All 71 own publication blobs matched GitHub before reference use.
+The separate [audit admission](../results/known-turn-standard-dcfr/audit-admission/manifest.json)
+recomputed `886.088<900` seconds from the pinned prior audit clock for the
+24 new scalar checks. **Next decision:** publish this audit admission before
+one pinned comparison-only OpenSpiel run, then inspect the fixed 42 decisions.
 Codex assisted; human time and personal learning were not reported.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)

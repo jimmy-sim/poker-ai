@@ -13,6 +13,10 @@ only when reported, separately from experiment runtime. Entries retain their
 original context and attribution; an earlier next step may already be complete.
 The [contribution workflow](../CONTRIBUTING.md) describes publication.
 
+## 2026-11-29 — Admit comparison-only scalar audit
+
+- All 71 changed [own-evidence](../results/known-turn-standard-dcfr/own/manifest.json) blobs matched GitHub at `c61595ea`, and the normal-clone own gate passed before any reference call. The separate data-only [audit admission](../results/known-turn-standard-dcfr/audit-admission/manifest.json) used the pinned PR #116 48-case `383.043403`-second clock; `2*ceil_millis(clock)+120=886.088<900` seconds, so the 24 candidate scalar cases are **admitted** under the unchanged native cap. This is a conservative compute gate, not independent confirmation of the provisional own scores. Next: publish/byte verify this receipt, then run one pinned OpenSpiel 2.0.2 comparison-only audit. Codex assisted; human time and personal learning were not reported.
+
 ## 2026-11-29 — Retain four fixed standard DCFR own paths
 
 - The one admitted [PR #129 own study](../results/known-turn-standard-dcfr/own/manifest.json) completed all four deterministic paths, each with 10m/20m/40m current and average readouts and exact final charged work `40,205,562`, in 137.680 whole seconds under 7,200. Peak worker RSS was 978,862,080 bytes, whole coverage 1.000 and recall violations zero on all four. The own scorer's **provisional, unaudited** final DCFR-average exploitability is dry A `0.105389236`, wet A `0.163257118`, dry B `0.123110472`, wet B `0.139637445` chips (`0.002927479/0.004534920/0.003419735/0.003878818` of 36-chip initial pot). All 24 policy/score readouts and partial-event records are retained in the 67-member hash-verified archive. These are known dependent development games; no independent reference check or final paired classification yet. Next: publish and GitHub byte-verify **all own evidence before** comparison-only OpenSpiel admission/audit. Codex assisted; human time and personal learning were not reported.
