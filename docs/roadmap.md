@@ -1070,6 +1070,11 @@ recomputed `T=788.2798301005581` and the strict fixed bound
 `4353.119320402233<7200`; the single eight-path own run is admitted
 subject to publication and byte verification of this receipt. This is
 not a poker-strength result or a change to the 7,200-second cap.
+The one admitted [own comparison](../results/turn-dcfr-physical-transfer/own/manifest.json)
+completed all eight paths under cap at exact matched work, zero recall
+violations and full whole-average coverage. Publish and GitHub-byte-verify
+all own policies/scores/logs before opening any pinned reference output;
+independent numerical audit and the fixed strength report remain pending.
 
 ## Phase 0 — Setup
 

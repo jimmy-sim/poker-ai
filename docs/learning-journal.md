@@ -10584,6 +10584,21 @@ and byte-verify admission before one eight-path matched-work study.
 Resource admission says nothing about which policy is less exploitable.
 Codex assisted; human time and personal learning were not reported.
 
+**November 29 matched-work own evidence.** The admitted eight-path study
+completed once on the frozen four physical games, saving both arms at
+10m, 20m and 40m first complete charged-work crossings. **Example:**
+each final path reached exactly 40,205,562 charged visits and all eight
+average policies covered every uniform-reach row; the deterministic seed
+label does not make these independent repetitions. The [own archive](../results/turn-dcfr-physical-transfer/own/manifest.json)
+retains all policies and scores before any reference comparison. A first
+archive script incorrectly expected a coverage object on current-policy
+readouts, where the frozen capture schema stores `null`; its failed script
+and reason are retained, and only the ignored archive check was corrected.
+**Next decision:** publish and byte-verify own evidence, then perform the
+pinned independent numerical audit before classifying strength. No default
+change follows from these known-template games. Codex assisted; human
+time and personal learning were not reported.
+
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both
 [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/45205774174).
