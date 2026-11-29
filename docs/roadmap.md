@@ -891,6 +891,16 @@ PR #126 then passed all four receipt-head hosted jobs and history-merged as `110
 Draft PR #128 published that recovery protocol at `8d9f1c8f`, byte verified before source implementation. The isolated adapter and fictional regression now pass focused checks on both Python versions; a first test-name collision with the PR #126 source glob was corrected without touching historical files, restoring its exact fingerprint. Full exact-source local, optional, hook and hosted qualification remains pending; no new real row outcome exists.
 The corrected isolated source `857717dc` then passed exact local base/optional checks, hooks and all four source-head hosted jobs; the [source receipt](../results/known-turn-zero-row-reach-recovery/source-checks/manifest.json) retains the first strict-mypy failure and final checks separately. Publish/verify this receipt before fictional proof, data-only profile, separate admission or a real fixed-policy row trace. No new row outcome or policy strength conclusion yet.
 The [fictional proof](../results/known-turn-zero-row-reach-recovery/proof/manifest.json) and separate [data-only profile](../results/known-turn-zero-row-reach-recovery/profile/manifest.json) were published and verified without real row outcomes. The separate [admission](../results/known-turn-zero-row-reach-recovery/admission/manifest.json) passed the unchanged `336.840 < 900` forecast, 780-second internal stop and strict child RSS gate; publish and verify its receipt before the one fixed read-only attempt. PR #126 remains inconclusive and PR #125 remains negative.
+The one PR #128 recovery trace completed all four fixed known games after
+new source qualification, fictional proof, data-only profile, conservative
+admission and own-before-report publication. Its [fixed report](known-turn-zero-row-reach-recovery-result.md)
+classifies all 7,675 changed rows as **saved-path unreachable** in both
+saved policies; exploitability and all-row gain differences remain exactly
+unchanged. PR #125's negative strength gate and PR #126's inconclusive
+failed attempt remain separate. Complete report-head checks and review
+before closing this milestone. A future strength question should target
+reachable decisions under a new prospective protocol, without treating
+these dependent known games as unseen transfer.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four

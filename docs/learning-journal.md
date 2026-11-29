@@ -124,19 +124,16 @@ not a record of completed practice.
 
 ## Where the project stands
 
-**Current, November 29:** [PR #125](https://github.com/jimmy-sim/poker-ai/pull/125)
-remains **negative** on four dependent known games: its zero-mass
-fallback changed saved policy hashes without changing exact
-exploitability, and all candidate scores missed the fixed absolute
-target. [PR #126](https://github.com/jimmy-sim/poker-ai/pull/126)
-history-merged **inconclusive** after its first diagnostic child failed
-to serialize a selected example; zero games completed. Its local,
-optional and hosted report checks passed, but they cannot supply the
-missing reach evidence. The [next prospective recovery](known-turn-zero-row-reach-recovery.md)
-fixes that specific software defect in isolated code while keeping the
-four known policies, selection, thresholds and compute caps fixed. No
-default changed, and deterministic seed 0 is not replication. PR #126's
-post-merge main CI remains separate from its passed PR checks.
+**Current, November 29:** [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
+completed the bounded read-only recovery after PR #126's isolated
+serialization failure. The [fixed four-game report](known-turn-zero-row-reach-recovery-result.md)
+finds that all 7,675 changed rows have zero saved-policy prefix reach;
+thus neither saved policy's exploitability changes at those rows. PR #125
+remains **negative** on its fixed strength thresholds, while PR #126
+remains **inconclusive** because its original attempt completed no game.
+The four inputs are known and dependent, not unseen validation; seed 0 is
+a deterministic path label, not independent replication. No default
+changed. PR #128 final qualification and review remain pending.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
 history-merged its inconclusive missing-input diagnosis after all
@@ -280,6 +277,23 @@ retain the exact source and measured stage clocks. **Next decision:**
 publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
+
+**November 29 completed zero-row diagnosis.** The one corrected, qualified
+trace finished all four saved-policy pairs within its 900-second and
+1.5-billion-byte limits; its [complete vectors](../results/known-turn-zero-row-reach-recovery/own/manifest.json)
+were published before the fixed [report](known-turn-zero-row-reach-recovery-result.md).
+**Question:** did PR #125's fallback change actions on paths the saved
+policy actually takes? **Example:** medium/dry B river row 42 changes
+`check`/`raise_to 38` probabilities from `[0.5, 0.5]` to about
+`[0.0019, 0.9981]`, yet both saved paths have zero prefix reach there.
+All 7,675 changed rows across the four known dependent games meet that
+same reach condition, with zero all-row best-response gain difference
+and unchanged exploitability. This explains the negative fallback result
+under these saved opponents and optimized continuations; it does not show
+an unseen-game improvement or prescribe a river action. **Next decision:**
+finish report-head qualification and PR review, then separately
+preregister any intervention on reachable decisions. Codex assisted;
+no human time or personal learning was reported.
 
 **November 29 recovery proof and compute admission.** Four fictional child processes passed the repaired identity path without opening any real policy or score. A separate data-only profile read the old 54.209-second report clock, and [admission](../results/known-turn-zero-row-reach-recovery/admission/manifest.json) kept the frozen `4 × 54.210 + 120 = 336.840 < 900`-second bound, 780-second internal stop and strict 1.5-billion-byte child memory limit. **Example:** the stored float `336.84000000000003` is a binary representation of the forecast; comparing it to 336.84 with exact equality incorrectly failed a local spot check, while the protocol's `1e-9` tolerance passed. That failed check is retained and is separate from admission. **Next decision:** publish and verify admission before one fixed four-game read-only trace. Resource admission does not show that either saved policy plays better. Codex assisted; no human time or personal learning was reported.
 
