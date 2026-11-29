@@ -861,6 +861,14 @@ below `1e-9` chips. The fixed report retains all 42 preselected rows.
 Publish and byte verify the report, then complete final exact-source
 local, optional and hosted checks and PR review. Neither PR #123's
 failure nor any default changes.
+The final exact negative-report head passed both base and optional
+local Python versions, all-file hooks and all four hosted jobs in
+[CI 46217683462](https://github.com/jimmy-sim/poker-ai/actions/runs/46217683462).
+Its [check receipt](../results/known-turn-zero-mass-anchor/final-checks/manifest.json)
+retains the first system-Python packaging failure and pinned correction.
+Publish and byte verify the receipt, then review and history-merge PR #125
+if its receipt-head CI passes. A distinct next question needs a new
+prospective protocol; this negative result cannot be retried in PR #125.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four
