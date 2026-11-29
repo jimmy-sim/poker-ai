@@ -887,6 +887,27 @@ bounded explanatory classification and limitations, then pass final
 qualification and attributed review. Stop on a required gate failure.
 The final PR #126 complete-row source at `6deaeff8` passed exact local base/optional checks, hooks and all four source-head hosted jobs; its [source receipt](../results/known-turn-zero-row-reach/source-checks/manifest.json) retains the failed first type check and superseded source pass. The fictional [proof](../results/known-turn-zero-row-reach/proof/manifest.json) and data-only [profile](../results/known-turn-zero-row-reach/profile/manifest.json) were published and verified before separate conservative [admission](../results/known-turn-zero-row-reach/admission/manifest.json). Admission holds the unchanged `336.840 < 900` forecast, 780-second internal stop and strict child RSS bound. Publish and verify its receipt before the single real read-only four-game trace; no changed-row outcome exists yet.
 The one admitted PR #126 real diagnostic then stopped in its first child on a duplicate `exact_info` serialization key. The [published raw failure](../results/known-turn-zero-row-reach/own-failure/manifest.json) has zero completed games; the [bounded report](known-turn-zero-row-reach-result.md) is **inconclusive** for reach, best-response gains and poker strength. No PR #126 retry is allowed by its frozen one-parent rule. Exact report-head local base/optional, hooks and all four hosted jobs passed; the [final receipt](../results/known-turn-zero-row-reach/final-checks/manifest.json) retains these checks and canceled intermediate evidence-only CI separately. Publish/verify that receipt and finish solo review; any software-repair recovery must be a distinct prospective milestone with full qualification before new measurements.
+PR #126 then passed all four receipt-head hosted jobs and history-merged as `110386bd`; its inconclusive classification is unchanged. The next [prospective software-defect recovery](known-turn-zero-row-reach-recovery.md) fixes only the selected-example duplicate key in isolated source. It pins the old failed archive and all four known policy pairs, preserves the original ranking, score/reach tolerances and compute limits, and requires new exact-source qualification before one new bounded read-only attempt. It cannot call the old failed run a poker result, change PR #125's negative conclusion, or promote a default. Separate PR #126 post-merge CI remains tracked independently.
+Draft PR #128 published that recovery protocol at `8d9f1c8f`, byte verified before source implementation. The isolated adapter and fictional regression now pass focused checks on both Python versions; a first test-name collision with the PR #126 source glob was corrected without touching historical files, restoring its exact fingerprint. Full exact-source local, optional, hook and hosted qualification remains pending; no new real row outcome exists.
+The corrected isolated source `857717dc` then passed exact local base/optional checks, hooks and all four source-head hosted jobs; the [source receipt](../results/known-turn-zero-row-reach-recovery/source-checks/manifest.json) retains the first strict-mypy failure and final checks separately. Publish/verify this receipt before fictional proof, data-only profile, separate admission or a real fixed-policy row trace. No new row outcome or policy strength conclusion yet.
+The [fictional proof](../results/known-turn-zero-row-reach-recovery/proof/manifest.json) and separate [data-only profile](../results/known-turn-zero-row-reach-recovery/profile/manifest.json) were published and verified without real row outcomes. The separate [admission](../results/known-turn-zero-row-reach-recovery/admission/manifest.json) passed the unchanged `336.840 < 900` forecast, 780-second internal stop and strict child RSS gate; publish and verify its receipt before the one fixed read-only attempt. PR #126 remains inconclusive and PR #125 remains negative.
+The one PR #128 recovery trace completed all four fixed known games after
+new source qualification, fictional proof, data-only profile, conservative
+admission and own-before-report publication. Its [fixed report](known-turn-zero-row-reach-recovery-result.md)
+classifies all 7,675 changed rows as **saved-path unreachable** in both
+saved policies; exploitability and all-row gain differences remain exactly
+unchanged. PR #125's negative strength gate and PR #126's inconclusive
+failed attempt remain separate. Complete report-head checks and review
+before closing this milestone. A future strength question should target
+reachable decisions under a new prospective protocol, without treating
+these dependent known games as unseen transfer.
+PR #128's exact report head passed both full base and both pinned
+optional local Python suites, hooks and all four hosted jobs; the
+[final receipt](../results/known-turn-zero-row-reach-recovery/final-checks/manifest.json)
+retains the checks and first system-Python packaging failure. Publish
+and verify the receipt, then complete attributed solo review and
+history-preserving merge if receipt-head CI passes. No strength
+threshold or default changes.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four

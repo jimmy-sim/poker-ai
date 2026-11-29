@@ -124,17 +124,16 @@ not a record of completed practice.
 
 ## Where the project stands
 
-**Current, November 28:** [PR #125](https://github.com/jimmy-sim/poker-ai/pull/125)
-history-merged after passing local, optional, hosted and receipt-head
-checks. Its [zero-mass fallback](known-turn-zero-mass-anchor-result.md)
-changed saved policy hashes but did not change exact exploitability in
-any of four dependent known games; all candidate scores missed the fixed
-absolute target. No default changed. The [next prospective read-only
-question](known-turn-zero-row-reach.md) will examine all changed rows'
-reach and best-response gain before another policy intervention. Its
-rules are fixed before collecting those new outcomes; the games remain
-known and deterministic seed 0 is not replication. Separate post-merge
-main CI for PR #125 is pending.
+**Current, November 29:** [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
+completed the bounded read-only recovery after PR #126's isolated
+serialization failure. The [fixed four-game report](known-turn-zero-row-reach-recovery-result.md)
+finds that all 7,675 changed rows have zero saved-policy prefix reach;
+thus neither saved policy's exploitability changes at those rows. PR #125
+remains **negative** on its fixed strength thresholds, while PR #126
+remains **inconclusive** because its original attempt completed no game.
+The four inputs are known and dependent, not unseen validation; seed 0 is
+a deterministic path label, not independent replication. No default
+changed. PR #128 final qualification and review remain pending.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
 history-merged its inconclusive missing-input diagnosis after all
@@ -278,6 +277,43 @@ retain the exact source and measured stage clocks. **Next decision:**
 publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
+
+**November 29 final report qualification.** Both full base Python
+versions, both pinned optional suites, source/archive and license guards,
+Ruff, strict typing, hooks and all four hosted report-head jobs passed.
+The [final receipt](../results/known-turn-zero-row-reach-recovery/final-checks/manifest.json)
+retains the exact logs. **Example:** the first receipt-packaging command
+used system Python without the installed project package and failed before
+creating an archive; the pinned Python 3.11 environment packaged the same
+passed checks successfully. This operational failure was retained and
+changed no scientific result. **Next decision:** publish and verify the
+receipt, then solo-review and history-merge if its own CI passes. Codex
+assisted; no human time or personal learning was reported.
+
+**November 29 completed zero-row diagnosis.** The one corrected, qualified
+trace finished all four saved-policy pairs within its 900-second and
+1.5-billion-byte limits; its [complete vectors](../results/known-turn-zero-row-reach-recovery/own/manifest.json)
+were published before the fixed [report](known-turn-zero-row-reach-recovery-result.md).
+**Question:** did PR #125's fallback change actions on paths the saved
+policy actually takes? **Example:** medium/dry B river row 42 changes
+`check`/`raise_to 38` probabilities from `[0.5, 0.5]` to about
+`[0.0019, 0.9981]`, yet both saved paths have zero prefix reach there.
+All 7,675 changed rows across the four known dependent games meet that
+same reach condition, with zero all-row best-response gain difference
+and unchanged exploitability. This explains the negative fallback result
+under these saved opponents and optimized continuations; it does not show
+an unseen-game improvement or prescribe a river action. **Next decision:**
+finish report-head qualification and PR review, then separately
+preregister any intervention on reachable decisions. Codex assisted;
+no human time or personal learning was reported.
+
+**November 29 recovery proof and compute admission.** Four fictional child processes passed the repaired identity path without opening any real policy or score. A separate data-only profile read the old 54.209-second report clock, and [admission](../results/known-turn-zero-row-reach-recovery/admission/manifest.json) kept the frozen `4 × 54.210 + 120 = 336.840 < 900`-second bound, 780-second internal stop and strict 1.5-billion-byte child memory limit. **Example:** the stored float `336.84000000000003` is a binary representation of the forecast; comparing it to 336.84 with exact equality incorrectly failed a local spot check, while the protocol's `1e-9` tolerance passed. That failed check is retained and is separate from admission. **Next decision:** publish and verify admission before one fixed four-game read-only trace. Resource admission does not show that either saved policy plays better. Codex assisted; no human time or personal learning was reported.
+
+**November 29 recovery source qualification.** The corrected isolated adapter passed both full base Python suites, both pinned optional suites, strict typing, Ruff, hooks and all four hosted source-head jobs on one exact revision. **Example:** the fictional `exact_info=7` test checks that the repaired serializer keeps the board and legal actions while writing the index only once; it does not measure a poker decision. The [source receipt](../results/known-turn-zero-row-reach-recovery/source-checks/manifest.json) retains the first test-only typing failure, the restored PR #126 source pin and the final qualification separately. **Next decision:** publish and verify this receipt before the four-child toy proof, data-only profile, admission or real saved-policy trace. No poker-strength claim or default change. Codex assisted; no human time or personal learning was reported.
+
+**November 29 isolated recovery source.** The new adapter removes the duplicated `exact_info` field from a row identity before the unchanged historical serializer adds it once. **Example:** a fictional row with `exact_info=7`, board cards and fold/call actions now produces one key while preserving every other field; the full poker trace has not run. Focused Ruff, format, strict mypy and seven fictional tests pass on both Python 3.11 and 3.12. The first focused test run found that new test filenames accidentally entered PR #126's broad source glob; renaming only those new tests restored the exact historical fingerprint. The first full base 3.11 lane then failed at strict typing in the new tests before any suite ran; dynamic test introspection and a corrected fake process fixed that test-only issue, with focused checks passing again on both versions. **Next decision:** run fresh full source qualification on the corrected commit before fictional proof or real-policy outcomes. No strength conclusion or default change. Codex assisted; no human time or personal learning was reported.
+
+**November 29 prospective recovery after an inconclusive defect.** PR #126 passed its receipt-head CI and history-merged without a second diagnostic run. The [new protocol](known-turn-zero-row-reach-recovery.md) holds the four known games and saved policies fixed while requiring an isolated correction to selected-example serialization. **Example:** the failed `dict(exact_info=0, **{"exact_info": 0})` path needs a fictional regression test before any real row trace; passing that test would establish only that the duplicate field is gone, not that the zero-mass fallback improves play. **Next decision:** publish and byte verify this protocol, fully qualify the new adapter, then attempt one bounded read-only diagnosis if admitted. PR #125 stays negative and PR #126 stays inconclusive. Codex assisted; no human time or personal learning was reported.
 
 **November 29 failure-report qualification.** The exact PR #126 report head passed both base Python versions, both pinned optional versions, source and archive guards, hooks and all four hosted jobs. The [final receipt](../results/known-turn-zero-row-reach/final-checks/manifest.json) retains those logs and separately labels four canceled intermediate CI runs. **Example:** green checks confirm that the published failure report and its retained traceback can be reproduced from the pinned source; they do not turn the zero-completed-game attempt into a poker finding. **Next decision:** close PR #126 as inconclusive without a second run, then prospectively qualify a separate fix if the reach question remains important. Codex assisted; no human time or personal learning was reported.
 
