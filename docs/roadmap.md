@@ -869,6 +869,22 @@ retains the first system-Python packaging failure and pinned correction.
 Publish and byte verify the receipt, then review and history-merge PR #125
 if its receipt-head CI passes. A distinct next question needs a new
 prospective protocol; this negative result cannot be retried in PR #125.
+[PR #125](https://github.com/jimmy-sim/poker-ai/pull/125) then passed all
+four receipt-head [CI 46221136656](https://github.com/jimmy-sim/poker-ai/actions/runs/46221136656)
+jobs and history-merged as `53cf910c`; separate post-merge main CI is
+tracked independently. Its negative result and unchanged default stand.
+The next [prospective read-only diagnosis](known-turn-zero-row-reach.md)
+uses all four fixed saved policy pairs to determine whether the changed
+zero-mass rows have saved-policy reach or best-response gain. It does
+not create or tune a policy, rerun PR #125, or call the known games unseen.
+**Zero-row reach diagnosis definition of done:** publish/verify the
+frozen contract before inspecting changed-row outcomes, qualify isolated
+source on exact local/optional/hosted checks, pass fictional proof,
+data-only prior-clock profile and separate conservative admission,
+run one four-child read-only trace within strict memory/time caps,
+publish all own row vectors and fixed selected decisions, report a
+bounded explanatory classification and limitations, then pass final
+qualification and attributed review. Stop on a required gate failure.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four

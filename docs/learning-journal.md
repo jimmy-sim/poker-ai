@@ -124,6 +124,18 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**Current, November 28:** [PR #125](https://github.com/jimmy-sim/poker-ai/pull/125)
+history-merged after passing local, optional, hosted and receipt-head
+checks. Its [zero-mass fallback](known-turn-zero-mass-anchor-result.md)
+changed saved policy hashes but did not change exact exploitability in
+any of four dependent known games; all candidate scores missed the fixed
+absolute target. No default changed. The [next prospective read-only
+question](known-turn-zero-row-reach.md) will examine all changed rows'
+reach and best-response gain before another policy intervention. Its
+rules are fixed before collecting those new outcomes; the games remain
+known and deterministic seed 0 is not replication. Separate post-merge
+main CI for PR #125 is pending.
+
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
 history-merged its inconclusive missing-input diagnosis after all
 final-head CI jobs passed; its separate post-merge main CI also passed.
@@ -266,6 +278,8 @@ retain the exact source and measured stage clocks. **Next decision:**
 publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
+
+**November 28 next reach question.** PR #125's frozen intervention changed policy hashes on four known games but left exact exploitability equal to the unanchored control. **Example:** the earlier 42 selected decisions all have equal probabilities in those two policies; that does not reveal whether *other* changed rows are reachable. The [prospective diagnostic](known-turn-zero-row-reach.md) fixes every input, a reach-weighted ranking, numerical checks, memory/time caps and publication order before enumerating changed rows. It will not retrain or change the agent. **Next decision:** publish and byte verify the plan, then qualify isolated code before the read-only trace. This can guide a later poker-strength question but is not itself evidence of improvement. Codex assisted; no human time or personal learning was reported.
 
 **November 28 final fallback qualification.** The [exact-report check receipt](../results/known-turn-zero-mass-anchor/final-checks/manifest.json) binds the negative report to passing base Python 3.11/3.12, optional validation on both, strict typing, Ruff, hooks and all four hosted CI jobs. **Example:** the same frozen report classification and 42-row count passed clean-head guards before and after both base suites. A first receipt packager used system Python without NumPy and failed before opening the archive; its record remains, and the pinned locked environment sealed the receipt. **Next decision:** publish and byte verify the receipt, review PR #125, and keep the candidate out of the default. Codex assisted; no human time or personal learning was reported.
 
