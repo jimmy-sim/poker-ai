@@ -1035,6 +1035,12 @@ are retained, including the child that briefly wrote after the runner
 exited. No local lane completed, no new proof ran, and this is not a
 poker result. Correct the isolated receipt routing, then fully qualify
 the final changed source.
+The final isolated gate now distinguishes the original source receipt,
+original screen/freeze, published failed proof and interrupted check from
+the new repaired-source receipt. A focused regression checks that exact
+archive order and fingerprint routing. Ten focused tests, Ruff, format
+and strict mypy pass; full exact-source local/optional/hosted requalification
+on these final bytes is pending before any new proof.
 
 ## Phase 0 — Setup
 

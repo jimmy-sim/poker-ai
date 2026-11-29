@@ -24,7 +24,8 @@ from turn_dcfr_physical_transfer.plan import (
 )
 
 OUTPUT = Path("results/turn-dcfr-physical-transfer")
-SOURCE = OUTPUT / "source-checks"
+ORIGINAL_SOURCE = OUTPUT / "source-checks"
+SOURCE = OUTPUT / "repaired-source-checks"
 SCREEN = OUTPUT / "screen"
 PROOF = OUTPUT / "own-proof"
 PROFILE = OUTPUT / "profile"
@@ -35,7 +36,11 @@ NATIVE = OUTPUT / "native"
 REPORT = OUTPUT / "report"
 FINAL = OUTPUT / "final-checks"
 FAILED_PROOF_INITIAL = OUTPUT / "failed-proof-initial"
+INTERRUPTED_REPAIR_QUALIFICATION = OUTPUT / "interrupted-repair-qualification"
 INITIAL_FINGERPRINT = "8e36f4b4c0e74e7e678196a26ea022f42c4504973f197bee04fe949f1e01c7da"
+FIRST_REPAIR_FINGERPRINT = (
+    "960064e0c7246fd2b56518a7746cb00476f69d7df7ed402c6598290f28c1eaf8"
+)
 FREEZE = Path("configs/turn-dcfr-physical-transfer-freeze.json")
 ENTRYPOINTS = (
     "scripts/prepare_turn_dcfr_physical_transfer.py",
@@ -111,15 +116,24 @@ def source_fingerprint(root: Path) -> str:
 def require_frozen(root: Path, fingerprint: str) -> dict[str, Any]:
     """Bind new physical inputs to the full first-eligible screen archive."""
     require_archive(
+        root, root / ORIGINAL_SOURCE, "source_qualified", INITIAL_FINGERPRINT
+    )
+    require_archive(
         root, root / FAILED_PROOF_INITIAL, "failed_retained", INITIAL_FINGERPRINT
     )
+    require_archive(
+        root,
+        root / INTERRUPTED_REPAIR_QUALIFICATION,
+        "failed_retained",
+        FIRST_REPAIR_FINGERPRINT,
+    )
     require_archive(root, root / SOURCE, "source_qualified", fingerprint)
-    require_archive(root, root / SCREEN, "screen_selected", fingerprint)
+    require_archive(root, root / SCREEN, "screen_selected", INITIAL_FINGERPRINT)
     data: dict[str, Any] = json.loads((root / FREEZE).read_bytes())
     screen: dict[str, Any] = json.loads((root / SCREEN / "result.json").read_bytes())
     if (
         data["status"] != "frozen"
-        or data["source_fingerprint"] != fingerprint
+        or data["source_fingerprint"] != INITIAL_FINGERPRINT
         or data["screen_result_sha256"] != digest(root / SCREEN / "result.json")
         or data["selected"] != screen["selected"]
         or len(data["spot_sha256"]) != len(GAMES)

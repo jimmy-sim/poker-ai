@@ -10511,6 +10511,19 @@ prospective question about turn information on newly selected inputs. These
 evaluated inputs are now known cases. Codex assisted; human hands-on time and
 personal learning were not reported.
 
+**November 29 final receipt routing.** The repaired stage now distinguishes
+four immutable older facts—the original source, one-time screen/freeze,
+failed proof and interrupted local check—from the new repaired-source
+receipt. **Example:** the frozen input archive keeps its original source
+fingerprint even though a later toy-proof report line changed; requiring
+the new fingerprint on that old archive would falsely reject valid
+history. The routing regression checks both old and new identities,
+and ten focused tests plus Ruff/format/strict mypy pass. **Next decision:**
+complete full local, optional and hosted checks on these exact final
+bytes, then publish the new source receipt before the proof. No real
+poker policy has been scored. Codex assisted; human time and personal
+learning were not reported.
+
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both
 [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/45205774174).

@@ -9,6 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import turn_dcfr_physical_transfer.gate as gate  # noqa: E402
 from river_generalization.selection import rank_signature  # noqa: E402
 from turn_dcfr_physical_transfer import selection as selector  # noqa: E402
 from turn_dcfr_physical_transfer.gate import SCREEN  # noqa: E402
@@ -48,6 +49,32 @@ def test_path_pairs_and_seed_do_not_create_duplicate_replications() -> None:
     assert [row.arm for row in grid] == [CONTROL, CANDIDATE] * 4
     assert [row.seed for row in grid] == [0] * 8
     assert [row.game for row in grid[::2]] == [row.game for row in grid[1::2]]
+
+
+def test_repaired_stage_requires_both_source_receipts_and_failures(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    observed: list[tuple[Path, str, str]] = []
+
+    def archive(
+        root: Path, folder: Path, status: str, fingerprint: str
+    ) -> dict[str, object]:
+        observed.append((folder.relative_to(root), status, fingerprint))
+        return {}
+
+    monkeypatch.setattr(gate, "require_archive", archive)
+    gate.require_frozen(ROOT, "f" * 64)
+    assert observed == [
+        (gate.ORIGINAL_SOURCE, "source_qualified", gate.INITIAL_FINGERPRINT),
+        (gate.FAILED_PROOF_INITIAL, "failed_retained", gate.INITIAL_FINGERPRINT),
+        (
+            gate.INTERRUPTED_REPAIR_QUALIFICATION,
+            "failed_retained",
+            gate.FIRST_REPAIR_FINGERPRINT,
+        ),
+        (gate.SOURCE, "source_qualified", "f" * 64),
+        (gate.SCREEN, "screen_selected", gate.INITIAL_FINGERPRINT),
+    ]
 
 
 def test_zero_collision_first_input_is_selected_and_later_choice_rejected(

@@ -22,7 +22,9 @@ from river_generalization.gate import require_archive  # noqa: E402
 from turn_dcfr_physical_transfer.forecast import forecast  # noqa: E402
 from turn_dcfr_physical_transfer.gate import (  # noqa: E402
     FAILED_PROOF_INITIAL,
+    FIRST_REPAIR_FINGERPRINT,
     INITIAL_FINGERPRINT,
+    INTERRUPTED_REPAIR_QUALIFICATION,
 )
 from turn_dcfr_physical_transfer.plan import (  # noqa: E402
     CANDIDATE,
@@ -126,6 +128,13 @@ def test_initial_failed_proof_remains_a_published_ancestor() -> None:
         ROOT, ROOT / FAILED_PROOF_INITIAL, "failed_retained", INITIAL_FINGERPRINT
     )
     assert len(archive["files"]) == 34
+    interrupted = require_archive(
+        ROOT,
+        ROOT / INTERRUPTED_REPAIR_QUALIFICATION,
+        "failed_retained",
+        FIRST_REPAIR_FINGERPRINT,
+    )
+    assert len(interrupted["files"]) == 6
 
 
 def test_paired_readout_mapping_and_original_thresholds() -> None:
