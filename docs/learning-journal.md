@@ -128,7 +128,8 @@ not a record of completed practice.
 completed its fixed [standard DCFR comparison](known-turn-standard-dcfr-result.md):
 all four known dependent exact-turn games meet the unchanged absolute and
 paired exploitability gates at matched 40m work. The independent 24-case
-scalar audit passed. This is **positive on known development games only**;
+scalar audit and exact report-head local/optional/hosted checks passed.
+This is **positive on known development games only**;
 deterministic seed metadata gives no independent replication, unseen transfer
 or full-game claim, and no default changed. The first profile's diagnostic
 software failure and two partials remain retained. [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
@@ -192,8 +193,11 @@ not universal action advice. The four final candidate pot fractions are
 `0.002927479/0.004534920/0.003419735/0.003878818`, and all paired
 deltas improve beyond the frozen `−0.001` threshold. **Result:** positive
 on these four dependent known games, with no seed interval or unseen-board
-claim. **Next decision:** publish and qualify the exact report head, then
-consider a separately preregistered transfer test without changing this
+claim. Exact report-head base/optional local checks, all-file hooks and all
+four hosted jobs passed; the [final receipt](../results/known-turn-standard-dcfr/final-checks/manifest.json)
+binds those checks to the positive report. **Next decision:** publish the
+receipt, complete attributed review and history merge, then consider a
+separately preregistered transfer test without changing this
 candidate or promoting a default.
 Codex assisted; human time and personal learning were not reported.
 

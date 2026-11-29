@@ -977,8 +977,10 @@ has now passed with maximum `8.88e-15`-chip difference under the unchanged
 `1e-9` tolerance and was published before the fixed
 [decision report](known-turn-standard-dcfr-result.md). All four known-game
 40m candidate averages meet the original absolute and paired gates; the
-classification is **positive on this dependent known cohort only**. Finish
-exact report-head qualification and review. The next justified question is
+classification is **positive on this dependent known cohort only**. Exact
+report-head base/optional local checks and all four hosted CI jobs passed;
+the [final receipt](../results/known-turn-standard-dcfr/final-checks/manifest.json)
+must be published before review/history merge. The next justified question is
 whether the same frozen DCFR learner improves genuinely uninspected board
 and range inputs at matched work under a separately prospective protocol;
 no new default or full-game claim follows from this result.
