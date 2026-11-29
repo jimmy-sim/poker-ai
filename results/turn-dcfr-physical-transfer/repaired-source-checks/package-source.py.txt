@@ -1,0 +1,74 @@
+"""Seal corrected PR130 source only after exact local and hosted checks."""
+import gzip
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[3]
+raw = Path(__file__).resolve().parent
+out = root / "results/turn-dcfr-physical-transfer/repaired-source-checks"
+sys.path.insert(0, str(root / "scripts"))
+from turn_dcfr_physical_transfer.gate import (
+    clean_revision, source_files, source_fingerprint, PR116_FINGERPRINT,
+    PR129_FINGERPRINT, ORIGINAL_SOURCE, SCREEN, FAILED_PROOF_INITIAL,
+    INTERRUPTED_REPAIR_QUALIFICATION, INITIAL_FINGERPRINT,
+    FIRST_REPAIR_FINGERPRINT,
+)
+from river_generalization.gate import require_archive
+from known_turn_collision_medium_transfer.gate import source_fingerprint as pr116
+from known_turn_standard_dcfr.gate import source_fingerprint as pr129
+
+head = "b3802b397d6e1ff3b8f432faf03e3d08c3bb3acd"
+fp = "58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476"
+assert not out.exists() and clean_revision(root) == head and source_fingerprint(root) == fp
+assert len(source_files(root)) == 27 and pr116(root) == PR116_FINGERPRINT and pr129(root) == PR129_FINGERPRINT
+for folder, status, pin, count in (
+    (ORIGINAL_SOURCE, "source_qualified", INITIAL_FINGERPRINT, 26),
+    (SCREEN, "screen_selected", INITIAL_FINGERPRINT, 12),
+    (FAILED_PROOF_INITIAL, "failed_retained", INITIAL_FINGERPRINT, 34),
+    (INTERRUPTED_REPAIR_QUALIFICATION, "failed_retained", FIRST_REPAIR_FINGERPRINT, 6),
+    (Path("results/turn-dcfr-physical-transfer/failed-final-source-qualification"), "failed_retained", fp, 13),
+):
+    assert len(require_archive(root, root / folder, status, pin)["files"]) == count
+job = json.loads((raw / "source-job.json").read_bytes())
+assert job["status"] == "passed" and job["source_head"] == head and job["source_fingerprint"] == fp
+assert (raw / "hooks.exit").read_text().strip() == "0"
+roles = {}
+for role in ("base311", "base312", "optional311", "optional312"):
+    record = json.loads((raw / f"source-{role}.json").read_bytes())
+    assert record["role"] == role and record["head"] == head and record["source_fingerprint"] == fp
+    assert record["status"] == "passed" and record["failure"] is None
+    assert hashlib.sha256((raw / f"source-{role}.log").read_bytes()).hexdigest() == record["log_sha256"]
+    roles[role] = record
+hosted = json.loads((raw / "source-hosted.json").read_bytes())
+assert hosted["headSha"] == head and hosted["status"] == "completed" and hosted["conclusion"] == "success"
+assert {j["name"] for j in hosted["jobs"]} == {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12", "Python 3.11"}
+assert all(j["conclusion"] == "success" for j in hosted["jobs"])
+assert (raw / "source-hosted.log").is_file()
+blobs = json.loads((raw / "github-source-blobs.json").read_bytes())
+assert blobs["head"] == head and blobs["all_equal"] is True
+assert set(blobs["paths"]) == set(__import__("subprocess").check_output(["git", "diff", "--name-only", "2a9d517c385d7214828fab4685572fd680f7b134", head], cwd=root, text=True).splitlines())
+out.mkdir(parents=True)
+def copy(name, source):
+    blob = source.read_bytes()
+    if source.suffix == ".log":
+        (out / (name + ".gz")).write_bytes(gzip.compress(blob, mtime=0))
+    elif source.suffix == ".py":
+        (out / (name + ".txt")).write_bytes(blob)
+    else:
+        (out / name).write_bytes(blob)
+for name in ("source-job.json", "source-runner.py", "optional-suites.json", "hooks.exit", "hooks.log", "source-hosted.json", "source-hosted.log", "github-source-blobs.json"):
+    copy(name, raw / name)
+for role in roles:
+    for suffix in ("json", "log"):
+        copy(f"{role}.{suffix}", raw / f"source-{role}.{suffix}")
+copy("package-source.py", raw / "package-source.py")
+(out / "source-files.json").write_text(json.dumps(source_files(root), sort_keys=True, indent=2) + "\n")
+(out / "result.json").write_text(json.dumps(dict(status="source_qualified", source_head=head, source_fingerprint=fp, historical_pr116=PR116_FINGERPRINT, historical_pr129=PR129_FINGERPRINT, roles=roles, source_ci=hosted["url"], cohort_already_frozen=True, first_proof_failed=True, interrupted_qualification_retained=True), sort_keys=True, indent=2) + "\n")
+files = []
+for path in sorted(out.iterdir()):
+    blob = path.read_bytes()
+    files.append(dict(file=path.name, bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest()))
+(out / "manifest.json").write_text(json.dumps(dict(status="source_qualified", source_fingerprint=fp, files=files), sort_keys=True, indent=2) + "\n")
+print("source_qualified", len(files), hashlib.sha256((out / "manifest.json").read_bytes()).hexdigest())

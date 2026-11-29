@@ -10535,6 +10535,20 @@ policy. **Next decision:** identify why this historical read-only check
 waited, keep its existing timeout, and requalify before the next fictional
 proof. Codex assisted; human time and personal learning were not reported.
 
+**November 29 complete source recheck.** A later full run on the same
+source fingerprint passed both base and both optional Python versions,
+the exact-source guards, all-file hooks and four hosted jobs. **Example:**
+the historical saved-report test that timed out in the first optional
+3.12 suite passed once alone in 65.91 seconds and then in the complete
+2,599-pass optional 3.12 suite, with its original 120-second watchdog.
+The first failure remains in its [archive](../results/turn-dcfr-physical-transfer/failed-final-source-qualification/manifest.json);
+the exact cause of its longer wall time was not established. The new
+[repaired source receipt](../results/turn-dcfr-physical-transfer/repaired-source-checks/manifest.json)
+binds the successful recheck and earlier failures. **Next decision:**
+publish and verify that receipt from a normal clone before another
+fictional proof. Passing software checks makes no claim about poker
+strength. Codex assisted; human time and personal learning were not reported.
+
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both
 [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/45205774174).

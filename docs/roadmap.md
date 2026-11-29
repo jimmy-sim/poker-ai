@@ -1048,6 +1048,12 @@ watchdog. Its [complete failed archive](../results/turn-dcfr-physical-transfer/f
 is retained. Diagnose the software timeout and complete all required
 source checks before another fictional proof; no poker-strength result
 was collected from this failure.
+The same source fingerprint subsequently passed a complete exact-source
+recheck on `b3802b39`: both base and both optional local Python versions,
+all-file hooks and four [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46317563849).
+The [repaired source receipt](../results/turn-dcfr-physical-transfer/repaired-source-checks/manifest.json)
+retains both the successful and failed checks. Its publication, byte
+verification and normal-clone gate remain required before a new proof.
 
 ## Phase 0 — Setup
 
