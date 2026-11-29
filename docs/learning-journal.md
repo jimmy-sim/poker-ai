@@ -151,8 +151,11 @@ retains its two partial paths and zero complete paths. The separate
 [repaired source receipt](../results/known-turn-standard-dcfr/repaired-source-checks/manifest.json)
 binds four exact local roles, hooks and the four passing hosted jobs to
 `ccf4cb2b`; the original receipt and fictional proof remain intact.
-**Next decision:** run a new fictional proof on the repaired source, then
-the unchanged 12-path profile and strict compute admission. There is no
+The new [fictional proof](../results/known-turn-standard-dcfr/repaired-proof/manifest.json)
+passed in 0.953 seconds with zero regret, average and post-warm arithmetic
+error, six toy captures and no real policy opened. **Next decision:** publish
+and byte-verify this proof before the unchanged 12-path profile and strict
+compute admission. There is no
 admitted candidate outcome yet. Codex assisted; human time and personal
 learning were not reported.
 
