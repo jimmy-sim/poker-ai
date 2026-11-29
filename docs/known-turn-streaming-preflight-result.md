@@ -36,6 +36,16 @@ saved bytes, and the fixed order and completeness rules passed. The
 classifies this as `resource_pass_only` and records every game's
 support and policy hash.
 
+Positive suffix-mass **uniform-reach coverage** is 0.887759, 0.966631,
+0.969807 and 0.891652 overall in table order; river coverage is
+0.661133, 0.851332, 0.871747 and 0.673164. The corresponding
+zero-mass legal-row fallback fractions are 0.432134, 0.226379,
+0.215228 and 0.426379. These are construction diagnostics, not
+exploitability or a strength acceptance decision. In particular, the
+first and fourth overall values fall below PR #123's frozen 0.95
+coverage criterion; that failed PR remains inconclusive at its earlier
+memory gate and is not reclassified here.
+
 The published [source qualification](../results/known-turn-streaming-preflight/source-checks/manifest.json)
 passed both base Python versions, both optional validation suites,
 pinned hooks and all four exact source-head [CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46197047854).
@@ -45,6 +55,23 @@ passed in 1.013 whole seconds under 180, and separate
 passed in 1.373 under 180 using the frozen conservative
 `4*101.611+120=526.444<900` forecast. Each checkpoint was published
 and GitHub byte verified before the next stage.
+
+Final exact-report local qualification passed: base Python 3.11 and
+3.12 each had 5,918 passing tests, 73 skips and 150 slow tests
+deselected, plus Ruff, format, strict mypy and pre/post clean-source
+archive guards. Optional Python 3.11 passed 2,601 tests; optional
+3.12 passed 2,599 with two skips; all-file hooks passed. The first
+report-head [hosted run](https://github.com/jimmy-sim/poker-ai/actions/runs/46200515124)
+is retained as **failed/canceled**: Python 3.12 reached 97% of fast
+tests and hit the unchanged 35-minute job limit, causing the aggregate
+check to fail; both 3.11 shards passed and no test assertion failed.
+One same-source operational recheck, attempt 2, passed Python 3.12
+and the aggregate check with all four jobs successful. The
+[final receipt](../results/known-turn-streaming-preflight/final-checks/manifest.json)
+retains both attempts, local logs and guards. The recorded machine is
+Darwin 27.2.0 arm64, model Mac16,10 with 25,769,803,776 bytes physical
+memory, uv 0.13.5, Python 3.11.17 for the run and lockfile SHA-256
+`db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c`.
 
 ## Interpretation and limits
 

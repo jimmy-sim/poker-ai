@@ -821,6 +821,12 @@ The raw archive was published and byte verified before the
 [fixed resource-only report](known-turn-streaming-preflight-result.md),
 which classifies `resource_pass_only`. Complete final qualification and
 review PR #124; no late-window poker-strength effect has been measured.
+Final local base/optional checks and all-file hooks passed. The first
+report-head hosted Python 3.12 run timed out at 97% under the unchanged
+35-minute limit; its aggregate failure and logs are retained. One
+same-source operational recheck passed all four hosted jobs. Publish
+and verify the [final receipt](../results/known-turn-streaming-preflight/final-checks/manifest.json),
+then review and history-merge PR #124 if receipt-head CI passes.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four

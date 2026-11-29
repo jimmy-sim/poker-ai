@@ -201,6 +201,17 @@ whole-average controls. **Next decision:** finish report publication
 and final checks, then prospectively register a separate strength
 comparison if justified. Codex assisted; no
 human time or personal learning was reported.
+Final local source-bound checks passed in both base and optional Python
+versions. The first report-head hosted Python 3.12 run reached 97% of
+tests but was canceled by its unchanged 35-minute limit, so its
+aggregate check failed. That failure and its logs remain in the
+[final receipt](../results/known-turn-streaming-preflight/final-checks/manifest.json).
+One same-source operational recheck passed all hosted jobs. **Example:**
+a nearly complete test run is still a failure until it finishes; the
+second pass does not erase the first timeout. **Next decision:** publish
+the final receipt and complete attributed solo review before merging.
+Neither check outcome changes the unscored poker-strength status.
+Codex assisted; no human time or personal learning was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
