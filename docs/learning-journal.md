@@ -288,10 +288,11 @@ Directly accumulating the post-start mass in a separate diagnostic
 array avoids that subtraction without changing the candidate's policy
 update. Eight fictional focused tests, Ruff and strict mypy pass on the
 repair; full source requalification and a fresh fictional proof are
-required before any new profile. The first repair source passed all
-four local roles, but its gate still named the immutable first-source
-receipt; the final repair uses a separate receipt path and must pass
-the full checks again. This failure is not a poker-strength
+required before any new profile. Two intermediate repair sources
+passed all four local roles, but their gates still named the immutable
+first-source and then first-proof receipts. The final repair uses
+separate paths for both and must pass the full checks again. This
+failure is not a poker-strength
 result or compute admission. Codex assisted; no human time or personal
 learning was reported.
 

@@ -11,7 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from known_turn_standard_dcfr.forecast import forecast  # noqa: E402
-from known_turn_standard_dcfr.gate import SOURCE, source_fingerprint  # noqa: E402
+from known_turn_standard_dcfr.gate import (  # noqa: E402
+    PROOF,
+    SOURCE,
+    source_fingerprint,
+)
 from known_turn_standard_dcfr.plan import (  # noqa: E402
     ARM,
     GAMES,
@@ -93,6 +97,7 @@ def grid(values: tuple[float, ...]) -> list[dict[str, Any]]:
 def test_published_contract_source_pin_and_classification() -> None:
     assert contract(ROOT)["issue"] == 4
     assert SOURCE == Path("results/known-turn-standard-dcfr/repaired-source-checks")
+    assert PROOF == Path("results/known-turn-standard-dcfr/repaired-proof")
     assert len(source_fingerprint(ROOT)) == 64
     good = grid((0.008, 0.008, 0.008, 0.01))
     assert len(paired(good)) == 24

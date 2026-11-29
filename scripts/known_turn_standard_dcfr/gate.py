@@ -21,7 +21,7 @@ from known_turn_standard_dcfr.plan import (
 
 OUTPUT = Path("results/known-turn-standard-dcfr")
 SOURCE = OUTPUT / "repaired-source-checks"
-PROOF = OUTPUT / "own-proof"
+PROOF = OUTPUT / "repaired-proof"
 PROFILE = OUTPUT / "profile"
 ADMISSION = OUTPUT / "admission"
 OWN = OUTPUT / "own"
