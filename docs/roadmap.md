@@ -827,6 +827,48 @@ report-head hosted Python 3.12 run timed out at 97% under the unchanged
 same-source operational recheck passed all four hosted jobs. Publish
 and verify the [final receipt](../results/known-turn-streaming-preflight/final-checks/manifest.json),
 then review and history-merge PR #124 if receipt-head CI passes.
+[PR #124](https://github.com/jimmy-sim/poker-ai/pull/124) subsequently
+passed all four receipt-head CI jobs and history-merged as `96cc2250`;
+its separate postmerge main CI is tracked independently. The four
+saved late-window policies remain **unscored**, and their positive-mass
+uniform-reach coverage is below PR #123's frozen 0.95 criterion on dry
+A and wet B. The [next prospective fallback intervention](known-turn-zero-mass-anchor.md)
+changes only exactly zero-late-mass rows to the pinned 40m whole
+average and compares that candidate with both the unanchored suffix
+and whole controls. All four cases remain known/dependent. No new
+policy or score exists at this protocol checkpoint.
+**Zero-mass anchor definition of done:** publish/verify the fixed
+contract, qualify isolated source on both local/optional and hosted
+Python versions, pass fictional proof and published-clock profile,
+pass separate conservative own admission, run one serial eight-score
+comparison within strict memory/time caps, publish own before separate
+reference admission/audit, report all four paired results and 42 fixed
+rows, then pass final exact-source checks and attributed review. Stop
+on any required gate failure; do not promote a default from known games.
+The isolated [PR #125](https://github.com/jimmy-sim/poker-ai/pull/125)
+source at `c201ba3` passed both exact-source base and optional local
+Python versions, pinned hooks and all four hosted source-head jobs;
+the [qualification receipt](../results/known-turn-zero-mass-anchor/source-checks/manifest.json)
+retains the earlier interrupted import-path check and operational
+packaging failures. This source checkpoint precedes the official
+fictional proof, data-only profile, admission and every new score.
+The proof, profile and both conservative admissions subsequently passed.
+One serial own comparison, published before the pinned comparison-only
+OpenSpiel audit, produced a [negative known-game result](known-turn-zero-mass-anchor-result.md):
+all four candidate scores equal the unanchored control and exceed the
+fixed 0.01-pot absolute limit. The independent scalar error remains
+below `1e-9` chips. The fixed report retains all 42 preselected rows.
+Publish and byte verify the report, then complete final exact-source
+local, optional and hosted checks and PR review. Neither PR #123's
+failure nor any default changes.
+The final exact negative-report head passed both base and optional
+local Python versions, all-file hooks and all four hosted jobs in
+[CI 46217683462](https://github.com/jimmy-sim/poker-ai/actions/runs/46217683462).
+Its [check receipt](../results/known-turn-zero-mass-anchor/final-checks/manifest.json)
+retains the first system-Python packaging failure and pinned correction.
+Publish and byte verify the receipt, then review and history-merge PR #125
+if its receipt-head CI passes. A distinct next question needs a new
+prospective protocol; this negative result cannot be retried in PR #125.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four

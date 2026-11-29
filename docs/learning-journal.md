@@ -212,6 +212,85 @@ second pass does not erase the first timeout. **Next decision:** publish
 the final receipt and complete attributed solo review before merging.
 Neither check outcome changes the unscored poker-strength status.
 Codex assisted; no human time or personal learning was reported.
+PR #124 then passed all four receipt-head CI jobs and history-merged as
+`96cc2250`; separate postmerge main CI remains pending. **Question for
+the next milestone:** when late strategy mass is exactly zero, would
+using the already learned whole-average action probabilities play
+better than the uniform legal fallback? **Example:** on dry A, 3,604
+of 8,340 information rows have no positive late mass; the proposed
+candidate would change only those rows and copy every supported row
+exactly. The [prospective comparison](known-turn-zero-mass-anchor.md)
+fixes all four known cases and both controls before any new score. It
+tests a different fallback policy and does not turn PR #123's failed
+resource attempt into a positive result. **Next decision:** publish
+and verify the protocol, then qualify isolated source and its proof
+before scoring. Codex assisted; no human time or personal learning
+was reported.
+
+**November 28 isolated fallback source and qualification.** The question
+remains whether choosing the saved whole-average probabilities only at
+exactly zero late-strategy-mass rows changes poker decisions for the
+better. The new isolated adapter copies every positive-mass suffix row
+bit for bit and substitutes the whole-average row at zero mass; it
+reads the same pinned four saved paths without new training. **Example:**
+the fictional mask test uses a tiny positive `1e-300` mass to show that
+"almost zero" is still a supported row and must remain unchanged. The
+nine focused tests passed during implementation. The
+[source receipt](../results/known-turn-zero-mass-anchor/source-checks/manifest.json)
+records full base Python 3.11/3.12 checks, both pinned optional suites,
+hooks and all four hosted jobs passing on the same source.
+An initial local run was interrupted when the new tests needed the
+repository's established explicit `scripts` import path; its partial
+log remains, and the corrected source was fully requalified. A separate
+first commit hook attempt used the wrong uv version, and a receipt
+packaging attempt used system Python without NumPy; both were corrected
+without a poker run. **Next decision:** publish and byte verify the
+qualified-source receipt before one official fictional proof, data-only
+profile and separate compute admission. Passing software checks does not
+yet say whether the fallback improves play. Codex assisted; no human
+time or personal learning was reported.
+
+**November 28 fallback compute admission.** The fictional proof checked
+bitwise row copies without opening a real policy. A separate data-only
+profile then read published clocks, and the own admission applied the
+unchanged conservative formula `2*99.004+4*23.728+120=412.920<900`
+seconds. **Example:** two prior four-policy scoring clocks are included
+because this test must score both the unanchored control and the new
+fallback candidate; the four construction clocks and 120-second
+in-cap reserve leave room to save a failure. This admits one bounded
+run, not a claim that the new policy is stronger or that it will finish
+in 412.920 seconds. The [proof](../results/known-turn-zero-mass-anchor/proof/manifest.json),
+[profile](../results/known-turn-zero-mass-anchor/profile/manifest.json) and
+[admission](../results/known-turn-zero-mass-anchor/admission/manifest.json)
+retain the exact source and measured stage clocks. **Next decision:**
+publish and byte verify the admission, then run the fixed four known
+games once with strict child memory and whole time caps. Codex
+assisted; no human time or personal learning was reported.
+
+**November 28 final fallback qualification.** The [exact-report check receipt](../results/known-turn-zero-mass-anchor/final-checks/manifest.json) binds the negative report to passing base Python 3.11/3.12, optional validation on both, strict typing, Ruff, hooks and all four hosted CI jobs. **Example:** the same frozen report classification and 42-row count passed clean-head guards before and after both base suites. A first receipt packager used system Python without NumPy and failed before opening the archive; its record remains, and the pinned locked environment sealed the receipt. **Next decision:** publish and byte verify the receipt, review PR #125, and keep the candidate out of the default. Codex assisted; no human time or personal learning was reported.
+
+**November 28 fixed fallback report.** The [negative result](known-turn-zero-mass-anchor-result.md) combines the published own and independent scores with all 42 preselected turn/river rows. Candidate and unanchored have equal aggregate exploitability in all four known games, and every candidate misses the fixed 0.01-pot absolute target. **Example:** a dry A turn decision with `5h 7h` on `4c Ks 9d Ts` has the same candidate/unanchored check and raise probabilities and 0.030515 chips of policy-specific best-response accounting. All 42 selected rows match, although complete policy hashes differ; this cannot distinguish whether changed zero rows are unreachable or insensitive to the best reply. The fixed report does not select new mistakes or justify universal advice. **Next decision:** publish and byte verify the report, complete exact-source final qualification, and leave the default unchanged. Codex assisted; no human time or personal learning was reported.
+
+**November 28 independent fallback audit.** The one comparison-only OpenSpiel 2.0.2 check independently scored the eight newly saved policies across all four known games. Its maximum difference from our scalar scores was `7.105427357601002e-15` chips, within the prespecified strict `<1e-9` gate; peak child memory was 851,214,336 bytes. **Example:** on dry A, both unanchored and candidate independently scored 0.4986936306617835 chips despite their different policy hashes. This supports the score calculation, not an assumption that their actions are identical. The [raw audit](../results/known-turn-zero-mass-anchor/native/manifest.json) retains each row and the pinned installed OpenSpiel license. **Next decision:** publish and byte verify the audit before the fixed decision report; the candidate already misses the frozen absolute strength threshold. Codex assisted; no human time or personal learning was reported.
+
+**November 28 zero-mass fallback own result.** One fixed serial run
+scored both the saved unanchored suffix and the new zero-row-anchored
+policy on all four known games. The candidate file hashes differ, yet
+the own exact exploitability score equals the unanchored score in every
+case, and all four candidate scores exceed the prospectively fixed
+0.01-pot absolute target. **Example:** dry A changes its fallback on
+3,604 of 8,340 information rows, but both saved policies score
+0.4986936306617853 chips. A different saved policy need not change
+the game-level best-response gain; whether these rows are unreachable
+under the relevant continuations remains a hypothesis until the fixed
+decision trace. The [raw own archive](../results/known-turn-zero-mass-anchor/own/manifest.json)
+retains all policies, both new scores per game, child logs, runtime and
+memory. This is a provisional **negative** own result on four dependent
+known games with deterministic source paths, not seed replication or
+unseen transfer. **Next decision:** publish and byte verify the own
+evidence, then run only the separately admitted pinned reference audit
+to check the scalars before the fixed report. No default is promoted.
+Codex assisted; no human time or personal learning was reported.
 
 **PR #122 input-gate failure, November 28:** The first and only admitted
 trace found that the published PR #121 report has full turn/river row
