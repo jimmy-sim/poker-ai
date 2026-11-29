@@ -27,7 +27,10 @@ was negative under its frozen strength gates. A
 [saved-policy diagnosis](docs/exact-turn-residual-concentration-result.md)
 stopped at its input gate before it could classify where exact-turn
 decision losses concentrate.
-These finite known-game results do not establish unseen or full-game strength.
+The [standard DCFR test](docs/known-turn-standard-dcfr-result.md) improved
+all four frozen known exact-turn games at matched 40m work and passed its
+original absolute and paired gates. These finite known-game results do not
+establish unseen or full-game strength.
 
 ## What currently works
 
@@ -67,6 +70,7 @@ these components to the original development plan and continuing research.
 | [Toy-game solvers](docs/phase2-solvers.md) | Maximum matched-iteration exploitability disagreement with OpenSpiel: 1.39e-16 ante chips/hand on the configured Kuhn and Leduc runs. |
 | [Compact sampled representation](docs/compact-sampled.md) | Harder known game's median exploitability: 2.390% of the initial pot, exceeding the fixed 1% target. This candidate failed its accuracy test. |
 | [Full expected river updates](docs/medium-dry-full-expectation-result.md) | On the already known medium/dry spot at 10m charged work, exact restricted-game exploitability was 0.6700% of the initial pot versus 3.5656% for the fixed B4 control median. The frozen two-known-spot rule passed; generalization and full-game strength remain untested. |
+| [Standard DCFR exact-turn update](docs/known-turn-standard-dcfr-result.md) | On four already known dependent dry/wet medium games at matched 40m work, candidate final average exploitability was 0.293%–0.453% of the initial pot versus 1.358%–2.066% for the frozen control. All original gates passed; independent scalar audit agreed within `8.89e-15` chips. Unseen transfer and full-game strength remain untested. |
 | [Duplicate-deal evaluation](docs/phase4-evaluation.md) | 36,000 simulated hands, 1,000 independent deck clusters, and no positive advantage confirmed across six opponents by the primary familywise test. Its low power leaves uncertainty. |
 
 Exploitability measures vulnerability to a best response in the specified game;

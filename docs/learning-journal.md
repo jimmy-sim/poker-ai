@@ -124,16 +124,82 @@ not a record of completed practice.
 
 ## Where the project stands
 
-**Current, November 29:** [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
-completed the bounded read-only recovery after PR #126's isolated
-serialization failure. The [fixed four-game report](known-turn-zero-row-reach-recovery-result.md)
-finds that all 7,675 changed rows have zero saved-policy prefix reach;
-thus neither saved policy's exploitability changes at those rows. PR #125
-remains **negative** on its fixed strength thresholds, while PR #126
-remains **inconclusive** because its original attempt completed no game.
-The four inputs are known and dependent, not unseen validation; seed 0 is
-a deterministic path label, not independent replication. No default
-changed. PR #128 final qualification and review remain pending.
+**Current, November 29:** [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129)
+completed its fixed [standard DCFR comparison](known-turn-standard-dcfr-result.md):
+all four known dependent exact-turn games meet the unchanged absolute and
+paired exploitability gates at matched 40m work. The independent 24-case
+scalar audit and exact report-head local/optional/hosted checks passed.
+This is **positive on known development games only**;
+deterministic seed metadata gives no independent replication, unseen transfer
+or full-game claim, and no default changed. The first profile's diagnostic
+software failure and two partials remain retained. [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
+previously explained why a zero-row fallback did not improve saved scores;
+PR #125 remains **negative** and PR #126 **inconclusive**.
+
+**November 29 repaired-source checkpoint.** The candidate's saved average
+strategy has a warm uniform contribution and later strategy mass. Subtracting
+the decayed warm contribution to diagnose post-warm coverage produced tiny
+negative roundoff entries (`-2.168404344971009e-19`) on the first fixed
+profile, which the nonnegative guard rejected. **Example:** a mathematically
+zero post-warm action mass can look negative when two nearly equal floating
+point totals are subtracted. The isolated repair accumulates post-warm mass
+directly; it does not alter the action probabilities or frozen DCFR update.
+The [failed profile](../results/known-turn-standard-dcfr/failed-profile-initial/manifest.json)
+retains its two partial paths and zero complete paths. The separate
+[repaired source receipt](../results/known-turn-standard-dcfr/repaired-source-checks/manifest.json)
+binds four exact local roles, hooks and the four passing hosted jobs to
+`ccf4cb2b`; the original receipt and fictional proof remain intact.
+The new [fictional proof](../results/known-turn-standard-dcfr/repaired-proof/manifest.json)
+passed in 0.953 seconds with zero regret, average and post-warm arithmetic
+error, six toy captures and no real policy opened. The repaired
+[fixed profile](../results/known-turn-standard-dcfr/profile/manifest.json)
+then completed all 12 paths in 151.095 whole seconds, under its 900-second
+cap. **Example:** the slowest scaled dry A repeat predicts 199.359 seconds
+at 40m work; the fixed dry-worker sum is 396.661 seconds. The strict
+two-worker forecast is `2,786.642<7,200` seconds. This estimates compute
+only; it says nothing about candidate decisions. The published profile's
+96 changed blobs matched GitHub. The separate
+[admission](../results/known-turn-standard-dcfr/admission/manifest.json)
+recomputed the same bound from that immutable archive and admitted one
+registered study; this is a time gate, not evidence of better play.
+Admission was published and byte verified before the
+[one own study](../results/known-turn-standard-dcfr/own/manifest.json), which
+completed all four paths at matched final charged work with full
+coverage and zero recall violations. **Example:** on known dry A, its saved
+40m DCFR average scores `0.105389236` chips by the own exact scorer,
+versus `1.334463746` chips for its saved current policy. The four final
+average scores range from `0.105389236` to `0.163257118` chips. At the
+own publication checkpoint these values were provisional; the later audit
+checked their arithmetic independently. All 71 own publication blobs
+matched GitHub before reference use.
+The separate [audit admission](../results/known-turn-standard-dcfr/audit-admission/manifest.json)
+recomputed `886.088<900` seconds from the pinned prior audit clock for the
+24 new scalar checks. It was published before the one pinned comparison-only
+OpenSpiel [audit](../results/known-turn-standard-dcfr/native/manifest.json), which
+completed all 24 scalars in 176.936 seconds; its largest difference from
+the own exact scorer was `8.88e-15` chips, far below the fixed `1e-9`-chip
+tolerance. **Example:** agreement on one saved score checks the scoring
+calculation independently; it does not show the policy generalizes. No
+reference strategy entered training. The audit was published before the
+[fixed report](known-turn-standard-dcfr-result.md), which compares the pinned
+control with DCFR at every checkpoint and preserves the same 42 PR #119
+decisions. **Example:** on known wet B with `Ad Kc Jd 9s`, seat 1's `9d Qs`
+at pot 36 has saved `check / raise_to 36 / raise_to 182` probabilities
+`0.412351 / 0.587369 / 0.000280` under DCFR, versus control
+`0.335777 / 0.660295 / 0.003928`. Its candidate best-reply accounting
+still contributes `0.029774` chips at this fixed row. Each arm has its own
+saved opponent and optimized reply continuation, so this is diagnostic,
+not universal action advice. The four final candidate pot fractions are
+`0.002927479/0.004534920/0.003419735/0.003878818`, and all paired
+deltas improve beyond the frozen `−0.001` threshold. **Result:** positive
+on these four dependent known games, with no seed interval or unseen-board
+claim. Exact report-head base/optional local checks, all-file hooks and all
+four hosted jobs passed; the [final receipt](../results/known-turn-standard-dcfr/final-checks/manifest.json)
+binds those checks to the positive report. **Next decision:** publish the
+receipt, complete attributed review and history merge, then consider a
+separately preregistered transfer test without changing this
+candidate or promoting a default.
+Codex assisted; human time and personal learning were not reported.
 
 **Latest strength test, November 28:** [PR #122](https://github.com/jimmy-sim/poker-ai/pull/122)
 history-merged its inconclusive missing-input diagnosis after all
@@ -276,6 +342,60 @@ in 412.920 seconds. The [proof](../results/known-turn-zero-mass-anchor/proof/man
 retain the exact source and measured stage clocks. **Next decision:**
 publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
+assisted; no human time or personal learning was reported.
+
+**November 29 first DCFR profile software failure.** The first real-input
+profile stopped with no complete path because a diagnostic tried to
+subtract the small decayed uniform-start mass from a larger cumulative
+mass. **Example:** mathematically zero entries became
+`-2.168404344971009e-19` in floating point, and the existing
+nonnegative-weight guard rejected them. The [failed profile archive](../results/known-turn-standard-dcfr/failed-profile-initial/manifest.json)
+keeps both partial path captures and the 20.392-second launcher result.
+Directly accumulating the post-start mass in a separate diagnostic
+array avoids that subtraction without changing the candidate's policy
+update. Eight fictional focused tests, Ruff and strict mypy pass on the
+repair; full source requalification and a fresh fictional proof are
+required before any new profile. Two intermediate repair sources
+passed all four local roles, but their gates still named the immutable
+first-source and then first-proof receipts. The final repair uses
+separate paths for both and must pass the full checks again. This
+failure is not a poker-strength
+result or compute admission. Codex assisted; no human time or personal
+learning was reported.
+
+**November 29 isolated DCFR source qualification.** The fictional
+update check showed how the fixed second iteration discounts an old
+positive regret by `2^1.5/(1+2^1.5)`, a negative regret by one half,
+and old strategy mass by `(2/3)^2` before adding new mass. **Example:**
+a row with no new regret increment still decays if it belongs to the
+target; padded illegal actions remain untouched. This tests the update
+order, not poker strength. Eight focused tests passed, as did both full
+base Python suites, both pinned optional suites, strict typing, Ruff,
+all-file hooks and [all four source-head hosted jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46268021103).
+The [source receipt](../results/known-turn-standard-dcfr/source-checks/manifest.json)
+retains exact logs and earlier implementation/tool failures. PR #116's
+historical source pin stayed unchanged. **Next decision:** publish and
+verify the receipt, then run the one capped fictional proof before the
+complete real-input profile. No candidate strength claim follows from
+source checks. Codex assisted; no human time or personal learning was
+reported.
+
+**November 29 prospective DCFR question.** PR #128's reached-row
+explanation leaves substantial turn and river best-response gains in
+previously inspected exact-turn games. The [new protocol](known-turn-standard-dcfr.md)
+asks whether one fixed, paper-motivated Discounted Counterfactual Regret
+Minimization (DCFR) update can reduce those gains at the same charged
+work. It discounts old positive and negative regret differently and
+weights later policy contributions more heavily; [Brown and Sandholm's
+2019 paper](https://rlg.mlanctot.info/2019/papers/AAAI19-RLG-Paper40.pdf)
+is the source of the fixed 1.5/0/2 choice. **Example:** PR #112 only
+discounted regrets while retaining the old `t`-weighted update and
+linear average, then regressed on wet play. A complete coherent update
+is a new test, not a revision of that failure. Four known dependent
+games, immutable controls, work, gates, caps and stop rules are fixed
+before candidate outcomes. **Next decision:** publish/verify the
+protocol, qualify isolated source and compute admission before one
+candidate study. No new strength claim or default change. Codex
 assisted; no human time or personal learning was reported.
 
 **November 29 final report qualification.** Both full base Python

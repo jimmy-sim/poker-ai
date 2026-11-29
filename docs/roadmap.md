@@ -935,6 +935,56 @@ state the test before running it, validate the implementation and math, and
 record the result and three interview questions at each phase's end. Advance only
 after tests and mathematical checks pass.
 
+[PR #128](https://github.com/jimmy-sim/poker-ai/pull/128) passed receipt-head CI
+and history-merged as `6f00940e`; its separate post-merge main CI
+passed. The zero-row reach result is explanatory, not a
+strength improvement. The next [prospective standard DCFR comparison](known-turn-standard-dcfr.md)
+asks whether a coherent published regret-and-average discount can
+reduce the remaining reached turn/river weaknesses at matched 40m work
+on all four already known PR #116 medium games. Its complete update,
+control, decision rows, 10m/20m/40m budgets, unchanged absolute and
+paired gates, conservative profile/admission, strict caps and
+publication order are fixed before any candidate outcome. Prior PR
+#112/#120/#121 negative learning variants remain unchanged; no default
+promotion or unseen-transfer claim is authorized by this known cohort.
+[PR #129](https://github.com/jimmy-sim/poker-ai/pull/129) has published
+its isolated source after exact local base/optional, hooks and hosted
+qualification passed. Its [source receipt](../results/known-turn-standard-dcfr/source-checks/manifest.json)
+binds those checks and prior software/tool failures. The first
+[fictional proof](../results/known-turn-standard-dcfr/own-proof/manifest.json)
+passed, then the first fixed profile stopped on a retained
+[diagnostic mass-cancellation defect](../results/known-turn-standard-dcfr/failed-profile-initial/manifest.json)
+with zero complete paths. The isolated repair at `ccf4cb2b` passed full
+new-source local base and optional qualification, all-file hooks and all four
+[hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46286317202).
+Its separate [repaired source receipt](../results/known-turn-standard-dcfr/repaired-source-checks/manifest.json)
+preserves the first receipt and proof. A new
+[fictional proof](../results/known-turn-standard-dcfr/repaired-proof/manifest.json)
+bound to this source passed and was published. The repaired
+[fixed profile](../results/known-turn-standard-dcfr/profile/manifest.json)
+completed all 12 prescribed repeats; its strict conservative forecast is
+`2,786.642<7,200` seconds, with no candidate strength result. The separate
+[data-only admission](../results/known-turn-standard-dcfr/admission/manifest.json)
+recomputed and accepted that strict bound; its publication must precede the
+one registered own study. That [own study](../results/known-turn-standard-dcfr/own/manifest.json)
+completed four known deterministic paths and all 24 readouts; its
+provisional own final-average scores are `0.105389/0.163257/0.123110/0.139637`
+chips in dry A/wet A/dry B/wet B order. Own evidence was published and
+byte verified. Separate [audit admission](../results/known-turn-standard-dcfr/audit-admission/manifest.json)
+accepted the pinned `886.088<900`-second conservative bound. The pinned comparison-only
+[24-case audit](../results/known-turn-standard-dcfr/native/manifest.json)
+has now passed with maximum `8.88e-15`-chip difference under the unchanged
+`1e-9` tolerance and was published before the fixed
+[decision report](known-turn-standard-dcfr-result.md). All four known-game
+40m candidate averages meet the original absolute and paired gates; the
+classification is **positive on this dependent known cohort only**. Exact
+report-head base/optional local checks and all four hosted CI jobs passed;
+the [final receipt](../results/known-turn-standard-dcfr/final-checks/manifest.json)
+must be published before review/history merge. The next justified question is
+whether the same frozen DCFR learner improves genuinely uninspected board
+and range inputs at matched work under a separately prospective protocol;
+no new default or full-game claim follows from this result.
+
 ## Phase 0 — Setup
 
 Approved: repository structure, AGENTS.md, Makefile, and CI.

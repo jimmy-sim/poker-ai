@@ -1,0 +1,29 @@
+{
+  "status": "software_failure_retained",
+  "source_head": "4931cb897a3709ad8be5ba5c774642d7f652316a",
+  "source_fingerprint": "d660972962e58b26e2cbd51dd7b5af90c316d1412aeee3ca468ea6b9b6f3b88f",
+  "stage": "first fixed twelve-path profile",
+  "failure": "cancellation in post-warm diagnostic subtraction caused negative or illegal action weight",
+  "whole_seconds": 20.39228225000261,
+  "complete_paths": 0,
+  "partial_paths": [
+    {
+      "path": "path00",
+      "iteration": 19,
+      "min_subtraction": -2.168404344971009e-19,
+      "negative_entries": 4770,
+      "negative_sum": -5.167748011198486e-18,
+      "saved_summary_exists": false
+    },
+    {
+      "path": "path01",
+      "iteration": 19,
+      "min_subtraction": -2.168404344971009e-19,
+      "negative_entries": 2454,
+      "negative_sum": -4.4320204871693214e-18,
+      "saved_summary_exists": false
+    }
+  ],
+  "scientific_classification": "none; no admitted candidate outcome",
+  "repair": "track nonnegative post-warm mass directly without altering learned policy; full exact-source requalification required"
+}
