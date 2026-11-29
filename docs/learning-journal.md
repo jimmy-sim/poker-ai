@@ -244,6 +244,20 @@ and a separate source receipt before another proof. This changes no
 learner, board, threshold or compute cap. Codex assisted; human time and
 personal learning were not reported.
 
+**November 29 repair-gate audit.** A source gate can pass current-source
+hash checks yet still fail later if it looks for a receipt in the wrong
+archive directory. **Example:** the corrected proof code needed a new
+qualified-source receipt, while its downstream guard still addressed
+the original `source-checks` directory. A read-only review found this
+before a new proof, so the first repaired-source local test run was
+interrupted and its [partial evidence](../results/turn-dcfr-physical-transfer/interrupted-repair-qualification/manifest.json)
+retained. An orphan test process briefly extended the log after the
+runner's receipt was written; both hashes and the stop signals are
+reported. **Next decision:** publish the interruption, correct the
+isolated receipt routing, and fully qualify the final bytes. No poker
+decision or scientific result was measured. Codex assisted; human time
+and personal learning were not reported.
+
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
 the decayed warm contribution to diagnose post-warm coverage produced tiny

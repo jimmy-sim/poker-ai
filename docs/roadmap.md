@@ -1028,6 +1028,13 @@ already-present math `status`, with a toy-stage regression that writes the
 complete record and a guard that requires the old failed archive as an
 ancestor. Focused Ruff/format/strict mypy and nine tests pass; full exact
 local/optional/hosted requalification is pending on the changed source.
+A read-only gate audit found that repaired downstream stages still addressed
+the original source receipt, so that attempted requalification was safely
+interrupted during base 3.11. Its [partial log and interruption record](../results/turn-dcfr-physical-transfer/interrupted-repair-qualification/manifest.json)
+are retained, including the child that briefly wrote after the runner
+exited. No local lane completed, no new proof ran, and this is not a
+poker result. Correct the isolated receipt routing, then fully qualify
+the final changed source.
 
 ## Phase 0 — Setup
 
