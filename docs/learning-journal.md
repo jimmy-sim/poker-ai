@@ -267,6 +267,8 @@ publish and byte verify the admission, then run the fixed four known
 games once with strict child memory and whole time caps. Codex
 assisted; no human time or personal learning was reported.
 
+**November 28 independent fallback audit.** The one comparison-only OpenSpiel 2.0.2 check independently scored the eight newly saved policies across all four known games. Its maximum difference from our scalar scores was `7.105427357601002e-15` chips, within the prespecified strict `<1e-9` gate; peak child memory was 851,214,336 bytes. **Example:** on dry A, both unanchored and candidate independently scored 0.4986936306617835 chips despite their different policy hashes. This supports the score calculation, not an assumption that their actions are identical. The [raw audit](../results/known-turn-zero-mass-anchor/native/manifest.json) retains each row and the pinned installed OpenSpiel license. **Next decision:** publish and byte verify the audit before the fixed decision report; the candidate already misses the frozen absolute strength threshold. Codex assisted; no human time or personal learning was reported.
+
 **November 28 zero-mass fallback own result.** One fixed serial run
 scored both the saved unanchored suffix and the new zero-row-anchored
 policy on all four known games. The candidate file hashes differ, yet
