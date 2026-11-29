@@ -852,6 +852,15 @@ the [qualification receipt](../results/known-turn-zero-mass-anchor/source-checks
 retains the earlier interrupted import-path check and operational
 packaging failures. This source checkpoint precedes the official
 fictional proof, data-only profile, admission and every new score.
+The proof, profile and both conservative admissions subsequently passed.
+One serial own comparison, published before the pinned comparison-only
+OpenSpiel audit, produced a [negative known-game result](known-turn-zero-mass-anchor-result.md):
+all four candidate scores equal the unanchored control and exceed the
+fixed 0.01-pot absolute limit. The independent scalar error remains
+below `1e-9` chips. The fixed report retains all 42 preselected rows.
+Publish and byte verify the report, then complete final exact-source
+local, optional and hosted checks and PR review. Neither PR #123's
+failure nor any default changes.
 **Late-window definition of done:** publish/verify the fixed mass and
 control contract, qualify isolated source locally and hosted, pass
 fictional proof and separate conservative own admission, score the four
