@@ -124,6 +124,8 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**Current, November 29:** The [PR #130 physical-input result](turn-dcfr-physical-transfer-result.md) is **positive on four newly selected physical board/range games using the known medium OOP public template**. The unchanged exact-turn DCFR learner beats the unchanged linear learner at equal 40m charged work on every selected dry/wet A/B input, and each candidate's final average is below the fixed 0.01-pot exploitability gate. This suggests the learning-update gain is not confined to the four earlier physical cards. It does not establish unseen public-template or full-game strength: selection yielded zero turn/river collisions, the games are dependent, and deterministic training supplies no seed replication. Wet A still covers only 0.924631 of post-initial-river positive-average reach. The independent 48-case OpenSpiel scalar audit passed within `2.132e-14` chips maximum difference. The raw report includes concrete turn and river decisions, legal actions and probabilities, with opponent/continuation assumptions. Final exact-report qualification and review remain pending; no default changed. Codex assisted; human time and personal learning were not reported.
+
 **Current, November 29:** [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129)
 completed its fixed [standard DCFR comparison](known-turn-standard-dcfr-result.md):
 all four known dependent exact-turn games meet the unchanged absolute and

@@ -1084,6 +1084,18 @@ The one [pinned OpenSpiel audit](../results/turn-dcfr-physical-transfer/native/m
 completed all 48 fixed scalars in 347.301 seconds under 900, maximum
 error `2.1316282072803006e-14<1e-9` chips. Publish and byte-verify the
 complete comparison-only output before the fixed paired-strength report.
+The one [fixed physical-input report](turn-dcfr-physical-transfer-result.md)
+then completed within cap and classified the four new dry/wet physical games
+**positive on their known medium OOP public template**: every DCFR 40m
+average passes the frozen absolute and matched-work paired gates. All four
+selected games have zero turn/river collisions, so this supports transfer of
+the learning update across cards/ranges without establishing unseen public
+template or full-game strength. Wet A's post-initial-river coverage remains
+0.924631; four deterministic dependent games have no seed confidence interval.
+The [six-member raw report](../results/turn-dcfr-physical-transfer/report/manifest.json)
+retains all scalar/checkpoint/decision rows and prior failures remain separate.
+Final exact-report local/optional/hosted checks, solo review and merge remain
+pending; no default is promoted.
 
 ## Phase 0 — Setup
 
