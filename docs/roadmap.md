@@ -1075,6 +1075,11 @@ completed all eight paths under cap at exact matched work, zero recall
 violations and full whole-average coverage. Publish and GitHub-byte-verify
 all own policies/scores/logs before opening any pinned reference output;
 independent numerical audit and the fixed strength report remain pending.
+The separate [reference audit admission](../results/turn-dcfr-physical-transfer/audit-admission/manifest.json)
+used the pinned prior 48-case clock to establish `886.088<900` seconds
+without opening reference outputs. Publish and byte-verify this receipt,
+then verify the installed OpenSpiel license before the fixed 48-scalar
+comparison-only audit.
 
 ## Phase 0 — Setup
 

@@ -10599,6 +10599,18 @@ pinned independent numerical audit before classifying strength. No default
 change follows from these known-template games. Codex assisted; human
 time and personal learning were not reported.
 
+**November 29 reference audit admission.** Published own policies came
+before any open-source reference output. A separate data-only check used
+the frozen earlier 48-case audit clock and original 900-second cap.
+**Example:** rounding 383.043403 seconds up to 383.044 milliseconds of
+precision, doubling it and adding the fixed 120-second reserve gives
+`886.088<900`. The [audit admission](../results/turn-dcfr-physical-transfer/audit-admission/manifest.json)
+permits one independent 48-scalar comparison; it does not permit
+training on reference strategies or establish poker strength. **Next
+decision:** publish and verify the receipt and installed license, then
+run the fixed comparison-only audit. Codex assisted; human time and
+personal learning were not reported.
+
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both
 [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/45205774174).
