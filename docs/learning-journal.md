@@ -1,5 +1,21 @@
 # Learning journal: building the poker project
 
+**November 30, correction to the PR #136 stop account.** The canceled
+receipt-head CI run did not hit a 30-minute limit. The workflow has a
+35-minute job timeout and automatically cancels older runs for the same PR
+when a new push arrives. The proof push arrived 13 seconds before the
+cancellation; the later report push likewise canceled proof-head CI. The
+[correction](dcfr-final-residual-map-ci-correction.md) keeps the original
+logs and first report visible while withdrawing its premature inconclusive
+label. The tested source had passed all required source-head checks before
+the fictional proof, so no scientific outcome was invalidated. The lesson
+for this workflow is to let each same-ref CI checkpoint finish before
+pushing the next. No poker decision has been traced under PR #136 yet.
+The later report-head hosted run passed all four jobs after the branch was
+left untouched, confirming that the earlier cancellation was an operational
+publication error rather than a failed test assertion.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
 **November 30, final DCFR map stopped inconclusive.** The [retained hosted failure](../results/dcfr-final-residual-map/failed-receipt-head-ci/manifest.json)
 shows Python 3.12 completed 85% of fast tests before the existing 30-minute
 job limit canceled it. The aggregate check then failed because that job did

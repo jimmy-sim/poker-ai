@@ -1,5 +1,12 @@
 # Final DCFR residual map stopped at hosted qualification
 
+> **Correction, November 30:** This initial stop interpretation was premature.
+> The receipt-head CI run was automatically canceled by a newer proof push,
+> under the workflow's same-ref concurrency rule; its timeout is 35 minutes.
+> See the [factual correction](dcfr-final-residual-map-ci-correction.md).
+> The original account below is retained as the first published interpretation,
+> not as the current scientific classification.
+
 **Issue #4; [PR #136](https://github.com/jimmy-sim/poker-ai/pull/136); November 30, 2026 (Pacific). Classification: inconclusive.** The [prospective plan](dcfr-final-residual-map.md) fixed four already known final 40m DCFR averages and a candidate-ranked read-only decision map. No candidate-ranked real-policy row was traced. The required receipt-head [hosted CI run 46428676871](https://github.com/jimmy-sim/poker-ai/actions/runs/46428676871) canceled Python 3.12 fast tests at its unchanged 30-minute job limit, after 85% progress. Its aggregate check then failed because `CHECK_RESULT=cancelled`. The complete [failed-run archive](../results/dcfr-final-residual-map/failed-receipt-head-ci/manifest.json) retains metadata and all four job logs. This gate ends the diagnostic under its frozen stopping rule. Do not restart the map, rerun CI for a favorable result, or treat a local pass as a hosted pass.
 
 The earliest observed failure is the hosted job cancellation at `2026-11-30T13:58:55Z`; the aggregate failure is downstream. No assertion failure appears in the canceled log. The source-head [CI 46424540571](https://github.com/jimmy-sim/poker-ai/actions/runs/46424540571) passed all four jobs on the same isolated source `c87f07c3`; its Python 3.12 job finished in about 22 minutes. The receipt-head added only evidence and documentation. These facts show timing variability but do not identify a cause for the slow run, nor explain PR #131's earlier optional-suite timeouts. The local base Python 3.12 suite also had a long read-bound startup yet passed. No timeout, test scope, coverage, historical hash or tolerance was changed.

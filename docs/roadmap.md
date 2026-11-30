@@ -1,5 +1,17 @@
 # Project roadmap
 
+**Correction to the PR #136 direction review, November 30:** The
+[receipt-head CI cancellation](dcfr-final-residual-map-ci-correction.md)
+was caused by a newer proof push under same-ref `cancel-in-progress`, not by
+the 35-minute job timeout. The initial inconclusive classification below is
+withdrawn as premature; its logs and report remain retained. The tested
+source's complete local/optional/hosted gates and published receipt passed
+before the fictional proof. The report-head [CI run](https://github.com/jimmy-sim/poker-ai/actions/runs/46434554925)
+then passed all four jobs with no superseding push. Publish and verify this
+correction, wait for its own hosted run, and continue the unchanged protocol
+at data-only admission if required gates remain passed.
+No real poker-policy row has been measured and no default changed.
+
 **Direction review, November 30 after PR #136's hosted receipt gate:** The
 agent's remaining poker weakness is still the 40m DCFR candidate's actual
 turn/river residual decisions and untested cross-template transfer. The
