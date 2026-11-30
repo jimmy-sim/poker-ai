@@ -1131,6 +1131,21 @@ positive report and formal **inconclusive** prospective conclusion. Publish
 and verify that receipt, pass receipt-head CI, and history-merge the evidence
 after attributed solo review if eligible. The next research question must
 be distinct and prospectively qualified; no PR #130 outcome is retried.
+[PR #130](https://github.com/jimmy-sim/poker-ai/pull/130) then passed all
+four final receipt-head jobs and history-merged as `7acf7836` after an
+attributed solo review. Separate post-merge main CI is tracked independently.
+Its formal inconclusive result and all failed records remain unchanged. The
+next [prospective cross-template DCFR comparison](turn-dcfr-template-transfer.md)
+tests unchanged exact-turn linear control and DCFR candidate on first-eligible
+new physical dry/wet inputs from two **previously inspected** public
+templates, low OOP and medium IP. **Definition of done:** publish/verify the
+91-file exclusion inventory and fixed selection/metrics/caps; isolate source
+and qualify actual base/optional interpreters plus hosted checks **before**
+selection; complete proof, profile, strict compute admission, one matched-work
+own run, own-before-reference audit, fixed report and final review/merge.
+Previously inspected template files are known cases; no new board, tree,
+policy or score exists at this protocol checkpoint. A failed required gate
+ends this experiment with retained evidence, and no default promotion follows.
 
 ## Phase 0 — Setup
 
