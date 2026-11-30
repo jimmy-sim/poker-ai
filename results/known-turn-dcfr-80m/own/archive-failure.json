@@ -1,0 +1,9 @@
+{
+  "status": "archive_prepublication_failed_retained",
+  "exception": "TypeError: 'NoneType' object is not subscriptable",
+  "cause": "Current-policy captures have support=null; the ignored archive assembler incorrectly assumed support on every readout",
+  "scientific_run_affected": false,
+  "raw_study_modified": false,
+  "reference_audit_started": false,
+  "correction": "Represent current-policy coverage as null in the own readout index; retain the failed incomplete archive separately"
+}
