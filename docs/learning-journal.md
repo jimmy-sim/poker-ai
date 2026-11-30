@@ -1,5 +1,18 @@
 # Learning journal: building the poker project
 
+**November 30, final DCFR map stopped inconclusive.** The [retained hosted failure](../results/dcfr-final-residual-map/failed-receipt-head-ci/manifest.json)
+shows Python 3.12 completed 85% of fast tests before the existing 30-minute
+job limit canceled it. The aggregate check then failed because that job did
+not pass. An earlier hosted run on the same code and every local source suite
+passed, so this does not identify a poker defect or prove why CI was slower.
+The fictional arithmetic proof was already published, but no real candidate
+decision was traced and no compute admission was attempted. Under the
+[frozen plan](dcfr-final-residual-map.md), this is an inconclusive diagnostic,
+not evidence that the DCFR policy improved or regressed. The next decision
+is whether a distinct, bounded hosted timing diagnostic can reveal a narrow
+fix under the original limit; the same run must not be repeated for a pass.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
 **November 30, final DCFR map source qualified.** The [isolated tracer](../scripts/dcfr_final_residual_map/own.py)
 will ask which saved 40m DCFR turn and river decisions still let an
 optimized opponent gain. Its [source receipt](../results/dcfr-final-residual-map/source-checks/manifest.json)

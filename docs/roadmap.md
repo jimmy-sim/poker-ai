@@ -1,5 +1,21 @@
 # Project roadmap
 
+**Direction review, November 30 after PR #136's hosted receipt gate:** The
+agent's remaining poker weakness is still the 40m DCFR candidate's actual
+turn/river residual decisions and untested cross-template transfer. The
+[PR #136 read-only map](dcfr-final-residual-map-result.md) produced no new
+poker row: its receipt-head hosted Python 3.12 job was canceled at the
+unchanged 30-minute limit after 85% of fast tests, and aggregate CI failed.
+The identical source's earlier hosted run passed, so this is a timing
+failure with no established software cause; PR #131 remains stopped.
+The current task can no longer decide where candidate gains concentrate.
+Stop PR #136 under its frozen gate and do not repeat CI to seek a pass.
+Another broad file copy or equivalent qualification attempt would be a
+loop. A distinct, prospectively bounded hosted test-phase timing/child
+ownership diagnostic might identify a narrow correctness fix, but none is
+started; absent a reliable full hosted pass under the unchanged limit, new
+strength work that requires the same gate cannot qualify. No default change.
+
 **Direction review, November 30 after PR #135 merge:** The remaining poker
 weakness is the actual 40m DCFR candidate's turn/river best-response gain on
 four known games. PR #135's passing direct-launch diagnostic did not explain
