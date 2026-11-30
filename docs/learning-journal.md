@@ -124,6 +124,23 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**November 29 isolated setup stop.** **Question:** were PR #131's two Python
+3.12 child timeouts caused by slow reads from Documents? **Example:** the
+diagnostic setup process itself spent sampled time inside a file `read` while
+copying a small Python package file from Documents; that process was not one
+of the failed test children. **Checks/result:** the exact historical source
+was checked out, but the optional environment remained partial when the
+one-time setup reached about 20 minutes. The manual stop was observed at
+20:06, six seconds beyond the fixed cap and recorded as a deviation. No
+relocated test or poker policy ran. The [raw archive](../results/pr131-optional312-io/failed-setup/manifest.json)
+and [report](pr131-optional312-io-result.md) classify the file-read cause as
+**inconclusive**. **Next decision:** a new prospective isolation method is
+needed before reliable cross-template strength qualification; do not repeat
+this copy or retroactively repair PR #131. Codex assisted; human time and
+personal learning were not reported.
+
+**November 29 timeout diagnostic plan.** **Question:** did slow reads from the Documents checkout cause PR #131's two optional Python 3.12 child timeouts? The [prospective plan](pr131-optional312-io-diagnostic.md) fixes one complete unchanged optional suite and two focused checks in a copied checkout and runtime outside Documents, with the same source, lock, packages, 82 tests and original child watchdogs. **Example:** a test that passes alone can still time out in the complete suite; only observing the stalled child's read path and CPU/stack can connect that delay to file I/O. Since both checkout and environment move, a passing relocated suite alone will not isolate which location mattered. **Decision enabled:** whether an isolated setup can qualify a future poker-strength study, or whether another distinct diagnosis is needed. PR #131 remains formally inconclusive and no poker training is planned here. Codex assisted; no human time or personal learning was reported.
+
 **November 29 final software receipt.** **Question:** what is now verified without changing the earlier prospective failure? **Result:** the [final receipt](../results/turn-dcfr-physical-transfer/final-checks/manifest.json) seals four corrected exact-source local lanes, all-file hooks and both four-job hosted runs on the checked source and interpreted report. The raw paired result remains positive on four games; formal acceptance remains **inconclusive** because the earlier base 3.12 gate was not validly demonstrated before measurement. **Example:** a later passing test can establish that unchanged code works today, while the published timeline still shows an earlier required checkpoint was missing. **Next decision:** publish and review this evidence, then choose a distinct prospective poker-strength question rather than rerun these four games under PR #130. Codex assisted; human time and personal learning were not reported.
 
 **November 29 qualification conclusion.** **Question:** can the four metric-positive physical games be accepted under their prospective order? **Checks/result:** the corrected unchanged-source final suites passed actual base 3.11 and 3.12, both optional suites, all-file hooks and four hosted jobs. The frozen protocol, however, required a valid local base 3.12 source check before selection and strength measurement; the earlier reused launcher pointed at the optional interpreter, so that earlier base gate cannot be substantiated. **Decision:** keep the [raw positive score classification](turn-dcfr-physical-transfer-result.md) and cards/actions, but label the formal experiment **inconclusive for protocol acceptance**. Later correct tests cannot turn an earlier invalid checkpoint into a prospective one. This is a validation-order limitation, not an unfavorable poker score, and no scientific run, case or threshold is replaced. **Next:** publish the final receipt, review and close this milestone honestly, then choose a distinct prospectively qualified question if continuing. Codex assisted; human time and personal learning were not reported.
