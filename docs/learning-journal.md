@@ -1,5 +1,19 @@
 # Learning journal: building the poker project
 
+**November 30, prospective DCFR decision map.** The agent's fixed 40m DCFR
+learner improved four known games, yet an optimized opponent can still gain
+on turn and river decisions. Its earlier report displayed rows selected by
+an older policy, which may miss the candidate's biggest remaining mistakes.
+The [new frozen plan](dcfr-final-residual-map.md) will rank the candidate's
+own rows on all four saved games and reconcile their additive gains to the
+published full exploitability. For example, a large row contribution means
+an optimized reply benefits from that decision under the saved opponent and
+continuation; it does not mean one action is always best in other games.
+Only the plan and input hashes exist at this checkpoint. No new row result
+or poker improvement is claimed. This follows the inconclusive PR #135
+diagnostic without repeating its I/O checks. Codex assisted; Jimmy's
+personal practice and time were not reported.
+
 A plain-English account of the project's ideas, code, and experiments. The first
 version was compiled on November 4, 2026, looking back over earlier work, with
 Codex assistance in implementation and drafting. Specific assistance notes remain

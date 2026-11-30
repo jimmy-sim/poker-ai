@@ -1,5 +1,18 @@
 # Project roadmap
 
+**Direction review, November 30 after PR #135 merge:** The remaining poker
+weakness is the actual 40m DCFR candidate's turn/river best-response gain on
+four known games. PR #135's passing direct-launch diagnostic did not explain
+PR #131's original timeouts or qualify its stopped transfer study. Further
+equivalent I/O attempts would be an unproductive loop. PR #129 already
+established a matched-work gain but ranked representative decisions using an
+older control; PR #105's candidate map concerned an earlier 10m learner and
+PR #119's mapped a mixture. The next [prospective final DCFR residual map](dcfr-final-residual-map.md)
+fixes all four saved 40m averages and asks where their own largest remaining
+turn/river gains sit. A complete reconciled map can guide a distinct strength
+hypothesis; missing input, qualification or arithmetic stops it. This is
+read-only known-game diagnosis, not transfer or a default promotion.
+
 **Direction review, November 30 after PR #135's one suite:** The weakness
 remains untested exact-turn DCFR transfer to low OOP and medium IP templates.
 The [direct-child result](pr131-direct-child-observation-result.md) produced
