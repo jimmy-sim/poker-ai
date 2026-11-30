@@ -139,6 +139,19 @@ and check the observer source, then attempt the one bounded diagnostic; stop
 if no decisive trace appears. No new poker score or personal learning is
 claimed. Codex assisted; human time was not reported.
 
+**November 30 observer source.** **Question:** can a read-only process watcher
+distinguish the two historical fresh children without changing their tests?
+**Change:** the [isolated tool](../scripts/pr131_direct_child_observation.py)
+identifies only those child scripts, takes at most four fixed-time samples
+per child, and stops its own test process group at the separate outer cap.
+**Example:** observing a child at 20 and 50 seconds can compare its CPU-time
+change and open path before the unchanged 120-second test watchdog fires.
+**Checks/result:** four focused tests, Ruff and strict mypy pass after fixing
+pre-publication formatting and a mypy invocation-path error. No historical
+test was run and no cause was inferred. **Next decision:** qualify and
+publish this exact observer source before one bounded diagnostic attempt.
+Codex assisted; human time and personal learning were not reported.
+
 **November 30 copy-on-write setup result.** **Question:** can the exact old
 Python 3.12 source and runtime be moved outside Documents fast enough to
 qualify a future strength test? **Example:** `cp -cR` quickly cloned the
