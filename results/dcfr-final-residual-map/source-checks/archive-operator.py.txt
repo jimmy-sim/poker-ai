@@ -1,0 +1,96 @@
+"""Task-local exact-source receipt assembler; run only after hosted success."""
+
+import hashlib
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+HEAD = "c87f07c3072c2813ca04dba69a26306cd38a277f"
+FINGERPRINT = "dc15c0880b2846e47478458cbb1839ecb8ed7cbc09dd9b7e06d40a4310ca9e72"
+RUN = 46424540571
+OUT = ROOT / "results/dcfr-final-residual-map/source-checks"
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write(path: Path, value: object) -> None:
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+if OUT.exists():
+    raise FileExistsError("retain prior exact-source receipt")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=ROOT):
+    raise RuntimeError("source receipt requires clean checkout")
+if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip() != HEAD:
+    raise RuntimeError("source receipt on wrong revision")
+for role in ("base311", "base312", "optional311", "optional312", "hooks"):
+    if (HERE / f"{role}.exit").read_text().strip() != "0":
+        raise ArithmeticError(f"local source lane did not pass: {role}")
+for role in ("optional311", "optional312"):
+    job = json.loads((HERE / f"{role}.job.json").read_bytes())
+    if job["status"] != "passed" or job["source_head"] != HEAD or job["source_fingerprint"] != FINGERPRINT:
+        raise ArithmeticError(f"optional source lane changed: {role}")
+ci = json.loads(subprocess.check_output([
+    "gh", "run", "view", str(RUN), "--repo", "jimmy-sim/poker-ai",
+    "--json", "status,conclusion,headSha,jobs",
+], cwd=ROOT))
+jobs = {item["name"]: item for item in ci["jobs"]}
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12", "Python 3.11"}
+if (
+    ci["status"] != "completed" or ci["conclusion"] != "success"
+    or ci["headSha"] != HEAD or set(jobs) != required
+    or any(item["conclusion"] != "success" for item in jobs.values())
+):
+    raise ArithmeticError("all four exact-source hosted jobs must pass")
+OUT.mkdir(parents=True)
+names = [
+    "base311.job", "base311.log", "base311.exit",
+    "base312.job", "base312.log", "base312.exit",
+    "optional311.job.json", "optional311.log", "optional311.exit",
+    "optional312.job.json", "optional312.log", "optional312.exit",
+    "hooks.job", "hooks.log", "hooks.exit",
+    "optional-suites.json", "base312-sample.txt", "base312-sample-later.txt",
+    "base312-open-files.txt",
+]
+for name in names:
+    shutil.copyfile(HERE / name, OUT / name)
+shutil.copyfile(__file__, OUT / "archive-operator.py.txt")
+write(OUT / "source-head-ci.json", {
+    "run_id": RUN, "head": HEAD,
+    "url": f"https://github.com/jimmy-sim/poker-ai/actions/runs/{RUN}",
+    "status": ci["status"], "conclusion": ci["conclusion"],
+    "jobs": {name: jobs[name]["conclusion"] for name in sorted(required)},
+})
+paths = sorted((ROOT / "scripts/dcfr_final_residual_map").glob("*.py"))
+paths += [ROOT / "scripts/run_dcfr_final_residual_map.py", ROOT / "tests/test_dcfr_final_residual_map_plan.py"]
+write(OUT / "source-files.json", {
+    path.relative_to(ROOT).as_posix(): sha(path) for path in paths
+})
+write(OUT / "result.json", {
+    "status": "source_qualified", "head": HEAD,
+    "source_fingerprint": FINGERPRINT,
+    "local": {
+        "base311": "5970 passed, 73 skipped, 150 slow deselected in 919.30 pytest seconds",
+        "base312": "5970 passed, 73 skipped, 150 slow deselected in 1479.27 pytest seconds",
+        "optional311": "2601 passed in 670.18 pytest seconds",
+        "optional312": "2599 passed, 2 skipped in 447.74 pytest seconds",
+        "hooks": "passed",
+    },
+    "hosted_run_id": RUN,
+    "candidate_policy_started": False,
+})
+files = sorted(path for path in OUT.iterdir() if path.name != "manifest.json")
+write(OUT / "manifest.json", {
+    "status": "source_qualified",
+    "source_fingerprint": FINGERPRINT,
+    "files": [
+        {"file": path.name, "bytes": path.stat().st_size, "sha256": sha(path)}
+        for path in files
+    ],
+})
+print(OUT, len(files))

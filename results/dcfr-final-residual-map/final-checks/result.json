@@ -1,0 +1,68 @@
+{
+  "counts": {
+    "base311": "5970 passed, 73 skipped, 150 slow deselected",
+    "base312": "5970 passed, 73 skipped, 150 slow deselected",
+    "hooks": "passed",
+    "optional311": "2601 passed",
+    "optional312": "2599 passed, 2 skipped"
+  },
+  "head": "59e35e9b12468fbfc0c3b26a51c3e0bf9b9e5669",
+  "hosted_jobs": {
+    "Python 3.11": "success",
+    "Python 3.11 shard A": "success",
+    "Python 3.11 shard B": "success",
+    "Python 3.12": "success"
+  },
+  "hosted_run_id": 46456407005,
+  "hosted_url": "https://github.com/jimmy-sim/poker-ai/actions/runs/46456407005",
+  "local_roles": {
+    "base311": {
+      "elapsed_seconds": 866.8035234999988,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base311",
+        "UV_PYTHON": "3.11.17"
+      },
+      "log_sha256": "06267c8eeb104a4a73cc0245c38d5eb0b1ddcb436391f83424ded5009114d4aa"
+    },
+    "base312": {
+      "elapsed_seconds": 841.1373119169948,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base312",
+        "UV_PYTHON": "3.12.15"
+      },
+      "log_sha256": "16c5ba225dea99f45d7010fdd0cfd37f2c437a52173a4091ec1984fabb163d07"
+    },
+    "hooks": {
+      "elapsed_seconds": 0.966864333000558,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base311",
+        "UV_PYTHON": "3.11.17"
+      },
+      "log_sha256": "0aa5f176f14b6626a5abae66498621fa7936e42b861ec1f0f7215f0f5ff7e5c1"
+    },
+    "optional311": {
+      "elapsed_seconds": 505.1497564159945,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/optional311",
+        "UV_PYTHON": "3.11.17"
+      },
+      "log_sha256": "9fcb193af39609ee1b02a7c8051d23300b135c8e5153e5c64279584563f7ffb4"
+    },
+    "optional312": {
+      "elapsed_seconds": 439.88573033399734,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/optional312",
+        "UV_PYTHON": "3.12.15"
+      },
+      "log_sha256": "932c8d907eaebfedc351eb2dc4163167fbe980dbe17604e1a129f4cf269575df"
+    }
+  },
+  "retained_pretest_failure": "uv 0.13.9 rejected locked uv 0.13.5 before tests; corrected via existing poker-env.sh",
+  "source_fingerprint": "dc15c0880b2846e47478458cbb1839ecb8ed7cbc09dd9b7e06d40a4310ca9e72",
+  "status": "final_qualified"
+}

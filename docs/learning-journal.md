@@ -1,5 +1,92 @@
 # Learning journal: building the poker project
 
+**November 30, final DCFR residual decisions.** Question: after the fixed DCFR learner's known-game gain, which saved decisions still permit the most best-response improvement? The [one admitted trace](../results/dcfr-final-residual-map/own/manifest.json) saved every exact information-row gain for four known 40m averages; the [fixed report](dcfr-final-residual-map-final-result.md) ranks candidate rows without selecting favorable cases. **Example:** on dry B turn, 2c 2h on 5c 8s Jh 9c at exact row 4824 checks only 3.3% and raises to 36 about 96.7%; under its own saved opponent and optimized best-reply continuation, checking has a 0.168-chip higher action value and the row contributes 0.016315 chips to NashConv/2. This is a local exploitability accounting, not universal action advice or a causal one-action correction. Turn gains are concentrated in all four games; river gains are distributed. The complete trace met 43.947 seconds/643,448,832-byte peak against 900 seconds/strict1.5GB, and published own vectors reconcile to the prior scalars. Next decision: finish exact-report qualification, then consider a prospective turn mechanism test to separate convergence from abstraction; no training or new reference run occurred here. Codex assisted; human time and personal learning were not reported.
+
+**November 30, final map qualified.** Question: does the fixed report and its saved decision evidence pass the required checks on the exact published head? Both complete local base suites passed 5,970 tests/73 skips/150 slow deselected, the fixed optional suites passed 2,601 and 2,599/two skipped, all-file hooks passed, and all four [hosted report-head jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46456407005) passed. An initial launcher inherited uv0.13.9 and failed before tests; its log is retained in the [receipt](../results/dcfr-final-residual-map/final-checks/manifest.json), while the corrected attempt selected the repository's existing uv0.13.5. **Example:** the optional posttest guard rechecked the actual installed OpenSpiel license and source fingerprint after the full suite, so a passing focused test did not substitute for complete qualification. Next decision: publish/verify the receipt and review PR #136; no strength claim or human learning is inferred. Codex assisted; human time and personal learning were not reported.
+
+**November 30, saved DCFR rows traced once.** The one admitted read-only
+run opened exactly the four pinned 40m saved averages and retained all
+8,340 exact decision-row gains per known game. Each full row sum matches
+its previously published exploitability scalar within the fixed tolerance;
+the complete run stayed under its time and memory caps. The [own archive](../results/dcfr-final-residual-map/own/manifest.json)
+is the evidence checkpoint before interpreting which decisions matter most.
+This is a map of an existing policy against its own optimized opponent,
+not new training or a claim that poker play improved. The fixed report is
+the next decision. Codex assisted; Jimmy's personal practice and time were
+not reported.
+
+**November 30, corrected DCFR map admitted.** After the [CI correction](dcfr-final-residual-map-ci-correction.md)
+was published, its hosted checks passed all four jobs when the branch was
+left unchanged. A separate [data-only forecast](../results/dcfr-final-residual-map/admission/manifest.json)
+recomputed a conservative 688.326-second bound below the fixed 900-second
+cap, with the failure-save reserve included. This permits one read-only
+trace of the four already saved 40m policies; it does not report a poker
+result, approve training or imply unseen transfer. The next decision will
+come from the fixed candidate-ranked row map if its remaining gates pass.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
+**November 30, correction to the PR #136 stop account.** The canceled
+receipt-head CI run did not hit a 30-minute limit. The workflow has a
+35-minute job timeout and automatically cancels older runs for the same PR
+when a new push arrives. The proof push arrived 13 seconds before the
+cancellation; the later report push likewise canceled proof-head CI. The
+[correction](dcfr-final-residual-map-ci-correction.md) keeps the original
+logs and first report visible while withdrawing its premature inconclusive
+label. The tested source had passed all required source-head checks before
+the fictional proof, so no scientific outcome was invalidated. The lesson
+for this workflow is to let each same-ref CI checkpoint finish before
+pushing the next. No poker decision has been traced under PR #136 yet.
+The later report-head hosted run passed all four jobs after the branch was
+left untouched, confirming that the earlier cancellation was an operational
+publication error rather than a failed test assertion.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
+**November 30, final DCFR map stopped inconclusive.** The [retained hosted failure](../results/dcfr-final-residual-map/failed-receipt-head-ci/manifest.json)
+shows Python 3.12 completed 85% of fast tests before the existing 30-minute
+job limit canceled it. The aggregate check then failed because that job did
+not pass. An earlier hosted run on the same code and every local source suite
+passed, so this does not identify a poker defect or prove why CI was slower.
+The fictional arithmetic proof was already published, but no real candidate
+decision was traced and no compute admission was attempted. Under the
+[frozen plan](dcfr-final-residual-map.md), this is an inconclusive diagnostic,
+not evidence that the DCFR policy improved or regressed. The next decision
+is whether a distinct, bounded hosted timing diagnostic can reveal a narrow
+fix under the original limit; the same run must not be repeated for a pass.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
+**November 30, final DCFR map source qualified.** The [isolated tracer](../scripts/dcfr_final_residual_map/own.py)
+will ask which saved 40m DCFR turn and river decisions still let an
+optimized opponent gain. Its [source receipt](../results/dcfr-final-residual-map/source-checks/manifest.json)
+records passed complete base and optional suites, typing, hooks and hosted
+CI on one exact revision. The Python 3.12 base suite read files slowly before
+showing test progress, then passed; this observation does not identify the
+cause of PR #131's earlier timeouts. No candidate-ranked row has been opened
+under this protocol yet. The next decision is the fictional proof and
+conservative admission, followed by the one fixed trace if those gates pass.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
+**November 30, fictional accounting proof.** The [one proof](../results/dcfr-final-residual-map/proof/manifest.json)
+used invented turn and river gains. Their sum matched an invented scalar,
+while a deliberately wrong scalar was rejected; the fixed control-row union
+also retained every synthetic row. It passed in 1.891 seconds and opened no
+real saved policy. This checks the diagnostic's arithmetic route, not poker
+strength. The separate conservative admission remains the next decision.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
+**November 30, prospective DCFR decision map.** The agent's fixed 40m DCFR
+learner improved four known games, yet an optimized opponent can still gain
+on turn and river decisions. Its earlier report displayed rows selected by
+an older policy, which may miss the candidate's biggest remaining mistakes.
+The [new frozen plan](dcfr-final-residual-map.md) will rank the candidate's
+own rows on all four saved games and reconcile their additive gains to the
+published full exploitability. For example, a large row contribution means
+an optimized reply benefits from that decision under the saved opponent and
+continuation; it does not mean one action is always best in other games.
+Only the plan and input hashes exist at this checkpoint. No new row result
+or poker improvement is claimed. This follows the inconclusive PR #135
+diagnostic without repeating its I/O checks. Codex assisted; Jimmy's
+personal practice and time were not reported.
+
 A plain-English account of the project's ideas, code, and experiments. The first
 version was compiled on November 4, 2026, looking back over earlier work, with
 Codex assistance in implementation and drafting. Specific assistance notes remain

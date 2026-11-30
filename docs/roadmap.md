@@ -1,5 +1,83 @@
 # Project roadmap
 
+**PR #136 final diagnostic, November 30:** The [fixed final map](dcfr-final-residual-map-final-result.md) reconciled all four known 40m DCFR policy scores and retained all 8,340 exact gains per game. Turn residuals are concentrated by the prospective top-ten rule in all four; river residuals are distributed, and dry B is 74.35% turn-dominant. This locates poker weaknesses but does not improve a policy or establish unseen transfer. The one read-only trace met its 900-second/1.5GB caps; own evidence was published at `a4951ddb` before the fixed report. **Direction review:** the weakness is residual exploitability; this evidence enables a turn-focused mechanism question about convergence versus abstraction; it is more useful than more broad file-I/O work within current permissions. A failed exact-report qualification or a causal counterexample would redirect that question. Complete exact-report local/optional/hooks/hosted checks, then review and history-merge only if eligible. The earlier premature stop report and CI correction remain in history.
+
+**PR #136 final qualification, November 30:** The [19-member final-check receipt](../results/dcfr-final-residual-map/final-checks/manifest.json) records both exact-report base suites, both fixed optional suites, all-file hooks and four passed hosted report-head jobs on `59e35e9b`. It also retains the pretest uv-version launcher failure and its narrow environment correction. Publish/byte-verify this receipt, wait for its own hosted checks, then complete solo review and history-preserving merge if eligible. The scientific interpretation and all thresholds remain unchanged.
+
+**Correction to the PR #136 direction review, November 30:** The
+[receipt-head CI cancellation](dcfr-final-residual-map-ci-correction.md)
+was caused by a newer proof push under same-ref `cancel-in-progress`, not by
+the 35-minute job timeout. The initial inconclusive classification below is
+withdrawn as premature; its logs and report remain retained. The tested
+source's complete local/optional/hosted gates and published receipt passed
+before the fictional proof. The report-head [CI run](https://github.com/jimmy-sim/poker-ai/actions/runs/46434554925)
+then passed all four jobs with no superseding push. Publish and verify this
+correction, wait for its own hosted run, and continue the unchanged protocol
+at data-only admission if required gates remain passed.
+No real poker-policy row has been measured and no default changed.
+
+**PR #136 corrected admission checkpoint, November 30:** Correction-head
+[CI46438978064](https://github.com/jimmy-sim/poker-ai/actions/runs/46438978064)
+passed all four jobs without a superseding push. The separately published
+[data-only forecast](../results/dcfr-final-residual-map/admission/manifest.json)
+recomputed the pinned `2 × 284.163 + 120 = 688.326 < 900`-second bound in
+1.953 whole seconds; no saved policy was opened. Publish and GitHub-byte-verify
+this admission, let its same-ref CI finish, then run only the four fixed
+read-only policy traces if the gate remains passed. No new case selection or
+training is authorized by this admission.
+
+**PR #136 own evidence checkpoint, November 30:** Admission-head
+[CI46444315030](https://github.com/jimmy-sim/poker-ai/actions/runs/46444315030)
+passed all four jobs. The single admitted read-only own trace completed
+all four fixed 40m DCFR saved averages and 8,340 exact rows each in 43.828
+process seconds (<900), peak RSS643,448,832 bytes (<1.5 billion). Its
+[full vectors and job records](../results/dcfr-final-residual-map/own/manifest.json)
+must be published and byte-verified before the fixed interpretation report.
+No training or new reference output occurred. A passed row-accounting trace
+is poker diagnostic evidence, not a new strength improvement.
+
+**Direction review, November 30 after PR #136's hosted receipt gate:** The
+agent's remaining poker weakness is still the 40m DCFR candidate's actual
+turn/river residual decisions and untested cross-template transfer. The
+[PR #136 read-only map](dcfr-final-residual-map-result.md) produced no new
+poker row: its receipt-head hosted Python 3.12 job was canceled at the
+unchanged 30-minute limit after 85% of fast tests, and aggregate CI failed.
+The identical source's earlier hosted run passed, so this is a timing
+failure with no established software cause; PR #131 remains stopped.
+The current task can no longer decide where candidate gains concentrate.
+Stop PR #136 under its frozen gate and do not repeat CI to seek a pass.
+Another broad file copy or equivalent qualification attempt would be a
+loop. A distinct, prospectively bounded hosted test-phase timing/child
+ownership diagnostic might identify a narrow correctness fix, but none is
+started; absent a reliable full hosted pass under the unchanged limit, new
+strength work that requires the same gate cannot qualify. No default change.
+
+**Direction review, November 30 after PR #135 merge:** The remaining poker
+weakness is the actual 40m DCFR candidate's turn/river best-response gain on
+four known games. PR #135's passing direct-launch diagnostic did not explain
+PR #131's original timeouts or qualify its stopped transfer study. Further
+equivalent I/O attempts would be an unproductive loop. PR #129 already
+established a matched-work gain but ranked representative decisions using an
+older control; PR #105's candidate map concerned an earlier 10m learner and
+PR #119's mapped a mixture. The next [prospective final DCFR residual map](dcfr-final-residual-map.md)
+fixes all four saved 40m averages and asks where their own largest remaining
+turn/river gains sit. A complete reconciled map can guide a distinct strength
+hypothesis; missing input, qualification or arithmetic stops it. This is
+read-only known-game diagnosis, not transfer or a default promotion.
+
+**PR #136 tested-source checkpoint, November 30:** The isolated tracer's
+[exact-source receipt](../results/dcfr-final-residual-map/source-checks/manifest.json)
+binds two passed full base suites, both complete 82-file optional suites,
+all-file hooks and all four source-head hosted CI jobs to `c87f07c3`.
+The base Python 3.12 suite had a long read-bound startup but passed; its
+samples and full log are retained. This is source qualification, not a
+candidate-ranked poker result. Publish and byte-verify the receipt before
+the one fictional proof, data-only forecast admission and real-policy trace.
+The [fictional proof](../results/dcfr-final-residual-map/proof/manifest.json)
+then passed in 1.891 whole seconds under 180, rejected a wrong scalar and
+opened no real policy. Publish and verify it before the separate data-only
+admission; receipt-head CI remains a separate hosted check for this PR.
+
 **Direction review, November 30 after PR #135's one suite:** The weakness
 remains untested exact-turn DCFR transfer to low OOP and medium IP templates.
 The [direct-child result](pr131-direct-child-observation-result.md) produced
