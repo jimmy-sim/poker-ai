@@ -22,6 +22,16 @@ this admission, let its same-ref CI finish, then run only the four fixed
 read-only policy traces if the gate remains passed. No new case selection or
 training is authorized by this admission.
 
+**PR #136 own evidence checkpoint, November 30:** Admission-head
+[CI46444315030](https://github.com/jimmy-sim/poker-ai/actions/runs/46444315030)
+passed all four jobs. The single admitted read-only own trace completed
+all four fixed 40m DCFR saved averages and 8,340 exact rows each in 43.828
+process seconds (<900), peak RSS643,448,832 bytes (<1.5 billion). Its
+[full vectors and job records](../results/dcfr-final-residual-map/own/manifest.json)
+must be published and byte-verified before the fixed interpretation report.
+No training or new reference output occurred. A passed row-accounting trace
+is poker diagnostic evidence, not a new strength improvement.
+
 **Direction review, November 30 after PR #136's hosted receipt gate:** The
 agent's remaining poker weakness is still the 40m DCFR candidate's actual
 turn/river residual decisions and untested cross-template transfer. The

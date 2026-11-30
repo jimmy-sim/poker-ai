@@ -1,5 +1,16 @@
 # Learning journal: building the poker project
 
+**November 30, saved DCFR rows traced once.** The one admitted read-only
+run opened exactly the four pinned 40m saved averages and retained all
+8,340 exact decision-row gains per known game. Each full row sum matches
+its previously published exploitability scalar within the fixed tolerance;
+the complete run stayed under its time and memory caps. The [own archive](../results/dcfr-final-residual-map/own/manifest.json)
+is the evidence checkpoint before interpreting which decisions matter most.
+This is a map of an existing policy against its own optimized opponent,
+not new training or a claim that poker play improved. The fixed report is
+the next decision. Codex assisted; Jimmy's personal practice and time were
+not reported.
+
 **November 30, corrected DCFR map admitted.** After the [CI correction](dcfr-final-residual-map-ci-correction.md)
 was published, its hosted checks passed all four jobs when the branch was
 left unchanged. A separate [data-only forecast](../results/dcfr-final-residual-map/admission/manifest.json)
