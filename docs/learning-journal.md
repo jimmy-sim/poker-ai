@@ -11,6 +11,14 @@ under this protocol yet. The next decision is the fictional proof and
 conservative admission, followed by the one fixed trace if those gates pass.
 Codex assisted; Jimmy's personal practice and time were not reported.
 
+**November 30, fictional accounting proof.** The [one proof](../results/dcfr-final-residual-map/proof/manifest.json)
+used invented turn and river gains. Their sum matched an invented scalar,
+while a deliberately wrong scalar was rejected; the fixed control-row union
+also retained every synthetic row. It passed in 1.891 seconds and opened no
+real saved policy. This checks the diagnostic's arithmetic route, not poker
+strength. The separate conservative admission remains the next decision.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
 **November 30, prospective DCFR decision map.** The agent's fixed 40m DCFR
 learner improved four known games, yet an optimized opponent can still gain
 on turn and river decisions. Its earlier report displayed rows selected by

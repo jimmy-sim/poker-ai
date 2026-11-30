@@ -21,6 +21,10 @@ The base Python 3.12 suite had a long read-bound startup but passed; its
 samples and full log are retained. This is source qualification, not a
 candidate-ranked poker result. Publish and byte-verify the receipt before
 the one fictional proof, data-only forecast admission and real-policy trace.
+The [fictional proof](../results/dcfr-final-residual-map/proof/manifest.json)
+then passed in 1.891 whole seconds under 180, rejected a wrong scalar and
+opened no real policy. Publish and verify it before the separate data-only
+admission; receipt-head CI remains a separate hosted check for this PR.
 
 **Direction review, November 30 after PR #135's one suite:** The weakness
 remains untested exact-turn DCFR transfer to low OOP and medium IP templates.
