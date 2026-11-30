@@ -1,5 +1,7 @@
 # Project roadmap
 
+**PR #136 final diagnostic, November 30:** The [fixed final map](dcfr-final-residual-map-final-result.md) reconciled all four known 40m DCFR policy scores and retained all 8,340 exact gains per game. Turn residuals are concentrated by the prospective top-ten rule in all four; river residuals are distributed, and dry B is 74.35% turn-dominant. This locates poker weaknesses but does not improve a policy or establish unseen transfer. The one read-only trace met its 900-second/1.5GB caps; own evidence was published at `a4951ddb` before the fixed report. **Direction review:** the weakness is residual exploitability; this evidence enables a turn-focused mechanism question about convergence versus abstraction; it is more useful than more broad file-I/O work within current permissions. A failed exact-report qualification or a causal counterexample would redirect that question. Complete exact-report local/optional/hooks/hosted checks, then review and history-merge only if eligible. The earlier premature stop report and CI correction remain in history.
+
 **Correction to the PR #136 direction review, November 30:** The
 [receipt-head CI cancellation](dcfr-final-residual-map-ci-correction.md)
 was caused by a newer proof push under same-ref `cancel-in-progress`, not by

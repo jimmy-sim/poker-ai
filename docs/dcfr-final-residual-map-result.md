@@ -3,7 +3,8 @@
 > **Correction, November 30:** This initial stop interpretation was premature.
 > The receipt-head CI run was automatically canceled by a newer proof push,
 > under the workflow's same-ref concurrency rule; its timeout is 35 minutes.
-> See the [factual correction](dcfr-final-residual-map-ci-correction.md).
+> See the [factual correction](dcfr-final-residual-map-ci-correction.md)
+> and [completed fixed map](dcfr-final-residual-map-final-result.md).
 > The original account below is retained as the first published interpretation,
 > not as the current scientific classification.
 

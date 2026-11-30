@@ -1,5 +1,7 @@
 # Development work log
 
+**November 30, PR #136 final read-only map.** The one admitted own trace on the four pinned 40m DCFR averages completed in 43.947 whole seconds, peak RSS 643,448,832 bytes, retaining 8,340 exact gains per game under the 900-second/strict1.5GB caps. Its [complete vectors](../results/dcfr-final-residual-map/own/manifest.json) were published and GitHub-byte-verified at `a4951ddb`. The one fixed report then ran from that clean published head in 2.034 seconds and retained its [raw selections](../results/dcfr-final-residual-map/report/manifest.json). The [final interpretation](dcfr-final-residual-map-final-result.md) finds 69–99% of turn positive gain in ten rows on each known game, versus 5.8–11.8% on rivers; dry B has 74.35% of residual gain on turn. This is **informative diagnosis**, not improved play or unseen transfer. The earlier canceled-CI interpretation remains corrected and its raw logs retained. Next: publish this report only after own-head CI completes, then run exact-report local/optional/hooks/hosted checks and review. Codex assisted; human time and personal learning were not reported.
+
 The dated record of changes, experiments, and checks. For the reasoning in plain
 English, read the [learning journal](learning-journal.md); for the current
 question, see [issue #4](https://github.com/jimmy-sim/poker-ai/issues/4).

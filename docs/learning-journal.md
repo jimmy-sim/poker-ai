@@ -1,5 +1,7 @@
 # Learning journal: building the poker project
 
+**November 30, final DCFR residual decisions.** Question: after the fixed DCFR learner's known-game gain, which saved decisions still permit the most best-response improvement? The [one admitted trace](../results/dcfr-final-residual-map/own/manifest.json) saved every exact information-row gain for four known 40m averages; the [fixed report](dcfr-final-residual-map-final-result.md) ranks candidate rows without selecting favorable cases. **Example:** on dry B turn, 2c 2h on 5c 8s Jh 9c at exact row 4824 checks only 3.3% and raises to 36 about 96.7%; under its own saved opponent and optimized best-reply continuation, checking has a 0.168-chip higher action value and the row contributes 0.016315 chips to NashConv/2. This is a local exploitability accounting, not universal action advice or a causal one-action correction. Turn gains are concentrated in all four games; river gains are distributed. The complete trace met 43.947 seconds/643,448,832-byte peak against 900 seconds/strict1.5GB, and published own vectors reconcile to the prior scalars. Next decision: finish exact-report qualification, then consider a prospective turn mechanism test to separate convergence from abstraction; no training or new reference run occurred here. Codex assisted; human time and personal learning were not reported.
+
 **November 30, saved DCFR rows traced once.** The one admitted read-only
 run opened exactly the four pinned 40m saved averages and retained all
 8,340 exact decision-row gains per known game. Each full row sum matches
