@@ -55,7 +55,10 @@ def describe(action: Action) -> str:
 
 def show_state(state: HoldemState, write: Callable[[str], None]) -> None:
     obs = state.observe(0)
-    write(f"\n{obs.street.name} | Board: {cards(obs.board)}")
+    write("\n" + "-" * 64)
+    who = "YOUR TURN" if state.actor == 0 else "BOT TURN"
+    write(f"Move {len(state.history) + 1} | {who}")
+    write(f"{obs.street.name} | Board: {cards(obs.board)}")
     write(f"Your cards: {cards(obs.hole_cards)} | Bot cards: [hidden]")
     write(f"Pot: {obs.pot} | Behind: you {obs.stacks[0]}, bot {obs.stacks[1]}")
     write(
@@ -76,7 +79,8 @@ def menu(legal: LegalActions) -> str:
 
 
 def finish(state: HoldemState, write: Callable[[str], None]) -> None:
-    write(f"\nHand finished | Board: {cards(state.board)}")
+    write("\n" + "=" * 64)
+    write(f"HAND RESULT | Hand finished | Board: {cards(state.board)}")
     if not any(state.folded):
         write("Showdown:")
         for seat, label in ((0, "You"), (1, "Bot")):
@@ -92,6 +96,7 @@ def finish(state: HoldemState, write: Callable[[str], None]) -> None:
     )
     write(f"Final stacks: you {state.stacks[0]}, bot {state.stacks[1]}")
     write(f"Net chips: you {state.net_payoffs[0]:+d}, bot {state.net_payoffs[1]:+d}")
+    write("=" * 64)
 
 
 def play_hand(
@@ -155,8 +160,10 @@ def run(
     number, total = 1, 0
     while True:
         button = (number - 1) % 2
+        write("\n" + "=" * 64)
+        write("NEW HAND | stacks reset")
         write(
-            f"\nHand {number} | Button / small blind: {'you' if button == 0 else 'bot'}"
+            f"Hand {number} | Button / small blind: {'you' if button == 0 else 'bot'}"
         )
         state = new_hand((stack, stack), Deck.shuffled(deal_rng), button=button)
         bot = Baseline(kind, NoLimitRules(stacks=(stack, stack), button=button))

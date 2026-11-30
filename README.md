@@ -103,6 +103,7 @@ not load the trained restricted-spot research policies. Use `--bot always_call`
 for a passive opponent or `--bot random` for a random legal-action baseline.
 Enter `fold`, `check`, `call`, or `raise 12`; a raise is the **total** street
 commitment, not twelve extra chips. The prompt shows legal bounds. `quit` exits.
+Dashed move dividers and new-hand/result banners keep the action easy to follow.
 
 Blinds are 1/2, stacks reset to 200 each hand, and the button alternates. Opponent
 cards are revealed at showdown and stay hidden after a fold. Use `--seed 7` to

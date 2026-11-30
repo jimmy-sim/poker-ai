@@ -11110,3 +11110,13 @@ See the README's practice command. Sixteen interface tests and the full 5,943-te
 lint and formatting pass. Manual hands cover passive showdown, all-in settlement
 and all three baseline choices. Check details are in the work log.
 Codex assisted; this explanation is not a claim about personal practice or mastery.
+
+
+**Following the action and startup.** The user reported successfully finishing
+the guided first hand and playing the heuristic baseline. The display now marks
+every decision with a move number and whose turn it is, and separates hand
+starts/results with stronger banners. A slow launch was traced to Python's
+standard-library file reads before the bot ran. A separate practice environment
+outside Documents resolved the measured local launch delay without changing
+research environments or bot behavior. No hands-on duration or further mastery
+is inferred from this practice report.

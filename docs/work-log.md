@@ -9860,3 +9860,16 @@ will check the published feature commit before merge. An initial Documents-workt
 check was interrupted after Git blocked reading archived files; the full rerun
 uses a disposable non-Documents checkout with the same five feature files.
 The research checkout and its environments were not modified.
+
+
+The November 29 follow-up adds move numbers/whose-turn labels and dashed
+move dividers, plus distinct new-hand and result banners. The user's startup
+trace and a read-only process inspection found the local Python waiting on
+standard-library files in Documents, before game logic. A practice-only pinned
+Python 3.11.17 / NumPy 2.4.6 environment outside Documents launched the complete
+CLI to prompt-and-quit in 0.082/0.061/0.059 seconds in three local checks.
+These are machine-local timings, not a general benchmark. The original practice
+environment is retained; no research runtime/cache was modified. `.gitignore`
+now ignores `.venv` as a directory or a symlink. Sixteen interface tests, focused
+strict typing and Ruff pass after the display change. Original hosted CI passed
+all four jobs; the follow-up gets its own hosted check before merge.
