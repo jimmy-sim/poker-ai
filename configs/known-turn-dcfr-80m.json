@@ -1,0 +1,215 @@
+{
+  "acceptance": {
+    "absolute_fraction_initial_pot_max": 0.01,
+    "dry_and_wet_each_axis": true,
+    "fourth_pair_regression_fraction_max": 0.001,
+    "minimum_improved_pairs_each_axis": 3,
+    "negative_if_any_regression_or_absolute_gate_fails": true,
+    "other_complete": "inconclusive",
+    "paired_delta_improvement_fraction_max": -0.001,
+    "recall_violations_max": 0,
+    "turn_fourth_growth_chips_max": 0.005,
+    "turn_improvement_chips_min": 0.005,
+    "whole_coverage_min": 0.95,
+    "worst_fraction_initial_pot_max": 0.025
+  },
+  "compute": {
+    "audit_32_case_forecast_seconds": 630.726,
+    "failure_save_reserve_seconds": 120,
+    "native_cap_seconds": 900,
+    "own_admission": "2*(T+600)<7200 where T is max fixed worker sum of per-path max(whole_path_seconds*80m/actual_profile_work) over three repeats",
+    "own_cap_seconds": 7200,
+    "peak_worker_rss_bytes_exclusive": 1500000000,
+    "prior_audit_48_case_seconds": 383.04340299998876,
+    "prior_own_planning_seconds": 1692.664,
+    "profile_cap_seconds": 900,
+    "profile_paths": 24,
+    "profile_repeats_per_path": 3,
+    "profile_work_label": 5000000,
+    "proof_cap_seconds": 180,
+    "worker0": [
+      "dry A control",
+      "dry A candidate",
+      "dry B control",
+      "dry B candidate"
+    ],
+    "worker1": [
+      "wet A control",
+      "wet A candidate",
+      "wet B control",
+      "wet B candidate"
+    ],
+    "workers": 2
+  },
+  "issue": 4,
+  "metrics": {
+    "all_scalar_cases": 32,
+    "comparisons": [
+      "80m DCFR average minus published 40m DCFR average per game",
+      "80m DCFR average minus newly trained 80m signed average per game"
+    ],
+    "coverage": "whole and post-initial-river positive-average uniform reach",
+    "fixed_decision_rows": {
+      "collision_medium_dry_oop_a": {
+        "river": [
+          7278,
+          5430,
+          5448,
+          5502,
+          5472
+        ],
+        "turn": [
+          3228,
+          7513,
+          1,
+          5845,
+          4026
+        ]
+      },
+      "collision_medium_dry_oop_b": {
+        "river": [
+          5688,
+          4710,
+          4746,
+          1369,
+          217
+        ],
+        "turn": [
+          4824,
+          2445,
+          5838,
+          7506,
+          4041
+        ]
+      },
+      "collision_medium_wet_oop_a": {
+        "river": [
+          2016,
+          3594,
+          6042,
+          3576,
+          3612
+        ],
+        "turn": [
+          3228,
+          1,
+          6672,
+          5845,
+          14
+        ]
+      },
+      "collision_medium_wet_oop_b": {
+        "river": [
+          4832,
+          4872,
+          5088,
+          5646,
+          6624
+        ],
+        "turn": [
+          3228,
+          1,
+          1596,
+          4831,
+          5845
+        ]
+      }
+    },
+    "nonnegative_slack_chips": 1e-12,
+    "primary": "80m candidate average exact restricted NashConv/2 chips and fraction of 36-chip initial pot",
+    "row_tolerance_chips": 1e-09,
+    "street": "80m DCFR turn gain minus published 40m DCFR turn gain per game",
+    "uncertainty": "all four dependent paired known games; no seed confidence interval"
+  },
+  "native": {
+    "comparison_only": true,
+    "installed_license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "license": "Apache-2.0",
+    "scalar_cases": 32,
+    "tolerance_chips_exclusive": 1e-09,
+    "version": "OpenSpiel 2.0.2"
+  },
+  "parent_merge": "15040198ef5301899c4664484c818f94cc2f5db8",
+  "prerequisite_sha256": {
+    "docs/dcfr-final-residual-map-final-result.md": "b9624ccaf141f87a8291311f97fa05629a37b0a6f27f5367e9571d4380caa1b0",
+    "docs/known-turn-standard-dcfr-result.md": "7d1f2a909758ca24a1c7685b6086bcdef4a23a8f436a5974b1c4547529d6591f",
+    "docs/known-turn-work-budget-result.md": "ae714cb389827eee57a5bfbf856aa7f58634333416c69314eaeb945b6f2e095a",
+    "results/dcfr-final-residual-map/own/manifest.json": "83fd662f3d8c9971f4fa5d7a00eb1cf07c38019bc929f09590bf02143e29dac6",
+    "results/dcfr-final-residual-map/report/manifest.json": "703225da84f88c1a7a2e6ab1d71d1aa8d811623e1508684a7e7052fae69437e7",
+    "results/dcfr-final-residual-map/report/report.json": "ab3547504377d940b1bcf2884ed33780b7487eb657b051124303767296245325",
+    "results/known-turn-collision-medium-transfer/native/job-state.json": "f13d2bc709aeca1b8de8c36cc558c3d0e120537bbf88bab2971e7d84a7a44ac6",
+    "results/known-turn-collision-medium-transfer/own/manifest.json": "97c5bb7e2ca749cbb91262d4f73faa392ee4e63cf469efae18801b018f5ba533",
+    "results/known-turn-collision-medium-transfer/report/report.json": "971ee4049f1696e9b1e979aafc0885e4707928fb4312c2677fd97c72d3631589",
+    "results/known-turn-standard-dcfr/native/manifest.json": "722e3cfcf3d5e3e2d35c36b17682411babbb0a07ae67bda97d0a41f78dc2dd75",
+    "results/known-turn-standard-dcfr/own/manifest.json": "73ad6c331be1713343aef02af44f5dc0f8d65c9708baf2cd4c0ad7f38db92839",
+    "results/known-turn-standard-dcfr/report/report.json": "72394ad50cfb842bed222f4bc9d78ff4c94dea0c59fb574338ce2978a1c4fc2c",
+    "uv.lock": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c"
+  },
+  "publication": "protocol/contract first; isolated qualified source local/optional/hooks/hosted and receipt; fictional proof; 24-path profile; separate own and native compute admission; one 8-path own study published before comparison-only native; fixed report; exact final local/optional/hooks/hosted; solo review/history merge",
+  "question": "Does unchanged standard DCFR at 80m matched work reduce the concentrated 40m turn residual and remain better than the signed learner at the same work on four known games?",
+  "schema_version": 1,
+  "scope": "Four dependent previously trained/inspected medium OOP development games; no unseen transfer, seed replication, full-game or default claim.",
+  "selection": {
+    "games": [
+      {
+        "name": "collision_medium_dry_oop_a",
+        "path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_dry_oop_a.json",
+        "previously_inspected": true,
+        "sha256": "ef6d85948f38e73cc6203f49cfcbd311c4d5f6b96e76a11ae95704b653c801e5"
+      },
+      {
+        "name": "collision_medium_wet_oop_a",
+        "path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_wet_oop_a.json",
+        "previously_inspected": true,
+        "sha256": "b220c7c91ddfbefa8333b6ca27db81c94151421f966042f06c81d1b3ae6ac7ad"
+      },
+      {
+        "name": "collision_medium_dry_oop_b",
+        "path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_dry_oop_b.json",
+        "previously_inspected": true,
+        "sha256": "c715d5148ad37baa7ada61408522d6ca7b7f65e155ee503a21c70bbefb35947d"
+      },
+      {
+        "name": "collision_medium_wet_oop_b",
+        "path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_wet_oop_b.json",
+        "previously_inspected": true,
+        "sha256": "34abd09c0d5817f410f8e344c2057ab9a2b82c64821d46e2c4cb65ce2037dba9"
+      }
+    ],
+    "rule": "all four PR116 first-eligible dry A, wet A, dry B, wet B in fixed order; no redraw/exclusions"
+  },
+  "stopping": "Any required gate failure stops this experiment with partials; no scientific retry, cap extension, favorable case/seed selection or default promotion. Software defects require retained failure and full requalification.",
+  "training": {
+    "actual_work": [
+      40205562,
+      80144862
+    ],
+    "arms": [
+      "signed_full_exact_turn_river",
+      "standard_dcfr_1p5_0_2_exact_turn_river"
+    ],
+    "average_candidate": "quadratic recency DCFR(1.5,0,2)",
+    "average_control": "linear",
+    "fresh_uniform_t1": true,
+    "initial_pot_chips": 36,
+    "paths": 8,
+    "readouts": [
+      "current",
+      "average"
+    ],
+    "replay_probability_tolerance": 1e-09,
+    "replay_scalar_tolerance_chips": 1e-09,
+    "seed_metadata": 0,
+    "stochastic_rng_used": false,
+    "target_order": [
+      0,
+      1
+    ],
+    "traversal": "full expected",
+    "warm_start": false,
+    "work_labels": [
+      40000000,
+      80000000
+    ]
+  }
+}
