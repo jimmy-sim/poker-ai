@@ -124,6 +124,21 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**November 30 direct-child observation plan.** **Question:** when the two
+historical saved-data tests time out inside a complete Python 3.12 suite,
+what is the fresh child actually doing? **Change:** the [prospective plan](pr131-direct-child-observation.md)
+uses the original Documents volume and existing pinned environment, avoiding
+the two failed full-tree copy methods. **Example:** an open file path alone
+does not prove a read blocked the test; repeated low-CPU stack samples inside
+a read call on that path would be stronger evidence. **Checks/result:** source,
+82 tests, original 120-second child watchdogs, one unfiltered suite, passive
+sample timing and resource caps are fixed before any new run. A direct Python
+launcher and isolated caches differ from PR #131, so a pass cannot repair its
+failed qualification or prove a filesystem cause. **Next decision:** publish
+and check the observer source, then attempt the one bounded diagnostic; stop
+if no decisive trace appears. No new poker score or personal learning is
+claimed. Codex assisted; human time was not reported.
+
 **November 30 copy-on-write setup result.** **Question:** can the exact old
 Python 3.12 source and runtime be moved outside Documents fast enough to
 qualify a future strength test? **Example:** `cp -cR` quickly cloned the

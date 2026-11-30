@@ -1,5 +1,18 @@
 # Project roadmap
 
+**Direction review, November 30 after PR #134 merge:** The agent still has
+unknown exact-turn DCFR transfer to low OOP and medium IP public templates.
+The [copy-on-write result](pr131-cow-qualification-result.md) gave no test-child
+or poker evidence: a second full-tree relocation method stopped at setup.
+The next [bounded direct-child observation](pr131-direct-child-observation.md)
+uses a fresh historical checkout on the original Documents volume and the
+existing pinned Python 3.12 environment, without copying or changing that
+runtime. One complete diagnostic suite and passive stacks can determine
+whether file reads, imports or computation dominate a reproduced timeout.
+This is the smallest distinct action that could unblock the next strength
+test within current caps. A full pass or missing trace remains inconclusive
+and ends this route; neither qualifies PR #131 nor authorizes training.
+
 **Direction review, November 30 after PR #134's setup gate:** The poker
 weakness remains unknown cross-template transfer of the exact-turn DCFR gain.
 The [one copy-on-write setup](pr131-cow-qualification-result.md) reached its
