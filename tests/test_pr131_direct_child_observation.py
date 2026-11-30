@@ -4,9 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pr131_direct_child_observation as observer
 import pytest
-
-from scripts import pr131_direct_child_observation as observer
 
 
 def test_environment_routes_caches_and_exact_source(

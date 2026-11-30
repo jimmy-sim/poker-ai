@@ -152,6 +152,18 @@ test was run and no cause was inferred. **Next decision:** qualify and
 publish this exact observer source before one bounded diagnostic attempt.
 Codex assisted; human time and personal learning were not reported.
 
+**November 30 complete-check import correction.** **Question:** why did the
+new observer pass focused tests but fail the repository-wide source check?
+**Finding:** strict mypy saw one script as both a top-level module and a
+`scripts` package import, so it stopped before pytest. The [failed log](../results/pr131-direct-child-observation/source-integration-failure/manifest.json)
+is retained. **Example:** two import spellings can point to one Python file
+at runtime while a strict type checker treats them as conflicting module
+identities. **Change/check:** the test uses the repository's top-level script
+import; four focused tests and strict mypy over 1,237 files now pass. The
+full suite still needs a clean-head recheck. No historical child or poker
+outcome was observed. Codex assisted; human time and personal learning were
+not reported.
+
 **November 30 copy-on-write setup result.** **Question:** can the exact old
 Python 3.12 source and runtime be moved outside Documents fast enough to
 qualify a future strength test? **Example:** `cp -cR` quickly cloned the

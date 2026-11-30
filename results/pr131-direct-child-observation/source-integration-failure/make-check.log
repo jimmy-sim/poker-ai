@@ -1,0 +1,12 @@
+uv run --locked ruff check .
+All checks passed!
+uv run --locked ruff format --check .
+1506 files already formatted
+uv run --locked mypy --strict src tests scripts
+scripts/pr131_direct_child_observation.py: error: Source file found twice under different module names: "pr131_direct_child_observation" and "scripts.pr131_direct_child_observation"
+scripts/pr131_direct_child_observation.py: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#mapping-file-paths-to-modules for more info
+scripts/pr131_direct_child_observation.py: note: Common resolutions include:
+scripts/pr131_direct_child_observation.py: note:     a) adding `__init__.py` somewhere,
+scripts/pr131_direct_child_observation.py: note:     b) using `--explicit-package-bases` or adjusting `MYPYPATH`
+Found 1 error in 1 file (errors prevented further checking)
+make: *** [typecheck] Error 2
