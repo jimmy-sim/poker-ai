@@ -1,0 +1,22 @@
+import gzip,hashlib,json,pathlib,shutil
+root=pathlib.Path.cwd();run=root/'results/runs/known-turn-dcfr-80m-native-20261130';out=root/'results/known-turn-dcfr-80m/native';assert not out.exists()
+result=json.loads((run/'raw/result.json').read_text());job=json.loads((run/'exit.json').read_text());ci=json.loads((run/'admission-head-ci.json').read_text());pre=json.loads((run/'environment-preflight.json').read_text())
+assert result['status']=='completed' and len(result['rows'])==32 and len((run/'raw/events.jsonl').read_text().splitlines())==32
+assert result['maximum_error_chips']<1e-9 and result['peak_rss_bytes']<1_500_000_000 and job['elapsed_seconds']<900 and job['exit_code']==0 and not job['timed_out']
+assert result['head']==job['head']==ci['headSha']=='7bd82ff0c03ebcd914fcc091ce04425a0f6726c3'
+assert ci['status']=='completed' and ci['conclusion']=='success' and len(ci['jobs'])==4 and all(x['conclusion']=='success' for x in ci['jobs'])
+assert result['runtime']==pre['runtime'] and pre['status']=='passed'
+out.mkdir(parents=True)
+for name in ('result.json','events.jsonl'):shutil.copyfile(run/'raw'/name,out/name)
+for name in ('job.json','exit.json','native.log','environment-preflight.json','admission-head-ci.json'):shutil.copyfile(run/name,out/name)
+shutil.copyfile(run/'native_launcher.py',out/'native-launcher.py.txt');shutil.copyfile(__file__,out/'archive-operator.py.txt')
+with (out/'admission-head-ci.log.gz').open('xb') as stream:
+ with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as gz:gz.write((run/'admission-head-ci.log').read_bytes())
+summary={'status':'native_audited','head':result['head'],'source_fingerprint':result['source_fingerprint'],'cases':32,'maximum_error_chips':result['maximum_error_chips'],'whole_seconds':job['elapsed_seconds'],'whole_cap_seconds':900,'peak_rss_bytes':result['peak_rss_bytes'],'strict_rss_cap_bytes':1_500_000_000,'reference_version':'OpenSpiel 2.0.2','comparison_only':True}
+(out/'native-summary.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n')
+files=[]
+for item in sorted(out.iterdir()):
+ if item.is_file() and item.name!='manifest.json':
+  data=item.read_bytes();files.append({'file':item.name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+(out/'manifest.json').write_text(json.dumps({'status':'native_audited','source_fingerprint':result['source_fingerprint'],'files':files},sort_keys=True,indent=2)+'\n')
+print('native archive members',len(files))
