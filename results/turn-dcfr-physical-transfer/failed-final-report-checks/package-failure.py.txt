@@ -1,0 +1,20 @@
+import gzip,hashlib,json,shutil
+from pathlib import Path
+src=Path('results/runs/turn-dcfr-physical-transfer-final-checks-20261129')
+out=Path('results/turn-dcfr-physical-transfer/failed-final-report-checks')
+out.mkdir(parents=True,exist_ok=False)
+copy=['source-job.json','source-base311.json','optional-suites.json','focused-fixture.log','focused-fixture.exit','report-head-hosted.json','focused-child/diagnose.log','focused-child/unit-proof.json']
+for name in copy:
+ target=out/name.replace('/','-');shutil.copyfile(src/name,target)
+for name in ['source-base311.log','report-head-hosted.log']:
+ (out/(name+'.gz')).write_bytes(gzip.compress((src/name).read_bytes(),mtime=0))
+for name,alias in [('final-runner.py','final-runner.py.txt'),('focused-child/diagnose.py','focused-child-diagnose.py.txt')]:
+ shutil.copyfile(src/name,out/alias)
+(out/'result.json').write_text(json.dumps(dict(status='failed_retained',source_head='50358916c3fd6b9014cfcd366f869217b48cd15c',source_fingerprint='58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476',failed_role='base311',pytest=dict(passed=5924,skipped=73,slow_deselected=150,errors=36,elapsed_seconds=1632.18),earliest_observable_failure='tests/test_source_phase_cpu_v2.py module fixture actual_software_proof: captured subprocess returned exit 1; stderr hidden by historical test; 35 dependent fixture errors followed',focused_child='same software proof subsequently wrote a complete unit-proof.json; diagnostic shell wrapper exited 1 afterward because zsh status is read-only, so wrapper exit is not a proof failure',focused_original_fixture='same unchanged test later passed 1/1 in 7.62 seconds',cause='full-suite child failure cause not definitively established; operational delay suspected, no source change or watchdog adjustment',hosted='four report-head CI jobs passed separately',scientific_work_repeated=False),indent=2)+'\n')
+shutil.copyfile(__file__,out/'package-failure.py.txt')
+files=[]
+for path in sorted(out.iterdir()):
+ if path.name=='manifest.json':continue
+ data=path.read_bytes();files.append(dict(file=path.name,bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
+(out/'manifest.json').write_text(json.dumps(dict(status='failed_retained',source_fingerprint='58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476',files=files),indent=2)+'\n')
+print(len(files),'members',hashlib.sha256((out/'manifest.json').read_bytes()).hexdigest())

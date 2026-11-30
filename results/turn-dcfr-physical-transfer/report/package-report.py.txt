@@ -1,0 +1,55 @@
+"""Seal fixed PR130 48-policy transfer report and frozen classification."""
+import hashlib
+import json
+import math
+import shutil
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[3]
+work = Path(__file__).resolve().parent
+raw = work / "raw"
+out = root / "results/turn-dcfr-physical-transfer/report"
+sys.path[:0] = [str(root / "scripts"), str(root / "src")]
+from turn_dcfr_physical_transfer.gate import clean_revision, source_fingerprint, require_own, NATIVE
+from turn_dcfr_physical_transfer.plan import GAMES, LABELS
+from turn_dcfr_physical_transfer.report import decision
+from river_generalization.gate import require_archive
+head = "0010c9f9b3cf67d6c1bb92fa62b8f88511e0cc01"
+fp = "58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476"
+assert not out.exists() and clean_revision(root) == head and source_fingerprint(root) == fp
+require_own(root, fp)
+assert len(require_archive(root, root / NATIVE, "native_audited", fp)["files"]) == 7
+job = json.loads((work / "job-state.json").read_bytes())
+report = json.loads((raw / "report.json").read_bytes())
+assert job["status"] == "passed" and job["stage"] == "report" and job["exit_code"] == 0
+assert job["source_head"] == head and job["source_fingerprint"] == fp
+assert 0 < job["observed_wall_seconds"] < job["cap_seconds"] == 3600
+assert report["status"] == "completed" and report["head"] == head and report["source_fingerprint"] == fp
+assert len(report["cases"]) == 48 and len(report["checkpoint_contrasts"]) == 24 and len(report["diagnostics"]) == 24
+assert all(len(row["observations"]) == 12 for row in report["diagnostics"])
+assert set(report["primary"]["by_game"]) == set(GAMES)
+assert report["primary"] == decision(report["cases"])
+assert report["primary"]["classification"] == "positive"
+assert math.isfinite(report["native_maximum_error_chips"]) and report["native_maximum_error_chips"] < 1e-9
+for game, row in report["primary"]["by_game"].items():
+    assert row["candidate_absolute_pass"] and row["candidate_minus_control"] <= -0.001
+for game in GAMES:
+    assert len([d for d in report["diagnostics"] if d["game"] == game and d["street"] == "TURN"]) == 3
+    assert len([d for d in report["diagnostics"] if d["game"] == game and d["street"] == "RIVER"]) == 3
+for case in report["cases"]:
+    assert case["work_label"] in LABELS and case["seed"] == 0 and case["recall_violations"] == 0
+    assert abs(case["turn_contribution_chips"] + case["river_contribution_chips"] - case["exploitability_chips"]) <= 1e-9
+    assert all(value >= -1e-12 for value in case["turn_row_contributions_chips"] + case["river_row_contributions_chips"])
+shutil.copytree(raw, out)
+for name in ("job-state.json", "launch.log", "launch.exit"):
+    shutil.copyfile(work / name, out / name)
+shutil.copyfile(root / "results/runs/turn-dcfr-physical-transfer-repaired-stage-launcher.py", out / "stage-launcher.py.txt")
+shutil.copyfile(work / "package-report.py", out / "package-report.py.txt")
+files = []
+for path in sorted(out.rglob("*")):
+    if path.is_file():
+        blob = path.read_bytes()
+        files.append(dict(file=path.relative_to(out).as_posix(), bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest()))
+(out / "manifest.json").write_text(json.dumps(dict(status="report_positive", source_fingerprint=fp, files=files), sort_keys=True, indent=2) + "\n")
+print("report_positive", len(files), hashlib.sha256((out / "manifest.json").read_bytes()).hexdigest())

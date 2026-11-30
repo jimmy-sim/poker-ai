@@ -1,0 +1,87 @@
+"""Serial exact-source PR130 base/optional qualification with persistent logs."""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[3]
+out = Path(__file__).resolve().parent
+head = '50358916c3fd6b9014cfcd366f869217b48cd15c'
+source = '58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476'
+roles = ('base311', 'base312', 'optional311', 'optional312')
+envs = root / 'results/runs/guarded-skip-requalification-20261118/envs'
+suites = json.loads((out / 'optional-suites.json').read_text())
+assert len(suites) == 82 and len(set(suites)) == 82
+job = dict(status='running', pid=os.getpid(), owner='active Codex session', source_head=head, source_fingerprint=source, started_utc=datetime.now(timezone.utc).isoformat(), command='source ../poker-env.sh && UV_CACHE_DIR=/private/tmp/poker-uv-pr130 python3 results/runs/turn-dcfr-physical-transfer-final-checks-20261129/final-runner.py', roles=roles, logs=str(out), deadline='serial exact-source checks, no scientific work')
+(out/'source-job.json').write_text(json.dumps(job,indent=2)+'\n')
+
+def guard(role):
+    code = '''import hashlib,json,pathlib,subprocess,sys,numpy,poker_ai
+r=pathlib.Path.cwd();sys.path.insert(0,str(r/'scripts'))
+from turn_dcfr_physical_transfer.gate import clean_revision,source_fingerprint,source_files,PR116_FINGERPRINT,PR129_FINGERPRINT
+from turn_dcfr_physical_transfer.plan import contract
+from known_turn_collision_medium_transfer.gate import source_fingerprint as pr116
+from known_turn_standard_dcfr.gate import source_fingerprint as pr129
+assert clean_revision(r)==%r and source_fingerprint(r)==%r and len(source_files(r))==27
+assert len(contract(r)['all_prior_inspected_inputs_sha256'])==83
+assert pr116(r)==PR116_FINGERPRINT and pr129(r)==PR129_FINGERPRINT
+from turn_dcfr_physical_transfer.gate import SCREEN,FAILED_PROOF_INITIAL,INTERRUPTED_REPAIR_QUALIFICATION,INITIAL_FINGERPRINT,FIRST_REPAIR_FINGERPRINT,ORIGINAL_SOURCE
+from river_generalization.gate import require_archive
+assert len(require_archive(r,r/ORIGINAL_SOURCE,'source_qualified',INITIAL_FINGERPRINT)['files'])==26
+assert len(require_archive(r,r/INTERRUPTED_REPAIR_QUALIFICATION,'failed_retained',FIRST_REPAIR_FINGERPRINT)['files'])==6
+assert len(require_archive(r,r/pathlib.Path('results/turn-dcfr-physical-transfer/failed-final-source-qualification'),'failed_retained','58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476')['files'])==13
+assert len(require_archive(r,r/SCREEN,'screen_selected',INITIAL_FINGERPRINT)['files'])==12
+assert len(require_archive(r,r/FAILED_PROOF_INITIAL,'failed_retained',INITIAL_FINGERPRINT)['files'])==34
+freeze=json.loads((r/'configs/turn-dcfr-physical-transfer-freeze.json').read_bytes())
+assert freeze['status']=='frozen' and len(freeze['selected'])==4
+for folder,status,count in [('repaired-source-checks','source_qualified',19),('own-proof','proof_passed',34),('profile','profile_published',164),('admission','admitted',7),('own','own_published',117),('audit-admission','admitted',7),('native','native_audited',7),('report','report_positive',6)]:
+ assert len(require_archive(r,r/pathlib.Path('results/turn-dcfr-physical-transfer')/folder,status,'58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476')['files'])==count
+report=json.loads((r/'results/turn-dcfr-physical-transfer/report/report.json').read_bytes())
+assert report['primary']['classification']=='positive' and len(report['diagnostics'])==24 and len(report['checkpoint_contrasts'])==24
+assert hashlib.sha256((r/'uv.lock').read_bytes()).hexdigest()=='db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c'
+assert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')
+assert 'PYTHONPATH' not in __import__('os').environ
+print(json.dumps(dict(head=%r,source_fingerprint=%r,python=sys.version.split()[0],numpy=numpy.__version__,dirty=False)))
+''' % (head, source, head, source)
+    if role.startswith('optional'):
+        code += '''from importlib.metadata import distribution,version
+provider=distribution('open-spiel')
+licenses=[f for f in provider.files or () if str(f).endswith('licenses/LICENSE')]
+assert len(licenses)==1
+raw=pathlib.Path(str(provider.locate_file(licenses[0]))).read_bytes()
+assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'
+assert len(raw)==11358 and hashlib.sha256(raw).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+'''
+    return code
+
+for role in roles:
+    minor = role[-3:]
+    env = {k:v for k,v in os.environ.items() if k in {'PATH','HOME','TMPDIR','USER','LOGNAME','SHELL','LANG','LC_ALL','LC_CTYPE','UV_CACHE_DIR','UV_PYTHON_INSTALL_DIR','UV_OFFLINE','PRE_COMMIT_HOME'}}
+    env.update(UV_PROJECT_ENVIRONMENT=str(envs/role),UV_PYTHON={'311':'3.11.17','312':'3.12.15'}[minor])
+    prefix = ['uv','run','--locked'] + (['--all-extras'] if role.startswith('optional') else [])
+    commands = [prefix+['python','-c',guard(role)], ['make','check'] if role.startswith('base') else prefix+['pytest','-q',*suites], prefix+['python','-c',guard(role)]]
+    log = out/f'source-{role}.log'
+    receipt = out/f'source-{role}.json'
+    if log.exists() or receipt.exists():
+        raise FileExistsError(f'retain prior role: {role}')
+    start = time.perf_counter()
+    failure = None
+    try:
+        with log.open('x') as stream:
+            for i,cmd in enumerate(commands):
+                stream.write(json.dumps(dict(command_index=i,command=cmd[:5],suite_count=len(suites) if role.startswith('optional') else None))+'\n')
+                stream.flush()
+                subprocess.run(cmd,cwd=root,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True)
+    except BaseException as error:
+        failure = dict(type=type(error).__name__,reason=str(error))
+    finally:
+        receipt.write_text(json.dumps(dict(role=role,head=head,source_fingerprint=source,status='passed' if failure is None else 'failed',failure=failure,elapsed_seconds=time.perf_counter()-start,log_sha256=hashlib.sha256(log.read_bytes()).hexdigest()),indent=2)+'\n')
+    print(role, 'passed' if failure is None else 'failed', flush=True)
+    if failure is not None:
+        job['status']='failed';job['failed_role']=role;job['finished_utc']=datetime.now(timezone.utc).isoformat();(out/'source-job.json').write_text(json.dumps(job,indent=2)+'\n')
+        sys.exit(1)
+job['status']='passed';job['finished_utc']=datetime.now(timezone.utc).isoformat();(out/'source-job.json').write_text(json.dumps(job,indent=2)+'\n')

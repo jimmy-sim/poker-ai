@@ -1,0 +1,31 @@
+{
+  "cap_seconds": 900,
+  "child_pid": 60175,
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--all-extras",
+    "python",
+    "scripts/audit_turn_dcfr_physical_transfer.py",
+    "audit",
+    "--output",
+    "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/turn-dcfr-physical-transfer-native-20261129/raw"
+  ],
+  "environment": {
+    "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/optional311",
+    "UV_PYTHON": "3.11.17"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-11-30T00:07:41.689262+00:00",
+  "launcher_pid": 60172,
+  "log": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/turn-dcfr-physical-transfer-native-20261129/launch.log",
+  "observed_wall_seconds": 347.3008651660057,
+  "output": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/turn-dcfr-physical-transfer-native-20261129/raw",
+  "reserve_within_cap_seconds": 120,
+  "source_fingerprint": "58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476",
+  "source_head": "b042525248d68b7d7d90b925768bf60f175e80db",
+  "stage": "audit",
+  "started_utc": "2026-11-30T00:01:54.387959+00:00",
+  "status": "passed"
+}

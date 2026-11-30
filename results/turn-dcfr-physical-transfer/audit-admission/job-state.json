@@ -1,0 +1,30 @@
+{
+  "cap_seconds": 180,
+  "child_pid": 59798,
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "python",
+    "scripts/audit_turn_dcfr_physical_transfer.py",
+    "admit",
+    "--output",
+    "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/turn-dcfr-physical-transfer-audit-admission-20261129/raw"
+  ],
+  "environment": {
+    "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base311",
+    "UV_PYTHON": "3.11.17"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-11-30T00:00:11.071219+00:00",
+  "launcher_pid": 59795,
+  "log": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/turn-dcfr-physical-transfer-audit-admission-20261129/launch.log",
+  "observed_wall_seconds": 1.1612154580070637,
+  "output": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/turn-dcfr-physical-transfer-audit-admission-20261129/raw",
+  "reserve_within_cap_seconds": 0,
+  "source_fingerprint": "58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476",
+  "source_head": "4cbb768a04dd94d22d24a8c1c656d7e032e9a03e",
+  "stage": "audit-admit",
+  "started_utc": "2026-11-30T00:00:09.909987+00:00",
+  "status": "passed"
+}

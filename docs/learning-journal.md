@@ -124,6 +124,16 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**November 29 final software receipt.** **Question:** what is now verified without changing the earlier prospective failure? **Result:** the [final receipt](../results/turn-dcfr-physical-transfer/final-checks/manifest.json) seals four corrected exact-source local lanes, all-file hooks and both four-job hosted runs on the checked source and interpreted report. The raw paired result remains positive on four games; formal acceptance remains **inconclusive** because the earlier base 3.12 gate was not validly demonstrated before measurement. **Example:** a later passing test can establish that unchanged code works today, while the published timeline still shows an earlier required checkpoint was missing. **Next decision:** publish and review this evidence, then choose a distinct prospective poker-strength question rather than rerun these four games under PR #130. Codex assisted; human time and personal learning were not reported.
+
+**November 29 qualification conclusion.** **Question:** can the four metric-positive physical games be accepted under their prospective order? **Checks/result:** the corrected unchanged-source final suites passed actual base 3.11 and 3.12, both optional suites, all-file hooks and four hosted jobs. The frozen protocol, however, required a valid local base 3.12 source check before selection and strength measurement; the earlier reused launcher pointed at the optional interpreter, so that earlier base gate cannot be substantiated. **Decision:** keep the [raw positive score classification](turn-dcfr-physical-transfer-result.md) and cards/actions, but label the formal experiment **inconclusive for protocol acceptance**. Later correct tests cannot turn an earlier invalid checkpoint into a prospective one. This is a validation-order limitation, not an unfavorable poker score, and no scientific run, case or threshold is replaced. **Next:** publish the final receipt, review and close this milestone honestly, then choose a distinct prospectively qualified question if continuing. Codex assisted; human time and personal learning were not reported.
+
+**November 29 interpreter binding check.** **Question:** did the exact-report Python 3.12 base check really use its base environment? **Finding:** while a serial recheck passed all base 3.11 tests, the base 3.12 `pytest` and 14 other command wrappers pointed to `optional312/bin/python`, so a nominal base pass would have tested the wrong installed extras. The lane was stopped during collection before any test, and the [original wrapper bytes and partial logs](../results/turn-dcfr-physical-transfer/interrupted-final-report-recheck/manifest.json) were saved. Three offline caches lacked different locked wheels for a fresh environment. Exact local wrapper-path repair made `base312` load its own pytest and left optional OpenSpiel unavailable. **Example:** a Python version string alone does not prove which virtual environment ran a test; the executable and imported package paths matter. **Next decision:** publish the interruption and run the required base/optional checks on verified environments. No source, protocol, score or scientific cap changed. Codex assisted; human time and personal learning were not reported.
+
+**November 29 final-check interruption.** **Question:** is the positive physical-input report fully qualified on its exact published commit? **Change/check:** all four hosted jobs passed, but the first local base 3.11 run failed at a historical software-proof fixture: one captured child exited 1 and 35 dependent cases errored. Ruff, format and strict mypy passed. The complete [failed log](../results/turn-dcfr-physical-transfer/failed-final-report-checks/manifest.json) is retained; a focused exposed child and the unchanged original fixture later passed, so the child's first failure may be operational, but its hidden stderr leaves the cause uncertain. A separate diagnostic shell wrapper failed after its child passed. **Example:** many red test cases can share one failed setup fixture rather than 36 independent defects. **Next decision:** publish the failed evidence and complete one same-source recheck under the original watchdogs before review; no poker run or acceptance criterion changes. Codex assisted; human time and personal learning were not reported.
+
+**Current, November 29:** The [PR #130 physical-input result](turn-dcfr-physical-transfer-result.md) is **positive on four newly selected physical board/range games using the known medium OOP public template**. The unchanged exact-turn DCFR learner beats the unchanged linear learner at equal 40m charged work on every selected dry/wet A/B input, and each candidate's final average is below the fixed 0.01-pot exploitability gate. This suggests the learning-update gain is not confined to the four earlier physical cards. It does not establish unseen public-template or full-game strength: selection yielded zero turn/river collisions, the games are dependent, and deterministic training supplies no seed replication. Wet A still covers only 0.924631 of post-initial-river positive-average reach. The independent 48-case OpenSpiel scalar audit passed within `2.132e-14` chips maximum difference. The raw report includes concrete turn and river decisions, legal actions and probabilities, with opponent/continuation assumptions. Final exact-report qualification and review remain pending; no default changed. Codex assisted; human time and personal learning were not reported.
+
 **Current, November 29:** [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129)
 completed its fixed [standard DCFR comparison](known-turn-standard-dcfr-result.md):
 all four known dependent exact-turn games meet the unchanged absolute and
@@ -132,9 +142,131 @@ scalar audit and exact report-head local/optional/hosted checks passed.
 This is **positive on known development games only**;
 deterministic seed metadata gives no independent replication, unseen transfer
 or full-game claim, and no default changed. The first profile's diagnostic
-software failure and two partials remain retained. [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
+software failure and two partials remain retained. PR #129 history-merged
+as `56f102f5` after receipt-head checks and solo review; separate post-merge
+CI is tracked independently. The next [prospective physical-input transfer
+test](turn-dcfr-physical-transfer.md) keeps the same learner and selects new
+physical boards/ranges without using strength or collision scores. No new
+input has been drawn at protocol publication. [PR #128](https://github.com/jimmy-sim/poker-ai/pull/128)
 previously explained why a zero-row fallback did not improve saved scores;
 PR #125 remains **negative** and PR #126 **inconclusive**.
+
+**November 29 prospective physical transfer.** **Question:** does the fixed
+DCFR improvement persist on different physical cards and ranges using the
+same known medium OOP public game? **Change:** the new protocol pins all
+83 previously inspected physical input files and fixes a first-eligible,
+score-free dry/wet selection. The original signed learner is the fresh
+matched-work control; the PR #129 DCFR learner is the sole unchanged
+candidate. **Example:** a newly drawn dry board may have no turn-key
+collisions at all; the study keeps it if it meets the declared structural
+rules, because the learning-update question is not conditional on collisions.
+**Checks/result:** all 83 local input hashes matched the pinned inventory;
+no new selection, training or strength outcome exists yet. **Next decision:**
+publish and verify the protocol before implementing isolated adapters and
+qualifying their exact source. This tests new physical inputs on a known
+public template, not unseen public games or full-game play. Codex assisted;
+human time and personal learning were not reported.
+
+**November 29 isolated transfer source.** **Question:** can both unchanged
+learners be compared on the same newly selected game without altering their
+historical source? **Change:** new adapters call the published control and
+DCFR capture paths, share the exact-turn game, and require the same actual
+charged work at every checkpoint. **Example:** the selector's fictional test
+accepts the first structurally valid dry input even when it has zero turn
+collisions; a later choice fails. A fictional signal game saves and replays
+both learners at the same work, with control `linear_average` and candidate
+DCFR `average` readouts. **Checks/result:** seven focused tests, Ruff,
+format and strict mypy pass on the isolated files; the PR #116/#129
+historical source fingerprints are still unchanged. No physical input or
+poker-strength outcome was collected. **Next decision:** commit the source
+and complete exact-source local, optional and hosted qualification before
+selection. Codex assisted; human time and personal learning were not
+reported.
+
+**November 29 transfer source qualification.** The isolated source passed
+both full local Python versions, both optional validation suites, all-file
+hooks and four hosted jobs while the PR #116/#129 fingerprints remained
+unchanged. **Example:** the candidate's saved `average` and control's saved
+`linear_average` are paired by the same charged work even though their
+internal weighting differs. This checks comparison wiring; it does not show
+which plays better. The [source receipt](../results/turn-dcfr-physical-transfer/source-checks/manifest.json)
+retains exact counts, guards and a first uv-version hook failure plus a
+first cache-permission hook failure; both were corrected without changing
+source or scientific rules. **Next decision:** publish and byte-verify the
+receipt before the one score-free screen. No new physical input or strength
+outcome exists. Codex assisted; no human time or personal learning was
+reported.
+
+**November 29 one-time physical-input screen.** **Question:** which four
+new physical boards and ranges meet the fixed dry/wet rules without using
+poker-strength outcomes to select cases? **Change/result:** the single
+PCG64(20261630) stream selected the first eligible candidate in each of
+the four strata; the [raw screen](../results/turn-dcfr-physical-transfer/screen/manifest.json)
+retains every attempt and its 38.751-second launcher record. Each selected
+game has zero turn collisions. **Example:** dry A's turn rank structure
+`(4, 9, 12; turn 11)` was selected on its first attempt even though it
+has no collided exact-turn rows. The question is learner transfer, so the
+protocol deliberately does not require those collisions. Independent
+structural checks passed; no policy or best-response score was read.
+**Next decision:** publish/byte-verify the screen, freeze these four
+cases, then run the fictional proof and fixed compute gates. These are
+new physical inputs on a known public template, not untouched public
+game validation. Codex assisted; human time and personal learning were
+not reported.
+
+**November 29 frozen transfer cohort.** The full score-free screen was
+published before the four selected inputs were copied into a fixed
+[freeze](../configs/turn-dcfr-physical-transfer-freeze.json). Every spot
+hash matches its published raw attempt, and the freeze binds the complete
+screen-result hash. **Example:** dry A cannot be replaced by a later dry
+draw if its eventual policy is weak; the first-eligible raw file is now
+the only allowed dry A input. This is a reproducibility checkpoint, not
+a poker-strength result. **Next decision:** publish and byte-verify the
+freeze before the fictional proof. Codex assisted; human time and
+personal learning were not reported.
+
+**November 29 first fictional-proof failure.** The frozen learner
+arithmetic and two toy captures ran, but the final proof record failed
+because the code supplied a `status` field twice when building a
+dictionary. **Example:** combining a math record that already says
+`proof_passed` with another `status="completed"` raises a Python
+`TypeError` before saving a pass receipt. The [failed archive](../results/turn-dcfr-physical-transfer/failed-proof-initial/manifest.json)
+retains both toy paths, the 1.083-second job state and traceback. No real
+policy or strength score was involved. **Next decision:** publish this
+failure, make the narrow isolated construction fix with a regression
+test, then repeat all required exact-source qualification on the changed
+bytes before a new proof. This is a software correction with retained
+evidence, not a retry of an unfavorable poker result. Codex assisted;
+human time and personal learning were not reported.
+
+**November 29 isolated proof-record correction.** The retained failure
+showed that the arithmetic and toy snapshots completed; only the final
+Python dictionary construction failed. The correction builds that
+dictionary with `**math_record` followed by the intended completed
+status, and a new toy-stage test now reads the actual saved `result.json`.
+**Example:** the test would have failed on the original duplicate-keyword
+call even though the pure DCFR math test passed. The repaired stage also
+requires the original [failed archive](../results/turn-dcfr-physical-transfer/failed-proof-initial/manifest.json)
+as an ancestor. Nine focused tests, Ruff, formatting and strict mypy pass;
+the full source qualification remains pending. **Next decision:** publish
+the corrected source only after its full local checks, then hosted checks
+and a separate source receipt before another proof. This changes no
+learner, board, threshold or compute cap. Codex assisted; human time and
+personal learning were not reported.
+
+**November 29 repair-gate audit.** A source gate can pass current-source
+hash checks yet still fail later if it looks for a receipt in the wrong
+archive directory. **Example:** the corrected proof code needed a new
+qualified-source receipt, while its downstream guard still addressed
+the original `source-checks` directory. A read-only review found this
+before a new proof, so the first repaired-source local test run was
+interrupted and its [partial evidence](../results/turn-dcfr-physical-transfer/interrupted-repair-qualification/manifest.json)
+retained. An orphan test process briefly extended the log after the
+runner's receipt was written; both hashes and the stop signals are
+reported. **Next decision:** publish the interruption, correct the
+isolated receipt routing, and fully qualify the final bytes. No poker
+decision or scientific result was measured. Codex assisted; human time
+and personal learning were not reported.
 
 **November 29 repaired-source checkpoint.** The candidate's saved average
 strategy has a warm uniform contribution and later strategy mass. Subtracting
@@ -10388,6 +10520,117 @@ and verify the report, finish final checks, and then consider a separate
 prospective question about turn information on newly selected inputs. These
 evaluated inputs are now known cases. Codex assisted; human hands-on time and
 personal learning were not reported.
+
+**November 29 final receipt routing.** The repaired stage now distinguishes
+four immutable older facts—the original source, one-time screen/freeze,
+failed proof and interrupted local check—from the new repaired-source
+receipt. **Example:** the frozen input archive keeps its original source
+fingerprint even though a later toy-proof report line changed; requiring
+the new fingerprint on that old archive would falsely reject valid
+history. The routing regression checks both old and new identities,
+and ten focused tests plus Ruff/format/strict mypy pass. **Next decision:**
+complete full local, optional and hosted checks on these exact final
+bytes, then publish the new source receipt before the proof. No real
+poker policy has been scored. Codex assisted; human time and personal
+learning were not reported.
+
+**November 29 optional qualification timeout.** Three exact-source local
+roles passed on the final repaired source, but an older saved-report
+reproduction test timed out inside its fresh Python 3.12 process during
+the fourth role. **Example:** that test reads retained profiling data and
+compares five exported files; its 120-second watchdog failed before a
+result, so the [full failed check](../results/turn-dcfr-physical-transfer/failed-final-source-qualification/manifest.json)
+cannot be counted as source qualification. It did not run a real poker
+policy. **Next decision:** identify why this historical read-only check
+waited, keep its existing timeout, and requalify before the next fictional
+proof. Codex assisted; human time and personal learning were not reported.
+
+**November 29 complete source recheck.** A later full run on the same
+source fingerprint passed both base and both optional Python versions,
+the exact-source guards, all-file hooks and four hosted jobs. **Example:**
+the historical saved-report test that timed out in the first optional
+3.12 suite passed once alone in 65.91 seconds and then in the complete
+2,599-pass optional 3.12 suite, with its original 120-second watchdog.
+The first failure remains in its [archive](../results/turn-dcfr-physical-transfer/failed-final-source-qualification/manifest.json);
+the exact cause of its longer wall time was not established. The new
+[repaired source receipt](../results/turn-dcfr-physical-transfer/repaired-source-checks/manifest.json)
+binds the successful recheck and earlier failures. **Next decision:**
+publish and verify that receipt from a normal clone before another
+fictional proof. Passing software checks makes no claim about poker
+strength. Codex assisted; human time and personal learning were not reported.
+
+**November 29 repaired fictional proof.** The published repaired source
+passed a fresh normal-clone gate, then one capped toy proof completed in
+1.379 seconds. **Example:** both the signed-linear control and unchanged
+DCFR candidate produced six saved toy captures at equal charged work;
+independent regret, average and post-warm mass checks were exactly zero.
+The [proof archive](../results/turn-dcfr-physical-transfer/own-proof/manifest.json)
+retains every snapshot and the launcher record. This verifies a software
+path, not a real poker decision. **Next decision:** publish and byte-verify
+this proof before profiling the four frozen physical inputs. The first
+failed toy proof stays visible. Codex assisted; human time and personal
+learning were not reported.
+
+**November 29 fixed profile.** The eight frozen physical-input paths each
+completed three 5m-work repetitions inside one 298.364-second capped
+profile. **Example:** the smallest completed path crossed at 5,058,978
+charged nodes; all 24 paths finished and peak worker memory stayed below
+the fixed 1.5-billion-byte limit. The [complete profile archive](../results/turn-dcfr-physical-transfer/profile/manifest.json)
+contains the snapshots, scores, timing, worker messages and job record.
+These are cost observations for a preregistered forecast, not a claim
+that either learner plays better. **Next decision:** publish and verify
+the profile, then calculate the separate conservative admission bound
+without changing the 7,200-second own cap. Codex assisted; human time
+and personal learning were not reported.
+
+**November 29 conservative compute admission.** After the complete profile
+was published, a separate data-only check recomputed the protocol's
+worst-repeat estimate. **Example:** the slower fixed worker sums to
+`T=788.280` projected seconds; doubling that work estimate, adding the
+fixed 600-second reserve, then applying the twofold safety factor gives
+`4,353.119<7,200` seconds. The [admission receipt](../results/turn-dcfr-physical-transfer/admission/manifest.json)
+binds the exact profile and unchanged rule. **Next decision:** publish
+and byte-verify admission before one eight-path matched-work study.
+Resource admission says nothing about which policy is less exploitable.
+Codex assisted; human time and personal learning were not reported.
+
+**November 29 matched-work own evidence.** The admitted eight-path study
+completed once on the frozen four physical games, saving both arms at
+10m, 20m and 40m first complete charged-work crossings. **Example:**
+each final path reached exactly 40,205,562 charged visits and all eight
+average policies covered every uniform-reach row; the deterministic seed
+label does not make these independent repetitions. The [own archive](../results/turn-dcfr-physical-transfer/own/manifest.json)
+retains all policies and scores before any reference comparison. A first
+archive script incorrectly expected a coverage object on current-policy
+readouts, where the frozen capture schema stores `null`; its failed script
+and reason are retained, and only the ignored archive check was corrected.
+**Next decision:** publish and byte-verify own evidence, then perform the
+pinned independent numerical audit before classifying strength. No default
+change follows from these known-template games. Codex assisted; human
+time and personal learning were not reported.
+
+**November 29 reference audit admission.** Published own policies came
+before any open-source reference output. A separate data-only check used
+the frozen earlier 48-case audit clock and original 900-second cap.
+**Example:** rounding 383.043403 seconds up to 383.044 milliseconds of
+precision, doubling it and adding the fixed 120-second reserve gives
+`886.088<900`. The [audit admission](../results/turn-dcfr-physical-transfer/audit-admission/manifest.json)
+permits one independent 48-scalar comparison; it does not permit
+training on reference strategies or establish poker strength. **Next
+decision:** publish and verify the receipt and installed license, then
+run the fixed comparison-only audit. Codex assisted; human time and
+personal learning were not reported.
+
+**November 29 independent scalar audit.** The pinned OpenSpiel 2.0.2
+reference checked exactly 48 saved current/average policy scalars after
+the own evidence was public. **Example:** the largest absolute scalar
+difference was `2.13e-14` chips, well inside the frozen `1e-9`-chip
+numerical tolerance. The [audit archive](../results/turn-dcfr-physical-transfer/native/manifest.json)
+retains all cases and the installed license hash. This supports the
+accuracy of the restricted-game own scores; the reference did not train
+the agent. **Next decision:** publish and verify the audit, then run the
+fixed report to apply the preregistered poker-strength and decision-row
+rules. Codex assisted; human time and personal learning were not reported.
 
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both

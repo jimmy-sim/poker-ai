@@ -1,0 +1,13 @@
+import pathlib,sys,traceback
+from poker_ai.evaluation.compact_opponent_guard import isolated
+import profile_source_phases_v2 as runner
+root=pathlib.Path.cwd(); out=root/'results/runs/turn-dcfr-physical-transfer-final-checks-20261129/focused-child'
+try:
+    with isolated(worker=False):
+        proof=runner.own_math(root,out)
+    assert 'pyspiel' not in sys.modules
+    runner.atomic(out/'unit-proof.json',proof)
+    print('focused child passed',flush=True)
+except BaseException:
+    traceback.print_exc()
+    raise

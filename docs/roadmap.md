@@ -980,10 +980,157 @@ has now passed with maximum `8.88e-15`-chip difference under the unchanged
 classification is **positive on this dependent known cohort only**. Exact
 report-head base/optional local checks and all four hosted CI jobs passed;
 the [final receipt](../results/known-turn-standard-dcfr/final-checks/manifest.json)
-must be published before review/history merge. The next justified question is
-whether the same frozen DCFR learner improves genuinely uninspected board
-and range inputs at matched work under a separately prospective protocol;
-no new default or full-game claim follows from this result.
+was published and byte verified. All four receipt-head hosted jobs passed,
+and [PR #129](https://github.com/jimmy-sim/poker-ai/pull/129) history-merged
+as `56f102f5` after attributed solo review. Its separate post-merge main CI
+is tracked independently. The next [prospective physical-input transfer
+comparison](turn-dcfr-physical-transfer.md) asks whether the same frozen
+DCFR learner improves newly selected boards and ranges at matched work on
+the previously known medium OOP public template. **Definition of done:**
+publish and verify the fixed 83-input exclusion inventory and score-free
+selection rule; qualify isolated source before one selection; complete
+proof, strict profile/admission, one admitted eight-path own comparison,
+own-before-reference audit, fixed decision report and exact final checks;
+classify under unchanged absolute/paired rules and preserve failures.
+No new board draw, collision, policy or score exists at this protocol
+checkpoint. This test cannot establish unseen public-template or full-game
+strength, and no default promotion follows from PR #129.
+Draft [PR #130](https://github.com/jimmy-sim/poker-ai/pull/130) published and
+GitHub-byte-verified the protocol at `f9d42e51`. Its isolated selector,
+paired capture, forecast, native-audit and report adapters have passed
+focused synthetic tests on the published inventory and a fictional game.
+Full exact-source local/optional/hosted qualification and the source receipt
+then passed at `e4bc6921`: both base Python versions, both optional suites,
+all-file hooks and all four hosted jobs. The [source receipt](../results/turn-dcfr-physical-transfer/source-checks/manifest.json)
+binds the same fingerprint and retains two corrected tool-environment hook
+failures. It was published and GitHub-byte-verified before any real
+selection. At that source checkpoint, no new board, policy or strength
+measurement existed.
+The single score-free [screen](../results/turn-dcfr-physical-transfer/screen/manifest.json)
+then completed four first-attempt dry/wet A/B inputs in 38.751 whole seconds,
+peak RSS 853,819,392 bytes. All four have **zero turn collisions** and were
+retained because the preregistered learner-transfer selection did not
+condition on collisions. No policy, best response or strength score was read.
+The complete screen was published and GitHub-byte-verified at `d717af70`
+before the [four-input freeze](../configs/turn-dcfr-physical-transfer-freeze.json)
+copied its first-eligible raw inputs byte for byte. Publish and verify that
+freeze before fictional proof; no profile, training, best-response score or
+reference audit has begun.
+The first capped fictional proof at the frozen-source head exited after
+1.083 seconds with a retained [software failure](../results/turn-dcfr-physical-transfer/failed-proof-initial/manifest.json):
+its report construction supplied `status` twice to `dict()`. Both toy
+captures and the failure log are retained; no real policy or poker score
+was opened. This is no proof pass or strength result. Publish the failure,
+then correct only the isolated report construction and fully requalify the
+new source before a new fictional proof. Do not launch the profile.
+The isolated correction now uses a dictionary literal to override the
+already-present math `status`, with a toy-stage regression that writes the
+complete record and a guard that requires the old failed archive as an
+ancestor. Focused Ruff/format/strict mypy and nine tests pass; full exact
+local/optional/hosted requalification is pending on the changed source.
+A read-only gate audit found that repaired downstream stages still addressed
+the original source receipt, so that attempted requalification was safely
+interrupted during base 3.11. Its [partial log and interruption record](../results/turn-dcfr-physical-transfer/interrupted-repair-qualification/manifest.json)
+are retained, including the child that briefly wrote after the runner
+exited. No local lane completed, no new proof ran, and this is not a
+poker result. Correct the isolated receipt routing, then fully qualify
+the final changed source.
+The final isolated gate now distinguishes the original source receipt,
+original screen/freeze, published failed proof and interrupted check from
+the new repaired-source receipt. A focused regression checks that exact
+archive order and fingerprint routing. Ten focused tests, Ruff, format
+and strict mypy pass; full exact-source local/optional/hosted requalification
+on these final bytes is pending before any new proof.
+The first full local qualification on that final source passed both base
+Python versions and optional Python 3.11, but optional Python 3.12 failed
+an older saved-report fresh-process test at its unchanged 120-second
+watchdog. Its [complete failed archive](../results/turn-dcfr-physical-transfer/failed-final-source-qualification/manifest.json)
+is retained. Diagnose the software timeout and complete all required
+source checks before another fictional proof; no poker-strength result
+was collected from this failure.
+The same source fingerprint subsequently passed a complete exact-source
+recheck on `b3802b39`: both base and both optional local Python versions,
+all-file hooks and four [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46317563849).
+The [repaired source receipt](../results/turn-dcfr-physical-transfer/repaired-source-checks/manifest.json)
+retains both the successful and failed checks. Its publication, byte
+verification and normal-clone gate remain required before a new proof.
+Those source-publication gates passed at `9df1be15`; one repaired
+[fictional proof](../results/turn-dcfr-physical-transfer/own-proof/manifest.json)
+then passed in 1.379 seconds under the original 180-second cap, with no
+real policy opened. Publish and byte-verify this proof before the fixed
+profile and separate compute admission. The first failed proof remains
+retained, and no strength result exists yet.
+The one fixed [24-path profile](../results/turn-dcfr-physical-transfer/profile/manifest.json)
+completed in 298.364 seconds under 900 with all three 5m repeats per
+path and peak worker RSS 977,371,136 bytes under 1.5 billion. Publish
+and byte-verify its complete archive before the separate conservative
+admission; no 40m comparison has run.
+The separate [compute admission](../results/turn-dcfr-physical-transfer/admission/manifest.json)
+recomputed `T=788.2798301005581` and the strict fixed bound
+`4353.119320402233<7200`; the single eight-path own run is admitted
+subject to publication and byte verification of this receipt. This is
+not a poker-strength result or a change to the 7,200-second cap.
+The one admitted [own comparison](../results/turn-dcfr-physical-transfer/own/manifest.json)
+completed all eight paths under cap at exact matched work, zero recall
+violations and full whole-average coverage. Publish and GitHub-byte-verify
+all own policies/scores/logs before opening any pinned reference output;
+independent numerical audit and the fixed strength report remain pending.
+The separate [reference audit admission](../results/turn-dcfr-physical-transfer/audit-admission/manifest.json)
+used the pinned prior 48-case clock to establish `886.088<900` seconds
+without opening reference outputs. Publish and byte-verify this receipt,
+then verify the installed OpenSpiel license before the fixed 48-scalar
+comparison-only audit.
+The one [pinned OpenSpiel audit](../results/turn-dcfr-physical-transfer/native/manifest.json)
+completed all 48 fixed scalars in 347.301 seconds under 900, maximum
+error `2.1316282072803006e-14<1e-9` chips. Publish and byte-verify the
+complete comparison-only output before the fixed paired-strength report.
+The one [fixed physical-input report](turn-dcfr-physical-transfer-result.md)
+then completed within cap and classified the four new dry/wet physical games
+**positive on their known medium OOP public template**: every DCFR 40m
+average passes the frozen absolute and matched-work paired gates. All four
+selected games have zero turn/river collisions, so this supports transfer of
+the learning update across cards/ranges without establishing unseen public
+template or full-game strength. Wet A's post-initial-river coverage remains
+0.924631; four deterministic dependent games have no seed confidence interval.
+The [six-member raw report](../results/turn-dcfr-physical-transfer/report/manifest.json)
+retains all scalar/checkpoint/decision rows and prior failures remain separate.
+Final exact-report local/optional/hosted checks, solo review and merge remain
+pending; no default is promoted.
+The first exact-report local base 3.11 run failed at one historical software-proof
+module fixture; 35 other setup errors cascaded from that child. The unchanged
+original fixture later passed alone, but the first hidden child error is not
+definitively explained. Its [complete failed evidence](../results/turn-dcfr-physical-transfer/failed-final-report-checks/manifest.json)
+is retained separately from four passed report-head hosted CI jobs. Publish
+and verify the failure archive, then complete one same-source serial local
+recheck with unchanged watchdogs before final receipt or merge. No scientific
+strength measurement is repeated.
+The first recheck passed base 3.11 fully but exposed an invalid inherited
+`base312` test environment: 15 executable wrappers invoked `optional312`
+Python. It was interrupted before base 3.12 tests, and the [32-member
+interruption archive](../results/turn-dcfr-physical-transfer/interrupted-final-report-recheck/manifest.json)
+retains its logs and the original wrapper bytes. All 15 ignored wrappers now
+point to the base interpreter and direct imports verify base pytest without
+OpenSpiel. Three fresh offline sync attempts lacked cached wheels. Publish
+the interruption, then requalify on the repaired environment with the same
+source, suite list and watchdogs; no scientific measurement changes.
+The corrected unchanged-source final recheck passed actual base 3.11 and
+base 3.12 (5,960 tests each), optional 3.11 (2,601), optional 3.12
+(2,599/two skipped), all-file hooks and four current-head hosted jobs.
+Because the original pre-measurement local base 3.12 receipt cannot establish
+the base environment, the frozen prospective qualification order was not
+substantiated. The raw [four-game report](turn-dcfr-physical-transfer-result.md)
+remains **metric-positive**, but PR #130's formal protocol outcome is
+**inconclusive**; later correct tests do not rewrite the earlier gate. No
+scientific stage or input is rerun, and no default is promoted. Publish the
+final receipt and review/merge the retained evidence if eligible, then choose
+a distinct prospectively qualified strength question.
+The [final software receipt](../results/turn-dcfr-physical-transfer/final-checks/manifest.json)
+binds all four corrected local lanes, all-file hooks and passed hosted CI on
+both checked-source and interpretation heads, while preserving the raw
+positive report and formal **inconclusive** prospective conclusion. Publish
+and verify that receipt, pass receipt-head CI, and history-merge the evidence
+after attributed solo review if eligible. The next research question must
+be distinct and prospectively qualified; no PR #130 outcome is retried.
 
 ## Phase 0 — Setup
 

@@ -1,0 +1,44 @@
+"""Seal separate conservative PR130 own-run admission from published profile."""
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[3]
+work = Path(__file__).resolve().parent
+raw = work / "raw"
+out = root / "results/turn-dcfr-physical-transfer/admission"
+sys.path[:0] = [str(root / "scripts"), str(root / "src")]
+from turn_dcfr_physical_transfer.gate import clean_revision, source_fingerprint, require_frozen, PROFILE
+from turn_dcfr_physical_transfer.forecast import forecast
+from river_generalization.gate import require_archive
+head = "44d180335dafc305bf95fa9fbe5fb11c7b84bdf6"
+fp = "58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476"
+assert not out.exists() and clean_revision(root) == head and source_fingerprint(root) == fp
+require_frozen(root, fp)
+assert len(require_archive(root, root / PROFILE, "profile_published", fp)["files"]) == 164
+profile = json.loads((root / PROFILE / "result.json").read_bytes())
+decision = json.loads((raw / "decision.json").read_bytes())
+receipt = json.loads((raw / "receipt.json").read_bytes())
+job = json.loads((work / "job-state.json").read_bytes())
+assert decision == forecast(profile)
+assert decision["status"] == "admitted" and decision["rule"] == "2*(2*T+600)<7200"
+assert 0 < decision["strict_bound_seconds"] < decision["whole_own_cap_seconds"] == 7200
+assert (root / PROFILE / "forecast.json").read_bytes() == (raw / "decision.json").read_bytes()
+assert receipt == dict(decision_status="admitted", head=head, profile=PROFILE.as_posix(), source_fingerprint=fp)
+assert job["status"] == "passed" and job["stage"] == "admit" and job["exit_code"] == 0
+assert job["source_head"] == head and job["source_fingerprint"] == fp
+assert 0 < job["observed_wall_seconds"] < job["cap_seconds"] == 180
+shutil.copytree(raw, out)
+for name in ("job-state.json", "launch.log", "launch.exit"):
+    shutil.copyfile(work / name, out / name)
+shutil.copyfile(root / "results/runs/turn-dcfr-physical-transfer-repaired-stage-launcher.py", out / "stage-launcher.py.txt")
+shutil.copyfile(work / "package-admission.py", out / "package-admission.py.txt")
+files = []
+for path in sorted(out.rglob("*")):
+    if path.is_file():
+        blob = path.read_bytes()
+        files.append(dict(file=path.relative_to(out).as_posix(), bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest()))
+(out / "manifest.json").write_text(json.dumps(dict(status="admitted", source_fingerprint=fp, files=files), sort_keys=True, indent=2) + "\n")
+print("admitted", len(files), hashlib.sha256((out / "manifest.json").read_bytes()).hexdigest())

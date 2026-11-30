@@ -1,0 +1,58 @@
+"""Seal PR130 corrected same-source checks and qualification-order limitation."""
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[3]
+raw = Path(__file__).resolve().parent
+sys.path.insert(0, str(root / 'scripts'))
+from turn_dcfr_physical_transfer.gate import clean_revision, source_fingerprint
+from river_generalization.gate import require_archive
+
+checked = 'dae223777e7ff50ebd6839d64a789bb1b8602cc3'
+interpreted = 'e9f0daa6accde098096da8f9d7ccd55a9041abcb'
+fingerprint = '58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476'
+roles = ('base311','base312','optional311','optional312')
+output = root / 'results/turn-dcfr-physical-transfer/final-checks'
+assert not output.exists() and clean_revision(root)==interpreted
+assert source_fingerprint(root)==fingerprint
+for name,status,count in [('report','report_positive',6),('failed-final-report-checks','failed_retained',14),('interrupted-final-report-recheck','failed_retained',32)]:
+    assert len(require_archive(root,root/'results/turn-dcfr-physical-transfer'/name,status,fingerprint)['files'])==count
+assert subprocess.check_output(['git','show',f'{interpreted}:docs/turn-dcfr-physical-transfer-result.md'],cwd=root)==(root/'docs/turn-dcfr-physical-transfer-result.md').read_bytes()
+report=json.loads((root/'results/turn-dcfr-physical-transfer/report/report.json').read_bytes())
+assert report['primary']['classification']=='positive' and len(report['cases'])==48 and len(report['diagnostics'])==24
+job=json.loads((raw/'source-job.json').read_bytes())
+assert job['status']=='passed' and job['source_head']==checked and job['source_fingerprint']==fingerprint
+assert (raw/'hooks.exit').read_text().strip()=='0'
+for role in roles:
+    row=json.loads((raw/f'source-{role}.json').read_bytes())
+    assert row['status']=='passed' and row['failure'] is None and row['head']==checked and row['source_fingerprint']==fingerprint
+    assert hashlib.sha256((raw/f'source-{role}.log').read_bytes()).hexdigest()==row['log_sha256']
+for name,head,run in [('corrected-head-hosted',checked,46335634482),('interpretation-head-hosted',interpreted,46342551550)]:
+    row=json.loads((raw/f'{name}.json').read_bytes())
+    assert row['headSha']==head and row['status']=='completed' and row['conclusion']=='success' and row['databaseId']==run
+    assert {j['name']:j['conclusion'] for j in row['jobs']}=={'Python 3.11 shard A':'success','Python 3.11 shard B':'success','Python 3.12':'success','Python 3.11':'success'}
+    assert (raw/f'{name}.log').is_file()
+output.mkdir(parents=True)
+def copy(name,path):
+    assert path.is_file()
+    suffix='.gz' if name.endswith('.log') else '.txt' if name.endswith('.py') else ''
+    dst=output/(name+suffix)
+    if name.endswith('.log'):dst.write_bytes(gzip.compress(path.read_bytes(),mtime=0))
+    else:shutil.copy2(path,dst)
+for name in ('source-job.json','corrected-runner.py','package-final.py','optional-suites.json','hooks.exit','hooks.log','corrected-head-hosted.json','corrected-head-hosted.log','interpretation-head-hosted.json','interpretation-head-hosted.log'):
+    copy(name,raw/name)
+for role in roles:
+    for ext in ('json','log'):copy(f'source-{role}.{ext}',raw/f'source-{role}.{ext}')
+for name,path in [('github-report-compare.json',root/'results/runs/turn-dcfr-physical-transfer-report-20261129/github-report-compare.json'),('github-failure-compare.json',root/'results/runs/turn-dcfr-physical-transfer-final-checks-20261129/github-failure-compare.json'),('github-interruption-compare.json',root/'results/runs/turn-dcfr-physical-transfer-final-recheck-20261129/github-interruption-compare.json'),('github-interpretation-compare.json',raw/'github-qualification-interpretation-compare.json')]:copy(name,path)
+result=dict(status='final_software_qualified',checked_source_head=checked,interpretation_head=interpreted,source_fingerprint=fingerprint,local_roles=list(roles),hooks_exit=0,hosted_runs=[46335634482,46342551550],raw_strength_classification='positive',formal_protocol_conclusion='inconclusive_due_to_unsubstantiated_premeasurement_base312_qualification',report_manifest_sha256=hashlib.sha256((root/'results/turn-dcfr-physical-transfer/report/manifest.json').read_bytes()).hexdigest(),prior_failures=['failed-final-report-checks','interrupted-final-report-recheck'],scientific_work_repeated=False)
+(output/'result.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+files=[]
+for p in sorted(output.iterdir()):
+    b=p.read_bytes();files.append(dict(file=p.name,bytes=len(b),sha256=hashlib.sha256(b).hexdigest()))
+(output/'manifest.json').write_text(json.dumps(dict(status='final_software_qualified',source_fingerprint=fingerprint,files=files),indent=2,sort_keys=True)+'\n')
+print(len(files),'final-check members',hashlib.sha256((output/'manifest.json').read_bytes()).hexdigest())
