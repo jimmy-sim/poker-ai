@@ -1,0 +1,195 @@
+"""One-time isolated setup for the published PR133 diagnostic plan.
+
+This is an ignored operator script. The final receipt will retain these bytes.
+It never edits the shared interpreter, environment, cache, or source checkout.
+"""
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+WORK = Path("/private/tmp/pr131-optional312-io-20261129")
+HEAD = "8cd3a8a89c49eeebd45385d48ffd194898aff339"
+LOCK = "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c"
+TESTS = "1b65cfd03c27c0a6e2337c79cb3fdb90b03e7e9241c65d6a42b3219a3b05ada1"
+FINGERPRINT = "1c466473beb5452c05048fea2521da4a8da0f7f9bded5ebd95f0fb98eeae49a9"
+MAX_SECONDS = 1200
+MAX_BYTES = 5 * 1024**3
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(name: str, data: object) -> None:
+    path = HERE / name
+    with path.open("x") as stream:
+        json.dump(data, stream, indent=2, sort_keys=True)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def run(command: list[str], *, cwd: Path, remaining: float) -> str:
+    result = subprocess.run(
+        command, cwd=cwd, text=True, stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT, timeout=max(1, remaining), check=True,
+    )
+    return result.stdout.strip()
+
+
+def check(start: float) -> None:
+    elapsed = time.monotonic() - start
+    size = int(run(["du", "-sk", str(WORK)], cwd=REPO, remaining=30).split()[0]) * 1024
+    if elapsed > MAX_SECONDS or size > MAX_BYTES:
+        raise RuntimeError(f"setup cap exceeded: {elapsed=:.3f}, {size=}, {MAX_BYTES=}")
+    print(json.dumps({"elapsed_seconds": elapsed, "work_bytes_du": size}), flush=True)
+
+
+def rebind(old_env: Path, new_env: Path, new_python: Path, checkout: Path) -> list[dict[str, str]]:
+    changes = []
+    old_python = REPO.parent / "python/cpython-3.12.15-macos-aarch64-none"
+    old_source = REPO / "src"
+    substitutions = (
+        (str(old_env), str(new_env)),
+        (str(old_python), str(new_python)),
+        (str(old_source), str(checkout / "src")),
+    )
+    link = new_env / "bin/python"
+    if not link.is_symlink() or not str(link.readlink()).startswith(str(old_python)):
+        raise RuntimeError("unexpected original python symlink")
+    changes.append({"path": str(link), "old": str(link.readlink()), "new": str(new_python / "bin/python3.12")})
+    link.unlink()
+    link.symlink_to(new_python / "bin/python3.12")
+    for folder in (new_env / "bin", new_env / "lib/python3.12/site-packages"):
+        candidates = folder.iterdir() if folder.name == "bin" else folder.glob("*.pth")
+        for path in candidates:
+            if not path.is_file() or path.is_symlink():
+                continue
+            raw = path.read_bytes()
+            if b"\x00" in raw or len(raw) > 200_000:
+                continue
+            changed = raw
+            for old, new in substitutions:
+                changed = changed.replace(old.encode(), new.encode())
+            if changed != raw:
+                path.write_bytes(changed)
+                changes.append({"path": str(path), "old_sha256": hashlib.sha256(raw).hexdigest(),
+                                "new_sha256": hashlib.sha256(changed).hexdigest()})
+    cfg = new_env / "pyvenv.cfg"
+    raw = cfg.read_bytes()
+    changed = raw.replace(str(old_python).encode(), str(new_python).encode())
+    if raw == changed:
+        raise RuntimeError("pyvenv.cfg did not contain pinned interpreter")
+    cfg.write_bytes(changed)
+    changes.append({"path": str(cfg), "old_sha256": hashlib.sha256(raw).hexdigest(),
+                    "new_sha256": hashlib.sha256(changed).hexdigest()})
+    return changes
+
+
+def main() -> None:
+    if WORK.exists() or (HERE / "setup-state.json").exists():
+        raise RuntimeError("one-time setup already exists; inspect before any further action")
+    if sha(REPO / "uv.lock") != LOCK or sha(REPO / "configs/pr131-optional312-io-tests.json") != TESTS:
+        raise RuntimeError("published lock or test-list mismatch")
+    if run(["git", "rev-parse", "HEAD"], cwd=REPO, remaining=10) != "108578091925e889af7ec26ca014b84f47473874":
+        raise RuntimeError("diagnostic branch moved after publication")
+    if run(["git", "status", "--porcelain=v1"], cwd=REPO, remaining=10):
+        raise RuntimeError("diagnostic branch not clean")
+    start = time.monotonic()
+    save("setup-state.json", {"status": "started", "pid": os.getpid(),
+        "started_utc": datetime.now(timezone.utc).isoformat(), "source": HEAD,
+        "work": str(WORK), "log": str(HERE / "setup.log"),
+        "command": f"python3 {HERE / 'setup.py'}", "cap_seconds": MAX_SECONDS,
+        "cap_bytes": MAX_BYTES})
+    WORK.mkdir()
+    checkout = WORK / "checkout"
+    common = Path(run(["git", "rev-parse", "--git-common-dir"], cwd=REPO, remaining=10)).resolve()
+    print(f"source_git={common}", flush=True)
+    print(run(["git", "clone", "--shared", "--no-checkout", str(common), str(checkout)],
+              cwd=WORK, remaining=MAX_SECONDS - (time.monotonic() - start)), flush=True)
+    print(run(["git", "checkout", "--detach", HEAD], cwd=checkout,
+              remaining=MAX_SECONDS - (time.monotonic() - start)), flush=True)
+    check(start)
+    source_python = REPO.parent / "python/cpython-3.12.15-macos-aarch64-none"
+    source_env = REPO / "results/runs/guarded-skip-requalification-20261118/envs/optional312"
+    source_cache = REPO.parent / "uv-cache"
+    source_uv = REPO.parent / "bootstrap/bin/uv"
+    for source, target in ((source_python, WORK / "python"), (source_env, WORK / "env"),
+                           (source_cache, WORK / "cache")):
+        print(f"copy {source} -> {target}", flush=True)
+        shutil.copytree(source, target, symlinks=True)
+        check(start)
+    (WORK / "bin").mkdir()
+    shutil.copy2(source_uv, WORK / "bin/uv")
+    changes = rebind(source_env, WORK / "env", WORK / "python", checkout)
+    save("path-changes.json", changes)
+    check(start)
+    if run(["git", "rev-parse", "HEAD"], cwd=checkout, remaining=10) != HEAD:
+        raise RuntimeError("exact source checkout mismatch")
+    if run(["git", "status", "--porcelain=v1"], cwd=checkout, remaining=10):
+        raise RuntimeError("exact source checkout dirty")
+    if sha(checkout / "uv.lock") != LOCK:
+        raise RuntimeError("exact source lock mismatch")
+    env = dict(os.environ)
+    env.pop("PYTHONPATH", None)
+    env.update(UV_PROJECT_ENVIRONMENT=str(WORK / "env"), UV_CACHE_DIR=str(WORK / "cache"),
+               UV_PYTHON_INSTALL_DIR=str(WORK / "python"), UV_PYTHON="3.12.15", UV_OFFLINE="1",
+               PATH=str(WORK / "bin") + os.pathsep + env.get("PATH", ""))
+    preflight = '''import importlib.metadata as m,json,pathlib,sys,pytest,mypy,numpy,numba,poker_ai,earlier_source_profile_support,inspect_archive_reader
+root=pathlib.Path.cwd(); d=pathlib.Path(sys.prefix); e=pathlib.Path(sys.executable)
+assert e==d/'bin/python' and d==pathlib.Path(%r)
+assert sys.version_info[:3]==(3,12,15)
+assert pytest.__version__=='9.2.0' and m.version('mypy')=='1.20.2'
+assert numpy.__version__=='2.5.4' and numba.__version__=='0.68.1'
+assert m.version('open-spiel')=='2.0.2'
+for p in (pytest.__file__,mypy.__file__,numpy.__file__,numba.__file__): assert pathlib.Path(p).is_relative_to(d),p
+for p in (poker_ai.__file__,earlier_source_profile_support.__file__,inspect_archive_reader.__file__): assert pathlib.Path(p).is_relative_to(root),p
+for tool in ('pytest','mypy'): assert str(d/'bin/python') in (d/'bin'/tool).read_text()[:500]
+print(json.dumps(dict(executable=sys.executable,prefix=sys.prefix,pytest=pytest.__file__,mypy=mypy.__file__,numpy=numpy.__file__,numba=numba.__file__,poker_ai=poker_ai.__file__,reader=earlier_source_profile_support.__file__,archive_reader=inspect_archive_reader.__file__,open_spiel=m.version('open-spiel'),home=__import__('os').environ.get('HOME'),tmpdir=__import__('os').environ.get('TMPDIR'),lang=__import__('os').environ.get('LANG')),sort_keys=True))
+''' % str(WORK / "env")
+    # The source reader modules live under scripts, as in the historical suite.
+    actual = subprocess.run([str(WORK / "env/bin/python"), "-c", "import sys;sys.path.insert(0,'scripts');" + preflight],
+                            cwd=checkout, env=env, text=True, capture_output=True, timeout=60)
+    (HERE / "preflight.log").write_text(actual.stdout + actual.stderr)
+    if actual.returncode:
+        raise RuntimeError(f"preflight failed: {actual.returncode}; see preflight.log")
+    # Check uv's actual launch context, without running a test.
+    launched = subprocess.run([str(WORK / "bin/uv"), "run", "--locked", "--all-extras", "python", "-c",
+                              "import sys;sys.path.insert(0,'scripts');" + preflight],
+                             cwd=checkout, env=env, text=True, capture_output=True, timeout=120)
+    (HERE / "launcher-preflight.log").write_text(launched.stdout + launched.stderr)
+    if launched.returncode:
+        raise RuntimeError(f"uv launcher preflight failed: {launched.returncode}; see launcher-preflight.log")
+    if run(["git", "status", "--porcelain=v1"], cwd=checkout, remaining=10):
+        raise RuntimeError("source changed during preflight")
+    fingerprint = subprocess.run(
+        [str(WORK / "env/bin/python"), "-c", "import pathlib,sys;sys.path.insert(0,'scripts');from turn_dcfr_template_transfer.gate import source_fingerprint;print(source_fingerprint(pathlib.Path.cwd()))"],
+        cwd=checkout, env=env, text=True, capture_output=True, timeout=60,
+    )
+    (HERE / "source-fingerprint.log").write_text(fingerprint.stdout + fingerprint.stderr)
+    if fingerprint.returncode or fingerprint.stdout.strip() != FINGERPRINT:
+        raise RuntimeError("historical source fingerprint mismatch; see source-fingerprint.log")
+    check(start)
+    save("setup-result.json", {"status": "passed", "elapsed_seconds": time.monotonic()-start,
+        "source": HEAD, "lock_sha256": LOCK, "test_list_sha256": TESTS,
+        "source_fingerprint_expected": FINGERPRINT, "work": str(WORK),
+        "path_changes": len(changes), "original_environment": str(source_env),
+        "original_cache": str(source_cache), "original_interpreter": str(source_python)})
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except BaseException as error:
+        (HERE / "setup-failure.json").write_text(json.dumps({"type": type(error).__name__,
+            "reason": str(error), "utc": datetime.now(timezone.utc).isoformat()}, indent=2) + "\n")
+        raise

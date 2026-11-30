@@ -1,5 +1,18 @@
 # Project roadmap
 
+**Direction review, November 29 after PR #133 setup stop:** The poker weakness
+is still untested transfer of the exact-turn DCFR gain to other public
+templates. The new evidence is operational: two samples directly caught slow
+Documents reads in a setup copy, but the [one isolated setup](pr131-optional312-io-result.md)
+could not finish within its fixed cap and no relocated test child ran. This
+task would have decided whether future source qualification can work outside
+Documents; it did not. Repeating the same copy or PR #131's stopped suite is
+not useful within the frozen rules. A distinct prospective qualification
+method, with its own bounded setup and exact runtime/source checks, would be
+needed before another strength question. A verified full optional suite or a
+direct trace of the original class of stalled child would change direction;
+until then the cause and the cross-template strength effect remain unknown.
+
 **Direction review, November 29:** The poker weakness remains unknown transfer
 of the exact-turn DCFR gain to low OOP and medium IP public templates. Recent
 work produced no new poker outcomes: [PR #131](https://github.com/jimmy-sim/poker-ai/pull/131)

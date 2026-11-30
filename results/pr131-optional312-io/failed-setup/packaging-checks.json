@@ -1,0 +1,17 @@
+{
+  "focused_hook_first": {
+    "cause": "sandbox could not create a temporary file in shared uv cache",
+    "exit_code": 2,
+    "log": "commit-hook-failure.log"
+  },
+  "focused_hook_with_writable_cache": {
+    "cause": "same raw setup.py fails Ruff lint and format",
+    "exit_code": 1,
+    "log": "commit-hook-raw-script.log.gz",
+    "uncompressed_bytes": 34644,
+    "uncompressed_sha256": "79b1570ab347859666678ae60db3f86e17a87b6e9e8fb2108716c34f31401f02"
+  },
+  "initial_commit_hook": "failed: raw archived setup.py had Ruff lint and format errors; original command output was not captured as a file",
+  "raw_script_sha256": "bb19f852dcd4912fbb59d4028ffa40741209ed7260ab7e269d79a11236595e21",
+  "resolution": "preserve identical setup script bytes as setup.py.txt raw evidence, outside maintained Python source scope; do not rerun setup; compress the unchanged failed-hook text to avoid raw trailing-whitespace rejection"
+}
