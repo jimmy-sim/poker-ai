@@ -127,8 +127,12 @@ None of these software failures is a poker-strength outcome, and no
 scientific run, case, seed, cap or threshold was replaced to improve the
 result. All first attempts and partials remain available.
 
-At this report checkpoint, final exact-report local/optional/hosted
-checks, solo review and merge are still pending. No default was changed.
+At this report checkpoint, [report-head hosted CI](https://github.com/jimmy-sim/poker-ai/actions/runs/46328098662)
+passed, while the first exact-report local base 3.11 run failed at one
+historical software-proof fixture with 35 dependent setup errors. Its
+[full failure archive](../results/turn-dcfr-physical-transfer/failed-final-report-checks/manifest.json)
+is retained; a same-source local recheck, solo review and merge remain
+pending. No default was changed.
 
 ### Three checks for understanding
 

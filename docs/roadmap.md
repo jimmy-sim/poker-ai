@@ -1096,6 +1096,14 @@ The [six-member raw report](../results/turn-dcfr-physical-transfer/report/manife
 retains all scalar/checkpoint/decision rows and prior failures remain separate.
 Final exact-report local/optional/hosted checks, solo review and merge remain
 pending; no default is promoted.
+The first exact-report local base 3.11 run failed at one historical software-proof
+module fixture; 35 other setup errors cascaded from that child. The unchanged
+original fixture later passed alone, but the first hidden child error is not
+definitively explained. Its [complete failed evidence](../results/turn-dcfr-physical-transfer/failed-final-report-checks/manifest.json)
+is retained separately from four passed report-head hosted CI jobs. Publish
+and verify the failure archive, then complete one same-source serial local
+recheck with unchanged watchdogs before final receipt or merge. No scientific
+strength measurement is repeated.
 
 ## Phase 0 — Setup
 
