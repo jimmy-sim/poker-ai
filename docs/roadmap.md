@@ -1,5 +1,37 @@
 # Project roadmap
 
+**Direction review, November 30 after PR #134's setup gate:** The poker
+weakness remains unknown cross-template transfer of the exact-turn DCFR gain.
+The [one copy-on-write setup](pr131-cow-qualification-result.md) reached its
+unchanged 1,200-second watchdog while cloning the offline cache; the full
+optional suite and every poker measurement remained unrun. This rules out
+that fully copied relocation method within its cap, not file-read causation
+in PR #131's original timed-out children. The decision is to stop equivalent
+full-tree copies and preserve PR #131's inconclusive result. A separately
+bounded direct observation of a historical test child in the existing pinned
+environment could distinguish imports, archive reads and computation before
+another strength protocol; a repeated unobserved timeout would stop that
+route. No scientific gate, cap, threshold or default changes.
+
+**Direction review, November 29 after PR #133 merge:** The remaining poker
+weakness is still unknown cross-template transfer. The previous setup showed
+slow reads during ordinary copying and failed its time cap before any test;
+it gave no poker outcome or child-timeout diagnosis. The next bounded
+[copy-on-write qualification method](pr131-cow-qualification.md) asks whether
+future source gates can run in a relocated exact environment within the
+existing caps. This is useful because the failed optional gate blocks valid
+transfer work. One new setup and, only if admitted, one unchanged full suite
+decide operational feasibility. A failed setup, path guard or suite ends this
+method; repeating equivalent copies or tuning for a pass would change
+direction without evidence. No PR #131 rerun or default promotion.
+
+**November 30 source checkpoint:** [PR #134's operator receipt](../results/pr131-cow-qualification/source-checks/manifest.json)
+binds the clean source to passing local fast tests, typing, all-file hooks and
+four hosted jobs. This removes an operator-code blocker but produces no new
+poker decision or optional Python3.12 full-suite outcome. The single fixed
+setup remains the useful next decision; a failed setup or path guard stops
+the method rather than prompting another copy attempt.
+
 **Direction review, November 29 after PR #133 setup stop:** The poker weakness
 is still untested transfer of the exact-turn DCFR gain to other public
 templates. The new evidence is operational: two samples directly caught slow

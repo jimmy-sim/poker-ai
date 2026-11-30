@@ -124,6 +124,55 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**November 30 copy-on-write setup result.** **Question:** can the exact old
+Python 3.12 source and runtime be moved outside Documents fast enough to
+qualify a future strength test? **Example:** `cp -cR` quickly cloned the
+Python interpreter but spent 1,047 seconds walking the optional environment;
+the offline cache was still partial when the fixed setup watchdog fired.
+**Checks/result:** four receipt-head hosted jobs passed, and the one setup
+ended at 1,198.003 seconds below its 5 GiB disk cap. The [failure archive](../results/pr131-cow-qualification/failed-setup/manifest.json)
+preserves logs and PIDs; the [report](pr131-cow-qualification-result.md)
+classifies this qualification method **not established**. No full optional
+suite or poker decision was measured. A copier stack sample showed
+`clonefileat`, but it was not either historical timed-out test child, so the
+file-read cause remains uncertain. **Next decision:** stop equivalent full
+copies; a separately preregistered direct observation of the failing child
+in its existing pinned environment is the smallest distinct diagnostic that
+could unblock cross-template poker research. PR #131 stays inconclusive.
+Codex assisted; human time and personal learning were not reported.
+
+**November 30 operator source qualification.** **Question:** is the tool that
+will prepare the isolated runtime checked well enough to use once?
+**Checks/result:** on clean source `81a5bbde`, three focused operator tests,
+Ruff, strict mypy, the complete fast local suite (5,963 passed/73 skipped),
+all-file hooks, and four hosted jobs passed. The [source receipt](../results/pr131-cow-qualification/source-checks/manifest.json)
+keeps those checks separate from the not-yet-run optional Python3.12 suite.
+**Example:** a copy script must stop its own child at the fixed deadline;
+the focused test confirmed it terminates that process group. **Next
+decision:** verify/publish this exact receipt, then attempt one copy-on-write
+setup under the original cap. A failed setup will stop this method; a pass
+will only admit the one fixed optional suite. Codex assisted; human time and
+personal learning were not reported.
+
+**November 29 copy-on-write method plan.** **Question:** can an exact isolated
+Python 3.12 source check be prepared within the same cap after ordinary
+copying stalled? **Change:** the [new prospective method](pr131-cow-qualification.md)
+requests APFS copy-on-write copies of the interpreter, environment and cache,
+then checks every path and version before one full unchanged optional suite.
+**Example:** two files can initially share disk blocks while having separate
+paths; later edits to the copied virtual environment should not modify its
+original. This can avoid reading every package byte during setup, but does
+not reveal why the original pytest children timed out. **Checks/result:**
+source, lock, package list, 82 tests, 120-second child watchdogs and resource
+caps are fixed before any new copy or test. The [operator](../scripts/pr131_cow_qualification.py)
+now has three passing focused tests for rebinding, deadline termination and
+refusing a duplicate; Ruff and strict mypy pass. Its earlier import-context
+failures are [retained](../results/pr131-cow-qualification/operator-source/manifest.json)
+separately from the corrected pass. **Next decision:** qualify this exact
+operator source locally and in hosted CI before its single setup attempt. PR
+#131 remains inconclusive. Codex assisted; human time and personal learning
+were not reported.
+
 **November 29 isolated setup stop.** **Question:** were PR #131's two Python
 3.12 child timeouts caused by slow reads from Documents? **Example:** the
 diagnostic setup process itself spent sampled time inside a file `read` while
