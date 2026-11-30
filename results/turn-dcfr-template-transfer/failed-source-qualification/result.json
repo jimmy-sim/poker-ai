@@ -1,0 +1,17 @@
+{
+  "cause": "full-suite child watchdog expirations; no wrong interpreter/package mismatch; exact blocking cause unknown",
+  "failed_role": "optional312",
+  "failed_tests": [
+    "tests/test_earlier_source_profile.py::test_published_profile_reproduces_all_numeric_exports_without_construction",
+    "tests/test_archive_reader_edges.py::test_published_archive_query_reproduces_all_exports_in_fresh_child"
+  ],
+  "failure": "two historical child subprocesses timed out at unchanged 120s watchdog",
+  "focused_corrected": "2 historical tests passed in 9.14s with explicit src/scripts import path; diagnostic only",
+  "focused_first": "collection error: missing scripts import path; no test executed",
+  "other_tests": "2597 passed, 2 skipped",
+  "publication_rule": "failed required source gate ends experiment inconclusive before selection",
+  "scientific_selection_started": false,
+  "source_fingerprint": "1c466473beb5452c05048fea2521da4a8da0f7f9bded5ebd95f0fb98eeae49a9",
+  "status": "failed_retained",
+  "tested_head": "8cd3a8a89c49eeebd45385d48ffd194898aff339"
+}
