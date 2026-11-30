@@ -10611,6 +10611,17 @@ decision:** publish and verify the receipt and installed license, then
 run the fixed comparison-only audit. Codex assisted; human time and
 personal learning were not reported.
 
+**November 29 independent scalar audit.** The pinned OpenSpiel 2.0.2
+reference checked exactly 48 saved current/average policy scalars after
+the own evidence was public. **Example:** the largest absolute scalar
+difference was `2.13e-14` chips, well inside the frozen `1e-9`-chip
+numerical tolerance. The [audit archive](../results/turn-dcfr-physical-transfer/native/manifest.json)
+retains all cases and the installed license hash. This supports the
+accuracy of the restricted-game own scores; the reference did not train
+the agent. **Next decision:** publish and verify the audit, then run the
+fixed report to apply the preregistered poker-strength and decision-row
+rules. Codex assisted; human time and personal learning were not reported.
+
 **November 23 final broader-input qualification.** The negative report head
 passed all four local base/optional Python roles, all-file hooks and both
 [hosted CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/45205774174).

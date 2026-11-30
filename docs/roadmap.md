@@ -1080,6 +1080,10 @@ used the pinned prior 48-case clock to establish `886.088<900` seconds
 without opening reference outputs. Publish and byte-verify this receipt,
 then verify the installed OpenSpiel license before the fixed 48-scalar
 comparison-only audit.
+The one [pinned OpenSpiel audit](../results/turn-dcfr-physical-transfer/native/manifest.json)
+completed all 48 fixed scalars in 347.301 seconds under 900, maximum
+error `2.1316282072803006e-14<1e-9` chips. Publish and byte-verify the
+complete comparison-only output before the fixed paired-strength report.
 
 ## Phase 0 — Setup
 
