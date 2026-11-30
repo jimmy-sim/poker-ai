@@ -1,0 +1,201 @@
+"""Local baseline-only heads-up practice; no trained research policy is loaded."""
+
+import argparse
+from collections.abc import Callable, Sequence
+
+from numpy.random import Generator, SeedSequence, default_rng
+
+from poker_ai.cards import Deck, format_card
+from poker_ai.engine import Action, ActionKind, HoldemState, LegalActions, new_hand
+from poker_ai.evaluation.baselines import Baseline, Kind
+from poker_ai.evaluator import evaluate_best
+from poker_ai.training.no_limit import NoLimitRules
+
+
+def cards(values: tuple[int, ...]) -> str:
+    return " ".join(format_card(card) for card in values) or "(none)"
+
+
+def parse_action(text: str, legal: LegalActions) -> Action:
+    """Parse concrete engine actions, including inclusive street-total raises."""
+    parts = text.lower().split()
+    if not parts:
+        raise ValueError("Enter fold, check, call, or raise N.")
+    name = parts[0]
+    if name in ("raise", "raise_to") and len(parts) == 2:
+        try:
+            amount = int(parts[1])
+        except ValueError:
+            raise ValueError("Raise amount must be a whole number.") from None
+        if (
+            legal.min_raise_to is None
+            or legal.max_raise_to is None
+            or not legal.min_raise_to <= amount <= legal.max_raise_to
+        ):
+            raise ValueError("Raise is outside the displayed legal bounds.")
+        return Action(ActionKind.RAISE_TO, amount)
+    if len(parts) != 1:
+        raise ValueError("Use raise N, where N is your total commitment this street.")
+    if name == "fold" and legal.can_fold:
+        return Action(ActionKind.FOLD)
+    if name == "check" and legal.can_check:
+        return Action(ActionKind.CHECK)
+    if name == "call" and legal.call_amount > 0:
+        return Action(ActionKind.CALL)
+    raise ValueError("That action is not available; see the legal actions above.")
+
+
+def describe(action: Action) -> str:
+    return (
+        f"raise to {action.amount}"
+        if action.kind == ActionKind.RAISE_TO
+        else action.kind.value
+    )
+
+
+def show_state(state: HoldemState, write: Callable[[str], None]) -> None:
+    obs = state.observe(0)
+    write(f"\n{obs.street.name} | Board: {cards(obs.board)}")
+    write(f"Your cards: {cards(obs.hole_cards)} | Bot cards: [hidden]")
+    write(f"Pot: {obs.pot} | Behind: you {obs.stacks[0]}, bot {obs.stacks[1]}")
+    write(
+        f"Street commitments: you {obs.street_commitments[0]}, "
+        f"bot {obs.street_commitments[1]}"
+    )
+
+
+def menu(legal: LegalActions) -> str:
+    options = ["fold"] if legal.can_fold else []
+    if legal.can_check:
+        options.append("check")
+    if legal.call_amount:
+        options.append(f"call ({legal.call_amount} chips)")
+    if legal.min_raise_to is not None:
+        options.append(f"raise N ({legal.min_raise_to}..{legal.max_raise_to})")
+    return "Legal: " + ", ".join(options) + "; help; quit"
+
+
+def finish(state: HoldemState, write: Callable[[str], None]) -> None:
+    write(f"\nHand finished | Board: {cards(state.board)}")
+    if not any(state.folded):
+        write("Showdown:")
+        for seat, label in ((0, "You"), (1, "Bot")):
+            rank = evaluate_best(state.hole_cards[seat] + state.board)
+            write(f"{label}: {cards(state.hole_cards[seat])} | {rank.category.name}")
+    else:
+        folded = "You" if state.folded[0] else "Bot"
+        write(f"{folded} folded. Bot cards stay hidden.")
+    write(f"Payouts: you {state.payouts[0]}, bot {state.payouts[1]}")
+    write(
+        f"Uncalled returns: you {state.uncalled_returns[0]}, "
+        f"bot {state.uncalled_returns[1]}"
+    )
+    write(f"Final stacks: you {state.stacks[0]}, bot {state.stacks[1]}")
+    write(f"Net chips: you {state.net_payoffs[0]:+d}, bot {state.net_payoffs[1]:+d}")
+
+
+def play_hand(
+    state: HoldemState,
+    bot: Baseline,
+    rng: Generator,
+    *,
+    episode_seed: int,
+    read: Callable[[str], str] = input,
+    write: Callable[[str], None] = print,
+) -> HoldemState | None:
+    while not state.terminal:
+        show_state(state, write)
+        if state.actor == 0:
+            write(menu(state.legal_actions))
+            try:
+                text = read("Your action > ").strip()
+            except (EOFError, KeyboardInterrupt):
+                write("\nSession ended; unfinished hand discarded.")
+                return None
+            if text.lower() in ("q", "quit", "exit"):
+                write("Session ended; unfinished hand discarded.")
+                return None
+            if text.lower() in ("help", "?"):
+                write(
+                    "Raise N means TOTAL chips committed this street, not extra chips."
+                )
+                continue
+            try:
+                action = parse_action(text, state.legal_actions)
+            except ValueError as error:
+                write(str(error))
+                continue
+            label = "You"
+        else:
+            # The bot receives only its own cards and public information.
+            action = bot.act(state.observe(1), rng=rng, episode_seed=episode_seed)
+            label = "Bot"
+        state = state.apply(action)
+        write(f"{label}: {describe(action)}")
+    finish(state, write)
+    return state
+
+
+def run(
+    *,
+    seed: int = 7,
+    stack: int = 200,
+    kind: Kind = "tight_aggressive",
+    read: Callable[[str], str] = input,
+    write: Callable[[str], None] = print,
+) -> None:
+    if seed < 0 or stack < 2:
+        raise ValueError("Use a nonnegative seed and at least 2 chips per seat.")
+    deal_seed, bot_seed = SeedSequence(seed).spawn(2)
+    deal_rng, bot_rng = default_rng(deal_seed), default_rng(bot_seed)
+    write(f"Heads-up practice | baseline bot: {kind} | seed: {seed}")
+    write("No trained research policy is loaded. Simulation chips only.")
+    write(f"Blinds 1/2; stacks RESET to {stack} each hand; button alternates.")
+    write("You are seat 0. Type help for raise sizing or quit to exit.")
+    number, total = 1, 0
+    while True:
+        button = (number - 1) % 2
+        write(
+            f"\nHand {number} | Button / small blind: {'you' if button == 0 else 'bot'}"
+        )
+        state = new_hand((stack, stack), Deck.shuffled(deal_rng), button=button)
+        bot = Baseline(kind, NoLimitRules(stacks=(stack, stack), button=button))
+        result = play_hand(
+            state, bot, bot_rng, episode_seed=seed, read=read, write=write
+        )
+        if result is None:
+            return
+        total += result.net_payoffs[0]
+        write(f"Session net: {total:+d} chips (practice only; not a strength estimate)")
+        while True:
+            try:
+                answer = read("Another reset-stack hand? [y/n] > ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                write("\nThanks for playing.")
+                return
+            if answer in ("n", "no", "q", "quit", "exit", ""):
+                return
+            if answer in ("y", "yes"):
+                break
+            write("Enter y or n.")
+        number += 1
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--stack", type=int, default=200, help="reset stack, in chips")
+    parser.add_argument(
+        "--bot",
+        choices=("tight_aggressive", "always_call", "random"),
+        default="tight_aggressive",
+        help="fixed baseline, not the trained research agent",
+    )
+    args = parser.parse_args(argv)
+    if args.seed < 0 or args.stack < 2:
+        parser.error("--seed must be nonnegative and --stack must be at least 2")
+    run(seed=args.seed, stack=args.stack, kind=args.bot)
+
+
+if __name__ == "__main__":
+    main()

@@ -11096,3 +11096,17 @@ The single observed arm being quicker in wall time does not establish a speedup.
 work-counter identity before considering reuse. The prior forecast, accuracy
 and full-context-copy gates remain failed. Codex assisted with the report,
 checks and figure inspection; human hands-on time was not recorded.
+
+## Play complete hands in Terminal
+
+**November 29, 2026.** The practice interface connects human input to the same
+immutable engine used by the project. The opposing baseline receives only its
+own cards and public observations. It is a heuristic opponent, not a full-game
+version of the trained research candidate. For example, after posting one chip,
+`raise 6` commits five more chips to bring the street total to six. The menu
+shows legal raise bounds and rejects invalid input without changing the hand.
+Stacks reset between hands, so the session is practice rather than a freezeout.
+See the README's practice command. Sixteen interface tests and the full 5,943-test fast suite pass; strict typing,
+lint and formatting pass. Manual hands cover passive showdown, all-in settlement
+and all three baseline choices. Check details are in the work log.
+Codex assisted; this explanation is not a claim about personal practice or mastery.
