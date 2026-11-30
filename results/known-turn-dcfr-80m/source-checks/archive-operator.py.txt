@@ -1,0 +1,53 @@
+"""Assemble one immutable source receipt only after all hosted lanes pass."""
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+HEAD = 'a7ba60cc9971a008b4eebab81fa91cb4cbc284f5'
+FINGERPRINT = 'ad16e64a5bac9bc496c61bc46423b79bf5b2b53bc6b8738a0aada6d7c5601449'
+RUN = 46480489560
+OUT = ROOT / 'results/known-turn-dcfr-80m/source-checks'
+sys.path.insert(0, str(ROOT/'scripts'))
+from known_turn_dcfr_80m.gate import source_files, source_fingerprint
+
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def save(p: Path, value: object) -> None:
+    p.write_text(json.dumps(value, indent=2, sort_keys=True)+'\n')
+
+if OUT.exists(): raise FileExistsError('retain prior source receipt')
+if subprocess.check_output(['git','status','--porcelain=v1'],cwd=ROOT): raise RuntimeError('source receipt requires clean checkout')
+if subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()!=HEAD: raise RuntimeError('wrong source revision')
+if source_fingerprint(ROOT)!=FINGERPRINT: raise ArithmeticError('source fingerprint changed')
+operator=json.loads((HERE/'operator.json').read_text())
+if operator['status']!='passed' or operator['head']!=HEAD: raise ArithmeticError('local operator incomplete')
+roles={}
+for role in ('base311','base312','optional311','optional312','hooks'):
+    job=json.loads((HERE/f'{role}.json').read_text())
+    if job['status']!='passed' or job['head']!=HEAD or job['source_fingerprint']!=FINGERPRINT or job['exit_code']!=0 or sha(HERE/f'{role}.log')!=job['log_sha256']:
+        raise ArithmeticError(f'local role failed: {role}')
+    roles[role]={'elapsed_seconds':job['elapsed_seconds'],'log_sha256':job['log_sha256'],'environment':job['environment']}
+ci=json.loads((HERE/'source-head-ci.json').read_text())
+required={'Python 3.11 shard A','Python 3.11 shard B','Python 3.12','Python 3.11'}
+if ci['status']!='completed' or ci['conclusion']!='success' or ci['headSha']!=HEAD or {j['name'] for j in ci['jobs']}!=required or any(j['conclusion']!='success' for j in ci['jobs']):
+    raise ArithmeticError('all four hosted source-head lanes must pass')
+OUT.mkdir(parents=True)
+for name in ['operator.json','run_checks.py','base311.json','base311.log','base312.json','base312.log','optional311.json','optional311.log','optional312.json','optional312.log','hooks.json','hooks.log','commit-hook-pretest-failure.json','archive-launcher-failure.json','source-head-ci.json']:
+    shutil.copyfile(HERE/name,OUT/name if name!='run_checks.py' else 'operator-source.py.txt')
+shutil.copyfile(ROOT/'results/runs/dcfr-final-residual-source-20261130/optional-suites.json',OUT/'optional-suites.json')
+shutil.copyfile(__file__,OUT/'archive-operator.py.txt')
+(OUT/'source-head-ci.log.gz').write_bytes(gzip.compress((HERE/'source-head-ci.log').read_bytes(),mtime=0))
+save(OUT/'source-files.json',source_files(ROOT))
+save(OUT/'result.json',{'status':'source_qualified','head':HEAD,'source_fingerprint':FINGERPRINT,'local':roles,'hosted_run_id':RUN,'hosted_url':f'https://github.com/jimmy-sim/poker-ai/actions/runs/{RUN}','candidate_profile_started':False,'candidate_training_started':False,'pretest_commit_hook_failure_retained':True})
+files=[]
+for p in sorted(OUT.iterdir()):
+    if p.name!='manifest.json': files.append({'file':p.name,'bytes':p.stat().st_size,'sha256':sha(p)})
+save(OUT/'manifest.json',{'status':'source_qualified','source_fingerprint':FINGERPRINT,'files':files})
+print('source archive members',len(files))
