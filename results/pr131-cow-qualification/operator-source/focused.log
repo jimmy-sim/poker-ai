@@ -1,0 +1,13 @@
+
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/test_pr131_cow_qualification.py ____________
+ImportError while importing test module '/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/tests/test_pr131_cow_qualification.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/test_pr131_cow_qualification.py:10: in <module>
+    from scripts import pr131_cow_qualification as operator
+E   ModuleNotFoundError: No module named 'scripts'
+=========================== short test summary info ============================
+ERROR tests/test_pr131_cow_qualification.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 2.25s

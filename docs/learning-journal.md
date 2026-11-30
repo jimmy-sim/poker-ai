@@ -134,10 +134,14 @@ paths; later edits to the copied virtual environment should not modify its
 original. This can avoid reading every package byte during setup, but does
 not reveal why the original pytest children timed out. **Checks/result:**
 source, lock, package list, 82 tests, 120-second child watchdogs and resource
-caps are fixed before any new copy or test. **Next decision:** publish and
-verify the plan, then run this single operational method only if its source
-and tool guards pass. PR #131 remains inconclusive. Codex assisted; human
-time and personal learning were not reported.
+caps are fixed before any new copy or test. The [operator](../scripts/pr131_cow_qualification.py)
+now has three passing focused tests for rebinding, deadline termination and
+refusing a duplicate; Ruff and strict mypy pass. Its earlier import-context
+failures are [retained](../results/pr131-cow-qualification/operator-source/manifest.json)
+separately from the corrected pass. **Next decision:** qualify this exact
+operator source locally and in hosted CI before its single setup attempt. PR
+#131 remains inconclusive. Codex assisted; human time and personal learning
+were not reported.
 
 **November 29 isolated setup stop.** **Question:** were PR #131's two Python
 3.12 child timeouts caused by slow reads from Documents? **Example:** the

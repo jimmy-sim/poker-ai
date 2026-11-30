@@ -1,0 +1,5 @@
+First focused operator check, 2026-11-29 PST, before source publication.
+Ruff check: failed on unused plistlib, timezone alias and line-length/format issues.
+Ruff format --check: one file would be reformatted.
+The first pytest invocation used the default .venv after source ../poker-env.sh; collection ended with ModuleNotFoundError: No module named 'poker_ai' from tests/conftest.py. It ran no test. The tool output was not redirected to this file; this is an operator summary, not a verbatim log.
+A subsequent attempt to sample the pytest PID found it had already exited and produced no sample file.
