@@ -1,0 +1,43 @@
+import gzip,hashlib,json,pathlib,shutil,tarfile
+root=pathlib.Path.cwd()
+run=root/'results/runs/known-turn-dcfr-80m-profile-20261130'
+out=root/'results/known-turn-dcfr-80m/profile'
+assert not out.exists()
+raw=run/'raw'
+result=json.loads((raw/'result.json').read_text())
+forecast=json.loads((raw/'forecast.json').read_text())
+exit_record=json.loads((run/'exit.json').read_text())
+assert result['status']=='completed' and result['stage']=='profile' and forecast['profile_paths']==24
+assert result['head']==exit_record['head']=='b70ea4ae97f4526b7dfcba3003a023dc4dbd8855'
+assert exit_record['exit_code']==0 and not exit_record['timed_out'] and exit_record['elapsed_seconds']<900
+rows=[z for w in result['workers'] for m in w['messages'] if m['kind']=='done' for z in m['summary']['summaries']]
+assert len(rows)==24 and {r['index'] for r in rows}==set(range(24))
+assert all(r['final_work']==5_058_978 and r['captures']==2 and r['worker_peak_rss_bytes']<1_500_000_000 for r in rows)
+assert forecast['status']=='admitted' and forecast['strict_bound_seconds']<7200
+out.mkdir(parents=True)
+for name in ('result.json','forecast.json'):
+    shutil.copyfile(raw/name,out/name)
+for name in ('job.json','exit.json','profile.log'):
+    shutil.copyfile(run/name,out/name)
+shutil.copyfile(run/'profile_launcher.py',out/'profile-launcher.py.txt')
+shutil.copyfile(__file__,out/'archive-operator.py.txt')
+rawfiles=[]
+with (out/'raw.tar.gz').open('xb') as stream:
+    with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as gz:
+        with tarfile.open(fileobj=gz,mode='w') as archive:
+            for item in sorted(raw.rglob('*')):
+                if item.is_file():
+                    data=item.read_bytes()
+                    arc=item.relative_to(raw).as_posix()
+                    rawfiles.append({'file':arc,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+                    info=tarfile.TarInfo(arc); info.size=len(data); info.mtime=0; info.uid=info.gid=0; info.uname=info.gname=''
+                    with item.open('rb') as source: archive.addfile(info,source)
+(out/'raw-files.json').write_text(json.dumps(rawfiles,sort_keys=True,indent=2)+'\n')
+summary={'status':'profile_published','head':result['head'],'source_fingerprint':result['source_fingerprint'],'whole_seconds':exit_record['elapsed_seconds'],'whole_cap_seconds':900,'paths':24,'actual_work_each':5_058_978,'max_worker_rss_bytes':max(r['worker_peak_rss_bytes'] for r in rows),'T_seconds':forecast['T_seconds'],'strict_bound_seconds':forecast['strict_bound_seconds'],'forecast_status':forecast['status'],'strength_outcomes_used_for_selection':False}
+(out/'profile-summary.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n')
+files=[]
+for item in sorted(out.rglob('*')):
+    if item.is_file() and item.name!='manifest.json':
+        data=item.read_bytes(); files.append({'file':item.relative_to(out).as_posix(),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+(out/'manifest.json').write_text(json.dumps({'status':'profile_published','source_fingerprint':result['source_fingerprint'],'files':files},sort_keys=True,indent=2)+'\n')
+print('profile raw members',len(rawfiles),'archive members',len(files),'raw tar bytes',(out/'raw.tar.gz').stat().st_size)
