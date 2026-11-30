@@ -1113,6 +1113,17 @@ point to the base interpreter and direct imports verify base pytest without
 OpenSpiel. Three fresh offline sync attempts lacked cached wheels. Publish
 the interruption, then requalify on the repaired environment with the same
 source, suite list and watchdogs; no scientific measurement changes.
+The corrected unchanged-source final recheck passed actual base 3.11 and
+base 3.12 (5,960 tests each), optional 3.11 (2,601), optional 3.12
+(2,599/two skipped), all-file hooks and four current-head hosted jobs.
+Because the original pre-measurement local base 3.12 receipt cannot establish
+the base environment, the frozen prospective qualification order was not
+substantiated. The raw [four-game report](turn-dcfr-physical-transfer-result.md)
+remains **metric-positive**, but PR #130's formal protocol outcome is
+**inconclusive**; later correct tests do not rewrite the earlier gate. No
+scientific stage or input is rerun, and no default is promoted. Publish the
+final receipt and review/merge the retained evidence if eligible, then choose
+a distinct prospectively qualified strength question.
 
 ## Phase 0 — Setup
 

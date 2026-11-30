@@ -10,7 +10,19 @@ contains all 48 current/average scores, 24 matched-work contrasts and
 
 ## Scope and decision
 
-**Positive on this four-input cohort only.** The unchanged exact-turn
+**Metric-positive on this four-input cohort; formal protocol conclusion
+inconclusive.** The frozen raw report classifies the strength numbers as
+positive, but the required pre-measurement local Python 3.12 base source
+qualification cannot be substantiated: its reused pytest/mypy launchers
+were later found pointing to the optional 3.12 interpreter. The original
+wrappers and interrupted diagnosis are [preserved](../results/turn-dcfr-physical-transfer/interrupted-final-report-recheck/manifest.json).
+Corrected base 3.12 checks passed on the unchanged source after outcomes;
+that later pass verifies code but does not satisfy the protocol's required
+order. The experiment is therefore **inconclusive for prospective
+acceptance**, and no scientific stage is rerun or relabeled. The following
+paired values remain valid descriptive evidence under this limitation.
+
+The unchanged exact-turn
 DCFR(1.5, 0, 2) average is less exploitable than the unchanged exact-turn
 signed-linear/linear-average control at the same charged work on all
 four dry/wet A/B physical board/range inputs. NashConv/2 is half the sum
@@ -131,15 +143,22 @@ At this report checkpoint, [report-head hosted CI](https://github.com/jimmy-sim/
 passed, while the first exact-report local base 3.11 run failed at one
 historical software-proof fixture with 35 dependent setup errors. Its
 [full failure archive](../results/turn-dcfr-physical-transfer/failed-final-report-checks/manifest.json)
-is retained; a same-source local recheck, solo review and merge remain
-pending. No default was changed.
+is retained. A subsequent serial recheck passed base 3.11 and exposed
+the base 3.12 launcher defect during collection; the
+[interrupted archive](../results/turn-dcfr-physical-transfer/interrupted-final-report-recheck/manifest.json)
+retains the original wrappers and partial logs. After an ignored local
+environment repair, all four exact-source local roles and all-file hooks
+passed on unchanged source `58e57e8f…`; the earlier source receipt is
+unaltered. Final receipt, solo review and merge are pending. No default
+was changed.
 
 ### Three checks for understanding
 
-1. **What improved?** DCFR's final average was less exploitable than
-   the matched-work linear control on all four selected physical games.
+1. **What improved descriptively?** DCFR's final average was less exploitable
+   than the matched-work linear control on all four selected physical games.
 2. **What is still unknown?** Transfer to a new public betting template,
    broader ranges, stochastic training seeds and full-game play.
-3. **Why inspect the raw decision rows?** They show where the fixed
-   best-response gain sits under an explicit opponent and continuation,
-   without turning a local diagnostic into general action advice.
+3. **Why is the formal conclusion inconclusive?** The required base 3.12
+   source qualification before measurement cannot be verified from its
+   wrong-interpreter launcher, even though later corrected checks passed.
+   The raw decisions remain inspectable under that limitation.
