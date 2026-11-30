@@ -1,0 +1,109 @@
+"""Persistent serial exact-source local/optional qualification for PR131."""
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[3]
+out = Path(__file__).resolve().parent
+envs = root / "results/runs/guarded-skip-requalification-20261118/envs"
+roles = ("base311", "base312", "optional311", "optional312")
+suites = json.loads(
+    (root / "results/runs/turn-dcfr-physical-transfer-final-checks-20261129/optional-suites.json").read_text()
+)
+assert len(suites) == 82 and len(set(suites)) == 82
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+source = subprocess.check_output(
+    [str(envs / "base311/bin/python"), "-c",
+     "import pathlib,sys;sys.path.insert(0,'scripts');from turn_dcfr_template_transfer.gate import source_fingerprint;print(source_fingerprint(pathlib.Path.cwd()))"],
+    cwd=root, text=True,
+).strip()
+fingerprint_code = """import pathlib,sys
+sys.path.insert(0,'scripts')
+from turn_dcfr_template_transfer.gate import clean_revision,source_fingerprint,source_files
+from turn_dcfr_template_transfer.plan import contract
+r=pathlib.Path.cwd()
+assert clean_revision(r)==%r
+assert source_fingerprint(r)==%r
+assert len(source_files(r))==28
+assert len(contract(r)['all_prior_inspected_inputs_sha256'])==91
+print(clean_revision(r),source_fingerprint(r),len(source_files(r)),91)
+""" % (head, source)
+preflight_code = """import json,os,pathlib,sys,pytest,mypy
+d=pathlib.Path(os.environ['UV_PROJECT_ENVIRONMENT']).resolve()
+assert pathlib.Path(sys.executable)==d/'bin/python' and pathlib.Path(sys.prefix)==d
+assert pathlib.Path(pytest.__file__).is_relative_to(d)
+assert pathlib.Path(mypy.__file__).is_relative_to(d)
+for tool in ('pytest','mypy'):
+ wrapper=(d/'bin'/tool).read_text()
+ assert str(d/'bin/python') in wrapper[:500]
+assert (d/'bin/ruff').is_file()
+print(json.dumps(dict(executable=sys.executable,prefix=sys.prefix,pytest=pytest.__file__,mypy=mypy.__file__)))
+"""
+base_environment = {
+    k: v for k, v in os.environ.items()
+    if k in {"PATH", "HOME", "TMPDIR", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "LC_CTYPE", "UV_CACHE_DIR", "UV_PYTHON_INSTALL_DIR", "UV_OFFLINE", "PRE_COMMIT_HOME"}
+}
+base_environment["UV_CACHE_DIR"] = "/private/tmp/poker-uv-pr130"
+base_environment["UV_OFFLINE"] = "1"
+
+def stamp():
+    return datetime.now(timezone.utc).isoformat()
+
+def save(path, value):
+    with path.open("x") as stream:
+        json.dump(value, stream, indent=2, sort_keys=True)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+
+job = dict(status="running", pid=os.getpid(), owner="active Codex session", head=head,
+           source_fingerprint=source,
+           started_utc=stamp(), roles=roles, logs=str(out),
+           command="python3 results/runs/turn-dcfr-template-transfer-source-20261129/runner.py")
+save(out / "job.json", job)
+for role in roles:
+    d = envs / role
+    env = dict(base_environment)
+    env["UV_PROJECT_ENVIRONMENT"] = str(d)
+    env["UV_PYTHON"] = "3.11.17" if role.endswith("311") else "3.12.15"
+    prefix = ["uv", "run", "--locked"] + (["--all-extras"] if role.startswith("optional") else [])
+    commands = [
+        [str(d / "bin/python"), "-c", preflight_code],
+        prefix + ["python", "-c", preflight_code],
+        prefix + ["python", "-c", fingerprint_code],
+        (["make", "check"] if role.startswith("base") else prefix + ["pytest", "-q", *suites]),
+        prefix + ["python", "-c", fingerprint_code],
+    ]
+    log = out / f"{role}.log"
+    start = time.perf_counter()
+    failure = None
+    with log.open("x") as stream:
+        for index, command in enumerate(commands):
+            stream.write(json.dumps(dict(index=index, command=command[:5], optional_suite_count=len(suites) if role.startswith("optional") else None)) + "\n")
+            stream.flush()
+            try:
+                subprocess.run(command, cwd=root, env=env, stdout=stream,
+                               stderr=subprocess.STDOUT, check=True)
+            except BaseException as error:
+                failure = dict(type=type(error).__name__, reason=str(error), command_index=index)
+                break
+    save(out / f"{role}.json", dict(role=role, head=head, source_fingerprint=source,
+         status="passed" if failure is None else "failed", failure=failure,
+         elapsed_seconds=time.perf_counter() - start,
+         log_sha256=hashlib.sha256(log.read_bytes()).hexdigest()))
+    print(role, "passed" if failure is None else "failed", flush=True)
+    if failure is not None:
+        job["status"] = "failed"
+        job["failed_role"] = role
+        break
+else:
+    job["status"] = "passed"
+job["finished_utc"] = stamp()
+(out / "job.json").write_text(json.dumps(job, indent=2, sort_keys=True) + "\n")
+sys.exit(0 if job["status"] == "passed" else 1)

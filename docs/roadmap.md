@@ -1146,6 +1146,13 @@ own run, own-before-reference audit, fixed report and final review/merge.
 Previously inspected template files are known cases; no new board, tree,
 policy or score exists at this protocol checkpoint. A failed required gate
 ends this experiment with retained evidence, and no default promotion follows.
+The [PR #131 source result](turn-dcfr-template-transfer-result.md) is now
+**inconclusive for strength**: required local optional Python 3.12 qualification
+failed two historical 120-second saved-data child watchdogs, despite passed
+base/optional 3.11, both base versions, all-file hooks and four hosted jobs.
+The frozen failure rule stops the experiment before selection; no cross-template
+poker policy or score exists, and no default changed. The complete failed logs
+and a focused passing diagnostic remain distinct in the retained receipt.
 
 ## Phase 0 — Setup
 
