@@ -1,0 +1,45 @@
+{"utc": "2026-11-30T09:00:40.721492+00:00", "work_bytes_du": 2852622336}
+{"utc": "2026-11-30T09:00:46.088561+00:00", "work_bytes_du": 2928013312}
+{"utc": "2026-11-30T09:18:13.456524+00:00", "work_bytes_du": 3420590080}
+Traceback (most recent call last):
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/pr131_cow_qualification.py", line 153, in run_logged
+    raise TimeoutError(f"{name} whole-stage deadline")
+TimeoutError: clone-cache whole-stage deadline
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/pr131_cow_qualification.py", line 585, in <module>
+    main()
+    ~~~~^^
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/pr131_cow_qualification.py", line 579, in main
+    setup(args.head)
+    ~~~~~^^^^^^^^^^^
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/pr131_cow_qualification.py", line 378, in setup
+    run_logged(
+    ~~~~~~~~~~^
+        f"clone-{name}",
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        deadline,
+        ^^^^^^^^^
+    )
+    ^
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/pr131_cow_qualification.py", line 176, in run_logged
+    terminate_group(process)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/pr131_cow_qualification.py", line 69, in terminate_group
+    process.wait(timeout=3)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1280, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 2068, in _wait
+    (pid, sts) = self._try_wait(os.WNOHANG)
+                 ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 2043, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/pr131_cow_qualification.py", line 38, in deadline_alarm
+    raise DeadlineExceeded("whole-stage wall-time cap")
+DeadlineExceeded: whole-stage wall-time cap

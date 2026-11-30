@@ -124,6 +124,23 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**November 30 copy-on-write setup result.** **Question:** can the exact old
+Python 3.12 source and runtime be moved outside Documents fast enough to
+qualify a future strength test? **Example:** `cp -cR` quickly cloned the
+Python interpreter but spent 1,047 seconds walking the optional environment;
+the offline cache was still partial when the fixed setup watchdog fired.
+**Checks/result:** four receipt-head hosted jobs passed, and the one setup
+ended at 1,198.003 seconds below its 5 GiB disk cap. The [failure archive](../results/pr131-cow-qualification/failed-setup/manifest.json)
+preserves logs and PIDs; the [report](pr131-cow-qualification-result.md)
+classifies this qualification method **not established**. No full optional
+suite or poker decision was measured. A copier stack sample showed
+`clonefileat`, but it was not either historical timed-out test child, so the
+file-read cause remains uncertain. **Next decision:** stop equivalent full
+copies; a separately preregistered direct observation of the failing child
+in its existing pinned environment is the smallest distinct diagnostic that
+could unblock cross-template poker research. PR #131 stays inconclusive.
+Codex assisted; human time and personal learning were not reported.
+
 **November 30 operator source qualification.** **Question:** is the tool that
 will prepare the isolated runtime checked well enough to use once?
 **Checks/result:** on clean source `81a5bbde`, three focused operator tests,
