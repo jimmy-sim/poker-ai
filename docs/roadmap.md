@@ -1,5 +1,13 @@
 # Project roadmap
 
+**November 30 PR #135 source checkpoint:** The corrected observer
+[receipt](../results/pr131-direct-child-observation/source-checks/manifest.json)
+records passed complete local fast tests, typing, all-file hooks and four
+source-head hosted jobs, while retaining the first mypy integration failure.
+This qualifies the observer code, not the historical optional Python3.12
+suite or any poker comparison. Publish/verify the receipt and its hosted
+checks before the one fixed setup; stop on any gate failure.
+
 **Direction review, November 30 after PR #134 merge:** The agent still has
 unknown exact-turn DCFR transfer to low OOP and medium IP public templates.
 The [copy-on-write result](pr131-cow-qualification-result.md) gave no test-child

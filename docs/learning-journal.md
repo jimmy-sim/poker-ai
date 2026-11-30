@@ -164,6 +164,19 @@ full suite still needs a clean-head recheck. No historical child or poker
 outcome was observed. Codex assisted; human time and personal learning were
 not reported.
 
+**November 30 checked observer source.** **Question:** is the corrected
+watcher safe to use for one diagnostic attempt? **Checks/result:** the
+exact corrected source passed the complete fast local suite (5,967 passed,
+73 skipped), strict mypy, Ruff, all-file hooks, and four hosted jobs. The
+[source receipt](../results/pr131-direct-child-observation/source-checks/manifest.json)
+retains those logs alongside the earlier mypy failure, rather than treating
+the focused pass as a substitute. **Example:** the watcher can log a child
+PID and its open files without changing the child script or its 120-second
+watchdog. **Next decision:** publish this exact receipt, then attempt the
+single fixed historical checkout only after receipt-head CI passes. There
+is still no child observation or poker result. Codex assisted; human time
+and personal learning were not reported.
+
 **November 30 copy-on-write setup result.** **Question:** can the exact old
 Python 3.12 source and runtime be moved outside Documents fast enough to
 qualify a future strength test? **Example:** `cp -cR` quickly cloned the
