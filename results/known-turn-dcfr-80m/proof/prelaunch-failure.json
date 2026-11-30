@@ -1,0 +1,10 @@
+{
+  "stage": "prelaunch",
+  "status": "failed_retained",
+  "command": "source ../poker-env.sh && python3 results/runs/known-turn-dcfr-80m-proof-20261130/operator.py",
+  "exception": "ImportError: cannot import name 'deque' from partially initialized module 'collections'",
+  "cause": "Launcher filename operator.py shadowed Python standard-library operator during import; no subprocess was created",
+  "proof_job_started": false,
+  "proof_output_created": false,
+  "correction": "Rename only the ignored launcher to proof_launcher.py and use already pinned base311 interpreter"
+}
