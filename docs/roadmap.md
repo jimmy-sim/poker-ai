@@ -1124,6 +1124,13 @@ remains **metric-positive**, but PR #130's formal protocol outcome is
 scientific stage or input is rerun, and no default is promoted. Publish the
 final receipt and review/merge the retained evidence if eligible, then choose
 a distinct prospectively qualified strength question.
+The [final software receipt](../results/turn-dcfr-physical-transfer/final-checks/manifest.json)
+binds all four corrected local lanes, all-file hooks and passed hosted CI on
+both checked-source and interpretation heads, while preserving the raw
+positive report and formal **inconclusive** prospective conclusion. Publish
+and verify that receipt, pass receipt-head CI, and history-merge the evidence
+after attributed solo review if eligible. The next research question must
+be distinct and prospectively qualified; no PR #130 outcome is retried.
 
 ## Phase 0 — Setup
 

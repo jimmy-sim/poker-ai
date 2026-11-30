@@ -149,8 +149,10 @@ the base 3.12 launcher defect during collection; the
 retains the original wrappers and partial logs. After an ignored local
 environment repair, all four exact-source local roles and all-file hooks
 passed on unchanged source `58e57e8f…`; the earlier source receipt is
-unaltered. Final receipt, solo review and merge are pending. No default
-was changed.
+unaltered. The [final software receipt](../results/turn-dcfr-physical-transfer/final-checks/manifest.json)
+binds the corrected local lanes, all-file hooks and both passed four-job
+hosted runs; receipt-head CI, solo review and merge remain pending. No
+default was changed.
 
 ### Three checks for understanding
 
