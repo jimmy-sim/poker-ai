@@ -1,5 +1,17 @@
 # Project roadmap
 
+**Direction review, November 29 after PR #133 merge:** The remaining poker
+weakness is still unknown cross-template transfer. The previous setup showed
+slow reads during ordinary copying and failed its time cap before any test;
+it gave no poker outcome or child-timeout diagnosis. The next bounded
+[copy-on-write qualification method](pr131-cow-qualification.md) asks whether
+future source gates can run in a relocated exact environment within the
+existing caps. This is useful because the failed optional gate blocks valid
+transfer work. One new setup and, only if admitted, one unchanged full suite
+decide operational feasibility. A failed setup, path guard or suite ends this
+method; repeating equivalent copies or tuning for a pass would change
+direction without evidence. No PR #131 rerun or default promotion.
+
 **Direction review, November 29 after PR #133 setup stop:** The poker weakness
 is still untested transfer of the exact-turn DCFR gain to other public
 templates. The new evidence is operational: two samples directly caught slow

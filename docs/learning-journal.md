@@ -124,6 +124,21 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**November 29 copy-on-write method plan.** **Question:** can an exact isolated
+Python 3.12 source check be prepared within the same cap after ordinary
+copying stalled? **Change:** the [new prospective method](pr131-cow-qualification.md)
+requests APFS copy-on-write copies of the interpreter, environment and cache,
+then checks every path and version before one full unchanged optional suite.
+**Example:** two files can initially share disk blocks while having separate
+paths; later edits to the copied virtual environment should not modify its
+original. This can avoid reading every package byte during setup, but does
+not reveal why the original pytest children timed out. **Checks/result:**
+source, lock, package list, 82 tests, 120-second child watchdogs and resource
+caps are fixed before any new copy or test. **Next decision:** publish and
+verify the plan, then run this single operational method only if its source
+and tool guards pass. PR #131 remains inconclusive. Codex assisted; human
+time and personal learning were not reported.
+
 **November 29 isolated setup stop.** **Question:** were PR #131's two Python
 3.12 child timeouts caused by slow reads from Documents? **Example:** the
 diagnostic setup process itself spent sampled time inside a file `read` while
