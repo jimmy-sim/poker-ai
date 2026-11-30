@@ -12,6 +12,16 @@ correction, wait for its own hosted run, and continue the unchanged protocol
 at data-only admission if required gates remain passed.
 No real poker-policy row has been measured and no default changed.
 
+**PR #136 corrected admission checkpoint, November 30:** Correction-head
+[CI46438978064](https://github.com/jimmy-sim/poker-ai/actions/runs/46438978064)
+passed all four jobs without a superseding push. The separately published
+[data-only forecast](../results/dcfr-final-residual-map/admission/manifest.json)
+recomputed the pinned `2 × 284.163 + 120 = 688.326 < 900`-second bound in
+1.953 whole seconds; no saved policy was opened. Publish and GitHub-byte-verify
+this admission, let its same-ref CI finish, then run only the four fixed
+read-only policy traces if the gate remains passed. No new case selection or
+training is authorized by this admission.
+
 **Direction review, November 30 after PR #136's hosted receipt gate:** The
 agent's remaining poker weakness is still the 40m DCFR candidate's actual
 turn/river residual decisions and untested cross-template transfer. The

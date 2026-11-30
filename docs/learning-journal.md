@@ -1,5 +1,15 @@
 # Learning journal: building the poker project
 
+**November 30, corrected DCFR map admitted.** After the [CI correction](dcfr-final-residual-map-ci-correction.md)
+was published, its hosted checks passed all four jobs when the branch was
+left unchanged. A separate [data-only forecast](../results/dcfr-final-residual-map/admission/manifest.json)
+recomputed a conservative 688.326-second bound below the fixed 900-second
+cap, with the failure-save reserve included. This permits one read-only
+trace of the four already saved 40m policies; it does not report a poker
+result, approve training or imply unseen transfer. The next decision will
+come from the fixed candidate-ranked row map if its remaining gates pass.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
 **November 30, correction to the PR #136 stop account.** The canceled
 receipt-head CI run did not hit a 30-minute limit. The workflow has a
 35-minute job timeout and automatically cancels older runs for the same PR
