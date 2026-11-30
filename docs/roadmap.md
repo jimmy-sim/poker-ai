@@ -1,5 +1,18 @@
 # Project roadmap
 
+**Direction review, November 30 after PR #135's one suite:** The weakness
+remains untested exact-turn DCFR transfer to low OOP and medium IP templates.
+The [direct-child result](pr131-direct-child-observation-result.md) produced
+one complete 2,599-pass/two-skip diagnostic suite on the same historical
+source and packages, but its different launcher/cache/checkout context and
+zero child samples leave PR #131's original timeout cause unresolved. It
+does not repair PR #131's failed source gate or add poker-strength evidence.
+The decision is to stop equivalent validation attempts. The next useful
+question must target a measured poker decision weakness from saved policies
+and earn its own prospective source qualification; a new optional gate
+failure would change direction toward a specific observed defect, not an
+automatic rerun. No default promotion.
+
 **November 30 PR #135 source checkpoint:** The corrected observer
 [receipt](../results/pr131-direct-child-observation/source-checks/manifest.json)
 records passed complete local fast tests, typing, all-file hooks and four

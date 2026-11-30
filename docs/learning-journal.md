@@ -124,6 +124,22 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**November 30 direct-child diagnostic result.** **Question:** did a fresh
+Python 3.12 child spend its 120-second watchdog waiting on a Documents read?
+**Example:** the same complete test list can finish successfully under a
+different launcher and cache context while the earlier run timed out; that
+difference alone cannot name the cause. **Checks/result:** exact historical
+source and pinned packages passed one full diagnostic suite (2,599 passed,
+two skipped) after a 10.210-second guarded checkout. The [raw archive](../results/pr131-direct-child-observation/diagnostic/manifest.json)
+has the complete log and matching pre/post guards, but **zero target-child
+stack samples**. The [report](pr131-direct-child-observation-result.md)
+therefore remains **inconclusive** about file reads, imports or computation
+in PR #131's timed-out children; its failed required gate is unchanged.
+**Next decision:** stop equivalent validation attempts and return to a
+bounded poker-decision weakness under a new prospective protocol and its
+own source checks. No poker policy or score was measured. Codex assisted;
+human time and personal learning were not reported.
+
 **November 30 direct-child observation plan.** **Question:** when the two
 historical saved-data tests time out inside a complete Python 3.12 suite,
 what is the fresh child actually doing? **Change:** the [prospective plan](pr131-direct-child-observation.md)
