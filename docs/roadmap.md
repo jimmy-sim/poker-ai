@@ -1,5 +1,18 @@
 # Project roadmap
 
+**Direction review, November 29:** The poker weakness remains unknown transfer
+of the exact-turn DCFR gain to low OOP and medium IP public templates. Recent
+work produced no new poker outcomes: [PR #131](https://github.com/jimmy-sim/poker-ai/pull/131)
+stopped at two optional Python 3.12 historical child timeouts; a separate
+passive note observed slow Documents reads elsewhere without tying them to
+those children. The bounded [I/O diagnostic](pr131-optional312-io-diagnostic.md)
+asks whether a future strength study can qualify reliably in an isolated
+runtime. This is the useful next step within existing permissions because the
+source gate blocks a valid cross-template comparison. One exact relocated
+full-suite attempt and passive child observations are the stopping point; a
+repeated timeout or missing causal trace ends the diagnostic without
+equivalent retries. PR #131's inconclusive result and scientific caps stay fixed.
+
 <a id="approved-roadmap"></a>
 
 I want this to be an ongoing effort to improve the Hold'em agent and understand
