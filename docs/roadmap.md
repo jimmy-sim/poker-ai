@@ -12,6 +12,13 @@ decide operational feasibility. A failed setup, path guard or suite ends this
 method; repeating equivalent copies or tuning for a pass would change
 direction without evidence. No PR #131 rerun or default promotion.
 
+**November 30 source checkpoint:** [PR #134's operator receipt](../results/pr131-cow-qualification/source-checks/manifest.json)
+binds the clean source to passing local fast tests, typing, all-file hooks and
+four hosted jobs. This removes an operator-code blocker but produces no new
+poker decision or optional Python3.12 full-suite outcome. The single fixed
+setup remains the useful next decision; a failed setup or path guard stops
+the method rather than prompting another copy attempt.
+
 **Direction review, November 29 after PR #133 setup stop:** The poker weakness
 is still untested transfer of the exact-turn DCFR gain to other public
 templates. The new evidence is operational: two samples directly caught slow

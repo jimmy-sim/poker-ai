@@ -124,6 +124,19 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**November 30 operator source qualification.** **Question:** is the tool that
+will prepare the isolated runtime checked well enough to use once?
+**Checks/result:** on clean source `81a5bbde`, three focused operator tests,
+Ruff, strict mypy, the complete fast local suite (5,963 passed/73 skipped),
+all-file hooks, and four hosted jobs passed. The [source receipt](../results/pr131-cow-qualification/source-checks/manifest.json)
+keeps those checks separate from the not-yet-run optional Python3.12 suite.
+**Example:** a copy script must stop its own child at the fixed deadline;
+the focused test confirmed it terminates that process group. **Next
+decision:** verify/publish this exact receipt, then attempt one copy-on-write
+setup under the original cap. A failed setup will stop this method; a pass
+will only admit the one fixed optional suite. Codex assisted; human time and
+personal learning were not reported.
+
 **November 29 copy-on-write method plan.** **Question:** can an exact isolated
 Python 3.12 source check be prepared within the same cap after ordinary
 copying stalled? **Change:** the [new prospective method](pr131-cow-qualification.md)
