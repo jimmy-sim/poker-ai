@@ -13,6 +13,15 @@ turn/river gains sit. A complete reconciled map can guide a distinct strength
 hypothesis; missing input, qualification or arithmetic stops it. This is
 read-only known-game diagnosis, not transfer or a default promotion.
 
+**PR #136 tested-source checkpoint, November 30:** The isolated tracer's
+[exact-source receipt](../results/dcfr-final-residual-map/source-checks/manifest.json)
+binds two passed full base suites, both complete 82-file optional suites,
+all-file hooks and all four source-head hosted CI jobs to `c87f07c3`.
+The base Python 3.12 suite had a long read-bound startup but passed; its
+samples and full log are retained. This is source qualification, not a
+candidate-ranked poker result. Publish and byte-verify the receipt before
+the one fictional proof, data-only forecast admission and real-policy trace.
+
 **Direction review, November 30 after PR #135's one suite:** The weakness
 remains untested exact-turn DCFR transfer to low OOP and medium IP templates.
 The [direct-child result](pr131-direct-child-observation-result.md) produced

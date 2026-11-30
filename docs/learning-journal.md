@@ -1,5 +1,16 @@
 # Learning journal: building the poker project
 
+**November 30, final DCFR map source qualified.** The [isolated tracer](../scripts/dcfr_final_residual_map/own.py)
+will ask which saved 40m DCFR turn and river decisions still let an
+optimized opponent gain. Its [source receipt](../results/dcfr-final-residual-map/source-checks/manifest.json)
+records passed complete base and optional suites, typing, hooks and hosted
+CI on one exact revision. The Python 3.12 base suite read files slowly before
+showing test progress, then passed; this observation does not identify the
+cause of PR #131's earlier timeouts. No candidate-ranked row has been opened
+under this protocol yet. The next decision is the fictional proof and
+conservative admission, followed by the one fixed trace if those gates pass.
+Codex assisted; Jimmy's personal practice and time were not reported.
+
 **November 30, prospective DCFR decision map.** The agent's fixed 40m DCFR
 learner improved four known games, yet an optimized opponent can still gain
 on turn and river decisions. Its earlier report displayed rows selected by
