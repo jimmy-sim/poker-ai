@@ -1,5 +1,39 @@
 # Project roadmap
 
+**Direction review, November 30 after PR #135's one suite:** The weakness
+remains untested exact-turn DCFR transfer to low OOP and medium IP templates.
+The [direct-child result](pr131-direct-child-observation-result.md) produced
+one complete 2,599-pass/two-skip diagnostic suite on the same historical
+source and packages, but its different launcher/cache/checkout context and
+zero child samples leave PR #131's original timeout cause unresolved. It
+does not repair PR #131's failed source gate or add poker-strength evidence.
+The decision is to stop equivalent validation attempts. The next useful
+question must target a measured poker decision weakness from saved policies
+and earn its own prospective source qualification; a new optional gate
+failure would change direction toward a specific observed defect, not an
+automatic rerun. No default promotion.
+
+**November 30 PR #135 source checkpoint:** The corrected observer
+[receipt](../results/pr131-direct-child-observation/source-checks/manifest.json)
+records passed complete local fast tests, typing, all-file hooks and four
+source-head hosted jobs, while retaining the first mypy integration failure.
+This qualifies the observer code, not the historical optional Python3.12
+suite or any poker comparison. Publish/verify the receipt and its hosted
+checks before the one fixed setup; stop on any gate failure.
+
+**Direction review, November 30 after PR #134 merge:** The agent still has
+unknown exact-turn DCFR transfer to low OOP and medium IP public templates.
+The [copy-on-write result](pr131-cow-qualification-result.md) gave no test-child
+or poker evidence: a second full-tree relocation method stopped at setup.
+The next [bounded direct-child observation](pr131-direct-child-observation.md)
+uses a fresh historical checkout on the original Documents volume and the
+existing pinned Python 3.12 environment, without copying or changing that
+runtime. One complete diagnostic suite and passive stacks can determine
+whether file reads, imports or computation dominate a reproduced timeout.
+This is the smallest distinct action that could unblock the next strength
+test within current caps. A full pass or missing trace remains inconclusive
+and ends this route; neither qualifies PR #131 nor authorizes training.
+
 **Direction review, November 30 after PR #134's setup gate:** The poker
 weakness remains unknown cross-template transfer of the exact-turn DCFR gain.
 The [one copy-on-write setup](pr131-cow-qualification-result.md) reached its

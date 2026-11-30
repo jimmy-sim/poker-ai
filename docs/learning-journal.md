@@ -124,6 +124,75 @@ not a record of completed practice.
 
 ## Where the project stands
 
+**November 30 direct-child diagnostic result.** **Question:** did a fresh
+Python 3.12 child spend its 120-second watchdog waiting on a Documents read?
+**Example:** the same complete test list can finish successfully under a
+different launcher and cache context while the earlier run timed out; that
+difference alone cannot name the cause. **Checks/result:** exact historical
+source and pinned packages passed one full diagnostic suite (2,599 passed,
+two skipped) after a 10.210-second guarded checkout. The [raw archive](../results/pr131-direct-child-observation/diagnostic/manifest.json)
+has the complete log and matching pre/post guards, but **zero target-child
+stack samples**. The [report](pr131-direct-child-observation-result.md)
+therefore remains **inconclusive** about file reads, imports or computation
+in PR #131's timed-out children; its failed required gate is unchanged.
+**Next decision:** stop equivalent validation attempts and return to a
+bounded poker-decision weakness under a new prospective protocol and its
+own source checks. No poker policy or score was measured. Codex assisted;
+human time and personal learning were not reported.
+
+**November 30 direct-child observation plan.** **Question:** when the two
+historical saved-data tests time out inside a complete Python 3.12 suite,
+what is the fresh child actually doing? **Change:** the [prospective plan](pr131-direct-child-observation.md)
+uses the original Documents volume and existing pinned environment, avoiding
+the two failed full-tree copy methods. **Example:** an open file path alone
+does not prove a read blocked the test; repeated low-CPU stack samples inside
+a read call on that path would be stronger evidence. **Checks/result:** source,
+82 tests, original 120-second child watchdogs, one unfiltered suite, passive
+sample timing and resource caps are fixed before any new run. A direct Python
+launcher and isolated caches differ from PR #131, so a pass cannot repair its
+failed qualification or prove a filesystem cause. **Next decision:** publish
+and check the observer source, then attempt the one bounded diagnostic; stop
+if no decisive trace appears. No new poker score or personal learning is
+claimed. Codex assisted; human time was not reported.
+
+**November 30 observer source.** **Question:** can a read-only process watcher
+distinguish the two historical fresh children without changing their tests?
+**Change:** the [isolated tool](../scripts/pr131_direct_child_observation.py)
+identifies only those child scripts, takes at most four fixed-time samples
+per child, and stops its own test process group at the separate outer cap.
+**Example:** observing a child at 20 and 50 seconds can compare its CPU-time
+change and open path before the unchanged 120-second test watchdog fires.
+**Checks/result:** four focused tests, Ruff and strict mypy pass after fixing
+pre-publication formatting and a mypy invocation-path error. No historical
+test was run and no cause was inferred. **Next decision:** qualify and
+publish this exact observer source before one bounded diagnostic attempt.
+Codex assisted; human time and personal learning were not reported.
+
+**November 30 complete-check import correction.** **Question:** why did the
+new observer pass focused tests but fail the repository-wide source check?
+**Finding:** strict mypy saw one script as both a top-level module and a
+`scripts` package import, so it stopped before pytest. The [failed log](../results/pr131-direct-child-observation/source-integration-failure/manifest.json)
+is retained. **Example:** two import spellings can point to one Python file
+at runtime while a strict type checker treats them as conflicting module
+identities. **Change/check:** the test uses the repository's top-level script
+import; four focused tests and strict mypy over 1,237 files now pass. The
+full suite still needs a clean-head recheck. No historical child or poker
+outcome was observed. Codex assisted; human time and personal learning were
+not reported.
+
+**November 30 checked observer source.** **Question:** is the corrected
+watcher safe to use for one diagnostic attempt? **Checks/result:** the
+exact corrected source passed the complete fast local suite (5,967 passed,
+73 skipped), strict mypy, Ruff, all-file hooks, and four hosted jobs. The
+[source receipt](../results/pr131-direct-child-observation/source-checks/manifest.json)
+retains those logs alongside the earlier mypy failure, rather than treating
+the focused pass as a substitute. **Example:** the watcher can log a child
+PID and its open files without changing the child script or its 120-second
+watchdog. **Next decision:** publish this exact receipt, then attempt the
+single fixed historical checkout only after receipt-head CI passes. There
+is still no child observation or poker result. Codex assisted; human time
+and personal learning were not reported.
+
 **November 30 copy-on-write setup result.** **Question:** can the exact old
 Python 3.12 source and runtime be moved outside Documents fast enough to
 qualify a future strength test? **Example:** `cp -cR` quickly cloned the
