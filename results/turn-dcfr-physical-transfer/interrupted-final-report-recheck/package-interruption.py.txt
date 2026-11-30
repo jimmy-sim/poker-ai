@@ -1,0 +1,20 @@
+import gzip,hashlib,json,shutil
+from pathlib import Path
+src=Path('results/runs/turn-dcfr-physical-transfer-final-recheck-20261129')
+out=Path('results/turn-dcfr-physical-transfer/interrupted-final-report-recheck')
+out.mkdir(parents=True,exist_ok=False)
+for name in ['source-job.json','source-base311.json','source-base312.json','optional-suites.json','fresh-base312-sync.log','fresh-base312-sync.exit','fresh-base312-sync-cached.log','fresh-base312-sync-cached.exit','fresh-base312-sync-usercache.log','fresh-base312-sync-usercache.exit','pytest-sample.txt']:
+ shutil.copyfile(src/name,out/name)
+for name in ['source-base311.log','source-base312.log']:
+ (out/(name+'.gz')).write_bytes(gzip.compress((src/name).read_bytes(),mtime=0))
+shutil.copyfile(src/'recheck-runner.py',out/'recheck-runner.py.txt')
+shutil.copyfile(src/'base312-wrapper-repair/repair.json',out/'base312-wrapper-repair.json')
+for p in sorted((src/'base312-wrapper-repair').glob('*.original.txt')):shutil.copyfile(p,out/('base312-'+p.name))
+(out/'result.json').write_text(json.dumps(dict(status='failed_retained',source_head='21b13ee4260762c752cff398663f36bbfde90d94',source_fingerprint='58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476',base311='passed 5960 tests, 73 skipped, 150 slow deselected, clean postguard, 1467.40s test time',base312='intentionally interrupted before executing any tests after 192.13s collection; original pytest/mypy/pre-commit and 12 other base312 entrypoints pointed at optional312 Python',original_wrappers_preserved=15,operational_repair='15 ignored base312 launcher paths now point to base312 Python; direct base312 import verifies pytest location and pyspiel unavailable',fresh_environment_attempts='three offline caches each lacked at least one locked wheel; logs/exit retained; no network/package/source change',scientific_work_repeated=False),indent=2)+'\n')
+shutil.copyfile(__file__,out/'package-interruption.py.txt')
+files=[]
+for p in sorted(out.iterdir()):
+ if p.name=='manifest.json':continue
+ b=p.read_bytes();files.append(dict(file=p.name,bytes=len(b),sha256=hashlib.sha256(b).hexdigest()))
+(out/'manifest.json').write_text(json.dumps(dict(status='failed_retained',source_fingerprint='58e57e8f6d04b5585c592566cf06e754b70cb1bc7041a51b4f31455fbfff9476',files=files),indent=2)+'\n')
+print(len(files),'members')

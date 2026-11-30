@@ -1104,6 +1104,15 @@ is retained separately from four passed report-head hosted CI jobs. Publish
 and verify the failure archive, then complete one same-source serial local
 recheck with unchanged watchdogs before final receipt or merge. No scientific
 strength measurement is repeated.
+The first recheck passed base 3.11 fully but exposed an invalid inherited
+`base312` test environment: 15 executable wrappers invoked `optional312`
+Python. It was interrupted before base 3.12 tests, and the [32-member
+interruption archive](../results/turn-dcfr-physical-transfer/interrupted-final-report-recheck/manifest.json)
+retains its logs and the original wrapper bytes. All 15 ignored wrappers now
+point to the base interpreter and direct imports verify base pytest without
+OpenSpiel. Three fresh offline sync attempts lacked cached wheels. Publish
+the interruption, then requalify on the repaired environment with the same
+source, suite list and watchdogs; no scientific measurement changes.
 
 ## Phase 0 — Setup
 
