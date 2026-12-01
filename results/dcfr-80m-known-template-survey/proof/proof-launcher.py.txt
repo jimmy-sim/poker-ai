@@ -1,0 +1,61 @@
+"""One-shot guarded fictional proof under the frozen whole-stage cap."""
+import json
+import os
+import pathlib
+import signal
+import subprocess
+import sys
+import time
+
+root = pathlib.Path.cwd()
+run = root / 'results/runs/dcfr-80m-known-template-survey-proof-20261130'
+raw = run / 'raw'
+if raw.exists() or (run / 'job.json').exists():
+    raise SystemExit('existing proof attempt; retain, do not duplicate')
+head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+assert head == '8fc7f024784da3c03ee47ad4cdb7c4376af42e86'
+assert not subprocess.check_output(['git', 'status', '--porcelain=v1'])
+cmd = ['uv', 'run', '--locked', 'python', 'scripts/study_dcfr_80m_template_survey.py', 'proof', '--output', str(raw)]
+env = os.environ.copy()
+env.update(
+    UV_PROJECT_ENVIRONMENT=str(root / 'results/runs/guarded-skip-requalification-20261118/envs/base311'),
+    UV_PYTHON='3.11.17',
+    UV_CACHE_DIR='/private/tmp/poker-uv-pr130',
+    UV_OFFLINE='1',
+)
+record = {
+    'command': cmd,
+    'head': head,
+    'owner': 'Codex active session',
+    'environment': {key: env[key] for key in ('UV_PROJECT_ENVIRONMENT', 'UV_PYTHON', 'UV_CACHE_DIR', 'UV_OFFLINE')},
+    'log': str(run / 'proof.log'),
+    'whole_cap_seconds': 180,
+    'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+}
+with (run / 'proof.log').open('x') as log:
+    started = time.monotonic()
+    process = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=root, env=env, start_new_session=True)
+    record['pid'] = process.pid
+    (run / 'job.json').write_text(json.dumps(record, sort_keys=True, indent=2) + '\n')
+    try:
+        code = process.wait(timeout=180)
+        timed_out = False
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGTERM)
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
+        code = process.returncode
+        timed_out = True
+record.update(
+    exit_code=code,
+    timed_out=timed_out,
+    elapsed_seconds=time.monotonic() - started,
+    finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+)
+(run / 'exit.json').write_text(json.dumps(record, sort_keys=True, indent=2) + '\n')
+print(json.dumps({key: record[key] for key in ('pid', 'exit_code', 'timed_out', 'elapsed_seconds')}))
+if code or timed_out:
+    sys.exit(1)
