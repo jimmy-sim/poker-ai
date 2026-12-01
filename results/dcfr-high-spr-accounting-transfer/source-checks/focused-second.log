@@ -1,0 +1,15 @@
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+______________ test_reference_forecast_is_pinned_comparison_only _______________
+
+    def test_reference_forecast_is_pinned_comparison_only() -> None:
+        decision = audit_forecast(ROOT)
+        assert decision["status"] == "admitted"
+        assert decision["cases"] == 16
+>       assert decision["strict_bound_seconds"] == 375.364
+E       assert 375.36400000000003 == 375.364
+
+tests/test_dcfr_high_spr_accounting_plan.py:98: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dcfr_high_spr_accounting_plan.py::test_reference_forecast_is_pinned_comparison_only
+1 failed, 6 passed in 4.81s

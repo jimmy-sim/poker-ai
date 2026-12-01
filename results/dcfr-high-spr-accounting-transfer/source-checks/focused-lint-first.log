@@ -1,0 +1,137 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> scripts/dcfr_high_spr_accounting/accounting.py:3:1
+  |
+1 |   """Capture-only, independently rounded DCFR mass check on a fixed policy."""
+2 |
+3 | / import math
+4 | | from typing import Any
+5 | |
+6 | | import numpy as np
+7 | |
+8 | | from dcfr_mass_accounting_diagnostic.analyze import decimal_project
+9 | | from poker_ai.finite import ArrayTree, FloatArray
+  | |_________________________________________________^
+help: Organize imports
+  |
+6 | import numpy as np
+7 + from dcfr_mass_accounting_diagnostic.analyze import decimal_project
+8 |
+  - from dcfr_mass_accounting_diagnostic.analyze import decimal_project
+9 | from poker_ai.finite import ArrayTree, FloatArray
+  |
+
+E501 Line too long (90 > 88)
+  --> scripts/dcfr_high_spr_accounting/accounting.py:74:89
+   |
+72 |     return projected, dict(
+73 |         legal_entries=int(np.count_nonzero(legal)),
+74 |         historical_over_original_guard=int(np.count_nonzero(historical_residual > 1e-12)),
+   |                                                                                         ^^
+75 |         historical_max_absolute_residual=float(np.max(historical_residual)),
+76 |         projected_over_original_guard=0,
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/dcfr_high_spr_accounting/capture.py:3:1
+   |
+ 1 |   """Capture unchanged DCFR policies with an isolated mass-accounting guard."""
+ 2 |
+ 3 | / import json
+ 4 | | import os
+ 5 | | from pathlib import Path
+ 6 | | from typing import Any
+ 7 | |
+ 8 | | import numpy as np
+ 9 | | from medium_dry_full.learning import FullPoint
+10 | | from turn_exact_transfer.learning import PathSpec
+11 | |
+12 | | from dcfr_high_spr_accounting.accounting import project_and_check
+13 | | from known_turn_standard_dcfr.learning import train
+14 | | from known_turn_standard_dcfr.learning_kernel import DiscountedTrainer
+15 | | from poker_ai.evaluation.averaging_history_artifacts import decode_mass, write_mass
+16 | | from poker_ai.evaluation.averaging_history_math import coverage
+17 | | from poker_ai.finite import FloatArray
+18 | | from poker_ai.postflop.controlled_checkpoints import read_snapshot, write_snapshot
+19 | | from poker_ai.postflop.controlled_scoring import ScoringContext
+20 | | from poker_ai.postflop.controlled_training import ControlledTrainer
+21 | | from poker_ai.postflop.learning_artifacts import sha
+22 | | from poker_ai.postflop.learning_training import score_data
+23 | | from poker_ai.postflop.matrix import MatrixTree, recall_violations
+24 | | from poker_ai.postflop.parallel_profile import same
+25 | | from poker_ai.postflop.range_reply import compare
+26 | | from poker_ai.postflop.river_study import Deadline
+   | |__________________________________________________^
+27 |
+28 |   READOUTS = ("current", "average")
+   |
+help: Organize imports
+   |
+8  | import numpy as np
+9  + from known_turn_standard_dcfr.learning import train
+10 + from known_turn_standard_dcfr.learning_kernel import DiscountedTrainer
+11 | from medium_dry_full.learning import FullPoint
+12 | from turn_exact_transfer.learning import PathSpec
+13 |
+14 | from dcfr_high_spr_accounting.accounting import project_and_check
+   - from known_turn_standard_dcfr.learning import train
+   - from known_turn_standard_dcfr.learning_kernel import DiscountedTrainer
+15 | from poker_ai.evaluation.averaging_history_artifacts import decode_mass, write_mass
+   |
+
+E501 Line too long (90 > 88)
+   --> scripts/dcfr_high_spr_accounting/capture.py:147:89
+    |
+145 |                 )
+146 |                 projected, accounting = project_and_check(
+147 |                     tree, warm_mass, mass, post_mass, point.iteration, policies["average"]
+    |                                                                                         ^^
+148 |                 )
+149 |                 projected_meta = dict(**common, readout="projected_average_mass")
+    |
+
+E501 Line too long (93 > 88)
+   --> scripts/dcfr_high_spr_accounting/capture.py:316:89
+    |
+314 |             tree, warm, mass, post, meta["iteration"], policy
+315 |         )
+316 |         if not np.array_equal(projected, saved_projected) or accounting != row["accounting"]:
+    |                                                                                         ^^^^^
+317 |             raise ArithmeticError("projected DCFR accounting changed on replay")
+318 |         whole = coverage(tree, mass, river)
+    |
+
+E501 Line too long (94 > 88)
+  --> tests/test_dcfr_high_spr_accounting_math.py:68:89
+   |
+66 |     summary = capture_path(
+67 |         scoring,
+68 |         PathSpec(0, "FICTIONAL_SIGNAL_GAME", "historical_dcfr_isolated_accounting_candidate"),
+   |                                                                                         ^^^^^^
+69 |         folder,
+70 |         "a" * 64,
+   |
+
+E501 Line too long (98 > 88)
+  --> tests/test_dcfr_high_spr_accounting_math.py:83:89
+   |
+81 |         capture_path(
+82 |             scoring,
+83 |             PathSpec(0, "FICTIONAL_SIGNAL_GAME", "historical_dcfr_isolated_accounting_candidate"),
+   |                                                                                         ^^^^^^^^^^
+84 |             folder,
+85 |             "a" * 64,
+   |
+
+E501 Line too long (98 > 88)
+  --> tests/test_dcfr_high_spr_accounting_math.py:96:89
+   |
+94 |         capture_path(
+95 |             software_context(0).scoring["coarse"],
+96 |             PathSpec(0, "FICTIONAL_SIGNAL_GAME", "historical_dcfr_isolated_accounting_candidate"),
+   |                                                                                         ^^^^^^^^^^
+97 |             folder,
+98 |             "a" * 64,
+   |
+
+Found 8 errors.
+[*] 2 fixable with `--fix`.
