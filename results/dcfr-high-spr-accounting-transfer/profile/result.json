@@ -1,0 +1,423 @@
+{
+  "assignments": [
+    [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11
+    ]
+  ],
+  "failure": null,
+  "head": "8bb60e57445688523a8d78b0aa33eb4d2477c1bf",
+  "parent_cpu_seconds": 0.048686999999999925,
+  "reaped_children_cpu_seconds": 152.09,
+  "seconds": 77.47926441598975,
+  "source_fingerprint": "c61bd4ec113f639e43c3f4079ebc2953cc75e1df15aa80996e6ebb04894018a7",
+  "stage": "profile",
+  "status": "completed",
+  "worker_count": 2,
+  "workers": [
+    {
+      "exitcode": 0,
+      "messages": [
+        {
+          "kind": "started",
+          "pid": 59811,
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          }
+        },
+        {
+          "index": 0,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 0
+        },
+        {
+          "index": 0,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 0,
+          "slot": 0
+        },
+        {
+          "index": 2,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 0
+        },
+        {
+          "index": 2,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 0,
+          "slot": 0
+        },
+        {
+          "index": 4,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 1,
+          "slot": 0
+        },
+        {
+          "index": 4,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 1,
+          "slot": 0
+        },
+        {
+          "index": 6,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 1,
+          "slot": 0
+        },
+        {
+          "index": 6,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 1,
+          "slot": 0
+        },
+        {
+          "index": 8,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 2,
+          "slot": 0
+        },
+        {
+          "index": 8,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 2,
+          "slot": 0
+        },
+        {
+          "index": 10,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 2,
+          "slot": 0
+        },
+        {
+          "index": 10,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 2,
+          "slot": 0
+        },
+        {
+          "cpu_seconds": 72.371758,
+          "kind": "done",
+          "seconds": 75.40725745899545,
+          "summary": {
+            "slot": 0,
+            "summaries": [
+              {
+                "captures": 2,
+                "final_work": 5085270,
+                "index": 0,
+                "path": {
+                  "arm": "historical_signed_linear_control",
+                  "game": "dry_high_oop",
+                  "index": 0,
+                  "seed": 0
+                },
+                "repeat": 0,
+                "whole_path_seconds": 14.289736958002322,
+                "worker_peak_rss_bytes": 355762176
+              },
+              {
+                "captures": 2,
+                "final_work": 5057192,
+                "index": 2,
+                "path": {
+                  "arm": "historical_signed_linear_control",
+                  "game": "wet_high_ip",
+                  "index": 2,
+                  "seed": 0
+                },
+                "repeat": 0,
+                "whole_path_seconds": 10.321808624998084,
+                "worker_peak_rss_bytes": 415219712
+              },
+              {
+                "captures": 2,
+                "final_work": 5085270,
+                "index": 4,
+                "path": {
+                  "arm": "historical_signed_linear_control",
+                  "game": "dry_high_oop",
+                  "index": 0,
+                  "seed": 0
+                },
+                "repeat": 1,
+                "whole_path_seconds": 14.766874083987204,
+                "worker_peak_rss_bytes": 476250112
+              },
+              {
+                "captures": 2,
+                "final_work": 5057192,
+                "index": 6,
+                "path": {
+                  "arm": "historical_signed_linear_control",
+                  "game": "wet_high_ip",
+                  "index": 2,
+                  "seed": 0
+                },
+                "repeat": 1,
+                "whole_path_seconds": 10.463369584002066,
+                "worker_peak_rss_bytes": 476250112
+              },
+              {
+                "captures": 2,
+                "final_work": 5085270,
+                "index": 8,
+                "path": {
+                  "arm": "historical_signed_linear_control",
+                  "game": "dry_high_oop",
+                  "index": 0,
+                  "seed": 0
+                },
+                "repeat": 2,
+                "whole_path_seconds": 14.966896083002212,
+                "worker_peak_rss_bytes": 496533504
+              },
+              {
+                "captures": 2,
+                "final_work": 5057192,
+                "index": 10,
+                "path": {
+                  "arm": "historical_signed_linear_control",
+                  "game": "wet_high_ip",
+                  "index": 2,
+                  "seed": 0
+                },
+                "repeat": 2,
+                "whole_path_seconds": 10.589411249995464,
+                "worker_peak_rss_bytes": 496533504
+              }
+            ]
+          }
+        }
+      ],
+      "pid": 59811,
+      "slot": 0
+    },
+    {
+      "exitcode": 0,
+      "messages": [
+        {
+          "kind": "started",
+          "pid": 59812,
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          }
+        },
+        {
+          "index": 1,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 1
+        },
+        {
+          "index": 1,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 0,
+          "slot": 1
+        },
+        {
+          "index": 3,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 1
+        },
+        {
+          "index": 3,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 0,
+          "slot": 1
+        },
+        {
+          "index": 5,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 1,
+          "slot": 1
+        },
+        {
+          "index": 5,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 1,
+          "slot": 1
+        },
+        {
+          "index": 7,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 1,
+          "slot": 1
+        },
+        {
+          "index": 7,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 1,
+          "slot": 1
+        },
+        {
+          "index": 9,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 2,
+          "slot": 1
+        },
+        {
+          "index": 9,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 2,
+          "slot": 1
+        },
+        {
+          "index": 11,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 2,
+          "slot": 1
+        },
+        {
+          "index": 11,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 2,
+          "slot": 1
+        },
+        {
+          "cpu_seconds": 74.532487,
+          "kind": "done",
+          "seconds": 77.38097995900898,
+          "summary": {
+            "slot": 1,
+            "summaries": [
+              {
+                "captures": 2,
+                "final_work": 5085270,
+                "index": 1,
+                "path": {
+                  "arm": "historical_dcfr_isolated_accounting_candidate",
+                  "game": "dry_high_oop",
+                  "index": 1,
+                  "seed": 0
+                },
+                "repeat": 0,
+                "whole_path_seconds": 14.714120166987414,
+                "worker_peak_rss_bytes": 368803840
+              },
+              {
+                "captures": 2,
+                "final_work": 5057192,
+                "index": 3,
+                "path": {
+                  "arm": "historical_dcfr_isolated_accounting_candidate",
+                  "game": "wet_high_ip",
+                  "index": 3,
+                  "seed": 0
+                },
+                "repeat": 0,
+                "whole_path_seconds": 10.599186042003566,
+                "worker_peak_rss_bytes": 431325184
+              },
+              {
+                "captures": 2,
+                "final_work": 5085270,
+                "index": 5,
+                "path": {
+                  "arm": "historical_dcfr_isolated_accounting_candidate",
+                  "game": "dry_high_oop",
+                  "index": 1,
+                  "seed": 0
+                },
+                "repeat": 1,
+                "whole_path_seconds": 15.283265624995693,
+                "worker_peak_rss_bytes": 497729536
+              },
+              {
+                "captures": 2,
+                "final_work": 5057192,
+                "index": 7,
+                "path": {
+                  "arm": "historical_dcfr_isolated_accounting_candidate",
+                  "game": "wet_high_ip",
+                  "index": 3,
+                  "seed": 0
+                },
+                "repeat": 1,
+                "whole_path_seconds": 10.774225874993135,
+                "worker_peak_rss_bytes": 497729536
+              },
+              {
+                "captures": 2,
+                "final_work": 5085270,
+                "index": 9,
+                "path": {
+                  "arm": "historical_dcfr_isolated_accounting_candidate",
+                  "game": "dry_high_oop",
+                  "index": 1,
+                  "seed": 0
+                },
+                "repeat": 2,
+                "whole_path_seconds": 15.382983832998434,
+                "worker_peak_rss_bytes": 521846784
+              },
+              {
+                "captures": 2,
+                "final_work": 5057192,
+                "index": 11,
+                "path": {
+                  "arm": "historical_dcfr_isolated_accounting_candidate",
+                  "game": "wet_high_ip",
+                  "index": 3,
+                  "seed": 0
+                },
+                "repeat": 2,
+                "whole_path_seconds": 10.618722582992632,
+                "worker_peak_rss_bytes": 521846784
+              }
+            ]
+          }
+        }
+      ],
+      "pid": 59812,
+      "slot": 1
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+"""One-shot persistent guarded launcher for PR #140 proof, profile or own study."""
+import json
+import os
+import pathlib
+import signal
+import subprocess
+import sys
+import time
+
+stage = sys.argv[1]
+if stage not in ('proof', 'profile', 'study'):
+    raise SystemExit('fixed PR #140 stage required')
+root = pathlib.Path(__file__).resolve().parents[3]
+run = root / f"results/runs/dcfr-high-spr-accounting-{stage}-20261201"
+run.mkdir(parents=True, exist_ok=True)
+raw = run / 'raw'
+if raw.exists() or (run / 'job.json').exists() or (run / 'exit.json').exists():
+    raise SystemExit('existing stage attempt; retain, do not duplicate')
+head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+assert not subprocess.check_output(['git', 'status', '--porcelain=v1'], cwd=root)
+cmd = ['uv', 'run', '--locked', 'python', 'scripts/study_dcfr_high_spr_accounting.py', stage, '--output', str(raw)]
+cap = {'proof': 180, 'profile': 900, 'study': 7200}[stage]
+env = os.environ.copy()
+if 'PYTHONPATH' in env:
+    raise RuntimeError('PYTHONPATH forbidden for exact-source study')
+env.update(
+    UV_PROJECT_ENVIRONMENT=str(root / 'results/runs/guarded-skip-requalification-20261118/envs/base311'),
+    UV_PYTHON='3.11.17',
+    UV_CACHE_DIR='/private/tmp/poker-uv-pr130',
+    UV_OFFLINE='1',
+)
+record = {
+    'command': cmd,
+    'head': head,
+    'owner': 'Codex active session',
+    'environment': {key: env[key] for key in ('UV_PROJECT_ENVIRONMENT', 'UV_PYTHON', 'UV_CACHE_DIR', 'UV_OFFLINE')},
+    'log': str(run / f'{stage}.log'),
+    'whole_cap_seconds': cap,
+    'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+    'source_fingerprint_expected': 'c61bd4ec113f639e43c3f4079ebc2953cc75e1df15aa80996e6ebb04894018a7',
+}
+with (run / f'{stage}.log').open('x') as log:
+    started = time.monotonic()
+    process = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=root, env=env, start_new_session=True)
+    record['pid'] = process.pid
+    (run / 'job.json').write_text(json.dumps(record, sort_keys=True, indent=2) + '\n')
+    try:
+        code = process.wait(timeout=cap)
+        timed_out = False
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGTERM)
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
+        code = process.returncode
+        timed_out = True
+record.update(
+    exit_code=code,
+    timed_out=timed_out,
+    elapsed_seconds=time.monotonic() - started,
+    finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+)
+(run / 'exit.json').write_text(json.dumps(record, sort_keys=True, indent=2) + '\n')
+print(json.dumps({key: record[key] for key in ('pid', 'exit_code', 'timed_out', 'elapsed_seconds')}))
+if code or timed_out:
+    sys.exit(1)
