@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "issue": 4,
+  "parent_merge": "6905a66d27b4eb614f1662e5a21d5c95d31041a9",
+  "archive": {
+    "path": "results/dcfr-80m-known-template-survey/own-failure/raw.tar.gz",
+    "sha256": "82eb3da3ff1c27e354083c528d9ab45c488a01f1b97c90de073ce217026c13be",
+    "member_prefix": "study/path01/",
+    "iteration": 6669,
+    "expected_legal_entries": 752,
+    "known_control_over_tolerance": 5,
+    "known_control_max_residual": 2.2737367544323206e-12,
+    "previously_inspected": true
+  },
+  "historical_source_sha256": {
+    "scripts/known_turn_standard_dcfr/learning_kernel.py": "04bcf6b8de7f4bb21ef527c50ca7810f1617516e94e4bf628493250af7e65cf2",
+    "scripts/known_turn_standard_dcfr/capture.py": "571e3874405a9fbac12bf022795922a56f2aa39f2a47f49f1601252000c06d0a"
+  },
+  "synthetic": {
+    "warm": [[0.25, 0.25], [0.5, 0.5]],
+    "iterations": 7000,
+    "checkpoints": [2, 100, 1000, 6669, 7000],
+    "seed_label": 0,
+    "stochastic_rng_used": false
+  },
+  "gates": {
+    "historical_absolute_tolerance": 1e-12,
+    "historical_relative_tolerance": 0,
+    "policy_max_absolute_difference_exclusive": 1e-12,
+    "synthetic_decimal_mass_max_absolute_difference_inclusive": 1e-9,
+    "whole_cap_seconds": 120,
+    "failure_save_reserve_seconds_within_cap": 30,
+    "max_process_rss_bytes_exclusive": 1500000000,
+    "forecast_seconds": 70
+  },
+  "poker_training": false,
+  "reference_solver_call": false,
+  "default_promotion": false
+}
