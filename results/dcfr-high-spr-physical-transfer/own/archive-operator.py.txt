@@ -1,0 +1,127 @@
+"""Archive the single fixed PR #141 own run before opening reference output."""
+
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+import shutil
+
+root = Path.cwd()
+run = root / "results/runs/dcfr-high-spr-physical-study-20261201"
+raw = run / "raw"
+out = root / "results/dcfr-high-spr-physical-transfer/own"
+if out.exists():
+    raise FileExistsError("retain existing own publication; no duplicate")
+
+result = json.loads((raw / "result.json").read_text())
+started = json.loads((raw / "started.json").read_text())
+job = json.loads((run / "exit.json").read_text())
+ci = json.loads((run / "admission-head-ci.json").read_text())
+expected_head = "c3596af015121eb17888516e87d1bd1de8a4d325"
+fingerprint = "97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57"
+required_jobs = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12", "Python 3.11"}
+assert result["status"] == "completed" and result["stage"] == "study"
+assert started["head"] == result["head"] == job["head"] == ci["headSha"] == expected_head
+assert started["source_fingerprint"] == result["source_fingerprint"] == fingerprint
+assert job["exit_code"] == 0 and not job["timed_out"] and job["elapsed_seconds"] < 7200
+assert ci["status"] == "completed" and ci["conclusion"] == "success"
+assert {x["name"] for x in ci["jobs"]} == required_jobs
+assert all(x["status"] == "completed" and x["conclusion"] == "success" for x in ci["jobs"])
+rows = [
+    item
+    for worker in result["workers"]
+    for message in worker["messages"]
+    if message["kind"] == "done"
+    for item in message["summary"]["summaries"]
+]
+assert result["worker_count"] == 2 and len(rows) == 8
+assert {row["index"] for row in rows} == set(range(8))
+assert all(row["captures"] == 4 and 0 < row["worker_peak_rss_bytes"] < 1_500_000_000 for row in rows)
+
+readouts = []
+summaries = {}
+for index in range(8):
+    folder = raw / "study" / f"path{index:02d}"
+    summary = json.loads((folder / "summary.json").read_text())
+    assert summary["status"] == "completed" and summary["path"]["index"] == index
+    assert summary["labels"] == [20_000_000, 40_000_000]
+    assert summary["recall_violations"] == 0 and len(summary["captures"]) == 4
+    assert summary["final_work"] >= 40_000_000
+    summaries[index] = summary
+    for capture in summary["captures"]:
+        metadata = capture["metadata"]
+        assert metadata["work_label"] in (20_000_000, 40_000_000)
+        assert metadata["readout"] in (("current", "linear_average") if index % 2 == 0 else ("current", "average"))
+        assert metadata["total_work"] <= summary["final_work"]
+        score = capture["score"]["metrics"]["exact_exploitability_chips"]
+        assert math.isfinite(score)
+        support = capture["support"]
+        readouts.append({
+            "path_index": index,
+            "game": summary["path"]["game"],
+            "arm": summary["path"]["arm"],
+            "seed_metadata": summary["path"]["seed"],
+            "work_label": metadata["work_label"],
+            "actual_work": metadata["total_work"],
+            "overshoot": metadata["overshoot"],
+            "readout": metadata["readout"],
+            "policy_sha256": capture["receipt"]["policy_sha256"],
+            "exploitability_chips": score,
+            "exploitability_fraction_initial_pot": score / 4,
+            "whole_coverage": None if support is None else support["whole"]["all"]["uniform_reach_fraction"],
+            "post_warm_river_coverage": None if support is None else support["post_warm"]["river"]["uniform_reach_fraction"],
+            "recall_violations": summary["recall_violations"],
+            "accounting": capture.get("accounting"),
+        })
+assert len(readouts) == 32
+for control_index in (0, 2, 4, 6):
+    left, right = summaries[control_index], summaries[control_index + 1]
+    assert left["path"]["game"] == right["path"]["game"]
+    for label in (20_000_000, 40_000_000):
+        work = [
+            {x["metadata"]["total_work"] for x in summary["captures"] if x["metadata"]["work_label"] == label}
+            for summary in (left, right)
+        ]
+        assert len(work[0]) == 1 and work[0] == work[1]
+
+out.mkdir(parents=True)
+for name in ("result.json", "started.json"):
+    shutil.copyfile(raw / name, out / name)
+for name in ("job.json", "exit.json", "study.log", "admission-head-ci.json"):
+    shutil.copyfile(run / name, out / name)
+shutil.copyfile(run / "stage_launcher.py", out / "stage-launcher.py.txt")
+shutil.copyfile(__file__, out / "archive-operator.py.txt")
+with (out / "admission-head-ci.log.gz").open("xb") as stream:
+    with gzip.GzipFile(fileobj=stream, mode="wb", mtime=0) as gz:
+        gz.write((run / "admission-head-ci.log").read_bytes())
+shutil.copytree(raw / "study", out / "study")
+
+raw_files = []
+for item in sorted(raw.rglob("*")):
+    if item.is_file():
+        data = item.read_bytes()
+        name = item.relative_to(raw).as_posix()
+        raw_files.append({"file": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+        assert (out / name).read_bytes() == data
+(out / "raw-files.json").write_text(json.dumps(raw_files, sort_keys=True, indent=2) + "\n")
+(out / "own-readouts.json").write_text(json.dumps({"readouts": readouts, "no_reference_used": True, "fixed_paths": 8}, sort_keys=True, indent=2) + "\n")
+summary = {
+    "status": "own_published",
+    "head": expected_head,
+    "source_fingerprint": fingerprint,
+    "whole_seconds": job["elapsed_seconds"],
+    "whole_cap_seconds": 7200,
+    "paths": 8,
+    "readouts": 32,
+    "max_worker_rss_bytes": max(x["worker_peak_rss_bytes"] for x in rows),
+    "reference_audit_started": False,
+}
+(out / "own-summary.json").write_text(json.dumps(summary, sort_keys=True, indent=2) + "\n")
+files = []
+for item in sorted(out.rglob("*")):
+    if item.is_file() and item.name != "manifest.json":
+        data = item.read_bytes()
+        files.append({"file": item.relative_to(out).as_posix(), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+(out / "manifest.json").write_text(json.dumps({"status": "own_published", "source_fingerprint": fingerprint, "files": files}, sort_keys=True, indent=2) + "\n")
+print("own raw files", len(raw_files), "archive members", len(files))

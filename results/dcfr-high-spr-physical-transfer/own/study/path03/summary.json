@@ -1,0 +1,429 @@
+{
+  "binding": "97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57",
+  "captures": [
+    {
+      "accounting": null,
+      "file": "20000000-current.json.gz",
+      "information_rows": 5540,
+      "metadata": {
+        "arm": "historical_dcfr_isolated_accounting_candidate",
+        "binding": "97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57",
+        "game": "high_wet_ip_a",
+        "guard_sha256": "61404fa1d94848ac630b3a72fdaced2f2a778fdef34e06bfa33f7b10c3638466",
+        "iteration": 301,
+        "overshoot": 29142,
+        "path_index": 3,
+        "previous_work": 19962600,
+        "readout": "current",
+        "rng_state": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 87136372517582989555478159403783844777,
+            "state": 35399562948360463058890781895381311971
+          },
+          "uinteger": 0
+        },
+        "seed": 0,
+        "total_work": 20029142,
+        "work_label": 20000000
+      },
+      "padded_width": 44,
+      "receipt": {
+        "bytes": 5990,
+        "policy_sha256": "dbc04449a43bf5493ecb2dd6c7aba5d053b7cf740fd59ad168066ce5751e1f92",
+        "sha256": "8bddd69e124570b7a1615b46edbf37b3826c484ba3457f84b79136cdd89f0557"
+      },
+      "score": {
+        "maximum_accounting_error": 0.0,
+        "metrics": {
+          "exact_exploitability_chips": 0.09062499813885161,
+          "extra_information_gap_chips": 0.0,
+          "river_only_gain_exact_prefix_chips": 0.0,
+          "value_player_zero_chips": -0.5525669370326032,
+          "within_partition_gain_chips": 0.09062499813885161
+        },
+        "reply_sha256": [
+          {
+            "exact": "dc119e862ccd645b9853d592fbd36fd353cc823c10ccccb10af7a7033250fb5e",
+            "restricted": "dc119e862ccd645b9853d592fbd36fd353cc823c10ccccb10af7a7033250fb5e",
+            "river_before": "dc119e862ccd645b9853d592fbd36fd353cc823c10ccccb10af7a7033250fb5e"
+          },
+          {
+            "exact": "dbd6c8dba79cf52ffb211c0a70348230e0a0560b2700c79236a36434d1b10f04",
+            "restricted": "dbd6c8dba79cf52ffb211c0a70348230e0a0560b2700c79236a36434d1b10f04",
+            "river_before": "dbd6c8dba79cf52ffb211c0a70348230e0a0560b2700c79236a36434d1b10f04"
+          }
+        ],
+        "responses": [
+          {
+            "baseline_value_chips": -0.5525669370326032,
+            "exact_reply_value_chips": -0.4569152621989738,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": -0.4569152621989738,
+            "river_before_value_chips": -0.4569152621989738,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 0,
+            "within_partition_gain_chips": 0.09565167483362935
+          },
+          {
+            "baseline_value_chips": 0.5525669370326032,
+            "exact_reply_value_chips": 0.638165258476677,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": 0.638165258476677,
+            "river_before_value_chips": 0.638165258476677,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 1,
+            "within_partition_gain_chips": 0.08559832144407387
+          }
+        ]
+      },
+      "support": null,
+      "tree_nodes": 33271
+    },
+    {
+      "accounting": {
+        "historical_max_absolute_residual": 5.684341886080802e-14,
+        "historical_over_original_guard": 0,
+        "legal_entries": 14776,
+        "negative_entries": 0,
+        "nonfinite_entries": 0,
+        "nonpositive_or_nonfinite_rows": 0,
+        "projected_max_absolute_residual": 1.3234889800848443e-23,
+        "projected_over_original_guard": 0,
+        "saved_policy_max_absolute_difference": 7.771561172376096e-16
+      },
+      "file": "20000000-average.json.gz",
+      "information_rows": 5540,
+      "metadata": {
+        "arm": "historical_dcfr_isolated_accounting_candidate",
+        "binding": "97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57",
+        "game": "high_wet_ip_a",
+        "guard_sha256": "61404fa1d94848ac630b3a72fdaced2f2a778fdef34e06bfa33f7b10c3638466",
+        "iteration": 301,
+        "overshoot": 29142,
+        "path_index": 3,
+        "previous_work": 19962600,
+        "readout": "average",
+        "rng_state": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 87136372517582989555478159403783844777,
+            "state": 35399562948360463058890781895381311971
+          },
+          "uinteger": 0
+        },
+        "seed": 0,
+        "total_work": 20029142,
+        "work_label": 20000000
+      },
+      "padded_width": 44,
+      "receipt": {
+        "bytes": 17625,
+        "policy_sha256": "d07d0a916fc709fbeb6cd91621f2723dc0b8e472198c7774b4cd2e5e07cc07a4",
+        "sha256": "907f110047de1dc60587a5c3a6772d8b6e37a80cb357c49da686857a51f91d62"
+      },
+      "score": {
+        "maximum_accounting_error": 0.0,
+        "metrics": {
+          "exact_exploitability_chips": 0.014835141590948397,
+          "extra_information_gap_chips": 0.0,
+          "river_only_gain_exact_prefix_chips": 0.0,
+          "value_player_zero_chips": -0.5701541054510485,
+          "within_partition_gain_chips": 0.014835141590948397
+        },
+        "reply_sha256": [
+          {
+            "exact": "2387a5e3d12bc3ca1fcd42bee0bc1f1b4ad695ae12bb928f4f4097328f2ac336",
+            "restricted": "2387a5e3d12bc3ca1fcd42bee0bc1f1b4ad695ae12bb928f4f4097328f2ac336",
+            "river_before": "2387a5e3d12bc3ca1fcd42bee0bc1f1b4ad695ae12bb928f4f4097328f2ac336"
+          },
+          {
+            "exact": "d7ca727b1d837ea9a14a2e7d2dbc426cbd18344d381ce3d3fafb4faedea7f615",
+            "restricted": "d7ca727b1d837ea9a14a2e7d2dbc426cbd18344d381ce3d3fafb4faedea7f615",
+            "river_before": "d7ca727b1d837ea9a14a2e7d2dbc426cbd18344d381ce3d3fafb4faedea7f615"
+          }
+        ],
+        "responses": [
+          {
+            "baseline_value_chips": -0.5701541054510485,
+            "exact_reply_value_chips": -0.5554445347069639,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": -0.5554445347069639,
+            "river_before_value_chips": -0.5554445347069639,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 0,
+            "within_partition_gain_chips": 0.014709570744084632
+          },
+          {
+            "baseline_value_chips": 0.5701541054510485,
+            "exact_reply_value_chips": 0.5851148178888607,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": 0.5851148178888607,
+            "river_before_value_chips": 0.5851148178888607,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 1,
+            "within_partition_gain_chips": 0.014960712437812163
+          }
+        ]
+      },
+      "support": {
+        "post_warm": {
+          "all": {
+            "positive_rows": 3775,
+            "row_fraction": 0.6814079422382672,
+            "rows": 5540,
+            "uniform_reach_fraction": 0.9878737267486083
+          },
+          "river": {
+            "positive_rows": 3759,
+            "row_fraction": 0.6809782608695653,
+            "rows": 5520,
+            "uniform_reach_fraction": 0.9735881527816523
+          }
+        },
+        "whole": {
+          "all": {
+            "positive_rows": 5540,
+            "row_fraction": 1.0,
+            "rows": 5540,
+            "uniform_reach_fraction": 1.0
+          },
+          "river": {
+            "positive_rows": 5520,
+            "row_fraction": 1.0,
+            "rows": 5520,
+            "uniform_reach_fraction": 1.0
+          }
+        }
+      },
+      "tree_nodes": 33271
+    },
+    {
+      "accounting": null,
+      "file": "40000000-current.json.gz",
+      "information_rows": 5540,
+      "metadata": {
+        "arm": "historical_dcfr_isolated_accounting_candidate",
+        "binding": "97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57",
+        "game": "high_wet_ip_a",
+        "guard_sha256": "b5a2616abc968e3fcf8852ccf5b9d56866e3460c50bab82cfddff22ec6ddf6f5",
+        "iteration": 602,
+        "overshoot": 58284,
+        "path_index": 3,
+        "previous_work": 39991742,
+        "readout": "current",
+        "rng_state": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 87136372517582989555478159403783844777,
+            "state": 35399562948360463058890781895381311971
+          },
+          "uinteger": 0
+        },
+        "seed": 0,
+        "total_work": 40058284,
+        "work_label": 40000000
+      },
+      "padded_width": 44,
+      "receipt": {
+        "bytes": 5987,
+        "policy_sha256": "63f28d5c60b9c8ccadc8c0bec717f6860ce8bf0a70bcf06b5cb375551221eb9f",
+        "sha256": "58fa1bfa4f51a1616ee48f2af96b902087759f31ca0e70992afaf93974240205"
+      },
+      "score": {
+        "maximum_accounting_error": 0.0,
+        "metrics": {
+          "exact_exploitability_chips": 0.10049189489402721,
+          "extra_information_gap_chips": 0.0,
+          "river_only_gain_exact_prefix_chips": 0.0,
+          "value_player_zero_chips": -0.5889009160694479,
+          "within_partition_gain_chips": 0.10049189489402721
+        },
+        "reply_sha256": [
+          {
+            "exact": "4215167130cea6c11796d3eea5ca9e359682e53a7f874e6c123a4510b1e65cb4",
+            "restricted": "4215167130cea6c11796d3eea5ca9e359682e53a7f874e6c123a4510b1e65cb4",
+            "river_before": "4215167130cea6c11796d3eea5ca9e359682e53a7f874e6c123a4510b1e65cb4"
+          },
+          {
+            "exact": "ea5083b914f73790c630298fe13656c1754b24ceef3535f2f1d4b0ab4d7a4d8f",
+            "restricted": "ea5083b914f73790c630298fe13656c1754b24ceef3535f2f1d4b0ab4d7a4d8f",
+            "river_before": "ea5083b914f73790c630298fe13656c1754b24ceef3535f2f1d4b0ab4d7a4d8f"
+          }
+        ],
+        "responses": [
+          {
+            "baseline_value_chips": -0.5889009160694479,
+            "exact_reply_value_chips": -0.4685669548722323,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": -0.4685669548722323,
+            "river_before_value_chips": -0.4685669548722323,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 0,
+            "within_partition_gain_chips": 0.12033396119721562
+          },
+          {
+            "baseline_value_chips": 0.5889009160694479,
+            "exact_reply_value_chips": 0.6695507446602867,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": 0.6695507446602867,
+            "river_before_value_chips": 0.6695507446602867,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 1,
+            "within_partition_gain_chips": 0.0806498285908388
+          }
+        ]
+      },
+      "support": null,
+      "tree_nodes": 33271
+    },
+    {
+      "accounting": {
+        "historical_max_absolute_residual": 5.684341886080802e-14,
+        "historical_over_original_guard": 0,
+        "legal_entries": 14776,
+        "negative_entries": 0,
+        "nonfinite_entries": 0,
+        "nonpositive_or_nonfinite_rows": 0,
+        "projected_max_absolute_residual": 4.235164736271502e-22,
+        "projected_over_original_guard": 0,
+        "saved_policy_max_absolute_difference": 1.3322676295501878e-15
+      },
+      "file": "40000000-average.json.gz",
+      "information_rows": 5540,
+      "metadata": {
+        "arm": "historical_dcfr_isolated_accounting_candidate",
+        "binding": "97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57",
+        "game": "high_wet_ip_a",
+        "guard_sha256": "b5a2616abc968e3fcf8852ccf5b9d56866e3460c50bab82cfddff22ec6ddf6f5",
+        "iteration": 602,
+        "overshoot": 58284,
+        "path_index": 3,
+        "previous_work": 39991742,
+        "readout": "average",
+        "rng_state": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 87136372517582989555478159403783844777,
+            "state": 35399562948360463058890781895381311971
+          },
+          "uinteger": 0
+        },
+        "seed": 0,
+        "total_work": 40058284,
+        "work_label": 40000000
+      },
+      "padded_width": 44,
+      "receipt": {
+        "bytes": 17687,
+        "policy_sha256": "d92190c6ded95437baa4563cbc39666240d1370d67888afdaf0552da9dbc2102",
+        "sha256": "82ef5e2d65e5b9d12449fb710d8e38452fdbbc84fbadd8fdfa079782c7a956d0"
+      },
+      "score": {
+        "maximum_accounting_error": 0.0,
+        "metrics": {
+          "exact_exploitability_chips": 0.005051259209825354,
+          "extra_information_gap_chips": 0.0,
+          "river_only_gain_exact_prefix_chips": 0.0,
+          "value_player_zero_chips": -0.5738368118551439,
+          "within_partition_gain_chips": 0.005051259209825354
+        },
+        "reply_sha256": [
+          {
+            "exact": "236047329dd29a2329cdbf77c1d58cac991ef83b92f37ad4a8467935720bbaff",
+            "restricted": "236047329dd29a2329cdbf77c1d58cac991ef83b92f37ad4a8467935720bbaff",
+            "river_before": "236047329dd29a2329cdbf77c1d58cac991ef83b92f37ad4a8467935720bbaff"
+          },
+          {
+            "exact": "241468defbb3e3c475945e3bd70ad4726e366b861b4300dbf271c56c0ab15562",
+            "restricted": "241468defbb3e3c475945e3bd70ad4726e366b861b4300dbf271c56c0ab15562",
+            "river_before": "241468defbb3e3c475945e3bd70ad4726e366b861b4300dbf271c56c0ab15562"
+          }
+        ],
+        "responses": [
+          {
+            "baseline_value_chips": -0.5738368118551439,
+            "exact_reply_value_chips": -0.5695403706993144,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": -0.5695403706993144,
+            "river_before_value_chips": -0.5695403706993144,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 0,
+            "within_partition_gain_chips": 0.0042964411558295
+          },
+          {
+            "baseline_value_chips": 0.5738368118551439,
+            "exact_reply_value_chips": 0.5796428891189651,
+            "extra_information_gap_chips": 0.0,
+            "restricted_reply_value_chips": 0.5796428891189651,
+            "river_before_value_chips": 0.5796428891189651,
+            "river_only_gain_exact_prefix_chips": 0.0,
+            "target": 1,
+            "within_partition_gain_chips": 0.005806077263821208
+          }
+        ]
+      },
+      "support": {
+        "post_warm": {
+          "all": {
+            "positive_rows": 3779,
+            "row_fraction": 0.682129963898917,
+            "rows": 5540,
+            "uniform_reach_fraction": 0.98794380393571
+          },
+          "river": {
+            "positive_rows": 3763,
+            "row_fraction": 0.6817028985507246,
+            "rows": 5520,
+            "uniform_reach_fraction": 0.9737767527022831
+          }
+        },
+        "whole": {
+          "all": {
+            "positive_rows": 5540,
+            "row_fraction": 1.0,
+            "rows": 5540,
+            "uniform_reach_fraction": 1.0
+          },
+          "river": {
+            "positive_rows": 5520,
+            "row_fraction": 1.0,
+            "rows": 5520,
+            "uniform_reach_fraction": 1.0
+          }
+        }
+      },
+      "tree_nodes": 33271
+    }
+  ],
+  "final_iteration": 602,
+  "final_work": 40058284,
+  "labels": [
+    20000000,
+    40000000
+  ],
+  "path": {
+    "arm": "historical_dcfr_isolated_accounting_candidate",
+    "game": "high_wet_ip_a",
+    "index": 3,
+    "seed": 0
+  },
+  "recall_violations": 0,
+  "status": "completed",
+  "warm": {
+    "metadata": {
+      "binding": "97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57",
+      "origin": "warm",
+      "path_index": 3
+    },
+    "receipt": {
+      "bytes": 4446,
+      "mass_sha256": "7ad7700f85c19d612dd08b6e2e16bf6c0feeefe19cefd8ed58ff1b99ebf2fdbd",
+      "sha256": "fd9950582df81bd566a42037307492ac1b12cb5104c91b4e9d6e25ad3d0750ef"
+    }
+  }
+}
