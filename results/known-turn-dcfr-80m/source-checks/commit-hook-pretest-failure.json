@@ -1,0 +1,8 @@
+{
+  "stage": "initial source commit hook",
+  "status": "failed_before_lint_or_format",
+  "command": "git commit -m 'Implement isolated 80m DCFR matched-work adapters'",
+  "observed_error": "Required uv version ==0.13.5 does not match running version 0.13.9",
+  "source_changed": false,
+  "correction": "source existing ../poker-env.sh to select uv 0.13.5; retain this failure"
+}

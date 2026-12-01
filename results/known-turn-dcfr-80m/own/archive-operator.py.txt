@@ -1,0 +1,49 @@
+import gzip,hashlib,json,pathlib,shutil,tarfile
+root=pathlib.Path.cwd();run=root/'results/runs/known-turn-dcfr-80m-own-20261130';raw=run/'raw';out=root/'results/known-turn-dcfr-80m/own'
+assert not out.exists()
+result=json.loads((raw/'result.json').read_text());exit_record=json.loads((run/'exit.json').read_text());ci=json.loads((run/'admission-head-ci.json').read_text())
+assert result['status']=='completed' and result['stage']=='study' and result['head']==exit_record['head']==ci['headSha']=='f889406777a428195f75aee2123bdf79daecb190'
+assert exit_record['exit_code']==0 and not exit_record['timed_out'] and exit_record['elapsed_seconds']<7200
+assert ci['status']=='completed' and ci['conclusion']=='success' and len(ci['jobs'])==4 and all(x['conclusion']=='success' for x in ci['jobs'])
+rows=[z for w in result['workers'] for m in w['messages'] if m['kind']=='done' for z in m['summary']['summaries']]
+assert len(rows)==8 and {r['index'] for r in rows}==set(range(8))
+assert all(r['final_work']==80_144_862 and r['captures']==4 and r['worker_peak_rss_bytes']<1_500_000_000 and r['replay_40m']=={'maximum_probability_error':0.0,'scalar_error_chips':0.0} for r in rows)
+out.mkdir(parents=True)
+shutil.copyfile(raw/'result.json',out/'result.json')
+for name in ('job.json','exit.json','own.log','admission-head-ci.json','archive-failure.json'):
+ shutil.copyfile(run/name,out/name)
+shutil.copyfile(run/'own_launcher.py',out/'own-launcher.py.txt');shutil.copyfile(__file__,out/'archive-operator.py.txt')
+with (out/'admission-head-ci.log.gz').open('xb') as stream:
+ with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as gz:gz.write((run/'admission-head-ci.log').read_bytes())
+rawfiles=[]
+with (out/'raw.tar.gz').open('xb') as stream:
+ with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as gz:
+  with tarfile.open(fileobj=gz,mode='w') as tar:
+   for item in sorted(raw.rglob('*')):
+    if item.is_file():
+     data=item.read_bytes();arc=item.relative_to(raw).as_posix();rawfiles.append({'file':arc,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()});info=tarfile.TarInfo(arc);info.size=len(data);info.mtime=0;info.uid=info.gid=0;info.uname=info.gname=''
+     with item.open('rb') as source:tar.addfile(info,source)
+(out/'raw-files.json').write_text(json.dumps(rawfiles,sort_keys=True,indent=2)+'\n')
+readouts=[];average={}
+for i in range(8):
+ summary=json.loads((raw/'study'/f'path{i:02d}'/'summary.json').read_text())
+ assert summary['status']=='completed' and summary['final_work']==80_144_862 and summary['recall_violations']==0
+ for capture in summary['captures']:
+  meta=capture['metadata']; score=capture['score'];support=capture['support'];readout={'path_index':i,'game':summary['path']['game'],'arm':summary['path']['arm'],'seed_metadata':summary['path']['seed'],'work_label':meta['work_label'],'actual_work':meta['total_work'],'readout':meta['readout'],'exploitability_chips':score['metrics']['exact_exploitability_chips'],'exploitability_pots':score['metrics']['exact_exploitability_chips']/36,'whole_coverage':None if support is None else support['whole']['all']['uniform_reach_fraction'],'post_warm_river_coverage':None if support is None else support['post_warm']['river']['uniform_reach_fraction'],'recall_violations':summary['recall_violations'],'policy_bytes':capture['receipt']['bytes']}
+  readouts.append(readout)
+  if meta['work_label']==80_000_000 and meta['readout'] in ('average','linear_average'):average[i]=readout['exploitability_chips']
+assert len(readouts)==32 and len(average)==8
+paired=[]
+for control,candidate in ((0,2),(1,3),(4,6),(5,7)):
+ game=next(x['game'] for x in readouts if x['path_index']==candidate)
+ old=next(x['exploitability_chips'] for x in readouts if x['path_index']==candidate and x['work_label']==40_000_000 and x['readout']=='average')
+ paired.append({'game':game,'published_40m_candidate_chips':old,'new_80m_candidate_chips':average[candidate],'new_80m_control_chips':average[control],'incremental_delta_pots':(average[candidate]-old)/36,'matched_delta_pots':(average[candidate]-average[control])/36})
+(out/'own-readouts.json').write_text(json.dumps({'readouts':readouts,'paired_averages':paired,'no_reference_used':True,'fixed_paths':8},sort_keys=True,indent=2)+'\n')
+summary={'status':'own_published','head':result['head'],'source_fingerprint':result['source_fingerprint'],'whole_seconds':exit_record['elapsed_seconds'],'whole_cap_seconds':7200,'paths':8,'readouts':32,'actual_work_each':80_144_862,'max_worker_rss_bytes':max(x['worker_peak_rss_bytes'] for x in rows),'all_40m_replay_errors_zero':True,'reference_audit_started':False,'admission_head_ci_run_id':46503114011}
+(out/'own-summary.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n')
+files=[]
+for item in sorted(out.iterdir()):
+ if item.is_file() and item.name!='manifest.json':
+  data=item.read_bytes();files.append({'file':item.name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+(out/'manifest.json').write_text(json.dumps({'status':'own_published','source_fingerprint':result['source_fingerprint'],'files':files},sort_keys=True,indent=2)+'\n')
+print('own raw files',len(rawfiles),'archive members',len(files),'paired',paired)

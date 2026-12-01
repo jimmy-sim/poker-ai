@@ -1,0 +1,26 @@
+import hashlib,json,pathlib,shutil,tarfile
+root=pathlib.Path.cwd();folder=root/'results/known-turn-dcfr-80m/own';run=root/'results/runs/known-turn-dcfr-80m-own-20261130'
+old_manifest=(folder/'manifest.json').read_bytes();raw=json.loads((folder/'raw-files.json').read_text())
+assert len(raw)==82 and not (folder/'first-publication-manifest.json').exists() and not (folder/'study').exists()
+(folder/'first-publication-manifest.json').write_bytes(old_manifest)
+with tarfile.open(folder/'raw.tar.gz','r:gz') as archive:
+ assert archive.getnames()==[x['file'] for x in raw]
+ for entry in raw:
+  item=entry['file']; data=archive.extractfile(item).read();assert len(data)==entry['bytes'] and hashlib.sha256(data).hexdigest()==entry['sha256']
+  target=folder/item
+  if target.exists():assert target.read_bytes()==data;continue
+  assert not target.is_symlink();target.parent.mkdir(parents=True,exist_ok=True)
+  with target.open('xb') as stream:stream.write(data)
+correction={'status':'publication_layout_corrected','first_publication_commit':'c24d78ce5090f4b0271628538ef133fb2c811284','first_publication_manifest_sha256':hashlib.sha256(old_manifest).hexdigest(),'cause':'The first own archive preserved every raw policy in a verified tar, but frozen audit/report read own/study/pathXX directly','correction':'Add byte-identical extracted raw paths and retain first publication manifest; source/protocol/training results unchanged','reference_audit_started':False,'raw_files':82}
+(folder/'publication-correction.json').write_text(json.dumps(correction,sort_keys=True,indent=2)+'\n')
+shutil.copyfile(__file__,folder/'publication-correction-operator.py.txt')
+files=[]
+for item in sorted(folder.rglob('*')):
+ if item.is_file() and item.name!='manifest.json':
+  data=item.read_bytes();files.append({'file':item.relative_to(folder).as_posix(),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+first=json.loads(old_manifest)
+assert len(first['files'])==13
+for x in first['files']:
+ assert next(y for y in files if y['file']==x['file'])==x
+(folder/'manifest.json').write_text(json.dumps({'status':'own_published','source_fingerprint':first['source_fingerprint'],'files':files},sort_keys=True,indent=2)+'\n')
+print('corrected archive members',len(files),'direct study paths',len(list((folder/'study').glob('path*/summary.json'))))

@@ -1,0 +1,73 @@
+"""Persistent exact-report qualification; one unchanged attempt per fixed lane."""
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).resolve().parent
+HEAD = 'c9a1d441dc742b99a1b3885c21d72ecb32521754'
+FINGERPRINT = 'ad16e64a5bac9bc496c61bc46423b79bf5b2b53bc6b8738a0aada6d7c5601449'
+from_source = ROOT / 'results/runs/dcfr-final-residual-source-20261130/optional-suites.json'
+files = json.loads(from_source.read_text())
+assert len(files) == len(set(files)) == 82
+assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip() == HEAD
+assert not subprocess.check_output(['git', 'status', '--porcelain=v1'], cwd=ROOT)
+assert not (HERE / 'operator.json').exists()
+assert not any((HERE / f'{r}.json').exists() for r in ('base311','base312','optional311','optional312','hooks'))
+operator = {'owner':'active Codex session','head':HEAD,'source_fingerprint':FINGERPRINT,'pid':os.getpid(),'started_utc':datetime.now(timezone.utc).isoformat(),'roles':['base311','base312','optional311','optional312','hooks'],'status':'running'}
+(HERE/'operator.json').write_text(json.dumps(operator,indent=2)+'\n')
+
+def command(role):
+    if role.startswith('base'):
+        return [['make','check']]
+    if role.startswith('optional'):
+        py = '3.11.17' if role.endswith('311') else '3.12.15'
+        guard = f'''import hashlib,json,pathlib,sys,numpy,poker_ai
+from importlib.metadata import distribution,version
+r=pathlib.Path.cwd();sys.path.insert(0,str(r/'scripts'))
+from known_turn_dcfr_80m.gate import source_fingerprint,clean_head
+assert clean_head(r)=={HEAD!r} and source_fingerprint(r)=={FINGERPRINT!r}
+assert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')
+assert sys.version.split()[0]=={py!r}
+assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'
+p=distribution('open-spiel'); licenses=[f for f in p.files or () if str(f).endswith('licenses/LICENSE')]; assert len(licenses)==1
+assert hashlib.sha256(pathlib.Path(str(p.locate_file(licenses[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+print(json.dumps(dict(head={HEAD!r},python=sys.version.split()[0],numpy=numpy.__version__,poker_ai_path=str(poker_ai.__file__))))
+'''
+        return [['uv','run','--locked','--all-extras','python','-c',guard],['uv','run','--locked','--all-extras','pytest','-q',*files],['uv','run','--locked','--all-extras','python','-c',guard]]
+    return [['uv','run','--locked','pre-commit','run','--all-files']]
+
+try:
+    for role in operator['roles']:
+        env = os.environ.copy()
+        env.update(UV_PROJECT_ENVIRONMENT=str(ROOT/'results/runs/guarded-skip-requalification-20261118/envs'/role.replace('hooks','base311')),UV_PYTHON=('3.12.15' if role.endswith('312') else '3.11.17'),UV_CACHE_DIR='/private/tmp/poker-uv-pr130')
+        if 'PYTHONPATH' in env: raise RuntimeError('PYTHONPATH forbidden')
+        record={'role':role,'owner':operator['owner'],'head':HEAD,'source_fingerprint':FINGERPRINT,'environment':{k:env[k] for k in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR')},'started_utc':datetime.now(timezone.utc).isoformat(),'parent_pid':os.getpid(),'commands':[c[:6] for c in command(role)],'status':'running','log':str(HERE/f'{role}.log'),'cap_seconds_per_command':2400}
+        (HERE/f'{role}.json').write_text(json.dumps(record,indent=2)+'\n')
+        start=time.perf_counter()
+        with (HERE/f'{role}.log').open('x') as stream:
+            for index,cmd in enumerate(command(role)):
+                stream.write(json.dumps({'command_index':index,'command_prefix':cmd[:6]})+'\n'); stream.flush()
+                child=subprocess.Popen(cmd,cwd=ROOT,env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+                record.update(command_index=index,child_pid=child.pid)
+                (HERE/f'{role}.json').write_text(json.dumps(record,indent=2)+'\n')
+                try: code=child.wait(timeout=2400)
+                except subprocess.TimeoutExpired:
+                    os.killpg(child.pid,signal.SIGTERM); child.wait(); code=124
+                if code: break
+        record.update(status='passed' if code==0 else 'failed',exit_code=code,elapsed_seconds=time.perf_counter()-start,finished_utc=datetime.now(timezone.utc).isoformat(),log_sha256=hashlib.sha256((HERE/f'{role}.log').read_bytes()).hexdigest())
+        (HERE/f'{role}.json').write_text(json.dumps(record,indent=2)+'\n')
+        if code: raise RuntimeError(f'{role} failed {code}')
+    operator['status']='passed'
+except Exception as exc:
+    operator['status']='failed';operator['failure']=str(exc)
+finally:
+    operator['finished_utc']=datetime.now(timezone.utc).isoformat()
+    (HERE/'operator.json').write_text(json.dumps(operator,indent=2)+'\n')
+if operator['status']!='passed': sys.exit(1)

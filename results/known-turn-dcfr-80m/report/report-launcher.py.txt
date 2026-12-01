@@ -1,0 +1,10 @@
+import json,os,pathlib,subprocess,sys,time
+root=pathlib.Path.cwd();run=root/'results/runs/known-turn-dcfr-80m-report-20261130';raw=run/'raw'
+if raw.exists() or (run/'job.json').exists():raise SystemExit('existing fixed report attempt; retain, do not duplicate')
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();assert head=='78fb7b72bc220d5b297c63b3643b8c0dd3f0135e';assert not subprocess.check_output(['git','status','--porcelain=v1'])
+cmd=['uv','run','--locked','python','scripts/report_known_turn_dcfr_80m.py','--output',str(raw)]
+env=os.environ.copy();env.update(UV_PROJECT_ENVIRONMENT=str(root/'results/runs/guarded-skip-requalification-20261118/envs/base311'),UV_PYTHON='3.11.17',UV_CACHE_DIR='/private/tmp/poker-uv-pr130')
+record={'command':cmd,'head':head,'owner':'Codex active session','environment':{k:env[k] for k in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR','UV_OFFLINE')},'log':str(run/'report.log'),'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+with (run/'report.log').open('x') as log:
+ started=time.monotonic();p=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,cwd=root,env=env,start_new_session=True);record['pid']=p.pid;(run/'job.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n');code=p.wait()
+record.update(exit_code=code,elapsed_seconds=time.monotonic()-started,finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()));(run/'exit.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n');print(json.dumps({'pid':p.pid,'exit_code':code,'elapsed_seconds':record['elapsed_seconds']}));sys.exit(code)

@@ -1,0 +1,9 @@
+{
+  "stage": "source receipt assembly before any archive file",
+  "status": "failed_before_archive",
+  "command": "python3 results/runs/known-turn-dcfr-80m-source-20261130/archive_source.py",
+  "earliest_error": "ModuleNotFoundError: No module named poker_ai",
+  "cause": "system python3 lacks the locked project environment",
+  "correction": "run the same assembler with pinned uv 0.13.5 and base311 project environment",
+  "source_or_scientific_outcome_changed": false
+}

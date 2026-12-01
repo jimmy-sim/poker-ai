@@ -1,0 +1,93 @@
+"""Archive the exact report-head qualification after every gate passes."""
+
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+HEAD = "c9a1d441dc742b99a1b3885c21d72ecb32521754"
+FINGERPRINT = "ad16e64a5bac9bc496c61bc46423b79bf5b2b53bc6b8738a0aada6d7c5601449"
+RUN = 46531452988
+OUT = ROOT / "results/known-turn-dcfr-80m/final-checks"
+sys.path.insert(0, str(ROOT / "scripts"))
+from known_turn_dcfr_80m.gate import source_files, source_fingerprint
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(path: Path, value: object) -> None:
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+if OUT.exists():
+    raise FileExistsError("retain existing final receipt")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=ROOT):
+    raise RuntimeError("exact report receipt requires clean checkout")
+if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip() != HEAD:
+    raise RuntimeError("wrong report revision")
+if source_fingerprint(ROOT) != FINGERPRINT:
+    raise ArithmeticError("source fingerprint changed")
+operator = json.loads((HERE / "operator.json").read_text())
+if operator["status"] != "passed" or operator["head"] != HEAD:
+    raise ArithmeticError("final local operator incomplete")
+roles = {}
+for role in ("base311", "base312", "optional311", "optional312", "hooks"):
+    job = json.loads((HERE / f"{role}.json").read_text())
+    if (
+        job["status"] != "passed"
+        or job["head"] != HEAD
+        or job["source_fingerprint"] != FINGERPRINT
+        or job["exit_code"] != 0
+        or sha(HERE / f"{role}.log") != job["log_sha256"]
+    ):
+        raise ArithmeticError(f"final local role failed: {role}")
+    roles[role] = {
+        "elapsed_seconds": job["elapsed_seconds"],
+        "log_sha256": job["log_sha256"],
+        "environment": job["environment"],
+    }
+ci = json.loads((HERE / "report-head-ci.json").read_text())
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12", "Python 3.11"}
+if (
+    ci["status"] != "completed"
+    or ci["conclusion"] != "success"
+    or ci["headSha"] != HEAD
+    or {job["name"] for job in ci["jobs"]} != required
+    or any(job["conclusion"] != "success" for job in ci["jobs"])
+):
+    raise ArithmeticError("all four exact report-head hosted lanes must pass")
+
+OUT.mkdir(parents=True)
+for name in (
+    "operator.json", "run_checks.py", "base311.json", "base311.log",
+    "base312.json", "base312.log", "optional311.json", "optional311.log",
+    "optional312.json", "optional312.log", "hooks.json", "hooks.log",
+    "report-head-ci.json",
+):
+    shutil.copyfile(HERE / name, OUT / ("operator-source.py.txt" if name == "run_checks.py" else name))
+shutil.copyfile(__file__, OUT / "archive-operator.py.txt")
+(OUT / "report-head-ci.log.gz").write_bytes(gzip.compress((HERE / "report-head-ci.log").read_bytes(), mtime=0))
+save(OUT / "source-files.json", source_files(ROOT))
+save(OUT / "result.json", {
+    "status": "final_qualified",
+    "head": HEAD,
+    "source_fingerprint": FINGERPRINT,
+    "local": roles,
+    "hosted_run_id": RUN,
+    "hosted_url": f"https://github.com/jimmy-sim/poker-ai/actions/runs/{RUN}",
+    "scientific_classification": "positive on four known dependent games",
+    "independent_human_review": False,
+})
+files = [
+    {"file": path.name, "bytes": path.stat().st_size, "sha256": sha(path)}
+    for path in sorted(OUT.iterdir()) if path.name != "manifest.json"
+]
+save(OUT / "manifest.json", {"status": "final_qualified", "source_fingerprint": FINGERPRINT, "files": files})
+print("final archive members", len(files))
