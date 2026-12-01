@@ -1,0 +1,41 @@
+"""Archive the one admitted PR139 read-only outcome before interpretation."""
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+import subprocess
+
+here=pathlib.Path(__file__).resolve().parent
+root=here.parents[2]
+source=root/'results/runs/dcfr-mass-accounting-diagnostic-source-20261130'
+out=root/'results/dcfr-mass-accounting-diagnostic/own'
+head='a22fe284f9b715c7751d1f61862511f1724bba85'
+fingerprint='509a983ce5b05068e547029fa57bb5e717ecd6ac49f9087cb2e037d9d37d7384'
+if out.exists() or subprocess.check_output(['git','status','--porcelain=v1'],cwd=root):
+    raise RuntimeError('own archive requires unused destination and clean checkout')
+if subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()!=head:
+    raise RuntimeError('wrong admitted head')
+ci=json.loads((source/'admission-head-ci.json').read_text())
+if ci['headSha']!=head or ci['status']!='completed' or ci['conclusion']!='success' or len(ci['jobs'])!=4 or any(j['conclusion']!='success' for j in ci['jobs']):
+    raise RuntimeError('admission CI incomplete')
+result=json.loads((here/'raw/result.json').read_text())
+exit=json.loads((here/'exit.json').read_text())
+if result['status']!='positive_numerical_feasibility_only' or result['head']!=head or result['source_fingerprint']!=fingerprint or result['poker_training'] or result['reference_call'] or result['whole_seconds']>=90 or result['peak_rss_bytes']>=1500000000 or exit['exit_code']!=0 or exit['elapsed_seconds']>=120 or exit['timed_out']:
+    raise ArithmeticError('single diagnostic outcome or cap changed')
+if (here/'raw/failure.json').exists():
+    raise ArithmeticError('unexpected retained failure file')
+out.mkdir(parents=True)
+for path,target in [
+    (here/'raw/started.json','started.json'),(here/'raw/result.json','result.json'),
+    (here/'job.json','job.json'),(here/'exit.json','exit.json'),
+    (here/'diagnostic.log','diagnostic.log'),(here/'launcher.py','diagnostic-launcher.py.txt'),
+    (source/'admission-head-ci.json','admission-head-ci.json'),(__file__,'archive-operator.py.txt'),
+]: shutil.copyfile(path,out/target)
+with (out/'admission-head-ci.log.gz').open('xb') as stream:
+    with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as zipped:
+        zipped.write((source/'admission-head-ci.log').read_bytes())
+(out/'summary.json').write_text(json.dumps({'status':'own_published','classification':result['status'],'head':head,'source_fingerprint':fingerprint,'external_whole_seconds':exit['elapsed_seconds'],'internal_whole_seconds':result['whole_seconds'],'peak_rss_bytes':result['peak_rss_bytes'],'reference_call':False,'poker_training':False,'report_written':False,'admission_head_ci':'https://github.com/jimmy-sim/poker-ai/actions/runs/46592720289'},sort_keys=True,indent=2)+'\n')
+files=[{'file':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.iterdir()) if p.name!='manifest.json']
+(out/'manifest.json').write_text(json.dumps({'status':'own_published','source_fingerprint':fingerprint,'files':files},sort_keys=True,indent=2)+'\n')
+print('own archive members',len(files))
