@@ -1,0 +1,14 @@
+{
+  "ad_hoc_mypy": {
+    "command": "uv run --locked --no-sync mypy scripts/dcfr_high_spr_physical_transfer scripts/*dcfr_high_spr_physical_transfer.py",
+    "correction": "Repository command uv run --locked mypy --strict src tests scripts passed on source commit; full exact-source operator ran that command in both base suites.",
+    "earliest_cause": "Ad hoc scope omitted src, so mypy could not resolve poker_ai modules; the tool output was truncated and no complete log was saved.",
+    "exit_code": 1
+  },
+  "initial_nohup": {
+    "correction": "One foreground managed-session operator PID 85608 completed all five roles and retained complete logs.",
+    "observed": "No process or operator record was created; shell reported nice(5) operation not permitted. No qualification test started.",
+    "reported_pid": 85579
+  },
+  "status": "preparation_failures_retained_as_notes_not_complete_logs"
+}
