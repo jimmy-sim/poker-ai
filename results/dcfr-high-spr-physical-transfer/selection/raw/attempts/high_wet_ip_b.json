@@ -1,0 +1,90 @@
+{
+  "action_abstraction": {
+    "fractions": [
+      [
+        1,
+        1
+      ]
+    ],
+    "include_all_in": true,
+    "include_minimum": false
+  },
+  "actor": 1,
+  "blinds": [
+    1,
+    2
+  ],
+  "board": [
+    "Kc",
+    "Js",
+    "As",
+    "6c"
+  ],
+  "button": 1,
+  "hero": 1,
+  "max_tree_nodes": 200000,
+  "name": "high_wet_ip_b",
+  "pot": 4,
+  "prefix_actions": [
+    {
+      "kind": "call"
+    },
+    {
+      "kind": "check"
+    },
+    {
+      "kind": "check"
+    },
+    {
+      "kind": "check"
+    },
+    {
+      "kind": "check"
+    }
+  ],
+  "range_conditioning": "product_weights_conditioned_on_card_removal",
+  "ranges": [
+    [
+      {
+        "cards": [
+          "9d",
+          "2c"
+        ],
+        "weight": 2
+      },
+      {
+        "cards": [
+          "9c",
+          "Ts"
+        ],
+        "weight": 2
+      }
+    ],
+    [
+      {
+        "cards": [
+          "9h",
+          "Jh"
+        ],
+        "weight": 3
+      },
+      {
+        "cards": [
+          "Kd",
+          "Ah"
+        ],
+        "weight": 3
+      }
+    ]
+  ],
+  "schema_version": 1,
+  "stacks": [
+    198,
+    198
+  ],
+  "starting_stacks": [
+    200,
+    200
+  ],
+  "texture": "wet"
+}

@@ -1,0 +1,127 @@
+"""Freeze the first complete score-free physical cohort and all raw draw evidence."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+out = root / "results/dcfr-high-spr-physical-transfer/selection"
+freeze = root / "configs/dcfr-high-spr-physical-transfer-freeze.json"
+spots = root / "configs/dcfr-high-spr-physical-transfer-spots"
+sys.path.insert(0, str(root / "scripts"))
+from dcfr_high_spr_physical_transfer.gate import SOURCE, clean_head, require_archive, source_fingerprint
+from dcfr_high_spr_physical_transfer.plan import GAMES, MAX_RSS, contract
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(path: Path, value: object) -> None:
+    path.write_text(json.dumps(value, sort_keys=True, indent=2) + "\n")
+
+if any(path.exists() or path.is_symlink() for path in (out, freeze, spots)):
+    raise FileExistsError("retain previous published physical cohort")
+head = clean_head(root)
+source = source_fingerprint(root)
+data = contract(root)
+require_archive(root, root / SOURCE, "source_qualified", source)
+source_run = root / "results/runs/dcfr-high-spr-physical-source-20261201"
+ci = json.loads((source_run / "receipt-head-ci.json").read_bytes())
+if not (
+    ci["headSha"] == head
+    and ci["status"] == "completed"
+    and ci["conclusion"] == "success"
+    and {row["name"] for row in ci["jobs"]} == {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12", "Python 3.11"}
+    and all(row["conclusion"] == "success" for row in ci["jobs"])
+):
+    raise ArithmeticError("published source receipt hosted gate incomplete")
+job = json.loads((run / "job.json").read_bytes())
+exit_record = json.loads((run / "exit.json").read_bytes())
+raw = json.loads((run / "raw/result.json").read_bytes())
+if not (
+    job["head"] == exit_record["head"] == raw["head"] == head
+    and job["source_fingerprint"] == raw["source_fingerprint"] == source
+    and exit_record["exit_code"] == 0
+    and exit_record["timed_out"] is False
+    and 0 < exit_record["elapsed_seconds"] < 900
+    and sha(run / "selection.log") == exit_record["log_sha256"]
+    and raw["status"] == "selected"
+    and raw["selection_seed"] == data["selection"]["seed"]
+    and raw["no_policy_score_or_reference_read"] is True
+    and 0 < raw["seconds"] < 900
+    and 0 < raw["peak_rss_bytes"] < MAX_RSS
+    and [row["name"] for row in raw["selected"]] == list(GAMES)
+):
+    raise ArithmeticError("first selection attempt or fixed resource gate failed")
+events = [json.loads(line) for line in (run / "raw/events.jsonl").read_text().splitlines()]
+if [row["name"] for row in events if row["kind"] == "candidate_selected"] != list(GAMES):
+    raise ArithmeticError("selected events differ from fixed stratum order")
+if [row["stratum"] for row in events if row["kind"] == "candidate_saved"] != list(GAMES):
+    raise ArithmeticError("one candidate per stratum required")
+rows = []
+for row in raw["selected"]:
+    name = row["name"]
+    if row["file"] != f"attempts/{name}.json" or row["sha256"] != sha(run / "raw" / row["file"]):
+        raise ArithmeticError("raw first candidate changed")
+    draws = [e for e in events if e["kind"] == "board_draw" and e["stratum"] == name]
+    if (
+        len(draws) != row["board_draws"]
+        or [e["draw"] for e in draws] != list(range(1, len(draws) + 1))
+        or any(e["reason"] == "selected" for e in draws[:-1])
+        or draws[-1]["reason"] != "selected"
+        or draws[-1]["signature"] != row["board_signature"]
+        or row["recall_violations"] != 0
+        or not 0 < row["tree_nodes"] <= 200_000
+        or not 0 < row["peak_rss_bytes"] < MAX_RSS
+    ):
+        raise ArithmeticError("first-draw or structural evidence changed")
+    rows.append(dict(
+        name=name,
+        path=f"configs/dcfr-high-spr-physical-transfer-spots/{name}.json",
+        sha256=row["sha256"],
+        board_signature=row["board_signature"],
+        board_draws=row["board_draws"],
+        tree_nodes=row["tree_nodes"],
+        exact_information_rows=row["exact_information_rows"],
+        q8_information_rows=row["q8_information_rows"],
+        recall_violations=0,
+    ))
+spots.mkdir(parents=True)
+for row in rows:
+    shutil.copyfile(run / "raw/attempts" / f"{row['name']}.json", root / row["path"])
+save(freeze, dict(
+    status="selected", selection_seed=raw["selection_seed"],
+    source_fingerprint=source, selection_head=head,
+    events_sha256=sha(run / "raw/events.jsonl"), spots=rows,
+))
+out.mkdir(parents=True)
+shutil.copytree(run / "raw", out / "raw")
+for name in ("job.json", "exit.json", "selection.log"):
+    shutil.copyfile(run / name, out / name)
+shutil.copyfile(run / "run_selection.py", out / "launch-operator.py.txt")
+shutil.copyfile(source_run / "receipt-head-ci.json", out / "source-receipt-head-ci.json")
+with (out / "source-receipt-head-ci.log.gz").open("xb") as stream:
+    with gzip.GzipFile(fileobj=stream, mode="wb", mtime=0) as gz:
+        gz.write((source_run / "receipt-head-ci.log").read_bytes())
+shutil.copyfile(__file__, out / "archive-operator.py.txt")
+for name in ("archive-first-failure.json", "archive-operator-first-failure.py.txt"):
+    shutil.copyfile(run / name, out / name)
+save(out / "result.json", dict(
+    status="selected", source_fingerprint=source, head=head,
+    selection_seed=raw["selection_seed"], selected=rows,
+    whole_seconds=exit_record["elapsed_seconds"],
+    whole_cap_seconds=900, peak_rss_bytes=raw["peak_rss_bytes"],
+    no_policy_score_or_reference_read=True,
+    source_receipt_head_ci_url="https://github.com/jimmy-sim/poker-ai/actions/runs/46696333677",
+))
+files = []
+for path in sorted(out.rglob("*")):
+    if path.is_file() and path.name != "manifest.json":
+        files.append(dict(file=path.relative_to(out).as_posix(), bytes=path.stat().st_size, sha256=sha(path)))
+save(out / "manifest.json", dict(status="selected", source_fingerprint=source, files=files))
+print("selected archive members", len(files), "frozen inputs", len(rows))

@@ -1,0 +1,51 @@
+"""Archive fixed 32-case, 24-row physical-input decision report."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+
+root=Path.cwd()
+run=root/'results/runs/dcfr-high-spr-physical-report-20261201'
+out=root/'results/dcfr-high-spr-physical-transfer/report'
+if out.exists():raise FileExistsError('retain prior report archive')
+report=json.loads((run/'raw/report.json').read_text())
+job=json.loads((run/'exit.json').read_text())
+ci=json.loads((run/'native-head-ci.json').read_text())
+head='adb3fd534625fb9028e2723fb66bec30ddc31a77'
+fingerprint='97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57'
+assert report['status']=='completed' and report['source_fingerprint']==fingerprint
+assert report['head']==job['head']==ci['headSha']==head
+assert job['exit_code']==0 and not job['timed_out'] and job['elapsed_seconds']<3600
+assert ci['status']=='completed' and ci['conclusion']=='success'
+assert {x['name'] for x in ci['jobs']}=={'Python 3.11 shard A','Python 3.11 shard B','Python 3.12','Python 3.11'}
+assert all(x['status']=='completed' and x['conclusion']=='success' for x in ci['jobs'])
+assert len(report['cases'])==32 and len(report['checkpoint_contrasts'])==16
+assert len(report['diagnostics'])==24 and all(len(x['observations'])==8 for x in report['diagnostics'])
+assert report['primary']['classification']=='inconclusive'
+assert report['native_maximum_error_chips']<1e-9
+error=max(abs(x['turn_contribution_chips']+x['river_contribution_chips']-x['exploitability_chips']) for x in report['cases'])
+assert error<=1e-9
+out.mkdir(parents=True)
+shutil.copyfile(run/'raw/report.json',out/'report.json')
+for name in ('job.json','exit.json','report.log','native-head-ci.json'):
+    shutil.copyfile(run/name,out/name)
+shutil.copyfile(run/'report_launcher.py',out/'report-launcher.py.txt')
+shutil.copyfile(__file__,out/'archive-operator.py.txt')
+with (out/'native-head-ci.log.gz').open('xb') as stream:
+    with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as gz:
+        gz.write((run/'native-head-ci.log').read_bytes())
+summary={'status':'report_published','classification_pending_final_qualification':'inconclusive',
+         'head':head,'source_fingerprint':fingerprint,'cases':32,
+         'fixed_decision_rows':24,'observations_per_row':8,
+         'whole_report_seconds':job['elapsed_seconds'],
+         'maximum_row_accounting_error_chips':error,
+         'native_maximum_error_chips':report['native_maximum_error_chips'],
+         'no_unseen_transfer_claim':True}
+(out/'report-summary.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n')
+files=[]
+for item in sorted(out.iterdir()):
+    if item.is_file() and item.name!='manifest.json':
+        data=item.read_bytes();files.append({'file':item.name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+(out/'manifest.json').write_text(json.dumps({'status':'report_published','source_fingerprint':fingerprint,'files':files},sort_keys=True,indent=2)+'\n')
+print('report archive members',len(files))
