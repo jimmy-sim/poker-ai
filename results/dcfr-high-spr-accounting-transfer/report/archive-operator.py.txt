@@ -1,0 +1,56 @@
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+
+root = pathlib.Path.cwd()
+run = root / "results/runs/dcfr-high-spr-accounting-report-20261201"
+out = root / "results/dcfr-high-spr-accounting-transfer/report"
+assert not out.exists()
+report = json.loads((run / "raw/report.json").read_text())
+job = json.loads((run / "exit.json").read_text())
+ci = json.loads((run / "audit-head-ci.json").read_text())
+assert report["status"] == "completed"
+assert len(report["cases"]) == 16
+assert len(report["checkpoint_contrasts"]) == 8
+assert len(report["diagnostics"]) == 12
+assert all(len(item["observations"]) == 8 for item in report["diagnostics"])
+assert report["primary"]["classification"] in ("positive", "negative", "inconclusive")
+assert report["native_maximum_error_chips"] < 1e-9
+assert report["head"] == job["head"] == ci["headSha"] == "94fc3856f7a19d046032ff89aebefe8dd8722568"
+assert job["exit_code"] == 0 and not job["timed_out"] and job["elapsed_seconds"] < 3600
+assert ci["status"] == "completed" and ci["conclusion"] == "success" and len(ci["jobs"]) == 4
+assert all(item["conclusion"] == "success" for item in ci["jobs"])
+error = max(abs(item["turn_contribution_chips"] + item["river_contribution_chips"] - item["exploitability_chips"]) for item in report["cases"])
+assert error <= 1e-9
+out.mkdir(parents=True)
+shutil.copyfile(run / "raw/report.json", out / "report.json")
+for name in ("job.json", "exit.json", "report.log", "audit-head-ci.json"):
+    shutil.copyfile(run / name, out / name)
+shutil.copyfile(run / "report_launcher.py", out / "report-launcher.py.txt")
+shutil.copyfile(__file__, out / "archive-operator.py.txt")
+with (out / "audit-head-ci.log.gz").open("xb") as stream:
+    with gzip.GzipFile(fileobj=stream, mode="wb", mtime=0) as compressed:
+        compressed.write((run / "audit-head-ci.log").read_bytes())
+summary = {
+    "status": "report_published",
+    "classification_pending_final_qualification": report["primary"]["classification"],
+    "head": report["head"],
+    "source_fingerprint": report["source_fingerprint"],
+    "cases": 16,
+    "fixed_decision_rows": 12,
+    "observations_per_row": 8,
+    "whole_report_seconds": job["elapsed_seconds"],
+    "maximum_row_accounting_error_chips": error,
+    "native_maximum_error_chips": report["native_maximum_error_chips"],
+    "no_unseen_transfer_claim": True,
+}
+(out / "report-summary.json").write_text(json.dumps(summary, sort_keys=True, indent=2) + "\n")
+files = []
+for item in sorted(out.iterdir()):
+    if item.is_file() and item.name != "manifest.json":
+        data = item.read_bytes()
+        files.append({"file": item.name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+(out / "manifest.json").write_text(json.dumps({"status": "report_published", "source_fingerprint": report["source_fingerprint"], "files": files}, sort_keys=True, indent=2) + "\n")
+print("report archive members", len(files))
