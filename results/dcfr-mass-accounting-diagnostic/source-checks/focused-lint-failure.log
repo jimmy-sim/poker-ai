@@ -1,0 +1,44 @@
+E501 Line too long (100 > 88)
+  --> scripts/dcfr_mass_accounting_diagnostic/analyze.py:42:89
+   |
+40 |         maximum = max(
+41 |             maximum,
+42 |             *(abs(a / old_total - b / new_total) for a, b in zip(original, projected, strict=True)),
+   |                                                                                         ^^^^^^^^^^^^
+43 |         )
+44 |     return maximum
+   |
+
+E501 Line too long (90 > 88)
+  --> scripts/dcfr_mass_accounting_diagnostic/analyze.py:79:89
+   |
+77 |         projected_over_1e_minus_12=sum(value > 1e-12 for value in projected_residuals),
+78 |         projected_max_absolute_residual=max(projected_residuals),
+79 |         max_normalized_probability_difference=_normalized_distance(cumulative, projected),
+   |                                                                                         ^^
+80 |     )
+   |
+
+E501 Line too long (98 > 88)
+   --> scripts/dcfr_mass_accounting_diagnostic/analyze.py:138:89
+    |
+136 |                     decimal_error = max(
+137 |                         abs(
+138 |                             Decimal.from_float(decimal_project(warm[i][j], post[i][j], iteration))
+    |                                                                                         ^^^^^^^^^^
+139 |                             - decimal_cumulative[i][j]
+140 |                         )
+    |
+
+E501 Line too long (118 > 88)
+   --> scripts/dcfr_mass_accounting_diagnostic/analyze.py:145:89
+    |
+143 |                     )
+144 |                 checkpoints.append(
+145 |                     dict(iteration=iteration, **comparison, projected_decimal_max_absolute_error=float(decimal_error))
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+146 |                 )
+147 |     return dict(iterations=7000, checkpoints=checkpoints, rng_draws=0)
+    |
+
+Found 4 errors.
