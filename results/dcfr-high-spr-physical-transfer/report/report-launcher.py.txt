@@ -1,0 +1,57 @@
+"""One-shot fixed additive decision report from published own/native bytes."""
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+root = Path.cwd()
+run = root / 'results/runs/dcfr-high-spr-physical-report-20261201'
+raw = run / 'raw'
+if raw.exists() or (run / 'job.json').exists() or (run / 'exit.json').exists():
+    raise SystemExit('existing fixed report attempt; retain, do not duplicate')
+head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+assert head == 'adb3fd534625fb9028e2723fb66bec30ddc31a77'
+assert not subprocess.check_output(['git', 'status', '--porcelain=v1'])
+cmd = ['uv','run','--locked','python','scripts/report_dcfr_high_spr_physical_transfer.py','--output',str(raw)]
+env = os.environ.copy()
+if 'PYTHONPATH' in env:
+    raise RuntimeError('PYTHONPATH forbidden for exact-source fixed report')
+env.update(
+    UV_PROJECT_ENVIRONMENT=str(root / 'results/runs/guarded-skip-requalification-20261118/envs/base311'),
+    UV_PYTHON='3.11.17',
+    UV_CACHE_DIR='/private/tmp/poker-uv-pr130',
+    UV_OFFLINE='1',
+)
+record={
+    'command':cmd,'head':head,'owner':'Codex active session',
+    'environment':{key:env[key] for key in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR','UV_OFFLINE')},
+    'log':str(run/'report.log'),'whole_cap_seconds':3600,
+    'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+    'deadline_utc':(datetime.now(timezone.utc)+timedelta(seconds=3600)).isoformat(),
+    'parent_pid':os.getpid(),
+}
+with (run/'report.log').open('x') as log:
+    started=time.monotonic()
+    child=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,cwd=root,env=env,start_new_session=True)
+    record['pid']=child.pid
+    (run/'job.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+    try:
+        code=child.wait(timeout=3600)
+        timed_out=False
+    except subprocess.TimeoutExpired:
+        os.killpg(child.pid,signal.SIGTERM)
+        try:child.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(child.pid,signal.SIGKILL)
+            child.wait()
+        code=child.returncode
+        timed_out=True
+record.update(exit_code=code,timed_out=timed_out,elapsed_seconds=time.monotonic()-started,
+              finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+(run/'exit.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+print(json.dumps({key:record[key] for key in ('pid','exit_code','timed_out','elapsed_seconds')}))
+if code or timed_out:sys.exit(1)
