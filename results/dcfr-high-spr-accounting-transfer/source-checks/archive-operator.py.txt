@@ -1,0 +1,77 @@
+"""Archive PR #140 exact-source qualification only after local and hosted success."""
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
+here = pathlib.Path(__file__).resolve().parent
+root = pathlib.Path(__file__).resolve().parents[3]
+out = root / 'results/dcfr-high-spr-accounting-transfer/source-checks'
+head = '60c5b0ab3bc58c50fe00e1450f45848b9244c6b9'
+fingerprint = 'c61bd4ec113f639e43c3f4079ebc2953cc75e1df15aa80996e6ebb04894018a7'
+sys.path.insert(0, str(root / 'scripts'))
+from dcfr_high_spr_accounting.gate import source_files, source_fingerprint
+
+def sha(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def save(path: pathlib.Path, value: object) -> None:
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+
+if out.exists():
+    raise FileExistsError('retain existing source receipt')
+if subprocess.check_output(['git', 'status', '--porcelain=v1'], cwd=root):
+    raise RuntimeError('source archive requires clean checkout')
+if subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip() != head:
+    raise RuntimeError('wrong source revision')
+if source_fingerprint(root) != fingerprint:
+    raise ArithmeticError('source fingerprint changed')
+operator = json.loads((here / 'operator.json').read_text())
+if operator['status'] != 'passed' or operator['head'] != head:
+    raise ArithmeticError('complete local operator required')
+roles = {}
+for role in ('base311', 'base312', 'optional311', 'optional312', 'hooks'):
+    job = json.loads((here / f'{role}.json').read_text())
+    if (job['status'] != 'passed' or job['head'] != head
+        or job['source_fingerprint'] != fingerprint or job['exit_code'] != 0
+        or sha(here / f'{role}.log') != job['log_sha256']):
+        raise ArithmeticError(f'local source role failed: {role}')
+    roles[role] = dict(elapsed_seconds=job['elapsed_seconds'], log_sha256=job['log_sha256'], environment=job['environment'])
+ci = json.loads((here / 'source-head-ci.json').read_text())
+protocol_ci = json.loads((here / 'protocol-head-ci.json').read_text())
+required = {'Python 3.11 shard A', 'Python 3.11 shard B', 'Python 3.12', 'Python 3.11'}
+for receipt, expected in ((ci, head), (protocol_ci, '9ccf31391fbd9f07d6e37470c777bbc7b5691b81')):
+    if (receipt['status'] != 'completed' or receipt['conclusion'] != 'success'
+        or receipt['headSha'] != expected
+        or {job['name'] for job in receipt['jobs']} != required
+        or any(job['conclusion'] != 'success' for job in receipt['jobs'])):
+        raise ArithmeticError('all four exact-head hosted jobs must pass')
+out.mkdir(parents=True)
+for path in sorted(here.iterdir()):
+    if path.is_file() and path.suffix in ('.json', '.log'):
+        if path.name in ('protocol-head-ci.log', 'source-head-ci.log'):
+            with (out / (path.name + '.gz')).open('xb') as stream:
+                with gzip.GzipFile(fileobj=stream, mode='wb', mtime=0) as gz:
+                    gz.write(path.read_bytes())
+        else:
+            shutil.copyfile(path, out / path.name)
+shutil.copyfile(here / 'run_checks.py', out / 'operator-source.py.txt')
+shutil.copyfile(__file__, out / 'archive-operator.py.txt')
+save(out / 'source-files.json', source_files(root))
+save(out / 'result.json', {
+    'status': 'source_qualified', 'head': head, 'source_fingerprint': fingerprint,
+    'local': roles,
+    'protocol_head_ci': 'https://github.com/jimmy-sim/poker-ai/actions/runs/46607426816',
+    'source_head_ci': f"https://github.com/jimmy-sim/poker-ai/actions/runs/{ci['databaseId']}",
+    'real_strength_measurement_started': False,
+    'pre_source_failures_retained': True,
+})
+files = [
+    {'file': path.name, 'bytes': path.stat().st_size, 'sha256': sha(path)}
+    for path in sorted(out.iterdir()) if path.name != 'manifest.json'
+]
+save(out / 'manifest.json', {'status': 'source_qualified', 'source_fingerprint': fingerprint, 'files': files})
+print('source archive members', len(files))

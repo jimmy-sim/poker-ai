@@ -1,0 +1,33 @@
+import json,os,pathlib,signal,subprocess,sys,time,hashlib
+root=pathlib.Path.cwd()
+run=root/'results/runs/dcfr-high-spr-accounting-native-20261201'
+raw=run/'raw'
+if raw.exists() or (run/'job.json').exists():
+    raise SystemExit('existing native audit attempt; retain, do not duplicate')
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+assert head=='39cf0169602162237ccd145b02f8b3d017920573'
+assert not subprocess.check_output(['git','status','--porcelain=v1'])
+cmd=['uv','run','--locked','python','scripts/audit_dcfr_high_spr_accounting.py','audit','--output',str(raw)]
+env=os.environ.copy()
+env.update(UV_PROJECT_ENVIRONMENT=str(root/'results/runs/guarded-skip-requalification-20261118/envs/optional311'),UV_PYTHON='3.11.17',UV_CACHE_DIR='/private/tmp/poker-uv-pr130')
+record={'command':cmd,'head':head,'owner':'Codex active session','environment':{k:env[k] for k in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR','UV_OFFLINE')},'log':str(run/'native.log'),'whole_cap_seconds':900,'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+with (run/'native.log').open('x') as log:
+    started=time.monotonic()
+    process=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,cwd=root,env=env,start_new_session=True)
+    record['pid']=process.pid
+    (run/'job.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+    try:
+        code=process.wait(timeout=900)
+        timed_out=False
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid,signal.SIGTERM)
+        try: process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid,signal.SIGKILL)
+            process.wait()
+        code=process.returncode
+        timed_out=True
+record.update(exit_code=code,timed_out=timed_out,elapsed_seconds=time.monotonic()-started,finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+(run/'exit.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+print(json.dumps({k:record[k] for k in ('pid','exit_code','timed_out','elapsed_seconds')}))
+if code or timed_out: sys.exit(1)

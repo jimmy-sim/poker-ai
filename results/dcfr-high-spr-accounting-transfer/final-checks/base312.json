@@ -1,0 +1,46 @@
+{
+  "role": "base312",
+  "owner": "active Codex session",
+  "head": "0442ccddad689d04870c50d4f7b350eb57f865b9",
+  "source_fingerprint": "c61bd4ec113f639e43c3f4079ebc2953cc75e1df15aa80996e6ebb04894018a7",
+  "environment": {
+    "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base312",
+    "UV_PYTHON": "3.12.15",
+    "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+    "UV_OFFLINE": "1"
+  },
+  "started_utc": "2026-12-01T13:57:24.775225+00:00",
+  "parent_pid": 66190,
+  "commands": [
+    [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import hashlib,json,pathlib,sys,numpy,poker_ai,pytest,mypy\nfrom importlib.metadata import distribution,version\nr=pathlib.Path.cwd(); e=pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base312'); sys.path.insert(0,str(r/'scripts'))\nfrom dcfr_high_spr_accounting.gate import source_fingerprint,clean_head\nassert clean_head(r)=='0442ccddad689d04870c50d4f7b350eb57f865b9' and source_fingerprint(r)=='c61bd4ec113f639e43c3f4079ebc2953cc75e1df15aa80996e6ebb04894018a7'\nassert pathlib.Path(sys.executable).absolute()==e/'bin/python' and pathlib.Path(sys.prefix).absolute()==e\nassert sys.version.split()[0]=='3.12.15'\nassert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')\nassert pathlib.Path(pytest.__file__).resolve().is_relative_to(e)\nassert pathlib.Path(mypy.__file__).resolve().is_relative_to(e)\nfor name in ('pytest','mypy'):\n lines=(e/'bin'/name).read_text().splitlines(); assert len(lines)>1 and str(e/'bin/python') in lines[1]\nassert numpy.__version__=='2.5.4'\nif False:\n assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'\n p=distribution('open-spiel'); licenses=[f for f in p.files or () if str(f).endswith('licenses/LICENSE')]; assert len(licenses)==1\n assert hashlib.sha256(pathlib.Path(str(p.locate_file(licenses[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'\nprint(json.dumps(dict(head='0442ccddad689d04870c50d4f7b350eb57f865b9',role='base312',executable=sys.executable,prefix=sys.prefix,python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),poker_ai_path=str(poker_ai.__file__))))\n"
+    ],
+    [
+      "make",
+      "check"
+    ],
+    [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import hashlib,json,pathlib,sys,numpy,poker_ai,pytest,mypy\nfrom importlib.metadata import distribution,version\nr=pathlib.Path.cwd(); e=pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base312'); sys.path.insert(0,str(r/'scripts'))\nfrom dcfr_high_spr_accounting.gate import source_fingerprint,clean_head\nassert clean_head(r)=='0442ccddad689d04870c50d4f7b350eb57f865b9' and source_fingerprint(r)=='c61bd4ec113f639e43c3f4079ebc2953cc75e1df15aa80996e6ebb04894018a7'\nassert pathlib.Path(sys.executable).absolute()==e/'bin/python' and pathlib.Path(sys.prefix).absolute()==e\nassert sys.version.split()[0]=='3.12.15'\nassert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')\nassert pathlib.Path(pytest.__file__).resolve().is_relative_to(e)\nassert pathlib.Path(mypy.__file__).resolve().is_relative_to(e)\nfor name in ('pytest','mypy'):\n lines=(e/'bin'/name).read_text().splitlines(); assert len(lines)>1 and str(e/'bin/python') in lines[1]\nassert numpy.__version__=='2.5.4'\nif False:\n assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'\n p=distribution('open-spiel'); licenses=[f for f in p.files or () if str(f).endswith('licenses/LICENSE')]; assert len(licenses)==1\n assert hashlib.sha256(pathlib.Path(str(p.locate_file(licenses[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'\nprint(json.dumps(dict(head='0442ccddad689d04870c50d4f7b350eb57f865b9',role='base312',executable=sys.executable,prefix=sys.prefix,python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),poker_ai_path=str(poker_ai.__file__))))\n"
+    ]
+  ],
+  "status": "passed",
+  "log": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/dcfr-high-spr-accounting-final-20261201/base312.log",
+  "cap_seconds_per_command": 2400,
+  "command_index": 2,
+  "child_pid": 78690,
+  "command_deadline_utc": "2026-12-01T14:51:50.413900+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 867.4143715840037,
+  "finished_utc": "2026-12-01T14:11:52.193465+00:00",
+  "log_sha256": "95d3e3a04d7dd981c734ed16061ae3880aa098988710900071980dd4b042e10f"
+}

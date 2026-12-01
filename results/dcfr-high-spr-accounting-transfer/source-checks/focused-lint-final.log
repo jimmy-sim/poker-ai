@@ -1,0 +1,28 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_dcfr_high_spr_accounting_plan.py:12:1
+   |
+10 |   sys.path.insert(0, str(ROOT / "scripts"))
+11 |
+12 | / from dcfr_high_spr_accounting.forecast import (  # noqa: E402
+13 | |     audit_forecast,
+14 | |     own_forecast,
+15 | | )
+16 | | from dcfr_high_spr_accounting.plan import (  # noqa: E402
+17 | |     MAX_RSS,
+18 | |     contract,
+19 | |     context,
+20 | |     paths,
+21 | |     spot_path,
+22 | | )
+   | |_^
+help: Organize imports
+   |
+17 |     MAX_RSS,
+18 +     context,
+19 |     contract,
+   -     context,
+20 |     paths,
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

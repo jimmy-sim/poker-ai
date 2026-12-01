@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "issue": 4,
+  "parent_merge": "197b7eecb72f0a629601ff5eff7e89c84de6fd57",
+  "known_phase_3_5_inputs": [
+    {
+      "path": "configs/spots/dry_high_oop.json",
+      "sha256": "616a0c161f44f8bc25a3feda8d391bb06166a4f9e2a963bd3cd29c56ca9e8aea",
+      "texture": "dry",
+      "position": "oop",
+      "pot_chips": 4,
+      "stack_chips_each": 198
+    },
+    {
+      "path": "configs/spots/wet_high_ip.json",
+      "sha256": "c011141588266d56c86deca8d174f071948cd90c121679196d539e8760375865",
+      "texture": "wet",
+      "position": "ip",
+      "pot_chips": 4,
+      "stack_chips_each": 198
+    }
+  ],
+  "pinned_sha256": {
+    "results/card-models/potential-8.json": "f13a72668b9bb6f1f7d24fa60a4cc507b7ea40dcef969d7a35e30c0ffcbe1d55",
+    "uv.lock": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c",
+    "docs/dcfr-mass-accounting-diagnostic-result.md": "c2c781993358268923381754a156205e9bc71ac27749d86553ead43af3ae414e",
+    "results/dcfr-mass-accounting-diagnostic/own/manifest.json": "9e91ea719c34f18ab349b21b8401ae466dae320a7bbe880c001aa8b89ae2f306",
+    "docs/dcfr-80m-known-template-survey-result.md": "94b3e454f45def9e69d460caf42c2206826d6b07616a8df07f10cbf6b643e8ab"
+  },
+  "historical_source_fingerprints": {
+    "signed_control": "4ab36412d18231aada57b9cc4a4e96c9491f3e37418f8794e7768d3d19073eb0",
+    "dcfr_candidate": "65e92eb5ee697e9391952b5b34a7fd4d612d2dc88000bde06f0b598ece732feb"
+  },
+  "historical_source_sha256": {
+    "scripts/known_turn_standard_dcfr/learning_kernel.py": "04bcf6b8de7f4bb21ef527c50ca7810f1617516e94e4bf628493250af7e65cf2",
+    "scripts/known_turn_standard_dcfr/capture.py": "571e3874405a9fbac12bf022795922a56f2aa39f2a47f49f1601252000c06d0a"
+  },
+  "seed_label": 0,
+  "stochastic_rng_used": false,
+  "arms": ["historical_signed_linear_control", "historical_dcfr_isolated_accounting_candidate"],
+  "work_checkpoints": [20000000, 40000000],
+  "readouts": ["current", "average"],
+  "primary": "exact_restricted_nashconv_over_two_chips_divided_by_loaded_initial_pot",
+  "gates": {
+    "accounting_absolute_tolerance": 1e-12,
+    "accounting_relative_tolerance": 0,
+    "saved_policy_projected_max_absolute_difference_exclusive": 1e-12,
+    "candidate_max_initial_pots_each_inclusive": 0.01,
+    "candidate_whole_average_coverage_min_inclusive": 0.95,
+    "paired_improvement_each_max_inclusive": -0.001,
+    "paired_negative_regression_min_exclusive": 0.001,
+    "scalar_reconciliation_absolute_tolerance_chips": 1e-9,
+    "audit_max_absolute_error_chips_exclusive": 1e-9,
+    "proof_whole_cap_seconds": 180,
+    "profile_whole_cap_seconds": 900,
+    "own_whole_cap_seconds": 7200,
+    "reference_whole_cap_seconds": 900,
+    "report_whole_cap_seconds": 3600,
+    "failure_save_seconds_inside_each_cap": 120,
+    "worker_rss_bytes_exclusive": 1500000000,
+    "own_admission_t_formula": "2*(T+600)<7200",
+    "reference_admission_seconds": 375.364
+  },
+  "reference": {
+    "package": "open-spiel",
+    "version": "2.0.2",
+    "license": "Apache-2.0",
+    "installed_license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "comparison_only": true
+  },
+  "default_promotion": false,
+  "previously_inspected": true,
+  "pr138_replay": false
+}
