@@ -1,0 +1,191 @@
+{
+  "assignments": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "failure": null,
+  "head": "2f482bf73aec54b469a9267123de455d3f7bfaca",
+  "parent_cpu_seconds": 0.058687000000000045,
+  "reaped_children_cpu_seconds": 180.47,
+  "seconds": 92.36363924999023,
+  "source_fingerprint": "c61bd4ec113f639e43c3f4079ebc2953cc75e1df15aa80996e6ebb04894018a7",
+  "stage": "study",
+  "status": "completed",
+  "worker_count": 2,
+  "workers": [
+    {
+      "exitcode": 0,
+      "messages": [
+        {
+          "kind": "started",
+          "pid": 61966,
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          }
+        },
+        {
+          "index": 0,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 0
+        },
+        {
+          "index": 0,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 0,
+          "slot": 0
+        },
+        {
+          "index": 2,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 0
+        },
+        {
+          "index": 2,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 0,
+          "slot": 0
+        },
+        {
+          "cpu_seconds": 87.335749,
+          "kind": "done",
+          "seconds": 88.33401012499235,
+          "summary": {
+            "slot": 0,
+            "summaries": [
+              {
+                "captures": 4,
+                "final_work": 40004124,
+                "index": 0,
+                "path": {
+                  "arm": "historical_signed_linear_control",
+                  "game": "dry_high_oop",
+                  "index": 0,
+                  "seed": 0
+                },
+                "repeat": 0,
+                "whole_path_seconds": 47.483196125001996,
+                "worker_peak_rss_bytes": 356515840
+              },
+              {
+                "captures": 4,
+                "final_work": 40058284,
+                "index": 2,
+                "path": {
+                  "arm": "historical_signed_linear_control",
+                  "game": "wet_high_ip",
+                  "index": 2,
+                  "seed": 0
+                },
+                "repeat": 0,
+                "whole_path_seconds": 40.84249229100533,
+                "worker_peak_rss_bytes": 427409408
+              }
+            ]
+          }
+        }
+      ],
+      "pid": 61966,
+      "slot": 0
+    },
+    {
+      "exitcode": 0,
+      "messages": [
+        {
+          "kind": "started",
+          "pid": 61967,
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          }
+        },
+        {
+          "index": 1,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 1
+        },
+        {
+          "index": 1,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 0,
+          "slot": 1
+        },
+        {
+          "index": 3,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 1
+        },
+        {
+          "index": 3,
+          "kind": "cell",
+          "phase": "completed",
+          "repeat": 0,
+          "slot": 1
+        },
+        {
+          "cpu_seconds": 91.322203,
+          "kind": "done",
+          "seconds": 92.27034941699822,
+          "summary": {
+            "slot": 1,
+            "summaries": [
+              {
+                "captures": 4,
+                "final_work": 40004124,
+                "index": 1,
+                "path": {
+                  "arm": "historical_dcfr_isolated_accounting_candidate",
+                  "game": "dry_high_oop",
+                  "index": 1,
+                  "seed": 0
+                },
+                "repeat": 0,
+                "whole_path_seconds": 49.70792391699797,
+                "worker_peak_rss_bytes": 368705536
+              },
+              {
+                "captures": 4,
+                "final_work": 40058284,
+                "index": 3,
+                "path": {
+                  "arm": "historical_dcfr_isolated_accounting_candidate",
+                  "game": "wet_high_ip",
+                  "index": 3,
+                  "seed": 0
+                },
+                "repeat": 0,
+                "whole_path_seconds": 42.55491879100737,
+                "worker_peak_rss_bytes": 416186368
+              }
+            ]
+          }
+        }
+      ],
+      "pid": 61967,
+      "slot": 1
+    }
+  ]
+}

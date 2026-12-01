@@ -1,0 +1,103 @@
+"""Archive one complete PR #140 own study before any reference output."""
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+import tarfile
+
+root = pathlib.Path.cwd()
+run = root / 'results/runs/dcfr-high-spr-accounting-study-20261201'
+raw = run / 'raw'
+out = root / 'results/dcfr-high-spr-accounting-transfer/own'
+if out.exists():
+    raise FileExistsError('retain earlier own archive')
+result = json.loads((raw / 'result.json').read_text())
+job = json.loads((run / 'exit.json').read_text())
+ci = json.loads((run / 'admission-head-ci.json').read_text())
+expected_head = '2f482bf73aec54b469a9267123de455d3f7bfaca'
+expected_fp = 'c61bd4ec113f639e43c3f4079ebc2953cc75e1df15aa80996e6ebb04894018a7'
+required = {'Python 3.11 shard A', 'Python 3.11 shard B', 'Python 3.12', 'Python 3.11'}
+assert result['status'] == 'completed' and result['stage'] == 'study'
+assert result['head'] == job['head'] == ci['headSha'] == expected_head
+assert result['source_fingerprint'] == expected_fp
+assert job['exit_code'] == 0 and not job['timed_out'] and job['elapsed_seconds'] < 7200
+assert ci['status'] == 'completed' and ci['conclusion'] == 'success'
+assert {x['name'] for x in ci['jobs']} == required and all(x['conclusion'] == 'success' for x in ci['jobs'])
+rows = [item for worker in result['workers'] for message in worker['messages'] if message['kind'] == 'done' for item in message['summary']['summaries']]
+assert result['worker_count'] == 2 and len(rows) == 4 and {r['index'] for r in rows} == set(range(4))
+assert all(r['captures'] == 4 and 0 < r['worker_peak_rss_bytes'] < 1_500_000_000 for r in rows)
+readouts = []
+by_path = {}
+for index in range(4):
+    summary = json.loads((raw / 'study' / f'path{index:02d}' / 'summary.json').read_text())
+    assert summary['status'] == 'completed' and summary['path']['index'] == index
+    assert summary['labels'] == [20_000_000, 40_000_000]
+    assert summary['recall_violations'] == 0 and len(summary['captures']) == 4
+    assert summary['final_work'] >= 40_000_000
+    by_path[index] = summary
+    for capture in summary['captures']:
+        meta = capture['metadata']
+        assert meta['work_label'] in (20_000_000, 40_000_000)
+        assert meta['readout'] in (('current','linear_average') if index % 2 == 0 else ('current','average'))
+        assert meta['total_work'] <= summary['final_work']
+        support = capture['support']
+        score = capture['score']['metrics']['exact_exploitability_chips']
+        readouts.append({
+            'path_index': index, 'game': summary['path']['game'], 'arm': summary['path']['arm'],
+            'seed_metadata': summary['path']['seed'], 'work_label': meta['work_label'],
+            'actual_work': meta['total_work'], 'overshoot': meta['overshoot'],
+            'readout': meta['readout'], 'policy_sha256': capture['receipt']['policy_sha256'],
+            'exploitability_chips': score, 'exploitability_fraction_initial_pot': score / 4,
+            'whole_coverage': None if support is None else support['whole']['all']['uniform_reach_fraction'],
+            'post_warm_river_coverage': None if support is None else support['post_warm']['river']['uniform_reach_fraction'],
+            'recall_violations': summary['recall_violations'], 'accounting': capture.get('accounting'),
+        })
+assert len(readouts) == 16
+for left in (0, 2):
+    a, b = by_path[left], by_path[left+1]
+    assert a['path']['game'] == b['path']['game']
+    for work in (20_000_000, 40_000_000):
+        aw = {x['metadata']['total_work'] for x in a['captures'] if x['metadata']['work_label'] == work}
+        bw = {x['metadata']['total_work'] for x in b['captures'] if x['metadata']['work_label'] == work}
+        assert len(aw) == 1 and aw == bw
+out.mkdir(parents=True)
+for name in ('result.json', 'started.json'):
+    shutil.copyfile(raw / name, out / name)
+for name in ('job.json', 'exit.json', 'study.log', 'admission-head-ci.json'):
+    shutil.copyfile(run / name, out / name)
+shutil.copyfile(run / 'stage_launcher.py', out / 'stage-launcher.py.txt')
+shutil.copyfile(__file__, out / 'archive-operator.py.txt')
+with (out / 'admission-head-ci.log.gz').open('xb') as stream:
+    with gzip.GzipFile(fileobj=stream, mode='wb', mtime=0) as gz:
+        gz.write((run / 'admission-head-ci.log').read_bytes())
+rawfiles = []
+with (out / 'raw.tar.gz').open('xb') as stream:
+    with gzip.GzipFile(fileobj=stream, mode='wb', mtime=0) as gz:
+        with tarfile.open(fileobj=gz, mode='w') as archive:
+            for item in sorted(raw.rglob('*')):
+                if item.is_file():
+                    data = item.read_bytes()
+                    arc = item.relative_to(raw).as_posix()
+                    rawfiles.append({'file': arc, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+                    info = tarfile.TarInfo(arc)
+                    info.size = len(data)
+                    info.mtime = 0
+                    info.uid = info.gid = 0
+                    info.uname = info.gname = ''
+                    with item.open('rb') as source:
+                        archive.addfile(info, source)
+(out / 'raw-files.json').write_text(json.dumps(rawfiles, sort_keys=True, indent=2) + '\n')
+(out / 'own-readouts.json').write_text(json.dumps({'readouts': readouts, 'no_reference_used': True, 'fixed_paths': 4}, sort_keys=True, indent=2) + '\n')
+summary = {'status': 'own_published', 'head': expected_head, 'source_fingerprint': expected_fp,
+           'whole_seconds': job['elapsed_seconds'], 'whole_cap_seconds': 7200,
+           'paths': 4, 'readouts': 16, 'max_worker_rss_bytes': max(x['worker_peak_rss_bytes'] for x in rows),
+           'reference_audit_started': False}
+(out / 'own-summary.json').write_text(json.dumps(summary, sort_keys=True, indent=2) + '\n')
+files = []
+for item in sorted(out.iterdir()):
+    if item.is_file() and item.name != 'manifest.json':
+        data = item.read_bytes()
+        files.append({'file': item.name, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+(out / 'manifest.json').write_text(json.dumps({'status': 'own_published', 'source_fingerprint': expected_fp, 'files': files}, sort_keys=True, indent=2) + '\n')
+print('own raw files', len(rawfiles), 'archive members', len(files))
