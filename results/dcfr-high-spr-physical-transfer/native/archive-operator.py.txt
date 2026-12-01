@@ -1,0 +1,56 @@
+"""Archive all pinned comparison-only scalar checks after one native run."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+
+root = Path.cwd()
+run = root / 'results/runs/dcfr-high-spr-physical-native-20261201'
+out = root / 'results/dcfr-high-spr-physical-transfer/native'
+if out.exists():
+    raise FileExistsError('retain earlier native audit')
+result = json.loads((run / 'raw/result.json').read_text())
+job = json.loads((run / 'exit.json').read_text())
+ci = json.loads((run / 'audit-admission-head-ci.json').read_text())
+head = '14a6d799869b772e6ae967f06097f630a4d2d2f2'
+fingerprint = '97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57'
+assert result['status'] == 'completed'
+assert result['head'] == job['head'] == ci['headSha'] == head
+assert result['source_fingerprint'] == fingerprint
+assert job['exit_code'] == 0 and not job['timed_out'] and job['elapsed_seconds'] < 900
+assert ci['status'] == 'completed' and ci['conclusion'] == 'success'
+assert {x['name'] for x in ci['jobs']} == {'Python 3.11 shard A', 'Python 3.11 shard B', 'Python 3.12', 'Python 3.11'}
+assert all(x['status'] == 'completed' and x['conclusion'] == 'success' for x in ci['jobs'])
+assert len(result['rows']) == 32 and result['maximum_error_chips'] < 1e-9
+assert result['peak_rss_bytes'] < 1_500_000_000
+events = (run / 'raw/events.jsonl').read_text().splitlines()
+assert len(events) == 32
+assert [json.loads(line) for line in events] == result['rows']
+assert {(x['path_index'], x['work_label'], x['readout']) for x in result['rows']} == {
+    (index, work, readout)
+    for index in range(8)
+    for work in (20_000_000,40_000_000)
+    for readout in (('current','linear_average') if index%2==0 else ('current','average'))
+}
+out.mkdir(parents=True)
+for name in ('result.json', 'events.jsonl'):
+    shutil.copyfile(run / 'raw' / name, out / name)
+for name in ('job.json', 'exit.json', 'native.log', 'native-preflight.json', 'audit-admission-head-ci.json'):
+    shutil.copyfile(run / name, out / name)
+shutil.copyfile(run / 'native_launcher.py', out / 'native-launcher.py.txt')
+shutil.copyfile(__file__, out / 'archive-operator.py.txt')
+with (out / 'audit-admission-head-ci.log.gz').open('xb') as stream:
+    with gzip.GzipFile(fileobj=stream, mode='wb', mtime=0) as gz:
+        gz.write((run / 'audit-admission-head-ci.log').read_bytes())
+summary = {'status':'native_audited','head':head,'source_fingerprint':fingerprint,
+           'cases':32,'maximum_error_chips':result['maximum_error_chips'],
+           'whole_seconds':job['elapsed_seconds'],'whole_cap_seconds':900,
+           'peak_rss_bytes':result['peak_rss_bytes'],'report_started':False}
+(out / 'native-summary.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n')
+files=[]
+for item in sorted(out.iterdir()):
+    if item.is_file() and item.name!='manifest.json':
+        data=item.read_bytes();files.append({'file':item.name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+(out / 'manifest.json').write_text(json.dumps({'status':'native_audited','source_fingerprint':fingerprint,'files':files},sort_keys=True,indent=2)+'\n')
+print('native archive members',len(files))
