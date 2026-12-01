@@ -1,0 +1,9 @@
+{
+  "stage": "pre-source focused iteration",
+  "command": "uv run --locked pytest -q tests/test_dcfr_80m_template_survey_*.py",
+  "environment": "pinned base311; uv0.13.5; UV_OFFLINE=1",
+  "exit_code": 2,
+  "failure": "three collection errors: ModuleNotFoundError dcfr_80m_template_survey because new tests omitted the repository scripts path insertion",
+  "scientific_outcome_collected": false,
+  "correction": "add the same explicit scripts path insertion used by existing script-package tests; no historical source, protocol, tolerance or cap changed"
+}

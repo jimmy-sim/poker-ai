@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/study_dcfr_80m_template_survey.py", line 297, in <module>
+    main()
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/study_dcfr_80m_template_survey.py", line 293, in main
+    run_stage(args.stage, root, args.output.resolve())
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/scripts/study_dcfr_80m_template_survey.py", line 204, in run_stage
+    run_batch(count, 2, worker, payload, deadline, record)
+  File "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/src/poker_ai/postflop/cell_process.py", line 136, in run_batch
+    raise ChildProcessError(
+ChildProcessError: worker 1: ArithmeticError: DCFR mass recurrence changed

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "issue": 4,
+  "parent_merge": "97116bb3ee3bb7b9eff3ccda68b422a29ff6f8a2",
+  "historical_source_fingerprints": {"signed_control": "4ab36412d18231aada57b9cc4a4e96c9491f3e37418f8794e7768d3d19073eb0", "dcfr_candidate": "65e92eb5ee697e9391952b5b34a7fd4d612d2dc88000bde06f0b598ece732feb"},
+  "question": "unchanged exact-turn DCFR versus fresh signed control at matched 80m on four known public spots",
+  "selection": {
+    "rule": "all four fixed pre-existing files in listed order; no draw or substitution",
+    "previously_inspected": true,
+    "spots": [
+      {"name": "fresh_low_dry_oop", "path": "configs/fresh-spots/fresh_low_dry_oop.json", "sha256": "b083875528b75f454752d75c43aa17c64caf092dfe3ba3413b5ef6da50d94eda"},
+      {"name": "fresh_low_wet_ip", "path": "configs/fresh-spots/fresh_low_wet_ip.json", "sha256": "dd6aa7a11b93b12e9d144698fef14bd4ff74d392ede1cf0d5546382095c523a5"},
+      {"name": "fresh_medium_dry_ip", "path": "configs/fresh-spots/fresh_medium_dry_ip.json", "sha256": "b62121338cd26b5f1cb95dc27c19bc2fe15781edf063b44ff98b590decb99e0d"},
+      {"name": "fresh_medium_wet_oop", "path": "configs/fresh-spots/fresh_medium_wet_oop.json", "sha256": "a36e1b1eba445c2d9e0a02ba591842ef4ae49634ae08828a01ec91dc9b221326"}
+    ]
+  },
+  "control": {"arm": "signed_full_exact_turn_river", "regret_rule": "signed", "regret_weight": "linear", "average_weight": "linear"},
+  "candidate": {"arm": "standard_dcfr_1p5_0_2_exact_turn_river", "parameters": {"alpha": 1.5, "beta": 0, "gamma": 2}},
+  "training": {"seed_label": 0, "stochastic_rng_used": false, "matched_charged_work_labels": [40000000, 80000000], "readouts": ["current", "average"], "paths": 8, "workers": 2, "paths_per_arm": 4},
+  "metrics": {"primary": "80m average exact restricted-game NashConv/2 divided by initial pot", "absolute_candidate_max_pots": 0.01, "cohort_worst_max_pots": 0.025, "whole_average_coverage_min": 0.95, "recall_violations_max": 0, "minimum_paired_improvements": 3, "paired_improvement_max_delta_pots": -0.001, "remaining_pair_max_delta_pots": 0.001, "decision_top_rows_per_street": 3, "row_reconciliation_tolerance_chips": 1e-9, "negative_roundoff_floor_chips": -1e-12},
+  "compute": {"profile_paths": 24, "profile_repeats_per_path": 3, "profile_work_label": 5000000, "max_worker_peak_rss_bytes_exclusive": 1500000000, "failure_save_reserve_within_cap_seconds": 120, "caps_seconds": {"proof_whole": 180, "profile_whole": 900, "own_whole": 7200, "native_audit_whole": 900, "report_whole": 3600}, "admission_rule": "2 * (max_worker_sum_of_per_path_max_scaled_to_80m + 600) < 7200"},
+  "native": {"version": "OpenSpiel 2.0.2", "license": "Apache-2.0", "installed_license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30", "cases": 32, "tolerance_chips_exclusive": 1e-9, "whole_forecast_seconds": 630.726, "comparison_only": true},
+  "pinned_inputs_sha256": {
+    "results/card-models/potential-8.json": "f13a72668b9bb6f1f7d24fa60a4cc507b7ea40dcef969d7a35e30c0ffcbe1d55",
+    "uv.lock": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c",
+    "docs/known-turn-dcfr-80m-result.md": "e34f72869cb00854d31db8cdbe7c5e2f06bd0e90b08258fc332b2dbbc5d2dc4d",
+    "docs/turn-dcfr-physical-transfer-result.md": "896d5a9aeff52e48bb3d3639d6d5a5fe149cdf232d52e65f85cf9c9c62e2a603"
+  },
+  "default_promotion": false
+}

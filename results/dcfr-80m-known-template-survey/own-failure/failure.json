@@ -1,0 +1,83 @@
+{
+  "assignments": [
+    [
+      0,
+      2,
+      4,
+      6
+    ],
+    [
+      1,
+      3,
+      5,
+      7
+    ]
+  ],
+  "failure": {
+    "reason": "worker 1: ArithmeticError: DCFR mass recurrence changed",
+    "type": "ChildProcessError"
+  },
+  "parent_cpu_seconds": 0.012649000000000021,
+  "reaped_children_cpu_seconds": 55.330000000000005,
+  "seconds": 27.845766625003307,
+  "stage": "study",
+  "status": "failed_retained",
+  "worker_count": 2,
+  "workers": [
+    {
+      "exitcode": -15,
+      "messages": [
+        {
+          "kind": "started",
+          "pid": 17721,
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          }
+        },
+        {
+          "index": 0,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 0
+        }
+      ],
+      "pid": 17721,
+      "slot": 0
+    },
+    {
+      "exitcode": -15,
+      "messages": [
+        {
+          "kind": "started",
+          "pid": 17722,
+          "thread_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          }
+        },
+        {
+          "index": 1,
+          "kind": "cell",
+          "phase": "started",
+          "repeat": 0,
+          "slot": 1
+        },
+        {
+          "kind": "error",
+          "reason": "DCFR mass recurrence changed",
+          "type": "ArithmeticError"
+        }
+      ],
+      "pid": 17722,
+      "slot": 1
+    }
+  ]
+}

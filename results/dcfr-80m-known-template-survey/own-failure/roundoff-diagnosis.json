@@ -1,0 +1,19 @@
+{
+  "status": "read_only_diagnosis_of_retained_failure",
+  "failed_stage": "first candidate 40000000 charged-work capture, path01 fresh_low_dry_oop",
+  "guard": "historical known_turn_standard_dcfr.capture absolute allclose tolerance rtol=0, atol=1e-12",
+  "saved_mass_entries": 752,
+  "entries_over_fixed_absolute_tolerance": 5,
+  "maximum_absolute_difference": 2.2737367544323206e-12,
+  "largest_example": {
+    "information_row": 183,
+    "action_column": 1,
+    "warm_mass": 0.2500000000000002,
+    "cumulative_mass": 1111.9166791267046,
+    "post_warm_mass": 1111.9166791042248,
+    "warm_factor": 8.991006745502809e-08,
+    "relative_difference_to_cumulative_mass": 2.044881439856706e-15
+  },
+  "interpretation": "The fixed absolute recurrence check rejects five floating-point residuals on masses near 556 to 1112. This pattern is consistent with accumulation roundoff, but does not prove an algorithmic defect. The historical learner and tolerance remain unchanged; no restart or reference audit is authorized in this failed study.",
+  "source": "Only retained path01 warm, 40m cumulative and post-warm mass files and iteration metadata were read; no new training or reference call."
+}
