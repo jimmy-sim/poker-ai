@@ -1,0 +1,41 @@
+"""Archive the single fixed data-only admission after receipt-head CI."""
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+import subprocess
+
+here=pathlib.Path(__file__).resolve().parent
+root=here.parents[2]
+raw=here/'admission-attempt'
+out=root/'results/dcfr-mass-accounting-diagnostic/admission'
+head='e7a1813562d0ed3864433bcae344d4aea0de6b87'
+fingerprint='509a983ce5b05068e547029fa57bb5e717ecd6ac49f9087cb2e037d9d37d7384'
+if out.exists() or subprocess.check_output(['git','status','--porcelain=v1'],cwd=root):
+    raise RuntimeError('admission archive requires clean checkout and unused destination')
+if subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()!=head:
+    raise RuntimeError('wrong admission head')
+ci=json.loads((here/'receipt-head-ci.json').read_text())
+if ci['headSha']!=head or ci['status']!='completed' or ci['conclusion']!='success' or len(ci['jobs'])!=4 or any(j['conclusion']!='success' for j in ci['jobs']):
+    raise RuntimeError('receipt CI not complete')
+decision=json.loads((raw/'raw/decision.json').read_text())
+exit=json.loads((raw/'exit.json').read_text())
+if decision!={'forecast_seconds':70,'head':head,'saved_mass_opened':False,'source_fingerprint':fingerprint,'status':'admitted','whole_cap_seconds':120} or exit['exit_code']!=0 or exit['elapsed_seconds']>=60:
+    raise ArithmeticError('fixed data-only admission failed')
+out.mkdir(parents=True)
+for source,target in [
+    (raw/'raw/decision.json','decision.json'),(raw/'job.json','job.json'),
+    (raw/'exit.json','exit.json'),(raw/'admission.log','admission.log'),
+    (here/'receipt-head-ci.json','receipt-head-ci.json'),
+    (here/'admission_launcher.py','admission-launcher.py.txt'),
+    (__file__,'archive-operator.py.txt'),
+]:
+    shutil.copyfile(source,out/target)
+with (out/'receipt-head-ci.log.gz').open('xb') as stream:
+    with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as zipped:
+        zipped.write((here/'receipt-head-ci.log').read_bytes())
+(out/'summary.json').write_text(json.dumps({'status':'admitted','head':head,'source_fingerprint':fingerprint,'forecast_seconds':70,'whole_cap_seconds':120,'elapsed_seconds':exit['elapsed_seconds'],'saved_mass_opened':False,'receipt_head_ci':'https://github.com/jimmy-sim/poker-ai/actions/runs/46588074712','diagnostic_started':False},sort_keys=True,indent=2)+'\n')
+files=[{'file':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.iterdir()) if p.name!='manifest.json']
+(out/'manifest.json').write_text(json.dumps({'status':'admitted','source_fingerprint':fingerprint,'files':files},sort_keys=True,indent=2)+'\n')
+print('admission archive members',len(files))

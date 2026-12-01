@@ -1,0 +1,42 @@
+"""One-shot data-only admission after receipt-head hosted CI succeeds."""
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+root = pathlib.Path(__file__).resolve().parents[3]
+run = pathlib.Path(__file__).resolve().parent / 'admission-attempt'
+run.mkdir(exist_ok=False)
+head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+if head != 'e7a1813562d0ed3864433bcae344d4aea0de6b87':
+    raise RuntimeError('wrong admission source receipt head')
+if subprocess.check_output(['git', 'status', '--porcelain=v1'], cwd=root):
+    raise RuntimeError('dirty admission checkout')
+ci = json.loads((run.parent / 'receipt-head-ci.json').read_text())
+if ci['headSha'] != head or ci['status'] != 'completed' or ci['conclusion'] != 'success' or len(ci['jobs']) != 4 or any(j['conclusion'] != 'success' for j in ci['jobs']):
+    raise RuntimeError('all four receipt-head CI jobs required')
+cmd = ['uv', 'run', '--locked', 'python', 'scripts/run_dcfr_mass_accounting_diagnostic.py', 'admit', '--output', str(run / 'raw')]
+env = os.environ.copy()
+env.update(UV_PROJECT_ENVIRONMENT=str(root / 'results/runs/guarded-skip-requalification-20261118/envs/base311'), UV_PYTHON='3.11.17', UV_CACHE_DIR='/private/tmp/poker-uv-pr130', UV_OFFLINE='1')
+if 'PYTHONPATH' in env:
+    raise RuntimeError('PYTHONPATH forbidden')
+record = dict(owner='active Codex session', head=head, command=cmd, environment={key:env[key] for key in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR','UV_OFFLINE')}, parent_pid=os.getpid(), started_utc=datetime.now(timezone.utc).isoformat(), cap_seconds=60, log=str(run/'admission.log'))
+(run/'job.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+start=time.perf_counter()
+with (run/'admission.log').open('x') as log:
+    child=subprocess.Popen(cmd,cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    record['child_pid']=child.pid
+    (run/'job.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+    try:
+        code=child.wait(timeout=60)
+    except subprocess.TimeoutExpired:
+        child.terminate()
+        child.wait()
+        code=124
+record.update(exit_code=code,elapsed_seconds=time.perf_counter()-start,finished_utc=datetime.now(timezone.utc).isoformat())
+(run/'exit.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+print(json.dumps({key:record[key] for key in ('exit_code','elapsed_seconds','child_pid')}))
+if code: sys.exit(1)
