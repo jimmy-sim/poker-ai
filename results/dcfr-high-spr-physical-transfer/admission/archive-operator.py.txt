@@ -1,0 +1,54 @@
+"""Archive the separate data-only own compute admission."""
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+
+root = pathlib.Path.cwd()
+run = root / 'results/runs/dcfr-high-spr-physical-admission-20261201'
+out = root / 'results/dcfr-high-spr-physical-transfer/admission'
+if out.exists():
+    raise FileExistsError('retain earlier admission archive')
+raw = run / 'raw'
+decision = json.loads((raw / 'decision.json').read_text())
+receipt = json.loads((raw / 'receipt.json').read_text())
+profile = json.loads((root / 'results/dcfr-high-spr-physical-transfer/profile/forecast.json').read_text())
+ci = json.loads((run / 'profile-head-ci.json').read_text())
+job = json.loads((run / 'exit.json').read_text())
+assert decision == profile and decision['status'] == receipt['decision_status'] == 'admitted'
+assert decision['profile_paths'] == 24 and decision['strict_bound_seconds'] == 2 * (decision['T_seconds'] + 600) < 7200
+assert receipt['head'] == ci['headSha'] == job['head'] == '993fe4360a7968cce118a4e5a72397d395e3472c'
+assert ci['status'] == 'completed' and ci['conclusion'] == 'success'
+assert {x['name'] for x in ci['jobs']} == {'Python 3.11 shard A', 'Python 3.11 shard B', 'Python 3.12', 'Python 3.11'}
+assert all(x['conclusion'] == 'success' for x in ci['jobs'])
+assert job['exit_code'] == 0 and not job['timed_out']
+out.mkdir(parents=True)
+for name in ('decision.json', 'receipt.json'):
+    shutil.copyfile(raw / name, out / name)
+for name in ('admission.log', 'exit.json', 'profile-head-ci.json'):
+    shutil.copyfile(run / name, out / name)
+shutil.copyfile(run / 'admission_launcher.py', out / 'admission-launcher.py.txt')
+shutil.copyfile(__file__, out / 'archive-operator.py.txt')
+with (out / 'profile-head-ci.log.gz').open('xb') as stream:
+    with gzip.GzipFile(fileobj=stream, mode='wb', mtime=0) as gz:
+        gz.write((run / 'profile-head-ci.log').read_bytes())
+summary = {
+    'status': 'admitted',
+    'head': receipt['head'],
+    'source_fingerprint': receipt['source_fingerprint'],
+    'profile_paths': 24,
+    'T_seconds': decision['T_seconds'],
+    'strict_bound_seconds': decision['strict_bound_seconds'],
+    'own_cap_seconds': 7200,
+    'profile_head_ci_url': 'https://github.com/jimmy-sim/poker-ai/actions/runs/46715646278',
+    'own_training_started': False,
+}
+(out / 'admission-summary.json').write_text(json.dumps(summary, sort_keys=True, indent=2) + '\n')
+files = []
+for item in sorted(out.iterdir()):
+    if item.is_file() and item.name != 'manifest.json':
+        content = item.read_bytes()
+        files.append({'file': item.name, 'bytes': len(content), 'sha256': hashlib.sha256(content).hexdigest()})
+(out / 'manifest.json').write_text(json.dumps({'status': 'admitted', 'source_fingerprint': receipt['source_fingerprint'], 'files': files}, sort_keys=True, indent=2) + '\n')
+print('admission archive members', len(files))
