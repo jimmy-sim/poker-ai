@@ -1,0 +1,52 @@
+"""One-shot data-only own admission against the published fixed profile."""
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import time
+
+root = pathlib.Path.cwd()
+run = root / 'results/runs/dcfr-80m-known-template-survey-admission-20261130'
+raw = run / 'raw'
+if raw.exists() or (run / 'job.json').exists():
+    raise SystemExit('existing admission attempt; retain, do not duplicate')
+head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+assert head == '728a3d80a565bf261491d90872379bdb432efd71'
+assert not subprocess.check_output(['git', 'status', '--porcelain=v1'])
+cmd = ['uv', 'run', '--locked', 'python', 'scripts/study_dcfr_80m_template_survey.py', 'admit', '--output', str(raw)]
+env = os.environ.copy()
+env.update(
+    UV_PROJECT_ENVIRONMENT=str(root / 'results/runs/guarded-skip-requalification-20261118/envs/base311'),
+    UV_PYTHON='3.11.17',
+    UV_CACHE_DIR='/private/tmp/poker-uv-pr130',
+    UV_OFFLINE='1',
+)
+record = {
+    'command': cmd,
+    'head': head,
+    'owner': 'Codex active session',
+    'environment': {key: env[key] for key in ('UV_PROJECT_ENVIRONMENT', 'UV_PYTHON', 'UV_CACHE_DIR', 'UV_OFFLINE')},
+    'log': str(run / 'admission.log'),
+    'operator_timeout_seconds': 60,
+    'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+}
+with (run / 'admission.log').open('x') as log:
+    started = time.monotonic()
+    try:
+        completed = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=root, env=env, timeout=60, check=False)
+        code = completed.returncode
+        timed_out = False
+    except subprocess.TimeoutExpired:
+        code = None
+        timed_out = True
+record.update(
+    exit_code=code,
+    timed_out=timed_out,
+    elapsed_seconds=time.monotonic() - started,
+    finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+)
+(run / 'exit.json').write_text(json.dumps(record, sort_keys=True, indent=2) + '\n')
+print(json.dumps({key: record[key] for key in ('exit_code', 'timed_out', 'elapsed_seconds')}))
+if code or timed_out:
+    sys.exit(1)
