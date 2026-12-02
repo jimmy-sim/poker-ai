@@ -35,8 +35,13 @@ jobs:
           - python-version: '3.12'
             exact-python: '3.12.15'
             exact-numpy: '2.5.4'
-            job_name: Python 3.12
-            shard: all
+            job_name: Python 3.12 shard A
+            shard: '0'
+          - python-version: '3.12'
+            exact-python: '3.12.15'
+            exact-numpy: '2.5.4'
+            job_name: Python 3.12 shard B
+            shard: '1'
     env:
       # uv sync must use the tested patch version, not an OS interpreter.
       UV_PYTHON: ${{ matrix.exact-python }}
@@ -70,7 +75,7 @@ jobs:
           else
             mapfile -t test_files < <(uv run --locked python -c 'from pathlib import Path; import os; files=sorted({*Path("tests").rglob("test_*.py"),*Path("tests").rglob("*_test.py")}); assert len(files)>=2 and all(p.is_file() and not p.is_symlink() for p in files); print(*(str(p) for i,p in enumerate(files) if i%2==int(os.environ["FAST_TEST_SHARD"])), sep="\n")')
             (( ${#test_files[@]} > 0 ))
-            printf 'Python 3.11 shard %s: %s test files\n' "$FAST_TEST_SHARD" "${#test_files[@]}"
+            printf 'Python %s shard %s: %s test files\n' "$UV_PYTHON" "$FAST_TEST_SHARD" "${#test_files[@]}"
             uv run --locked pytest -q -m 'not slow' "${test_files[@]}"
           fi
       - name: Validate and run commit hooks

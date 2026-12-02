@@ -1,0 +1,59 @@
+"""Archive first candidate hosted CI and classify the frozen shard gate."""
+import gzip
+import hashlib
+import json
+from datetime import datetime
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+out = root / 'results/hosted-python312-shards/hosted'
+if out.exists(): raise FileExistsError('retain prior hosted result')
+head='8f642b426e6bec0c3646404a0d813b59b3c4fee5'
+workflow_sha='a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a'
+if subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()!=head: raise RuntimeError('hosted result requires exact tested head')
+if subprocess.check_output(['git','status','--porcelain=v1'],cwd=root): raise RuntimeError('dirty candidate head')
+ci=json.loads((run/'candidate-ci.json').read_text())
+log=(run/'candidate-ci.log').read_text()
+proof=json.loads((root/'results/hosted-python312-shards/local-checks/coverage-proof.json').read_text())
+required={'Python 3.11 shard A','Python 3.11 shard B','Python 3.12 shard A','Python 3.12 shard B','Python 3.11'}
+assert ci['headSha']==head and ci['status']=='completed'
+assert {j['name'] for j in ci['jobs']}==required
+assert proof['workflow_sha256']==workflow_sha and proof['complete_disjoint_union'] and proof['all_count']==347
+by_name={j['name']:j for j in ci['jobs']}
+durations={}
+for name,j in by_name.items():
+ start=datetime.fromisoformat(j['startedAt'].replace('Z','+00:00'))
+ end=datetime.fromisoformat(j['completedAt'].replace('Z','+00:00'))
+ durations[name]=(end-start).total_seconds()
+assert all(value>0 for value in durations.values())
+# The job log reports the exact test-file count chosen by the unchanged selector.
+file_counts={}
+for version in ('3.11','3.12'):
+ for shard,index,expected in (('A','0',174),('B','1',173)):
+  pattern=rf'Python {version}\.{"17" if version=="3.11" else "15"} shard {index}: {expected} test files'
+  file_counts[f'Python {version} shard {shard}']=bool(re.search(pattern,log))
+passed=(ci['conclusion']=='success' and all(j['status']=='completed' and j['conclusion']=='success' for j in ci['jobs'])
+        and all(durations[name]<2100 for name in required if name!='Python 3.11')
+        and all(file_counts.values()))
+status='qualified_for_future_workflow_use' if passed else 'failed_retained'
+out.mkdir(parents=True)
+shutil.copyfile(run/'candidate-ci.json',out/'candidate-ci.json')
+with (out/'candidate-ci.log.gz').open('xb') as stream:
+ with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as gz: gz.write(log.encode())
+shutil.copyfile(__file__,out/'archive-operator.py.txt')
+summary={'status':status,'head':head,'workflow_sha256':workflow_sha,'ci_run_url':ci['url'],
+         'job_durations_seconds':durations,'job_conclusions':{name:j['conclusion'] for name,j in by_name.items()},
+         'file_count_log_markers_present':file_counts,'all_test_file_count':347,
+         'all_files_partitioned_exactly_once':True,'timeout_minutes_unchanged':35,
+         'pr142_retroactively_qualified':False,'new_poker_training_started':False}
+(out/'result.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n')
+files=[]
+for p in sorted(out.iterdir()):
+ if p.is_file() and p.name!='manifest.json':
+  b=p.read_bytes(); files.append({'file':p.name,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+(out/'manifest.json').write_text(json.dumps({'status':status,'workflow_sha256':workflow_sha,'files':files},sort_keys=True,indent=2)+'\n')
+print(status,'archive members',len(files),'job seconds',durations)

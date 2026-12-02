@@ -1,0 +1,44 @@
+"""Archive exact-workflow local coverage and complete lanes before hosted CI."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+out = root / 'results/hosted-python312-shards/local-checks'
+head = 'ec5919c434c484c485a8b166f6223e5b7e60b657'
+workflow_sha = 'a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a'
+roles = ('base311','base312','optional311','optional312','hooks')
+if out.exists(): raise FileExistsError('retain existing local receipt')
+if subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()!=head: raise RuntimeError('wrong tested head')
+if subprocess.check_output(['git','status','--porcelain=v1'],cwd=root): raise RuntimeError('dirty tested head')
+sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+if sha(root/'.github/workflows/ci.yml')!=workflow_sha: raise ArithmeticError('tested workflow bytes changed')
+proof=json.loads((run/'coverage-proof.json').read_text())
+if (proof['workflow_sha256']!=workflow_sha or proof['all_count']!=347 or proof['shard_a_count']!=174 or proof['shard_b_count']!=173 or not proof['complete_disjoint_union']): raise ArithmeticError('fixed coverage proof changed')
+operator=json.loads((run/'operator.json').read_text())
+if operator['status']!='passed' or operator['head']!=head or operator['workflow_sha256']!=workflow_sha: raise ArithmeticError('complete local operator missing')
+result={}
+for role in roles:
+ job=json.loads((run/f'{role}.json').read_text())
+ if (job['status']!='passed' or job['head']!=head or job['workflow_sha256']!=workflow_sha or job['exit_code']!=0 or sha(run/f'{role}.log')!=job['log_sha256']): raise ArithmeticError(f'incomplete role: {role}')
+ result[role]={'elapsed_seconds':job['elapsed_seconds'],'log_sha256':job['log_sha256'],'environment':job['environment']}
+out.mkdir(parents=True)
+for name in ('coverage-proof.json','operator.json',*[f'{role}.json' for role in roles]): shutil.copyfile(run/name,out/name)
+for name in ('operator.stdout.log',*[f'{role}.log' for role in roles]):
+ with (out/(name+'.gz')).open('xb') as stream:
+  with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as gz: gz.write((run/name).read_bytes())
+shutil.copyfile(root/'.github/workflows/ci.yml',out/'workflow-ci.yml')
+shutil.copyfile(run/'coverage_operator.py',out/'coverage-operator.py.txt')
+shutil.copyfile(run/'run_checks.py',out/'run-checks.py.txt')
+shutil.copyfile(__file__,out/'archive-operator.py.txt')
+shutil.copyfile(root/'results/runs/dcfr-final-residual-source-20261130/optional-suites.json',out/'optional-suites.json')
+(out/'result.json').write_text(json.dumps({'status':'local_qualified_hosted_pending','head':head,'workflow_sha256':workflow_sha,'all_test_files':347,'shard_counts':[174,173],'local':result,'hosted_candidate_started':False,'poker_training_started':False},sort_keys=True,indent=2)+'\n')
+files=[]
+for p in sorted(out.iterdir()):
+ if p.is_file() and p.name!='manifest.json': files.append({'file':p.name,'bytes':p.stat().st_size,'sha256':sha(p)})
+(out/'manifest.json').write_text(json.dumps({'status':'local_qualified_hosted_pending','workflow_sha256':workflow_sha,'files':files},sort_keys=True,indent=2)+'\n')
+print('local archive members',len(files))

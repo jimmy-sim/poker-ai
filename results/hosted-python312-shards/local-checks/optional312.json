@@ -1,0 +1,50 @@
+{
+  "role": "optional312",
+  "owner": "active Codex session",
+  "head": "ec5919c434c484c485a8b166f6223e5b7e60b657",
+  "workflow_sha256": "a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a",
+  "environment": {
+    "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/optional312",
+    "UV_PYTHON": "3.12.15",
+    "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+    "UV_OFFLINE": "1"
+  },
+  "started_utc": "2026-12-02T04:37:28.605455+00:00",
+  "parent_pid": 12285,
+  "commands": [
+    [
+      "uv",
+      "run",
+      "--locked",
+      "--all-extras",
+      "python",
+      "-c"
+    ],
+    [
+      "uv",
+      "run",
+      "--locked",
+      "--all-extras",
+      "pytest",
+      "-q"
+    ],
+    [
+      "uv",
+      "run",
+      "--locked",
+      "--all-extras",
+      "python",
+      "-c"
+    ]
+  ],
+  "status": "passed",
+  "log": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/hosted-python312-shards-20261201/optional312.log",
+  "cap_seconds_per_command": 2400,
+  "command_index": 2,
+  "child_pid": 28334,
+  "command_deadline_utc": "2026-12-02T05:24:40.086772+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 431.8030712499749,
+  "finished_utc": "2026-12-02T04:44:40.410096+00:00",
+  "log_sha256": "b6c3370f738d0b4a7b796d5333264f3003101aa4ddf56cd4dd749cf2e447ec2c"
+}

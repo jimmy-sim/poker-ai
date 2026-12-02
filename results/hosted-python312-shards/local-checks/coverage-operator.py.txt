@@ -1,0 +1,53 @@
+"""Prove the candidate workflow's two Python 3.12 shards cover every test file."""
+import hashlib
+import json
+from pathlib import Path
+
+import yaml
+
+root = Path.cwd()
+workflow = root / '.github/workflows/ci.yml'
+raw = workflow.read_bytes()
+config = yaml.safe_load(raw)
+check = config['jobs']['check']
+assert check['timeout-minutes'] == 35
+matrix = check['strategy']['matrix']['include']
+assert [(row['job_name'], row['exact-python'], row['exact-numpy'], row['shard']) for row in matrix] == [
+    ('Python 3.11 shard A', '3.11.17', '2.4.6', '0'),
+    ('Python 3.11 shard B', '3.11.17', '2.4.6', '1'),
+    ('Python 3.12 shard A', '3.12.15', '2.5.4', '0'),
+    ('Python 3.12 shard B', '3.12.15', '2.5.4', '1'),
+]
+steps = {step['name']: step for step in check['steps']}
+run = steps['Check fast tests']['run']
+assert 'Path("tests").rglob("test_*.py")' in run
+assert 'Path("tests").rglob("*_test.py")' in run
+assert 'i%2==int(os.environ["FAST_TEST_SHARD"])' in run
+assert "pytest -q -m 'not slow' \"${test_files[@]}\"" in run
+assert 'make lint typecheck' == steps['Check lint, formatting, and types']['run'].strip()
+assert 'pre-commit run --all-files' in steps['Validate and run commit hooks']['run']
+assert config['jobs']['python311']['needs'] == 'check'
+files = sorted({*Path('tests').rglob('test_*.py'), *Path('tests').rglob('*_test.py')})
+assert len(files) >= 2 and all(p.is_file() and not p.is_symlink() for p in files)
+all_paths = [p.as_posix() for p in files]
+a = all_paths[::2]
+b = all_paths[1::2]
+assert a and b and not (set(a) & set(b)) and set(a) | set(b) == set(all_paths)
+record = {
+    'workflow_sha256': hashlib.sha256(raw).hexdigest(),
+    'all_count': len(all_paths),
+    'shard_a_count': len(a),
+    'shard_b_count': len(b),
+    'complete_disjoint_union': True,
+    'all_paths': all_paths,
+    'shard_a_paths': a,
+    'shard_b_paths': b,
+    'test_file_sha256': {p.as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+    'timeout_minutes_unchanged': 35,
+    'slow_marker_unchanged': True,
+    'runtime_pins_unchanged': True,
+    'all_file_hooks_unchanged': True,
+}
+out = root / 'results/runs/hosted-python312-shards-20261201/coverage-proof.json'
+out.write_text(json.dumps(record, sort_keys=True, indent=2) + '\n')
+print('complete disjoint 3.12 coverage:', len(all_paths), len(a), len(b), record['workflow_sha256'])
