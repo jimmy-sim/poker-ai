@@ -1,0 +1,7 @@
+{
+  "stage": "prequalification_focused_lint",
+  "command": "uv run --locked ruff check scripts/dcfr_high_spr_80m_new_physical scripts/*dcfr_high_spr_80m_new_physical.py tests/test_dcfr_high_spr_80m_new_physical_contract.py",
+  "exit_code": 2,
+  "earliest_cause": "global uv 0.13.9 conflicts with repository required uv ==0.13.5 before Ruff ran",
+  "scientific_work_started": false
+}

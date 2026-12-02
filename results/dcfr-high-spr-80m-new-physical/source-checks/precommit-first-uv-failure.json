@@ -1,0 +1,8 @@
+{
+  "stage": "prequalification_source_commit",
+  "attempt": "git commit -m Implement isolated 80m physical transfer source",
+  "status": "failed_retained",
+  "earliest_cause": "commit hook resolved global uv 0.13.9; repository requires uv ==0.13.5; Ruff hooks did not execute",
+  "correction": "rerun same staged commit with official checksum-verified isolated uv 0.13.5 prepended to PATH",
+  "scientific_work_started": false
+}

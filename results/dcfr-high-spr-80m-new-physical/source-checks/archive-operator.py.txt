@@ -1,0 +1,116 @@
+"""Retain PR #144 source qualification only after all exact-head gates pass."""
+
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
+here = pathlib.Path(__file__).resolve().parent
+root = here.parents[2]
+out = root / "results/dcfr-high-spr-80m-new-physical/source-checks"
+head = "261e9e2b148d42345b15a472b7ef57007b260306"
+protocol_head = "9ec536862ede95edb629148a4fb891d85b877d9f"
+fingerprint = "6a28a881ea54f0b7adcd0b6e7b423e32e715ca5bbcbef9b47a17285da4ec42c7"
+workflow_sha = "a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a"
+required = {
+    "Python 3.11 shard A",
+    "Python 3.11 shard B",
+    "Python 3.12 shard A",
+    "Python 3.12 shard B",
+    "Python 3.11",
+}
+sys.path.insert(0, str(root / "scripts"))
+from dcfr_high_spr_80m_new_physical.gate import source_files, source_fingerprint  # noqa: E402
+
+
+def sha(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(path: pathlib.Path, value: object) -> None:
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+if out.exists():
+    raise FileExistsError("retain prior source receipt or partial archive")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=root):
+    raise RuntimeError("source archive requires clean checkout")
+if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != head:
+    raise RuntimeError("wrong tested-source revision")
+if source_fingerprint(root) != fingerprint:
+    raise ArithmeticError("new source fingerprint changed")
+if sha(root / ".github/workflows/ci.yml") != workflow_sha:
+    raise ArithmeticError("tested workflow changed")
+operator = json.loads((here / "operator.json").read_text())
+if operator["status"] != "passed" or operator["head"] != head or operator["source_fingerprint"] != fingerprint:
+    raise ArithmeticError("complete exact-source local operator required")
+roles = {}
+for role in ("base311", "base312", "optional311", "optional312", "hooks"):
+    job = json.loads((here / f"{role}.json").read_text())
+    if (job["status"] != "passed" or job["head"] != head
+        or job["workflow_sha256"] != workflow_sha or job["exit_code"] != 0
+        or sha(here / f"{role}.log") != job["log_sha256"]):
+        raise ArithmeticError(f"local source role failed: {role}")
+    roles[role] = {
+        "elapsed_seconds": job["elapsed_seconds"],
+        "log_sha256": job["log_sha256"],
+        "environment": job["environment"],
+    }
+if len(json.loads((here / "optional-suites.json").read_text())) != 82:
+    raise ArithmeticError("fixed optional test list changed")
+for name, expected in (("protocol-ci.json", protocol_head), ("source-head-ci.json", head)):
+    ci = json.loads((here / name).read_text())
+    if (ci["status"] != "completed" or ci["conclusion"] != "success"
+        or ci["headSha"] != expected or len(ci["jobs"]) != 5
+        or {job["name"] for job in ci["jobs"]} != required
+        or any(job["conclusion"] != "success" for job in ci["jobs"])):
+        raise ArithmeticError(f"five-job exact-head hosted gate failed: {name}")
+uv = here / "tools/uv"
+if sha(uv) != "7dad6047467a9d6b081c033cb3efed9ba39a4799c698d09e6cd598f3a6a32338":
+    raise ArithmeticError("isolated uv binary changed")
+if "uv 0.13.5" not in subprocess.check_output([str(uv), "--version"], text=True):
+    raise ArithmeticError("wrong uv executable")
+
+out.mkdir(parents=True)
+for name in (
+    "operator.json", "operator.stdout.log", "optional-suites.json",
+    "focused-first-uv-failure.json", "focused-collection-failure.json",
+    "precommit-first-uv-failure.json", "protocol-ci.json", "source-head-ci.json",
+):
+    shutil.copyfile(here / name, out / name)
+for role in ("base311", "base312", "optional311", "optional312", "hooks"):
+    shutil.copyfile(here / f"{role}.json", out / f"{role}.json")
+for name in (
+    "base311.log", "base312.log", "optional311.log", "optional312.log",
+    "hooks.log", "protocol-ci.log", "source-head-ci.log",
+):
+    (out / (name + ".gz")).write_bytes(gzip.compress((here / name).read_bytes(), mtime=0))
+shutil.copyfile(here / "run-checks.py", out / "operator-source.py.txt")
+shutil.copyfile(__file__, out / "archive-operator.py.txt")
+save(out / "source-files.json", source_files(root))
+save(out / "tool-provenance.json", {
+    "version": subprocess.check_output([str(uv), "--version"], text=True).strip(),
+    "isolated_binary_sha256": sha(uv),
+    "official_release_archive_sha256": "743f85035a1996ecb350659e01cd9faea9709829be09b1b4b03c73eaf3c9cd73",
+    "global_uv_mismatch_retained": True,
+})
+save(out / "result.json", {
+    "status": "source_qualified", "head": head, "source_fingerprint": fingerprint,
+    "workflow_sha256": workflow_sha, "local": roles,
+    "protocol_head_ci": "https://github.com/jimmy-sim/poker-ai/actions/runs/46818734967",
+    "source_head_ci": "https://github.com/jimmy-sim/poker-ai/actions/runs/46829078179",
+    "github_source_blobs_verified": 15,
+    "prequalification_failures_retained": True,
+    "new_board_or_strength_outcome_started": False,
+})
+files = [
+    {"file": p.name, "bytes": p.stat().st_size, "sha256": sha(p)}
+    for p in sorted(out.iterdir()) if p.name != "manifest.json"
+]
+save(out / "manifest.json", {
+    "status": "source_qualified", "source_fingerprint": fingerprint, "files": files
+})
+print("source receipt members", len(files))
