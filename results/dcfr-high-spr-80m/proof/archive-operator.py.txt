@@ -1,0 +1,53 @@
+"""Publish the single fictional proof and all retained raw evidence."""
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+
+root = pathlib.Path.cwd()
+run = root / 'results/runs/dcfr-high-spr-80m-proof-20261201'
+out = root / 'results/dcfr-high-spr-80m/proof'
+if out.exists():
+    raise FileExistsError('retain earlier proof archive')
+source = json.loads((root / 'results/dcfr-high-spr-80m/source-checks/result.json').read_text())
+raw = json.loads((run / 'raw/result.json').read_text())
+job = json.loads((run / 'exit.json').read_text())
+ci = json.loads((run / 'receipt-head-ci.json').read_text())
+assert raw['status'] == 'completed' and raw['stage'] == 'proof'
+assert raw['fixture'] == 'fictional signal game' and raw['real_policy_opened'] is False
+assert raw['captures_per_arm'] == 6 and len(raw['arms']) == 2
+assert raw['source_fingerprint'] == source['source_fingerprint']
+assert job['head'] == ci['headSha'] == raw['head'] == '19e1a806b8c7b58da69d3b89080371b611721711'
+assert ci['status'] == 'completed' and ci['conclusion'] == 'success'
+assert {x['name'] for x in ci['jobs']} == {'Python 3.11 shard A', 'Python 3.11 shard B', 'Python 3.12', 'Python 3.11'}
+assert all(x['conclusion'] == 'success' for x in ci['jobs'])
+assert job['exit_code'] == 0 and not job['timed_out'] and job['elapsed_seconds'] < 180
+shutil.copytree(run / 'raw', out / 'raw')
+for name in ('job.json', 'exit.json', 'proof.log', 'receipt-head-ci.json'):
+    shutil.copyfile(run / name, out / name)
+shutil.copyfile(run / 'stage_launcher.py', out / 'stage-launcher.py.txt')
+shutil.copyfile(__file__, out / 'archive-operator.py.txt')
+with (out / 'receipt-head-ci.log.gz').open('xb') as stream:
+    with gzip.GzipFile(fileobj=stream, mode='wb', mtime=0) as gz:
+        gz.write((run / 'receipt-head-ci.log').read_bytes())
+result = {
+    'status': 'proof_passed',
+    'head': job['head'],
+    'source_fingerprint': raw['source_fingerprint'],
+    'stage': 'proof',
+    'fictional_only': True,
+    'real_policy_opened': False,
+    'paths': 2,
+    'whole_seconds': job['elapsed_seconds'],
+    'whole_cap_seconds': 180,
+    'receipt_head_ci_url': 'https://github.com/jimmy-sim/poker-ai/actions/runs/46778170023',
+}
+(out / 'result.json').write_text(json.dumps(result, sort_keys=True, indent=2) + '\n')
+files = []
+for item in sorted(out.rglob('*')):
+    if item.is_file() and item.name != 'manifest.json':
+        content = item.read_bytes()
+        files.append({'file': item.relative_to(out).as_posix(), 'bytes': len(content), 'sha256': hashlib.sha256(content).hexdigest()})
+(out / 'manifest.json').write_text(json.dumps({'status': 'proof_passed', 'source_fingerprint': raw['source_fingerprint'], 'files': files}, sort_keys=True, indent=2) + '\n')
+print('proof archive members', len(files))

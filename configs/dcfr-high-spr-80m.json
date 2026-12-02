@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "issue": 4,
+  "parent_merge": "a1e268d37b05ac0c7cc6fc4fbf274e8ef72729c4",
+  "question": "Does unchanged 80m exact-turn DCFR reduce the PR141 dry B turn and wet A river residuals and remain at least as strong as a freshly trained 80m signed control?",
+  "scope": "Four dependent, already outcome-inspected PR141 physical inputs on two known high-SPR public templates; no unseen-template, seed-replication, full-game, or default claim.",
+  "inputs": [
+    {"name": "high_dry_oop_a", "path": "configs/dcfr-high-spr-physical-transfer-spots/high_dry_oop_a.json", "sha256": "87e2db19fff28f4754b243551b0bc1c8d5d807d22448a085dcffd1ca61e63755"},
+    {"name": "high_wet_ip_a", "path": "configs/dcfr-high-spr-physical-transfer-spots/high_wet_ip_a.json", "sha256": "b8631d189017e980a8b024aa46e343d3a0019e2d5bb17a78af34580df37b1527"},
+    {"name": "high_dry_oop_b", "path": "configs/dcfr-high-spr-physical-transfer-spots/high_dry_oop_b.json", "sha256": "382f7bc7bc357ee2207f5246e8d6a4888c77dcd47bc99d2e61e6c9d1297843f4"},
+    {"name": "high_wet_ip_b", "path": "configs/dcfr-high-spr-physical-transfer-spots/high_wet_ip_b.json", "sha256": "d2ecb858f0a37dfa308d9abb69dbd389898c0f11b7f487f510ebbbdb51995137"}
+  ],
+  "pinned_sha256": {
+    "results/dcfr-high-spr-physical-transfer/own/manifest.json": "c91f7ba1de56b34239ab80e656ec692b21320aa5ccfc184eb79b92b17d8d54ed",
+    "results/dcfr-high-spr-physical-transfer/report/manifest.json": "da0aad9ab235c511842e1e95da3bf6f74a696e7b35cd2afc00d4f107374b8ba9",
+    "results/dcfr-high-spr-physical-transfer/report/report.json": "46b49632cc82cfd9223635bdd2bccd98cb398476a2cb274f93ccd40799e465a7",
+    "results/dcfr-high-spr-physical-transfer/final-checks/manifest.json": "2101b53220186b8876e69db6f34cb35be2f15c51b987a6f2d61ead0bd577000e",
+    "uv.lock": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c"
+  },
+  "historical_source_fingerprints": {
+    "signed_control": "4ab36412d18231aada57b9cc4a4e96c9491f3e37418f8794e7768d3d19073eb0",
+    "dcfr_candidate": "65e92eb5ee697e9391952b5b34a7fd4d612d2dc88000bde06f0b598ece732feb",
+    "pr141_isolated_source": "97b1eb8fc46eea620048ab1e1eb06072f00dd460d699dd952013454f932f9c57"
+  },
+  "training": {
+    "arms": ["historical_signed_linear_control", "historical_dcfr_isolated_accounting_candidate"],
+    "game_order": ["high_dry_oop_a", "high_wet_ip_a", "high_dry_oop_b", "high_wet_ip_b"],
+    "worker_0": "four_controls_in_game_order",
+    "worker_1": "four_candidates_in_game_order",
+    "fresh_uniform_t1": true,
+    "full_expected_traversal": true,
+    "stochastic_rng_used": false,
+    "seed_metadata": 0,
+    "work_labels": [40000000, 80000000],
+    "readouts": ["current", "average"],
+    "actual_pair_work_equal": true,
+    "replay_probability_error_max_inclusive": 1e-09,
+    "replay_scalar_error_chips_max_inclusive": 1e-09
+  },
+  "metrics": {
+    "primary": "80m_average_exact_restricted_NashConv_over_two_chips_divided_by_four_chip_initial_pot",
+    "scalar_cases": 32,
+    "paired_comparisons": ["80m_candidate_minus_published_40m_candidate", "80m_candidate_minus_fresh_80m_signed_control"],
+    "street": "exact_additive_turn_and_river_gain_chips",
+    "control_fixed_rows": "PR141 published control 40m average top three by street and game, exact index tie break",
+    "candidate_fixed_rows": {"high_dry_oop_b_turn": [22, 4420, 1], "high_wet_ip_a_river": [4035, 4070, 4100]},
+    "additive_error_chips_max_inclusive": 1e-09,
+    "negative_row_slack_chips_max": 1e-12,
+    "uncertainty": "four dependent deterministic known cases; descriptive paired range and median only"
+  },
+  "acceptance": {
+    "residual_cases": ["high_dry_oop_b", "high_wet_ip_a"],
+    "residual_80m_minus_40m_positive_max_inclusive": -0.0005,
+    "other_80m_minus_40m_positive_max_inclusive": 0.0002,
+    "any_80m_minus_40m_negative_min_exclusive": 0.0002,
+    "candidate_minus_80m_control_positive_max_inclusive": 0.0,
+    "candidate_minus_80m_control_negative_min_exclusive": 0.0002,
+    "candidate_absolute_initial_pots_max_inclusive": 0.01,
+    "whole_average_coverage_min_inclusive": 0.95,
+    "recall_violations": 0,
+    "other_complete": "inconclusive",
+    "failed_required_prerequisite": "inconclusive_before_strength_classification",
+    "default_promotion": false
+  },
+  "compute": {
+    "proof_whole_cap_seconds": 180,
+    "profile_paths": 24,
+    "profile_repeats_each_path": 3,
+    "profile_work_label": 5000000,
+    "profile_whole_cap_seconds": 900,
+    "own_admission": "2*(T+600)<7200, T=max worker sum of four per-path maximum whole_path_seconds*80m/actual_profile_work across three repeats",
+    "own_whole_cap_seconds": 7200,
+    "reference_admission_forecast_seconds": 630.726,
+    "reference_whole_cap_seconds": 900,
+    "report_whole_cap_seconds": 3600,
+    "worker_rss_bytes_exclusive": 1500000000,
+    "failure_save_seconds_inside_each_cap": 120
+  },
+  "reference": {
+    "package": "open-spiel",
+    "version": "2.0.2",
+    "license": "Apache-2.0",
+    "installed_license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "comparison_only": true,
+    "scalar_error_chips_exclusive": 1e-09
+  },
+  "publication": "protocol and machine contract; isolated qualified source and full receipt; fictional proof; complete profile; separate own admission; one complete own run and all policies published before reference admission/audit; fixed report; final exact-source local/optional/hooks/hosted; solo review and history-preserving merge",
+  "stopping": "Any required gate failure ends this study inconclusive before strength classification with failures retained; no scientific retry, case replacement, favorable checkpoint selection, threshold or cap change."
+}
