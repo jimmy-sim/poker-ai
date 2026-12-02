@@ -1,0 +1,8 @@
+{
+  "stage": "prequalification_focused_test",
+  "command": "pinned uv 0.13.5 run --locked pytest -q tests/test_dcfr_high_spr_80m_new_physical_contract.py",
+  "exit_code": 2,
+  "earliest_cause": "new test omitted explicit scripts import path; focused collection raised ModuleNotFoundError before tests",
+  "correction": "new test adds repository scripts path; same locked focused test then passed 10/10",
+  "scientific_work_started": false
+}

@@ -1,0 +1,16 @@
+{
+  "consequence": "No fixed report.json, coverage/additive decision report, final exact-report local/optional/hosted qualification or accepted strength classification.",
+  "earliest_error": "FileNotFoundError at scripts/dcfr_high_spr_80m_new_physical/report.py:433 reading results/dcfr-high-spr-80m-new-physical/own/started.json",
+  "gate": "fixed_decision_report",
+  "native_head": "ae945d33705764b07e5c31ac13445a0a983c50ca",
+  "no_retry": "Do not alter frozen source fingerprint, archive manifest/receipt, raw data, thresholds, seeds or caps; do not rerun this report to obtain acceptance.",
+  "preceding_gates": "Source, selection, proof, profile, own admission, own study, own publication, reference admission, independent 32-scalar audit and native-head CI passed.",
+  "raw_start_sha256": "25a53709dae5bf9e85c6c63386315ad0b5fc697c9be825092418c7b54b438409",
+  "report_attempts": 1,
+  "report_elapsed_seconds": 118.91702820800128,
+  "report_exit_code": 1,
+  "report_timed_out": false,
+  "root_cause": "Own archive stores the identical retained start record at own/raw/started.json, while frozen report requires own/started.json.",
+  "source_fingerprint": "6a28a881ea54f0b7adcd0b6e7b423e32e715ca5bbcbef9b47a17285da4ec42c7",
+  "status": "stopped_inconclusive_before_strength_classification"
+}

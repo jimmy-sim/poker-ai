@@ -1,0 +1,50 @@
+{
+  "role": "optional311",
+  "owner": "active Codex session",
+  "head": "261e9e2b148d42345b15a472b7ef57007b260306",
+  "workflow_sha256": "a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a",
+  "environment": {
+    "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/optional311",
+    "UV_PYTHON": "3.11.17",
+    "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+    "UV_OFFLINE": "1"
+  },
+  "started_utc": "2026-12-02T06:42:43.632985+00:00",
+  "parent_pid": 31473,
+  "commands": [
+    [
+      "uv",
+      "run",
+      "--locked",
+      "--all-extras",
+      "python",
+      "-c"
+    ],
+    [
+      "uv",
+      "run",
+      "--locked",
+      "--all-extras",
+      "pytest",
+      "-q"
+    ],
+    [
+      "uv",
+      "run",
+      "--locked",
+      "--all-extras",
+      "python",
+      "-c"
+    ]
+  ],
+  "status": "passed",
+  "log": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/dcfr-high-spr-80m-new-physical-20261201/optional311.log",
+  "cap_seconds_per_command": 2400,
+  "command_index": 2,
+  "child_pid": 47248,
+  "command_deadline_utc": "2026-12-02T07:31:25.942922+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 524.0247979999986,
+  "finished_utc": "2026-12-02T06:51:27.655686+00:00",
+  "log_sha256": "6803c1d8b141a8df5f722b4f2d9b88dfae63a9f8cba6edd11df023010e271e54"
+}

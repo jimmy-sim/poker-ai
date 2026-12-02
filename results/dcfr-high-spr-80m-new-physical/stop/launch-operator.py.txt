@@ -1,0 +1,61 @@
+"""One fixed decision report attempt after exact native-head qualification."""
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+root=Path(__file__).resolve().parents[3]
+run=Path(__file__).resolve().parent
+output=run/'report-raw'
+for p in (output,run/'report-job.json',run/'report-exit.json',run/'report.log'):
+    if p.exists() or p.is_symlink():raise SystemExit(f'retain earlier report attempt: {p}')
+if subprocess.check_output(['git','status','--porcelain=v1'],cwd=root):
+    raise SystemExit('report requires clean published checkout')
+head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+if head!='ae945d33705764b07e5c31ac13445a0a983c50ca':
+    raise SystemExit('published native head changed before report')
+sys.path.insert(0,str(root/'scripts'))
+from dcfr_high_spr_80m_new_physical.gate import NATIVE,require_archive,require_own,source_fingerprint  # noqa: E402
+fingerprint=source_fingerprint(root)
+if fingerprint!='6a28a881ea54f0b7adcd0b6e7b423e32e715ca5bbcbef9b47a17285da4ec42c7':
+    raise SystemExit('tested source fingerprint changed')
+require_own(root,fingerprint)
+require_archive(root,root/NATIVE,'native_audited',fingerprint)
+ci=json.loads((run/'native-head-ci.json').read_text())
+required={'Python 3.11 shard A','Python 3.11 shard B','Python 3.12 shard A','Python 3.12 shard B','Python 3.11'}
+if (ci['headSha']!=head or ci['status']!='completed' or ci['conclusion']!='success'
+    or {j['name'] for j in ci['jobs']}!=required
+    or any(j['conclusion']!='success' for j in ci['jobs'])):
+    raise SystemExit('native-head hosted gate incomplete')
+env=os.environ.copy()
+if 'PYTHONPATH' in env:raise SystemExit('PYTHONPATH forbidden')
+env.update(UV_PROJECT_ENVIRONMENT=str(root/'results/runs/guarded-skip-requalification-20261118/envs/base311'),
+           UV_PYTHON='3.11.17',UV_CACHE_DIR='/private/tmp/poker-uv-pr130',UV_OFFLINE='1')
+command=['uv','run','--locked','python','scripts/report_dcfr_high_spr_80m_new_physical.py','--output',str(output)]
+record=dict(owner='active Codex session',parent_pid=os.getpid(),head=head,command=command,
+            deadline_utc=(datetime.now(timezone.utc)+timedelta(seconds=3600)).isoformat(),
+            environment={k:env[k] for k in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR','UV_OFFLINE')},
+            source_fingerprint=fingerprint,whole_cap_seconds=3600,failure_reserve_inside_cap_seconds=120,
+            log=str(run/'report.log'),started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+with (run/'report.log').open('x') as log:
+    started=time.monotonic();process=subprocess.Popen(command,cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    record['pid']=process.pid
+    (run/'report-job.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+    try:code=process.wait(timeout=3600);timed_out=False
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid,signal.SIGTERM)
+        try:process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid,signal.SIGKILL);process.wait()
+        code,timed_out=process.returncode,True
+record.update(exit_code=code,timed_out=timed_out,elapsed_seconds=time.monotonic()-started,
+              log_sha256=hashlib.sha256((run/'report.log').read_bytes()).hexdigest(),
+              finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+(run/'report-exit.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+print(json.dumps({k:record[k] for k in ('pid','exit_code','timed_out','elapsed_seconds')}))
+if code or timed_out:sys.exit(1)

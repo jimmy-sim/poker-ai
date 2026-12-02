@@ -1,0 +1,138 @@
+"""One persistent exact-source base, optional and hook qualification operator."""
+
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).resolve().parent
+HEAD = "261e9e2b"
+FINGERPRINT = "a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a"
+SOURCE_FINGERPRINT = "6a28a881ea54f0b7adcd0b6e7b423e32e715ca5bbcbef9b47a17285da4ec42c7"
+ROLES = ("base311", "base312", "optional311", "optional312", "hooks")
+CAP = 2400
+files = json.loads(
+    (HERE / "optional-suites.json").read_text()
+)
+assert len(files) == len(set(files)) == 82
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+assert head.startswith(HEAD) and len(head) == 40
+assert not subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=ROOT)
+assert not (HERE / "operator.json").exists()
+assert not any((HERE / f"{role}.json").exists() for role in ROLES)
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def save(path: Path, value: dict[str, object]) -> None:
+    path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def guard(role: str, expected_env: Path, expected_python: str) -> str:
+    optional = role.startswith("optional")
+    return f'''import hashlib,json,pathlib,subprocess,sys,numpy,poker_ai,pytest,mypy
+from importlib.metadata import distribution,version
+r=pathlib.Path.cwd(); e=pathlib.Path({str(expected_env)!r}); sys.path.insert(0,str(r/'scripts'))
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip()=={head!r}
+assert not subprocess.check_output(['git','status','--porcelain=v1'],cwd=r)
+assert hashlib.sha256((r/'.github/workflows/ci.yml').read_bytes()).hexdigest()=={FINGERPRINT!r}
+from dcfr_high_spr_80m_new_physical.gate import source_fingerprint
+assert source_fingerprint(r)=={SOURCE_FINGERPRINT!r}
+assert pathlib.Path(sys.executable).absolute()==e/'bin/python' and pathlib.Path(sys.prefix).absolute()==e
+assert sys.version.split()[0]=={expected_python!r}
+assert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')
+assert pathlib.Path(pytest.__file__).resolve().is_relative_to(e)
+assert pathlib.Path(mypy.__file__).resolve().is_relative_to(e)
+for name in ('pytest','mypy'):
+ lines=(e/'bin'/name).read_text().splitlines(); assert len(lines)>1 and str(e/'bin/python') in lines[1]
+assert numpy.__version__=={'2.4.6' if expected_python.startswith('3.11') else '2.5.4'!r}
+if {optional!r}:
+ assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'
+ p=distribution('open-spiel'); licenses=[f for f in p.files or () if str(f).endswith('licenses/LICENSE')]; assert len(licenses)==1
+ assert hashlib.sha256(pathlib.Path(str(p.locate_file(licenses[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+print(json.dumps(dict(head={head!r},role={role!r},executable=sys.executable,prefix=sys.prefix,python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),poker_ai_path=str(poker_ai.__file__))))
+'''
+
+
+def commands(role: str, env_path: Path, py: str) -> list[list[str]]:
+    pre = ["uv", "run", "--locked"]
+    if role.startswith("optional"):
+        pre.append("--all-extras")
+    pre += ["python", "-c", guard(role, env_path, py)]
+    if role == "hooks":
+        return [["uv", "run", "--locked", "pre-commit", "run", "--all-files"]]
+    if role.startswith("base"):
+        return [pre, ["make", "check"], pre]
+    return [pre, ["uv", "run", "--locked", "--all-extras", "pytest", "-q", *files], pre]
+
+
+operator: dict[str, object] = dict(
+    owner="active Codex session",
+    head=head,
+    workflow_sha256=FINGERPRINT,
+    source_fingerprint=SOURCE_FINGERPRINT,
+    pid=os.getpid(),
+    started_utc=now(),
+    roles=ROLES,
+    status="running",
+)
+save(HERE / "operator.json", operator)
+try:
+    for role in ROLES:
+        env = os.environ.copy()
+        py = "3.12.15" if role.endswith("312") else "3.11.17"
+        env_path = ROOT / "results/runs/guarded-skip-requalification-20261118/envs" / role.replace("hooks", "base311")
+        env.update(UV_PROJECT_ENVIRONMENT=str(env_path), UV_PYTHON=py, UV_CACHE_DIR="/private/tmp/poker-uv-pr130", UV_OFFLINE="1")
+        if "PYTHONPATH" in env:
+            raise RuntimeError("PYTHONPATH forbidden for exact-source qualification")
+        sequence = commands(role, env_path, py)
+        record: dict[str, object] = dict(
+            role=role,
+            owner="active Codex session",
+            head=head,
+            workflow_sha256=FINGERPRINT,
+            environment={name: env[name] for name in ("UV_PROJECT_ENVIRONMENT", "UV_PYTHON", "UV_CACHE_DIR", "UV_OFFLINE")},
+            started_utc=now(),
+            parent_pid=os.getpid(),
+            commands=[item[:6] for item in sequence],
+            status="running",
+            log=str(HERE / f"{role}.log"),
+            cap_seconds_per_command=CAP,
+        )
+        save(HERE / f"{role}.json", record)
+        start = time.perf_counter()
+        with (HERE / f"{role}.log").open("x") as stream:
+            for index, command in enumerate(sequence):
+                stream.write(json.dumps(dict(command_index=index, command_prefix=command[:6])) + "\n")
+                stream.flush()
+                child = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+                record.update(command_index=index, child_pid=child.pid, command_deadline_utc=(datetime.now(timezone.utc) + timedelta(seconds=CAP)).isoformat())
+                save(HERE / f"{role}.json", record)
+                try:
+                    code = child.wait(timeout=CAP)
+                except subprocess.TimeoutExpired:
+                    os.killpg(child.pid, signal.SIGTERM)
+                    child.wait()
+                    code = 124
+                if code:
+                    break
+        record.update(status="passed" if code == 0 else "failed", exit_code=code, elapsed_seconds=time.perf_counter() - start, finished_utc=now(), log_sha256=hashlib.sha256((HERE / f"{role}.log").read_bytes()).hexdigest())
+        save(HERE / f"{role}.json", record)
+        if code:
+            raise RuntimeError(f"{role} failed {code}")
+    operator["status"] = "passed"
+except Exception as exc:
+    operator.update(status="failed", failure=str(exc))
+finally:
+    operator["finished_utc"] = now()
+    save(HERE / "operator.json", operator)
+if operator["status"] != "passed":
+    sys.exit(1)
