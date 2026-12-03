@@ -1,0 +1,69 @@
+"""Independent standard-library audit of one saved-checkpoint raw output."""
+
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+RUN = Path(__file__).resolve().parent
+raw_bytes = (RUN / "trace-raw.json").read_bytes()
+raw = json.loads(raw_bytes)
+parent = json.loads(
+    (ROOT / "results/pr146-candidate-ranked-trace/raw/raw-trace.json").read_bytes()
+)
+saved = json.loads(
+    gzip.decompress(
+        (ROOT / "results/pr144-report-recovery/report/raw-report.json.gz").read_bytes()
+    )
+)
+assert raw["status"] == "completed_read_only" and len(raw["cases"]) == 16
+assert saved["status"] == "completed" and len(saved["cases"]) == 32
+parent_rows = {spot["game"]: spot["rows"] for spot in parent["inputs"]}
+published = {
+    (row["game"], row["arm"], row["work_label"], row["readout"]): row
+    for row in saved["cases"]
+}
+observed = set()
+maximum_scalar_error = 0.0
+maximum_selected_error = 0.0
+for case in raw["cases"]:
+    key = (case["game"], case["arm"], case["work_label"], case["readout"])
+    assert key not in observed and key in published
+    observed.add(key)
+    prior = published[key]
+    error = abs(case["exploitability_chips"] - prior["exploitability_chips"])
+    maximum_scalar_error = max(maximum_scalar_error, error)
+    assert error < 1e-9 and case["policy_sha256"] == prior["policy_sha256"]
+    rows = case["rows"]
+    assert len(rows) == len(parent_rows[case["game"]])
+    for actual, selected in zip(rows, parent_rows[case["game"]], strict=True):
+        for name in ("rank", "exact_info", "street", "seat", "hole", "board", "pot_chips", "legal_actions"):
+            assert actual[name] == selected[name]
+        vector = prior[
+            "turn_row_contributions_chips"
+            if selected["street"] == "TURN"
+            else "river_row_contributions_chips"
+        ]
+        difference = abs(actual["additive_contribution_chips"] - vector[actual["exact_info"]])
+        maximum_selected_error = max(maximum_selected_error, difference)
+        assert difference < 1e-9
+    total = math.fsum(row["additive_contribution_chips"] for row in rows)
+    assert abs(total - case["selected_chips"]) < 1e-9
+    group = rows[:26] if case["game"] == "high_wet_ip_b" else rows[:1]
+    assert abs(math.fsum(row["additive_contribution_chips"] for row in group)
+               - case["fixed_group_chips"]) < 1e-9
+assert len(observed) == 16
+assert len(raw["comparisons"]["across_work"]) == 4
+assert len(raw["comparisons"]["current_average"]) == 8
+assert len(raw["comparisons"]["paired"]) == 8
+result = {
+    "status": "passed", "trace_sha256": hashlib.sha256(raw_bytes).hexdigest(), "cases": 16, "selected_rows_per_case": {k: len(v) for k, v in parent_rows.items()},
+    "maximum_scalar_error_chips": maximum_scalar_error,
+    "maximum_selected_row_error_chips": maximum_selected_error,
+}
+(RUN / "independent-trace-verification.json").write_text(
+    json.dumps(result, sort_keys=True, indent=2) + "\n"
+)
+print(json.dumps(result, sort_keys=True))
