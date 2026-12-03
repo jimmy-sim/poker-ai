@@ -125,13 +125,18 @@ def test_saved_identity_and_receipt_guard() -> None:
         seat=1,
         hole=["6c", "9d"],
         board=["4h", "7c", "Ad", "Kd"],
-        pot=8,
+        pot_chips=8,
         legal_actions=["fold", "call"],
     )
     require_identity(identity, dict(identity))
     changed = dict(identity, board=["4h", "7c", "Ad", "Kh"])
     with pytest.raises(ArithmeticError, match="identity"):
         require_identity(identity, changed)
+    with pytest.raises(ArithmeticError, match="identity"):
+        require_identity(
+            identity,
+            {name: value for name, value in identity.items() if name != "pot_chips"},
+        )
     saved = dict(
         policy_sha256="abc", exploitability_chips=0.25, native_maximum_error_chips=0.0
     )

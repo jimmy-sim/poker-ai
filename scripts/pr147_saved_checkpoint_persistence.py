@@ -30,8 +30,18 @@ RAW_PARENT = Path("results/pr146-candidate-ranked-trace/raw")
 FINAL_PARENT = Path("results/pr146-candidate-ranked-trace/final-checks")
 REPORT = Path("results/pr144-report-recovery/report/raw-report.json.gz")
 OWN = Path("results/dcfr-high-spr-80m-new-physical/own")
-SOURCE_RECEIPT = Path("results/pr147-saved-checkpoint-persistence/source-checks")
+FIRST_SOURCE_RECEIPT = Path("results/pr147-saved-checkpoint-persistence/source-checks")
+FAILED_TRACE = Path("results/pr147-saved-checkpoint-persistence/failed-trace")
+SOURCE_RECEIPT = Path(
+    "results/pr147-saved-checkpoint-persistence/corrected-source-checks"
+)
 PINS = {
+    FIRST_SOURCE_RECEIPT / "manifest.json": (
+        "a50291f7b1a187de158f52d2242e48ae4f8d7b1fe3e9f4d8c66bb4bc4bffe6ab"
+    ),
+    FAILED_TRACE / "manifest.json": (
+        "2696680627aae8a5b15cb9652eb9b827804c70a084df206891f44f78d3dc2368"
+    ),
     RAW_PARENT / "manifest.json": (
         "b15c518dd99015b80a3d804341ddbd6c8f21ba197f0e80eea36171766f138703"
     ),
@@ -119,8 +129,12 @@ def authenticate(root: Path) -> str:
     if (
         verify_members(root / RAW_PARENT)["status"] != "completed_read_only"
         or verify_members(root / FINAL_PARENT)["status"] != "final_qualified"
+        or verify_members(root / FIRST_SOURCE_RECEIPT)["status"] != "source_qualified"
+        or verify_members(root / FAILED_TRACE)["status"] != "failed_before_policy_trace"
     ):
-        raise ArithmeticError("published parent diagnosis incomplete")
+        raise ArithmeticError(
+            "published diagnosis or failed correction evidence incomplete"
+        )
     receipt = verify_members(root / SOURCE_RECEIPT)
     script = Path("scripts/pr147_saved_checkpoint_persistence.py")
     test = Path("tests/test_pr147_saved_checkpoint_persistence.py")
@@ -208,14 +222,14 @@ def persistence(later: float, earlier: float) -> bool:
 def require_identity(actual: dict[str, Any], prior: dict[str, Any]) -> None:
     """Reject changed cards, seat, action menu or physical decision index."""
     if any(
-        actual[name] != prior[name]
+        name not in actual or name not in prior or actual[name] != prior[name]
         for name in (
             "exact_info",
             "street",
             "seat",
             "hole",
             "board",
-            "pot",
+            "pot_chips",
             "legal_actions",
         )
     ):
