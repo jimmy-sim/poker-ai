@@ -102,4 +102,10 @@ PYDECISIONS
 2. **Are row action values an instruction to take the listed best action?** No. They are conditional on a saved opponent and optimized continuation, and the traces differ by arm.
 3. **Do improving 40m→80m averages prove convergence or broader strength?** No. Two dependent deterministic checkpoints neither establish an asymptote nor validate transfer to new templates.
 
-**Final verification status:** documentation/evidence integrity and final hosted CI are pending at this draft stage. A failed required gate stops this diagnosis and leaves this raw analysis as retained partial evidence.
+**Final verification passed:** the [five-member final receipt](../results/pr145-saved-decision-diagnosis/final-checks/manifest.json)
+records exact report-head documentation links, unchanged source hashes, full
+source/raw archive integrity, eight representative rows, and all five
+[hosted report-head jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/47044226920)
+on `31c462e0`. This completes only the bounded read-only diagnosis. It does not
+change PR #144 or PR #145's inconclusive outcomes, merge either PR, promote a
+default, or start the recommended follow-up.
