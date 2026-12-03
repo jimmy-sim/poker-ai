@@ -11,13 +11,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from pr145_saved_decision_diagnosis import verify_members  # noqa: E402
 from pr146_candidate_ranked_trace import (  # noqa: E402
     PINS,
     cases_by_key,
     rank_rows,
     reconcile,
     require_identity,
-    verify_members,
 )
 
 
