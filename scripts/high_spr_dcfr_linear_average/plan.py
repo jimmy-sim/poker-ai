@@ -42,6 +42,12 @@ PINS = {
         "results/dcfr-high-spr-80m-new-physical/native/audit-exit.json"
     ): "df7e6bc9406d18e5696b1cf4fafd2cac148e4615497700db527c3804bae0e3a7",
     Path(
+        "results/known-high-spr-dcfr-linear-average/source-checks/manifest.json"
+    ): "c8032b910e3f020602da6d6797919ed503cdf988555c32c6b0620a312a8056be",
+    Path(
+        "results/known-high-spr-dcfr-linear-average/failed-proof/manifest.json"
+    ): "9421b435c316da05dab55507c303bc2a3ea9f93a9ca8dc4473f9fef0c17d04fb",
+    Path(
         "configs/dcfr-high-spr-80m-new-physical-spots/high_dry_oop_a.json"
     ): "b4cd7a58c83752216ee639583a8ce2143df62523e8838ff848ebcaad8b5d29b8",
     Path(

@@ -196,7 +196,7 @@ def run(stage: str, root: Path, output: Path) -> None:
             replay_path(scoring, folder)
             if len(saved["captures"]) != 6:
                 raise ArithmeticError("fictional readout grid incomplete")
-            record = dict(**math_record, captures=6, real_policy_opened=False)
+            record = dict(**math_record, captures=6)
         else:
             rows: list[dict[str, Any]] = []
             for repeat in range(3 if stage == "profile" else 1):

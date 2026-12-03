@@ -14,7 +14,7 @@ from high_spr_dcfr_linear_average.plan import (
     require_protocol,
 )
 
-SOURCE = OUTPUT_ROOT / "source-checks"
+SOURCE = OUTPUT_ROOT / "corrected-source-checks"
 PROOF = OUTPUT_ROOT / "proof"
 PROFILE = OUTPUT_ROOT / "profile"
 ADMISSION = OUTPUT_ROOT / "admission"
