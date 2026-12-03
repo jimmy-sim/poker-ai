@@ -1,0 +1,34 @@
+"""Exact report-head documentation, source-pin and evidence-integrity check."""
+import hashlib,json,re,subprocess
+from pathlib import Path
+root=Path(__file__).resolve().parents[3]
+head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+assert head=='31c462e0cd6d5ee846e17a1d6a89678d5c249733'
+assert not subprocess.check_output(['git','status','--porcelain=v1'],cwd=root)
+assert subprocess.check_output(['git','diff','--check'],cwd=root)==b''
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+source=json.loads((root/'results/pr145-saved-decision-diagnosis/source-checks/source-files.json').read_bytes())
+assert all(sha(root/p)==v for p,v in source.items())
+counts={}
+for stage in ('source-checks','analysis'):
+ folder=root/'results/pr145-saved-decision-diagnosis'/stage
+ manifest=json.loads((folder/'manifest.json').read_bytes())
+ listed=manifest['files']
+ assert len(listed)==len({x['file'] for x in listed})
+ assert sorted(x['file'] for x in listed)==sorted(p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file() and p.name!='manifest.json')
+ for x in listed:
+  p=folder/x['file'];assert p.stat().st_size==x['bytes'] and sha(p)==x['sha256']
+ counts[stage]=len(listed)
+report=root/'docs/pr145-saved-decision-diagnosis-result.md'
+text=report.read_text()
+assert text.count('- **high_')==8
+links=[]
+for target in re.findall(r'\]\(([^)#]+)',text):
+ if target.startswith(('http:','https:')):continue
+ assert (report.parent/target).exists(),target
+ links.append(target)
+ci=json.loads((root/'results/runs/pr145-saved-decision-diagnosis-20261202/report-head-ci.json').read_bytes())
+assert ci['headSha']==head and ci['status']=='completed' and ci['conclusion']=='success' and len(ci['jobs'])==5 and all(x['conclusion']=='success' for x in ci['jobs'])
+output={'status':'passed','head':head,'source_hashes':source,'archive_members':counts,'report_sha256':sha(report),'representative_rows':8,'local_links':links,'report_head_ci':'https://github.com/jimmy-sim/poker-ai/actions/runs/47044226920','hosted_jobs':{x['name']:x['conclusion'] for x in ci['jobs']}}
+(root/'results/runs/pr145-saved-decision-diagnosis-20261202/docs-checks.json').write_text(json.dumps(output,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'status':'passed','head':head,'archive_members':counts,'links':len(links),'hosted_jobs':len(ci['jobs'])}))

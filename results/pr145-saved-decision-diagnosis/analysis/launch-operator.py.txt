@@ -1,0 +1,77 @@
+"""One capped, authenticated JSON-only PR146 diagnostic attempt."""
+import hashlib
+import json
+import os
+import platform
+import resource
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+RUN = Path(__file__).resolve().parent
+HEAD = '9bdfdb6b348b9386e9712a7dcb81219009f4931a'
+RECEIPT = ROOT / 'results/pr145-saved-decision-diagnosis/source-checks'
+OUTPUT = RUN / 'analysis-raw'
+CAP = 120
+RESERVE = 10
+for path in (OUTPUT, RUN/'analysis-job.json', RUN/'analysis-exit.json', RUN/'analysis.log'):
+    if path.exists() or path.is_symlink():
+        raise SystemExit(f'retain earlier analysis attempt: {path}')
+if subprocess.check_output(['git','status','--porcelain=v1'],cwd=ROOT):
+    raise SystemExit('diagnosis requires clean checkout')
+head = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+if head != HEAD:
+    raise SystemExit('qualified receipt head changed')
+manifest = json.loads((RECEIPT/'manifest.json').read_bytes())
+relative = (RECEIPT/'manifest.json').relative_to(ROOT).as_posix()
+if manifest['status'] != 'source_qualified' or manifest['source_head'] != 'aa7ccdd389d68fd3aa0082a803a29f70445adf46' or subprocess.check_output(['git','show',f'{HEAD}:{relative}'],cwd=ROOT) != (RECEIPT/'manifest.json').read_bytes():
+    raise SystemExit('source receipt publication changed')
+listed = manifest['files']
+if sorted(x['file'] for x in listed) != sorted(p.relative_to(RECEIPT).as_posix() for p in RECEIPT.rglob('*') if p.is_file() and p.name != 'manifest.json'):
+    raise SystemExit('source receipt inventory changed')
+for row in listed:
+    raw = (RECEIPT/row['file']).read_bytes()
+    if len(raw) != row['bytes'] or hashlib.sha256(raw).hexdigest() != row['sha256']:
+        raise SystemExit(f'source receipt member changed: {row["file"]}')
+source = json.loads((RECEIPT/'source-files.json').read_bytes())
+for relative, expected in source.items():
+    if hashlib.sha256((ROOT/relative).read_bytes()).hexdigest() != expected:
+        raise SystemExit(f'qualified source changed: {relative}')
+ci = json.loads((RUN/'receipt-head-ci.json').read_bytes())
+required = {'Python 3.11 shard A','Python 3.11 shard B','Python 3.12 shard A','Python 3.12 shard B','Python 3.11'}
+if ci['headSha'] != HEAD or ci['status'] != 'completed' or ci['conclusion'] != 'success' or {j['name'] for j in ci['jobs']} != required or any(j['conclusion'] != 'success' for j in ci['jobs']):
+    raise SystemExit('receipt-head hosted gate incomplete')
+if 'PYTHONPATH' in os.environ:
+    raise SystemExit('PYTHONPATH forbidden')
+env = os.environ.copy()
+env.update(UV_PROJECT_ENVIRONMENT=str(ROOT/'results/runs/guarded-skip-requalification-20261118/envs/base311'),UV_PYTHON='3.11.17',UV_CACHE_DIR='/private/tmp/poker-uv-pr130',UV_OFFLINE='1')
+uv = ROOT/'results/runs/dcfr-high-spr-80m-new-physical-20261201/tools/uv'
+command = [str(uv),'run','--locked','python','scripts/pr145_saved_decision_diagnosis.py','--output',str(OUTPUT)]
+started = datetime.now(timezone.utc)
+record = dict(owner='active Codex session',parent_pid=os.getpid(),head=HEAD,command=command,environment={k:env[k] for k in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR','UV_OFFLINE')},whole_cap_seconds=CAP,failure_reserve_inside_cap_seconds=RESERVE,started_utc=started.isoformat(),deadline_utc=(started+timedelta(seconds=CAP)).isoformat(),log=str(RUN/'analysis.log'),hardware=platform.platform())
+with (RUN/'analysis.log').open('x') as log:
+    start = time.monotonic()
+    process = subprocess.Popen(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    record['pid'] = process.pid
+    (RUN/'analysis-job.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+    try:
+        code = process.wait(timeout=CAP-RESERVE)
+        timed_out = False
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid,signal.SIGTERM)
+        try: process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid,signal.SIGKILL)
+            process.wait()
+        code,timed_out = process.returncode,True
+peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+if sys.platform != 'darwin': peak *= 1024
+record.update(exit_code=code,timed_out=timed_out,elapsed_seconds=time.monotonic()-start,peak_rss_bytes=peak,memory_pass=peak<1_500_000_000,log_sha256=hashlib.sha256((RUN/'analysis.log').read_bytes()).hexdigest(),finished_utc=datetime.now(timezone.utc).isoformat())
+(RUN/'analysis-exit.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+print(json.dumps({k:record[k] for k in ('pid','exit_code','timed_out','elapsed_seconds','peak_rss_bytes','memory_pass')}))
+if code or timed_out or peak>=1_500_000_000 or record['elapsed_seconds']>=CAP:
+    sys.exit(1)
