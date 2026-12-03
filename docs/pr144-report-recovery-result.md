@@ -96,6 +96,11 @@ for row in report['diagnostics']:
 PY
 ```
 
-**Final recovery gates:** exact report-head local base/optional suites, hooks and
-hosted CI remain pending at publication. This report cannot be called finally
-verified until they pass. PR #144 remains open/draft and unmerged.
+**Final recovery gates passed:** the [final check receipt](../results/pr144-report-recovery/final-checks/manifest.json)
+records exact report-head Python3.11 and 3.12 base suites (**6,021 passed,
+73 skipped, 150 slow deselected each**), optional3.11 (**2,601 passed**),
+optional3.12 (**2,599 passed, 2 skipped**), all-file hooks, and all five
+[hosted report-head jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/47022429364)
+on `4857a03e`. This verifies the **separate recovered analysis**; it does not
+retroactively pass PR #144's original fixed report gate. PR #144 remains
+open/draft and unmerged.
