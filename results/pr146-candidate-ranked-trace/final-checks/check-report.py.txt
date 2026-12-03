@@ -1,0 +1,99 @@
+"""Exact-head documentation, archive and hosted predecessor guard."""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+RUN = Path(__file__).resolve().parent
+SOURCE = ROOT / "results/pr146-candidate-ranked-trace/source-checks"
+RAW = ROOT / "results/pr146-candidate-ranked-trace/raw"
+EXPECTED = {
+    SOURCE: "1c9b5c9a540865c596bebb3721982bee66298378d7679aa42a7bcd93cedc7cbc",
+    RAW: "b15c518dd99015b80a3d804341ddbd6c8f21ba197f0e80eea36171766f138703",
+}
+DOCS = (
+    ROOT / "docs/pr146-candidate-ranked-trace-result.md",
+    ROOT / "docs/roadmap.md",
+    ROOT / "docs/work-log.md",
+    ROOT / "docs/learning-journal.md",
+)
+
+
+def digest(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--head", required=True)
+args = parser.parse_args()
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+assert head == args.head
+assert not subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=ROOT)
+subprocess.run(["git", "diff", "--check"], cwd=ROOT, check=True)
+count = 0
+for folder, expected in EXPECTED.items():
+    assert digest((folder / "manifest.json").read_bytes()) == expected
+    manifest = json.loads((folder / "manifest.json").read_bytes())
+    members = manifest["files"]
+    assert sorted(row["file"] for row in members) == sorted(
+        p.relative_to(folder).as_posix()
+        for p in folder.rglob("*")
+        if p.is_file() and p.name != "manifest.json"
+    )
+    for row in members:
+        path = folder / row["file"]
+        assert not path.is_symlink()
+        raw = path.read_bytes()
+        assert len(raw) == row["bytes"] and digest(raw) == row["sha256"]
+        count += 1
+source_files = json.loads((SOURCE / "source-files.json").read_bytes())
+for relative, expected in source_files.items():
+    assert digest((ROOT / relative).read_bytes()) == expected
+plan = Path("docs/pr146-candidate-ranked-trace.md")
+assert (ROOT / plan).read_bytes() == subprocess.check_output(
+    ["git", "show", f"780a69ec6ca2ac987eb5c63928a56f720191d2e7:{plan.as_posix()}"],
+    cwd=ROOT,
+)
+ci = json.loads((RUN / "raw-head-ci.json").read_bytes())
+assert ci["headSha"] == "0c665175df616bad89857095e3ff0d7f53f3527e"
+assert ci["status"] == "completed" and ci["conclusion"] == "success"
+assert len(ci["jobs"]) == 5 and all(j["conclusion"] == "success" for j in ci["jobs"])
+links = 0
+for document in DOCS:
+    text = document.read_text()
+    for match in re.finditer(r"\]\(([^)]+)\)", text):
+        target = match.group(1).split("#", 1)[0]
+        if not target or "://" in target:
+            continue
+        assert (document.parent / target).exists(), (document, target)
+        links += 1
+report = DOCS[0].read_text()
+for required in (
+    "98.7183%",
+    "60.0408%",
+    "39.9592%",
+    "6c 9d",
+    "8c 8d",
+    "Qh Qs",
+    "Three review questions",
+    "optimized best-reply continuation",
+):
+    assert required in report, required
+raw = json.loads((RAW / "raw-trace.json").read_bytes())
+assert len(raw["inputs"]) == 2
+assert sum(len(x["rows"]) for x in raw["inputs"]) == 35
+record = {
+    "status": "passed",
+    "head": head,
+    "source_and_raw_archive_members": count,
+    "local_markdown_links": links,
+    "fixed_selected_rows": 35,
+    "raw_head_hosted_jobs": 5,
+}
+(RUN / "report-head-documentation-checks.json").write_text(
+    json.dumps(record, sort_keys=True, indent=2) + "\n"
+)
+print(json.dumps(record))
