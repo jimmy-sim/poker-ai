@@ -1,0 +1,46 @@
+{
+  "role": "base311",
+  "owner": "active Codex session",
+  "head": "b194683cbb9845db379976f4dce2653becb9e99d",
+  "workflow_sha256": "a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a",
+  "environment": {
+    "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base311",
+    "UV_PYTHON": "3.11.17",
+    "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+    "UV_OFFLINE": "1"
+  },
+  "started_utc": "2026-12-03T12:17:32.190401+00:00",
+  "parent_pid": 97700,
+  "commands": [
+    [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import hashlib,json,pathlib,subprocess,sys,numpy,poker_ai,pytest,mypy\nfrom importlib.metadata import distribution,version\nr=pathlib.Path.cwd(); e=pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base311'); sys.path.insert(0,str(r/'scripts'))\nassert subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip()=='b194683cbb9845db379976f4dce2653becb9e99d'\nassert not subprocess.check_output(['git','status','--porcelain=v1'],cwd=r)\nassert hashlib.sha256((r/'.github/workflows/ci.yml').read_bytes()).hexdigest()=='a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a'\nfrom dcfr_high_spr_80m_new_physical.gate import source_fingerprint\nassert source_fingerprint(r)=='6a28a881ea54f0b7adcd0b6e7b423e32e715ca5bbcbef9b47a17285da4ec42c7'\nassert pathlib.Path(sys.executable).absolute()==e/'bin/python' and pathlib.Path(sys.prefix).absolute()==e\nassert sys.version.split()[0]=='3.11.17'\nassert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')\nassert pathlib.Path(pytest.__file__).resolve().is_relative_to(e)\nassert pathlib.Path(mypy.__file__).resolve().is_relative_to(e)\nfor name in ('pytest','mypy'):\n lines=(e/'bin'/name).read_text().splitlines(); assert len(lines)>1 and str(e/'bin/python') in lines[1]\nassert numpy.__version__=='2.4.6'\nif False:\n assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'\n p=distribution('open-spiel'); licenses=[f for f in p.files or () if str(f).endswith('licenses/LICENSE')]; assert len(licenses)==1\n assert hashlib.sha256(pathlib.Path(str(p.locate_file(licenses[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'\nprint(json.dumps(dict(head='b194683cbb9845db379976f4dce2653becb9e99d',role='base311',executable=sys.executable,prefix=sys.prefix,python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),poker_ai_path=str(poker_ai.__file__))))\n"
+    ],
+    [
+      "make",
+      "check"
+    ],
+    [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import hashlib,json,pathlib,subprocess,sys,numpy,poker_ai,pytest,mypy\nfrom importlib.metadata import distribution,version\nr=pathlib.Path.cwd(); e=pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base311'); sys.path.insert(0,str(r/'scripts'))\nassert subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip()=='b194683cbb9845db379976f4dce2653becb9e99d'\nassert not subprocess.check_output(['git','status','--porcelain=v1'],cwd=r)\nassert hashlib.sha256((r/'.github/workflows/ci.yml').read_bytes()).hexdigest()=='a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a'\nfrom dcfr_high_spr_80m_new_physical.gate import source_fingerprint\nassert source_fingerprint(r)=='6a28a881ea54f0b7adcd0b6e7b423e32e715ca5bbcbef9b47a17285da4ec42c7'\nassert pathlib.Path(sys.executable).absolute()==e/'bin/python' and pathlib.Path(sys.prefix).absolute()==e\nassert sys.version.split()[0]=='3.11.17'\nassert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')\nassert pathlib.Path(pytest.__file__).resolve().is_relative_to(e)\nassert pathlib.Path(mypy.__file__).resolve().is_relative_to(e)\nfor name in ('pytest','mypy'):\n lines=(e/'bin'/name).read_text().splitlines(); assert len(lines)>1 and str(e/'bin/python') in lines[1]\nassert numpy.__version__=='2.4.6'\nif False:\n assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'\n p=distribution('open-spiel'); licenses=[f for f in p.files or () if str(f).endswith('licenses/LICENSE')]; assert len(licenses)==1\n assert hashlib.sha256(pathlib.Path(str(p.locate_file(licenses[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'\nprint(json.dumps(dict(head='b194683cbb9845db379976f4dce2653becb9e99d',role='base311',executable=sys.executable,prefix=sys.prefix,python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),poker_ai_path=str(poker_ai.__file__))))\n"
+    ]
+  ],
+  "status": "passed",
+  "log": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/pr147-saved-checkpoint-persistence-20261203-corrected/base311.log",
+  "cap_seconds_per_command": 2400,
+  "command_index": 2,
+  "child_pid": 5207,
+  "command_deadline_utc": "2026-12-03T13:12:28.984791+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 898.3937768329633,
+  "finished_utc": "2026-12-03T12:32:30.586437+00:00",
+  "log_sha256": "8d13b24d2eb876cce5ab7071322a1685b3817baaf5c37250c8c21906ca00a341"
+}

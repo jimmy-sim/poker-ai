@@ -1,0 +1,329 @@
+"""Render only the prospectively fixed saved-checkpoint readouts."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+RUN = Path(__file__).resolve().parent
+RAW = ROOT / "results/pr147-saved-checkpoint-persistence/raw/raw-trace.json"
+DEFAULT_OUT = ROOT / "docs/pr147-saved-checkpoint-persistence-result.md"
+HEAD = "f93c333e65453395d38b976d64b68cf43eb9db1e"
+RAW_SHA = "cbd3de43bba276cb29fbc96da5f2035621eadabc9f221c02b82743086f68faf7"
+MANIFEST_SHA = "22aef8ada6045b5d66b136d125c0f8a9ca002a3354547c6e69e623f8b684ed4a"
+JOBS = {
+    "Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A",
+    "Python 3.12 shard B", "Python 3.11",
+}
+
+
+def f(value: float) -> str:
+    return f"{value:.9g}"
+
+
+def short(case: dict) -> str:
+    return "dry/OOP A" if case["game"] == "high_dry_oop_a" else "wet/IP B"
+
+
+def arm(case: dict) -> str:
+    return "control" if case["arm"] == "historical_signed_linear_control" else "DCFR"
+
+
+def ratio(later: float, prior: float) -> str:
+    return f(later / prior) if prior > 1e-12 else "undefined"
+
+
+def array(values: list[float]) -> str:
+    return "[" + ", ".join(f"{value:.6g}" for value in values) + "]"
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--output", type=Path, default=DEFAULT_OUT)
+args = parser.parse_args()
+OUT = args.output.resolve()
+assert not OUT.exists()
+raw_bytes = RAW.read_bytes()
+assert hashlib.sha256(raw_bytes).hexdigest() == RAW_SHA
+assert hashlib.sha256((RAW.parent / "manifest.json").read_bytes()).hexdigest() == MANIFEST_SHA
+ci = json.loads((RUN / "raw-head-ci.json").read_bytes())
+assert ci["headSha"] == HEAD and ci["status"] == "completed" and ci["conclusion"] == "success"
+assert {row["name"] for row in ci["jobs"]} == JOBS
+assert all(row["conclusion"] == "success" for row in ci["jobs"])
+raw = json.loads(raw_bytes)
+cases = raw["cases"]
+assert raw["status"] == "completed_read_only" and len(cases) == 16
+assert len(raw["comparisons"]["across_work"]) == 4
+assert len(raw["comparisons"]["current_average"]) == 8
+assert len(raw["comparisons"]["paired"]) == 8
+assert max(case["maximum_reconciliation_error_chips"] for case in cases) < 1e-9
+
+lines = [
+    "# Fixed saved-checkpoint decisions: bounded read-only result",
+    "",
+    "**December 3, 2026 Pacific; [prospective plan](pr147-saved-checkpoint-persistence.md); "
+    "[PR #148](https://github.com/jimmy-sim/poker-ai/pull/148).** "
+    "The [raw archive](../results/pr147-saved-checkpoint-persistence/raw/manifest.json) "
+    "at `f93c333e` (manifest SHA-256 `" + MANIFEST_SHA + "`) was published and "
+    "all 11 GitHub blobs byte-verified before interpretation. All five "
+    "[raw-head hosted jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/47119033465) "
+    "passed at that exact head. This is a descriptive comparison of 16 already "
+    "saved, deterministic policies on two **known, dependent** physical inputs; "
+    "there was no retraining, new input, reference solver, policy adjustment or "
+    "default promotion. PR #144's original report failure stays stopped "
+    "inconclusive; PR #145's recovery stays separately inconclusive; PR #146/#147 "
+    "remain diagnoses.",
+    "",
+    "The first admitted PR #148 trace failed **before policy replay** in a new "
+    "`pot`/`pot_chips` identity guard; its [full archive](../results/pr147-saved-checkpoint-persistence/failed-trace/manifest.json) "
+    "remains unchanged. The narrow source correction passed both full base suites "
+    "(6,047 each), both optional suites (2,601/2,599), strict mypy, Ruff/format, "
+    "hooks, and all five [source-head](https://github.com/jimmy-sim/poker-ai/actions/runs/47111888414) "
+    "and [receipt-head](https://github.com/jimmy-sim/poker-ai/actions/runs/47115479153) "
+    "hosted jobs. The separate [corrected source receipt](../results/pr147-saved-checkpoint-persistence/corrected-source-checks/manifest.json) "
+    "was byte-verified before this one corrected trace. It finished in "
+    "**32.277088209/900 seconds**, with peak RSS **469,450,752 < 1,500,000,000 "
+    "bytes** and no timeout. Independent verification found zero difference "
+    "from the published 16 scalars and 280 selected-row contributions. The "
+    "maximum full-row/scalar reconciliation error was **2.456368441983159e-14 "
+    "< 1e-9 chips**; the negative-row guard was `>= -1e-12` chips.",
+    "",
+    "## All fixed scores and coverage",
+    "",
+    "Exploitability is restricted-game NashConv/2 in chips; divide by the "
+    "four-chip initial pot for the published fraction. An additive row is half "
+    "of one seat's unilateral best-response gain. `Selected` is the original "
+    "three dry turn or 32 wet river IDs; `group` is dry row 71 or the fixed "
+    "first 26 wet `8c 8d` IDs. Every arm, work label and current/average "
+    "readout is retained. Values are chips. `Share` is selected/target-street; "
+    "undefined means the denominator is at most `1e-12` chips.",
+    "",
+    "| Known game | Arm | Work | Readout | Whole | Target street | Selected | Share | Group |",
+    "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
+]
+for c in cases:
+    share = c["selected_fraction_of_street"]
+    lines.append(
+        f"| {short(c)} | {arm(c)} | {c['work_label']//1_000_000}m | {c['readout']} "
+        f"| {f(c['exploitability_chips'])} | {f(c['target_street_chips'])} "
+        f"| {f(c['selected_chips'])} | {f(100*share)+'%' if share is not None else 'undefined'} "
+        f"| {f(c['fixed_group_chips'])} |"
+    )
+lines.extend([
+    "",
+    "The 80m average candidate's dry three rows cover **98.718%** of turn "
+    "loss and row 71 alone covers **84.167%**; the wet 32 cover **60.041%** "
+    "of river loss and the fixed 26 cover **55.179%**. The remaining wet "
+    "39.959% is outside the fixed 32. At 80m current, the wet candidate's "
+    "same 32 rows cover only 3.442% of its much larger river loss; the "
+    "unselected rows therefore matter and a selected-group contrast is not "
+    "a whole-policy result.",
+    "",
+    "## Prescribed group contrasts",
+    "",
+    "For 40m→80m **average** within each arm, the ratio denominator is 40m. "
+    "`Persistent` means 80m group chips are at least half of 40m and exceed "
+    "`1e-6` chips, exactly as preregistered. Whole scores are above; the "
+    "current policies are diagnostic readouts, never replacements for the "
+    "frozen average comparison.",
+    "",
+    "| Game | Arm | Group 40m | Group 80m | Change | 80m/40m | Persistent |",
+    "| --- | --- | ---: | ---: | ---: | ---: | --- |",
+])
+for c in raw["comparisons"]["across_work"]:
+    lines.append(
+        f"| {short(c)} | {arm(c)} | {f(c['group_40m_chips'])} | {f(c['group_80m_chips'])} "
+        f"| {f(c['group_change_chips'])} | {f(c['group_80m_over_40m'])} "
+        f"| {'yes' if c['descriptively_persistent'] else 'no'} |"
+    )
+lines.extend([
+    "",
+    "At a fixed work label, the next table gives average minus current "
+    "group chips and average/current where current exceeds `1e-12`. "
+    "Current and average are different readouts of the same saved path; "
+    "the ratio is descriptive, not a temporal growth rate.",
+    "",
+    "| Game | Arm | Work | Current group | Average group | Average−current | Average/current |",
+    "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+])
+for c in raw["comparisons"]["current_average"]:
+    current, average = c["current_group_chips"], c["average_group_chips"]
+    lines.append(
+        f"| {short(c)} | {arm(c)} | {c['work_label']//1_000_000}m | {f(current)} "
+        f"| {f(average)} | {f(average-current)} | {ratio(average,current)} |"
+    )
+lines.extend([
+    "",
+    "At matched work/readout, the next table gives candidate minus control "
+    "group chips and candidate/control where control exceeds `1e-12`. The "
+    "whole paired scores are retained in the first table.",
+    "",
+    "| Game | Work | Readout | Control group | DCFR group | DCFR−control | DCFR/control |",
+    "| --- | ---: | --- | ---: | ---: | ---: | ---: |",
+])
+for c in raw["comparisons"]["paired"]:
+    control, candidate = c["control_group_chips"], c["candidate_group_chips"]
+    lines.append(
+        f"| {short(c)} | {c['work_label']//1_000_000}m | {c['readout_kind']} "
+        f"| {f(control)} | {f(candidate)} | {f(candidate-control)} "
+        f"| {ratio(candidate,control)} |"
+    )
+lines.extend([
+    "",
+    "**Dry turn:** the candidate's fixed row 71 average loss rises from "
+    "`0.00025869743` to `0.0038798016` chips (**15.0×**) while its whole "
+    "exploitability falls from `0.0216092052` to `0.00661821292` chips. "
+    "The control's row falls 92.59%. At 80m average the candidate's row is "
+    "`0.0021718774` chips *worse* than control even though its whole score "
+    "is `0.0119535134` chips *better*. This is a localized remaining weakness, "
+    "not a failed whole-policy strength gate or proof that one action swap helps.",
+    "",
+    "**Wet river:** the candidate's fixed 26-row average group falls "
+    "24.40% from `0.00105084651` to `0.000794410399` chips, so it remains "
+    "above the prospectively fixed persistence threshold. The whole candidate "
+    "score also falls from `0.00306302315` to `0.00144517075` chips. The "
+    "control group's 40m denominator is tiny (`5.54223449e-06`), making its "
+    "202× ratio sensitive to scale; its whole score improves too. The candidate "
+    "group moves from worse than control at 40m average to `0.000327244669` "
+    "chips lower at 80m average. Current-policy wet whole scores remain much "
+    "larger than average scores in both arms and have different row coverage; "
+    "this is averaging sensitivity, not a causal averaging ablation.",
+    "",
+    "## Fixed representative cards and local values",
+    "",
+    "All rows have their published rank and exact ID. `p` and conditional "
+    "action values `Q` follow the listed legal-action order; `cf/prefix` are "
+    "counterfactual/saved-prefix reach. Values and additive loss are chips. "
+    "The raw archive retains full precision and all 35 fixed rows for each "
+    "of 16 snapshots. The displayed representatives were fixed in the plan.",
+    "",
+    "**Dry/OOP A rank 1, row 71:** seat 1, hole `6c 9d`, turn board "
+    "`4h 7c Ad Kd`, pot 8; legal `fold / call / raise_to 16 / raise_to 198`.",
+    "",
+    "| Arm | Work | Readout | p | cf / prefix | Q | Additive |",
+    "| --- | ---: | --- | --- | --- | --- | ---: |",
+])
+for c in cases:
+    if c["game"] != "high_dry_oop_a":
+        continue
+    x = c["rows"][0]
+    assert x["rank"] == 1 and x["exact_info"] == 71
+    lines.append(
+        f"| {arm(c)} | {c['work_label']//1_000_000}m | {c['readout']} "
+        f"| {array(x['saved_probabilities'])} "
+        f"| {f(x['counterfactual_reach'])} / {f(x['saved_prefix_reach'])} "
+        f"| {array(x['alternative_action_values_chips'])} "
+        f"| {f(x['additive_contribution_chips'])} |"
+    )
+lines.extend([
+    "",
+    "**Wet/IP B ranks 1 and 16:** rows 2 and 1451 are both seat 1 with "
+    "`8c 8d`, pot 4; boards `6d 5h 4h Ks 2c` and `6d 5h 4h Ks 9h`. "
+    "Both have legal `check / raise_to 4 / raise_to 198`. At each of the "
+    "eight snapshots, their saved `p`, `cf/prefix`, `Q` and additive chips "
+    "are exactly equal; the table displays their shared observations. "
+    "Other fixed `8c 8d` rows remain in the raw archive.",
+    "",
+    "| Arm | Work | Readout | p | cf / prefix | Q | Additive per row |",
+    "| --- | ---: | --- | --- | --- | --- | ---: |",
+])
+for c in cases:
+    if c["game"] != "high_wet_ip_b":
+        continue
+    x, same = c["rows"][0], c["rows"][15]
+    assert (x["rank"], same["rank"], x["exact_info"], same["exact_info"]) == (1, 16, 2, 1451)
+    for field in ("saved_probabilities", "counterfactual_reach", "saved_prefix_reach", "alternative_action_values_chips", "additive_contribution_chips"):
+        assert x[field] == same[field]
+    lines.append(
+        f"| {arm(c)} | {c['work_label']//1_000_000}m | {c['readout']} "
+        f"| {array(x['saved_probabilities'])} "
+        f"| {f(x['counterfactual_reach'])} / {f(x['saved_prefix_reach'])} "
+        f"| {array(x['alternative_action_values_chips'])} "
+        f"| {f(x['additive_contribution_chips'])} |"
+    )
+lines.extend([
+    "",
+    "**Wet/IP B rank 32, row 4035:** seat 0, hole `Qh Qs`, board "
+    "`6d 5h 4h Ks 2c`, pot 4; legal `check / raise_to 4 / raise_to 198`.",
+    "",
+    "| Arm | Work | Readout | p | cf / prefix | Q | Additive |",
+    "| --- | ---: | --- | --- | --- | --- | ---: |",
+])
+for c in cases:
+    if c["game"] != "high_wet_ip_b":
+        continue
+    x = c["rows"][31]
+    assert x["rank"] == 32 and x["exact_info"] == 4035
+    lines.append(
+        f"| {arm(c)} | {c['work_label']//1_000_000}m | {c['readout']} "
+        f"| {array(x['saved_probabilities'])} "
+        f"| {f(x['counterfactual_reach'])} / {f(x['saved_prefix_reach'])} "
+        f"| {array(x['alternative_action_values_chips'])} "
+        f"| {f(x['additive_contribution_chips'])} |"
+    )
+lines.extend([
+    "",
+    "Each trace fixes **that snapshot's own saved opponent** and computes an "
+    "optimized best-reply continuation. Reaches, opponents and continuation "
+    "values can change between snapshots. These local `Q` values are "
+    "conditional diagnostics, **not causal action-swap gains or universal "
+    "poker advice**. A zero counterfactual reach makes its local values "
+    "irrelevant to that snapshot's additive loss. Identical wet rows do not "
+    "prove a collision: the frozen exact-to-partition map is identity. "
+    "Only two saved work labels exist, so neither a convergence rate nor "
+    "the cause of a changing row can be inferred. This deterministic, "
+    "dependent known-case study supplies no independent-seed or population "
+    "generalization claim.",
+    "",
+    "## Direction review and next decision",
+    "",
+    "**Weakness:** one dry turn decision worsens in the 80m average despite "
+    "lower whole exploitability, and a wet river group still carries over "
+    "half of the 80m average river residual. **New evidence:** the exact dry "
+    "row does not disappear with more work; the wet group shrinks 24.40% "
+    "but passes the fixed persistence rule. Current/average contrasts are "
+    "large and sometimes reverse local rankings. **Decision enabled:** "
+    "a future, separately preregistered matched-work learner or averaging "
+    "intervention can target these fixed decisions while measuring whole "
+    "policy exploitability and nonselected rows. **Usefulness and stop:** "
+    "this is the smallest remaining strength question on these known cases "
+    "within existing permissions; change direction if a conservative "
+    "compute forecast fails, the source gates fail, or a matched-work "
+    "candidate does not improve the frozen whole-policy criterion. Do not "
+    "relabel the existing known cases as unseen or tune a candidate to "
+    "these evaluation readouts. No next experiment is started by this report.",
+    "",
+    "Inspect the same published decisions without rerunning policy traces:",
+    "",
+    "```sh",
+    "python3 - <<'PYDECISIONS'",
+    "import json",
+    "from pathlib import Path",
+    "r=json.loads(Path('results/pr147-saved-checkpoint-persistence/raw/raw-trace.json').read_bytes())",
+    "for c in r['cases']:",
+    "    if c['game']=='high_dry_oop_a': rows=c['rows'][:1]",
+    "    else: rows=[c['rows'][i] for i in (0,15,31)]",
+    "    for x in rows:",
+    "        print(c['game'],c['arm'],c['work_label'],c['readout'],",
+    "              x['rank'],x['hole'],x['board'],x['legal_actions'],",
+    "              x['saved_probabilities'],x['counterfactual_reach'],",
+    "              x['saved_prefix_reach'],x['alternative_action_values_chips'],",
+    "              x['additive_contribution_chips'])",
+    "PYDECISIONS",
+    "```",
+    "",
+    "### Three review questions",
+    "",
+    "1. **Does the 15× dry-row increase mean 80m training worsened overall?** "
+    "No. The candidate's whole average exploitability fell from 0.0216092 "
+    "to 0.00661821 chips; additive loss moved between rows and opponents.",
+    "2. **Does the wet 26-row persistence establish a river-information "
+    "collision?** No. The exact partition is identity, and equal saved "
+    "probabilities or values can arise for other reasons.",
+    "3. **Can current/average contrasts identify the best learning change?** "
+    "No. They are different readouts with changed reaches and continuations; "
+    "a separate fixed-budget intervention is required for causality.",
+    "",
+])
+OUT.write_text("\n".join(lines))
+print(OUT, len(lines), "lines")

@@ -1,0 +1,93 @@
+"""Check exact published report, immutable archives, local links and raw gate."""
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+RUN = Path(__file__).resolve().parent
+BASE = ROOT / "results/pr147-saved-checkpoint-persistence"
+EXPECTED = {
+    BASE / "source-checks": "a50291f7b1a187de158f52d2242e48ae4f8d7b1fe3e9f4d8c66bb4bc4bffe6ab",
+    BASE / "failed-trace": "2696680627aae8a5b15cb9652eb9b827804c70a084df206891f44f78d3dc2368",
+    BASE / "corrected-source-checks": "025f479b3d6b86a6107f185bdee66ef5960fe3692f11c093f844bd16b8316400",
+    BASE / "raw": "22aef8ada6045b5d66b136d125c0f8a9ca002a3354547c6e69e623f8b684ed4a",
+}
+DOCS = [
+    ROOT / "docs/pr147-saved-checkpoint-persistence-result.md",
+    ROOT / "docs/roadmap.md",
+    ROOT / "docs/work-log.md",
+    ROOT / "docs/learning-journal.md",
+]
+JOBS = {
+    "Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A",
+    "Python 3.12 shard B", "Python 3.11",
+}
+
+
+def digest(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--head", required=True)
+args = parser.parse_args()
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+assert head == args.head
+assert not subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=ROOT)
+subprocess.run(["git", "diff", "--check"], cwd=ROOT, check=True)
+members = 0
+for folder, expected in EXPECTED.items():
+    assert digest((folder / "manifest.json").read_bytes()) == expected
+    manifest = json.loads((folder / "manifest.json").read_bytes())
+    listed = manifest["files"]
+    assert sorted(x["file"] for x in listed) == sorted(
+        p.relative_to(folder).as_posix() for p in folder.rglob("*")
+        if p.is_file() and p.name != "manifest.json"
+    )
+    for row in listed:
+        path = folder / row["file"]
+        assert not path.is_symlink()
+        raw = path.read_bytes()
+        assert len(raw) == row["bytes"] and digest(raw) == row["sha256"]
+        members += 1
+source = json.loads((BASE / "corrected-source-checks/source-files.json").read_bytes())
+for relative, expected in source.items():
+    assert digest((ROOT / relative).read_bytes()) == expected
+plan = Path("docs/pr147-saved-checkpoint-persistence.md")
+assert (ROOT / plan).read_bytes() == subprocess.check_output(
+    ["git", "show", f"469d468303f64dca3eb7cfbf85f8ab30875bb12f:{plan.as_posix()}"],
+    cwd=ROOT,
+)
+ci = json.loads((RUN / "raw-head-ci.json").read_bytes())
+assert ci["headSha"] == "f93c333e65453395d38b976d64b68cf43eb9db1e"
+assert ci["status"] == "completed" and ci["conclusion"] == "success"
+assert {j["name"] for j in ci["jobs"]} == JOBS
+assert all(j["conclusion"] == "success" for j in ci["jobs"])
+links = 0
+for document in DOCS:
+    for match in re.finditer(r"\]\(([^)]+)\)", document.read_text()):
+        target = match.group(1).split("#", 1)[0]
+        if not target or "://" in target:
+            continue
+        assert (document.parent / target).exists(), (document, target)
+        links += 1
+raw = json.loads((BASE / "raw/raw-trace.json").read_bytes())
+assert len(raw["cases"]) == 16
+assert sum(len(c["rows"]) for c in raw["cases"]) == 280
+assert max(c["maximum_reconciliation_error_chips"] for c in raw["cases"]) < 1e-9
+report = DOCS[0].read_text()
+for required in ("15.0×", "24.40%", "84.167%", "55.179%", "6c 9d", "8c 8d", "Qh Qs", "Three review questions", "saved opponent", "conditional"):
+    assert required in report, required
+record = {
+    "status": "passed", "head": head, "immutable_archive_members": members,
+    "local_markdown_links": links, "fixed_saved_cases": 16,
+    "fixed_row_observations": 280, "raw_head_hosted_jobs": 5,
+}
+path = RUN / "report-head-documentation-checks.json"
+assert not path.exists()
+path.write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
+print(json.dumps(record))
