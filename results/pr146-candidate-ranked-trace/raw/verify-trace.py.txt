@@ -1,0 +1,78 @@
+"""Independent standard-library audit of the one fixed candidate-ranked trace."""
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+RUN = Path(__file__).resolve().parent
+RAW = RUN / "trace-raw.json"
+SOURCE = ROOT / "results/pr144-report-recovery/report/raw-report.json.gz"
+PRIOR = ROOT / "results/pr145-saved-decision-diagnosis/analysis/raw-analysis.json.gz"
+assert hashlib.sha256(SOURCE.read_bytes()).hexdigest() == "379c35442ea0274c628ae04cbabbe3df039026dded10807e060950ce9d3ddcc3"
+assert hashlib.sha256(PRIOR.read_bytes()).hexdigest() == "e35719d6fef7da4e6818018041d4bbed89e20d61ed2c4ace56dad6b70a49ed51"
+report = json.loads(gzip.decompress(SOURCE.read_bytes()))
+prior = json.loads(gzip.decompress(PRIOR.read_bytes()))
+result = json.loads(RAW.read_bytes())
+assert result["status"] == "completed"
+assert result["head"] == "2cd42e471a21e4ba5ee0ffd46b973b608c203357"
+assert len(result["inputs"]) == 2
+targets = (("high_dry_oop_a", "TURN", 3), ("high_wet_ip_b", "RIVER", 32))
+controls = "historical_signed_linear_control"
+candidates = "historical_dcfr_isolated_accounting_candidate"
+prior_by_game = {s["game"]: s for s in prior["spots"]}
+max_row_error = 0.0
+for item, (game, street, count) in zip(result["inputs"], targets, strict=True):
+    assert (item["game"], item["street"], item["selected_count"]) == (game, street, count)
+    cases = {}
+    for row in report["cases"]:
+        if row["game"] == game and row["work_label"] == 80_000_000:
+            if row["readout"] == ("average" if row["arm"] == candidates else "linear_average"):
+                cases[row["arm"]] = row
+    assert set(cases) == {controls, candidates}
+    vector = cases[candidates][f"{street.lower()}_row_contributions_chips"]
+    ranked = sorted((i for i, v in enumerate(vector) if v > 0), key=lambda i: (-vector[i], i))[:count]
+    assert item["selected_indices"] == ranked
+    assert ranked[:3] == prior_by_game[game]["streets"][street]["candidate_top_three_indices"]
+    assert len(item["rows"]) == count
+    street_sum = math.fsum(vector)
+    whole = cases[candidates]["exploitability_chips"]
+    selected = math.fsum(vector[i] for i in ranked)
+    assert abs(item["selected_contribution_chips"] - selected) < 1e-9
+    assert abs(item["selected_fraction_of_street"] - selected / street_sum) < 1e-12
+    assert abs(item["selected_fraction_of_whole"] - selected / whole) < 1e-12
+    assert abs(item["candidate_total_chips"] - whole) < 1e-9
+    assert abs(item["control_total_chips"] - cases[controls]["exploitability_chips"]) < 1e-9
+    assert item["maximum_reconciliation_error_chips"] < 1e-9
+    for rank, row in enumerate(item["rows"], start=1):
+        assert row["rank"] == rank and row["exact_info"] == ranked[rank - 1]
+        assert row["street"] == street
+        assert len(row["hole"]) == 2 and len(row["board"]) == (4 if street == "TURN" else 5)
+        legal = row["legal_actions"]
+        assert legal and len(legal) == len(set(legal))
+        assert len(row["observations"]) == 2
+        for obs, arm in zip(row["observations"], (controls, candidates), strict=True):
+            assert obs["arm"] == arm
+            p = obs["saved_probabilities"]
+            q = obs["alternative_action_values_chips"]
+            assert len(p) == len(q) == len(legal)
+            assert all(math.isfinite(x) and x >= -1e-12 for x in p)
+            assert all(math.isfinite(x) for x in q)
+            assert abs(math.fsum(p) - 1) < 1e-9
+            assert math.isfinite(obs["counterfactual_reach"]) and obs["counterfactual_reach"] >= 0
+            assert math.isfinite(obs["saved_prefix_reach"]) and obs["saved_prefix_reach"] >= 0
+            expected = cases[arm][f"{street.lower()}_row_contributions_chips"][row["exact_info"]]
+            error = abs(obs["additive_contribution_chips"] - expected)
+            max_row_error = max(max_row_error, error)
+            assert error < 1e-9
+out = {
+    "status": "passed",
+    "trace_sha256": hashlib.sha256(RAW.read_bytes()).hexdigest(),
+    "cases": 4,
+    "selected_rows": 35,
+    "observations": 70,
+    "maximum_selected_row_error_chips": max_row_error,
+}
+(RUN / "independent-trace-verification.json").write_text(json.dumps(out, sort_keys=True, indent=2) + "\n")
+print(json.dumps(out))

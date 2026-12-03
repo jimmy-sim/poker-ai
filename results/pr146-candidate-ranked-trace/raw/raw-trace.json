@@ -1,0 +1,2074 @@
+{
+  "assumptions": "Each arm fixes its own saved opponent and optimized best-reply continuation; conditional local values are not causal action swaps.",
+  "head": "2cd42e471a21e4ba5ee0ffd46b973b608c203357",
+  "inputs": [
+    {
+      "candidate_street_chips": 0.004609644729123604,
+      "candidate_total_chips": 0.006618212915771027,
+      "control_total_chips": 0.018571726346299444,
+      "game": "high_dry_oop_a",
+      "maximum_reconciliation_error_chips": 3.157196726277789e-16,
+      "rows": [
+        {
+          "board": [
+            "4h",
+            "7c",
+            "Ad",
+            "Kd"
+          ],
+          "exact_info": 71,
+          "hole": [
+            "6c",
+            "9d"
+          ],
+          "legal_actions": [
+            "fold",
+            "call",
+            "raise_to 16",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 0.0017079241950841541,
+              "alternative_action_values_chips": [
+                -2.0,
+                -1.9877186788681118,
+                -4.149842065259899,
+                -57.86721969612223
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.234298721624612,
+              "saved_prefix_reach": 0.234298721624612,
+              "saved_probabilities": [
+                0.9363764158156901,
+                0.06255901665453481,
+                0.0010500961334891123,
+                1.4471396285967971e-05
+              ]
+            },
+            {
+              "additive_contribution_chips": 0.0038798015954700765,
+              "alternative_action_values_chips": [
+                -2.0,
+                -1.972780387640925,
+                -6.097289199471263,
+                -58.219922839232545
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 0.29136130510963015,
+              "saved_prefix_reach": 0.29136130510963015,
+              "saved_probabilities": [
+                0.9775005605262203,
+                0.022495350410794143,
+                3.9320331796437755e-06,
+                1.570298058923256e-07
+              ]
+            }
+          ],
+          "pot_chips": 8,
+          "rank": 1,
+          "seat": 1,
+          "street": "TURN"
+        },
+        {
+          "board": [
+            "4h",
+            "7c",
+            "Ad",
+            "Kd"
+          ],
+          "exact_info": 0,
+          "hole": [
+            "6d",
+            "Ah"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 0.003543403819741283,
+              "alternative_action_values_chips": [
+                2.4147760076973657,
+                2.439408675874031,
+                2.3764560927914085
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.33333333333333315,
+              "saved_prefix_reach": 0.33333333333333315,
+              "saved_probabilities": [
+                0.01398046558027006,
+                0.6537687239739991,
+                0.3322508104457307
+              ]
+            },
+            {
+              "additive_contribution_chips": 0.00038032624471873893,
+              "alternative_action_values_chips": [
+                2.1109809686674006,
+                2.111320200481664,
+                2.092147298503492
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 0.33333333333333315,
+              "saved_prefix_reach": 0.33333333333333315,
+              "saved_probabilities": [
+                0.06464419125975528,
+                0.8174796466129132,
+                0.11787616212733154
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 2,
+          "seat": 0,
+          "street": "TURN"
+        },
+        {
+          "board": [
+            "4h",
+            "7c",
+            "Ad",
+            "Kd"
+          ],
+          "exact_info": 6730,
+          "hole": [
+            "5h",
+            "8h"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 0.005305996888122927,
+              "alternative_action_values_chips": [
+                1.7462993888124791,
+                1.8299708419550569,
+                1.7720138008057684
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.6666666666666663,
+              "saved_prefix_reach": 0.6666666666666663,
+              "saved_probabilities": [
+                0.004758888644922281,
+                0.7274598853237552,
+                0.26778122603132254
+              ]
+            },
+            {
+              "additive_contribution_chips": 0.00029043387343558204,
+              "alternative_action_values_chips": [
+                1.810253318484691,
+                1.952153316360244,
+                1.9440925212324558
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 0.6666666666666663,
+              "saved_prefix_reach": 0.6666666666666663,
+              "saved_probabilities": [
+                0.0006310226262931063,
+                0.9023860496868807,
+                0.09698292768682612
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 3,
+          "seat": 0,
+          "street": "TURN"
+        }
+      ],
+      "selected_contribution_chips": 0.004550561713624397,
+      "selected_count": 3,
+      "selected_fraction_of_street": 0.9871827398918789,
+      "selected_fraction_of_whole": 0.6875816434948064,
+      "selected_indices": [
+        71,
+        0,
+        6730
+      ],
+      "street": "TURN"
+    },
+    {
+      "candidate_street_chips": 0.001439706351116798,
+      "candidate_total_chips": 0.0014451707540876768,
+      "control_total_chips": 0.009333897139604641,
+      "game": "high_wet_ip_b",
+      "maximum_reconciliation_error_chips": 2.0794997668271975e-16,
+      "rows": [
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "2c"
+          ],
+          "exact_info": 2,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 1,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "2d"
+          ],
+          "exact_info": 71,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 2,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "2h"
+          ],
+          "exact_info": 131,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 3,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "2s"
+          ],
+          "exact_info": 191,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 4,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "4c"
+          ],
+          "exact_info": 491,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 5,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "4d"
+          ],
+          "exact_info": 551,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 6,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "4s"
+          ],
+          "exact_info": 611,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 7,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "5c"
+          ],
+          "exact_info": 671,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 8,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "5d"
+          ],
+          "exact_info": 731,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 9,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "5s"
+          ],
+          "exact_info": 791,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 10,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "6c"
+          ],
+          "exact_info": 851,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 11,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "6h"
+          ],
+          "exact_info": 911,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 12,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "6s"
+          ],
+          "exact_info": 971,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 13,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "9c"
+          ],
+          "exact_info": 1331,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 14,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "9d"
+          ],
+          "exact_info": 1391,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 15,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "9h"
+          ],
+          "exact_info": 1451,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 16,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "9s"
+          ],
+          "exact_info": 1511,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 17,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Tc"
+          ],
+          "exact_info": 1571,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 18,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Td"
+          ],
+          "exact_info": 1631,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 19,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Th"
+          ],
+          "exact_info": 1691,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 20,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Ts"
+          ],
+          "exact_info": 1751,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 21,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Qc"
+          ],
+          "exact_info": 2051,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 22,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Qd"
+          ],
+          "exact_info": 2111,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 23,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Kc"
+          ],
+          "exact_info": 2291,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 24,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Kd"
+          ],
+          "exact_info": 2351,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 25,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Kh"
+          ],
+          "exact_info": 2411,
+          "hole": [
+            "8c",
+            "8d"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 4.314057957293822e-05,
+              "alternative_action_values_chips": [
+                1.4545882727343595,
+                2.1707564575287197,
+                -25.540421394529663
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.00012146044242223617,
+              "saved_prefix_reach": 0.00012144921463887103,
+              "saved_probabilities": [
+                0.9918315860913225,
+                0.008164382301343398,
+                4.031607334168199e-06
+              ]
+            },
+            {
+              "additive_contribution_chips": 3.055424613408969e-05,
+              "alternative_action_values_chips": [
+                1.7269904010880155,
+                2.5441498684831427,
+                -7.697173110020891
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 8.632364509922425e-05,
+              "saved_prefix_reach": 8.632339013733713e-05,
+              "saved_probabilities": [
+                0.8497770563782626,
+                0.1489048973513685,
+                0.0013180462703689076
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 26,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "7d"
+          ],
+          "exact_info": 3165,
+          "hole": [
+            "7h",
+            "Js"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 0.00010993781471753634,
+              "alternative_action_values_chips": [
+                -2.0,
+                -2.681779289481177,
+                -2.0208305540964027
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.014960982687691415,
+              "saved_prefix_reach": 0.014960732960437899,
+              "saved_probabilities": [
+                0.515922029635467,
+                0.006979718924551902,
+                0.4770982514399812
+              ]
+            },
+            {
+              "additive_contribution_chips": 1.8239212754163817e-05,
+              "alternative_action_values_chips": [
+                -2.0,
+                -3.1858202705570084,
+                -2.004876001156002
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 0.015151432749322565,
+              "saved_prefix_reach": 0.015151428255678513,
+              "saved_probabilities": [
+                0.5099646750289328,
+                1.5391988266978512e-05,
+                0.4900199329828001
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 27,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "7s"
+          ],
+          "exact_info": 3195,
+          "hole": [
+            "7h",
+            "Js"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 0.00010993781471753634,
+              "alternative_action_values_chips": [
+                -2.0,
+                -2.681779289481177,
+                -2.0208305540964027
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.014960982687691415,
+              "saved_prefix_reach": 0.014960732960437899,
+              "saved_probabilities": [
+                0.515922029635467,
+                0.006979718924551902,
+                0.4770982514399812
+              ]
+            },
+            {
+              "additive_contribution_chips": 1.8239212754163817e-05,
+              "alternative_action_values_chips": [
+                -2.0,
+                -3.1858202705570084,
+                -2.004876001156002
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 0.015151432749322565,
+              "saved_prefix_reach": 0.015151428255678513,
+              "saved_probabilities": [
+                0.5099646750289328,
+                1.5391988266978512e-05,
+                0.4900199329828001
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 28,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Qh"
+          ],
+          "exact_info": 3795,
+          "hole": [
+            "7h",
+            "Js"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 5.496890735876817e-05,
+              "alternative_action_values_chips": [
+                -2.0,
+                -2.681779289481177,
+                -2.0208305540964027
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.007480491343845708,
+              "saved_prefix_reach": 0.007480366480218949,
+              "saved_probabilities": [
+                0.515922029635467,
+                0.006979718924551902,
+                0.4770982514399812
+              ]
+            },
+            {
+              "additive_contribution_chips": 9.119606377081909e-06,
+              "alternative_action_values_chips": [
+                -2.0,
+                -3.1858202705570084,
+                -2.004876001156002
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 0.007575716374661283,
+              "saved_prefix_reach": 0.007575714127839256,
+              "saved_probabilities": [
+                0.5099646750289328,
+                1.5391988266978512e-05,
+                0.4900199329828001
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 29,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "Qs"
+          ],
+          "exact_info": 3825,
+          "hole": [
+            "7h",
+            "Js"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 5.496890735876817e-05,
+              "alternative_action_values_chips": [
+                -2.0,
+                -2.681779289481177,
+                -2.0208305540964027
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.007480491343845708,
+              "saved_prefix_reach": 0.007480366480218949,
+              "saved_probabilities": [
+                0.515922029635467,
+                0.006979718924551902,
+                0.4770982514399812
+              ]
+            },
+            {
+              "additive_contribution_chips": 9.119606377081909e-06,
+              "alternative_action_values_chips": [
+                -2.0,
+                -3.1858202705570084,
+                -2.004876001156002
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 0.007575716374661283,
+              "saved_prefix_reach": 0.007575714127839256,
+              "saved_probabilities": [
+                0.5099646750289328,
+                1.5391988266978512e-05,
+                0.4900199329828001
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 30,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "7c"
+          ],
+          "exact_info": 5420,
+          "hole": [
+            "7h",
+            "Js"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 5.496890735876817e-05,
+              "alternative_action_values_chips": [
+                -2.0,
+                -2.681779289481177,
+                -2.0208305540964027
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.007480491343845708,
+              "saved_prefix_reach": 0.007480366480218949,
+              "saved_probabilities": [
+                0.515922029635467,
+                0.006979718924551902,
+                0.4770982514399812
+              ]
+            },
+            {
+              "additive_contribution_chips": 9.119606377081909e-06,
+              "alternative_action_values_chips": [
+                -2.0,
+                -3.1858202705570084,
+                -2.004876001156002
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 0.007575716374661283,
+              "saved_prefix_reach": 0.007575714127839256,
+              "saved_probabilities": [
+                0.5099646750289328,
+                1.5391988266978512e-05,
+                0.4900199329828001
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 31,
+          "seat": 1,
+          "street": "RIVER"
+        },
+        {
+          "board": [
+            "6d",
+            "5h",
+            "4h",
+            "Ks",
+            "2c"
+          ],
+          "exact_info": 4035,
+          "hole": [
+            "Qh",
+            "Qs"
+          ],
+          "legal_actions": [
+            "check",
+            "raise_to 4",
+            "raise_to 198"
+          ],
+          "observations": [
+            {
+              "additive_contribution_chips": 3.195075979353579e-05,
+              "alternative_action_values_chips": [
+                2.2745971603382786,
+                3.0288955581806056,
+                3.212159028152661
+              ],
+              "arm": "historical_signed_linear_control",
+              "counterfactual_reach": 0.011363159758941482,
+              "saved_prefix_reach": 0.011363159758941482,
+              "saved_probabilities": [
+                0.004372232679933406,
+                0.008317702078367628,
+                0.987310065241699
+              ]
+            },
+            {
+              "additive_contribution_chips": 6.1633825705960675e-06,
+              "alternative_action_values_chips": [
+                3.0534297328270434,
+                2.903451550865003,
+                3.39635504954051
+              ],
+              "arm": "historical_dcfr_isolated_accounting_candidate",
+              "counterfactual_reach": 0.011363622929082662,
+              "saved_prefix_reach": 0.011363622929082662,
+              "saved_probabilities": [
+                0.0015554341258605395,
+                0.0011185939562463113,
+                0.9973259719178932
+              ]
+            }
+          ],
+          "pot_chips": 4,
+          "rank": 32,
+          "seat": 0,
+          "street": "RIVER"
+        }
+      ],
+      "selected_contribution_chips": 0.0008644110266965014,
+      "selected_count": 32,
+      "selected_fraction_of_street": 0.6004078720816693,
+      "selected_fraction_of_whole": 0.5981376416949402,
+      "selected_indices": [
+        2,
+        71,
+        131,
+        191,
+        491,
+        551,
+        611,
+        671,
+        731,
+        791,
+        851,
+        911,
+        971,
+        1331,
+        1391,
+        1451,
+        1511,
+        1571,
+        1631,
+        1691,
+        1751,
+        2051,
+        2111,
+        2291,
+        2351,
+        2411,
+        3165,
+        3195,
+        3795,
+        3825,
+        5420,
+        4035
+      ],
+      "street": "RIVER"
+    }
+  ],
+  "plan": "780a69ec6ca2ac987eb5c63928a56f720191d2e7",
+  "source_analysis_sha256": "e35719d6fef7da4e6818018041d4bbed89e20d61ed2c4ace56dad6b70a49ed51",
+  "source_report_sha256": "379c35442ea0274c628ae04cbabbe3df039026dded10807e060950ce9d3ddcc3",
+  "status": "completed"
+}
