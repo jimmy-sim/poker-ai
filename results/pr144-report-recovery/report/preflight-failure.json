@@ -1,0 +1,9 @@
+{
+  "stage": "launcher_preflight",
+  "command": "python3 results/runs/pr144-report-recovery-20261202/run-report.py",
+  "exit_code": 1,
+  "report_child_started": false,
+  "root_cause": "system Python could not import poker_ai before archive-authentication/report child launch; launcher must run in pinned base311 environment",
+  "python": "3.13.15",
+  "preserved_output": "Terminal tool output showed ModuleNotFoundError: No module named poker_ai"
+}

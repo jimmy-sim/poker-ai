@@ -1,0 +1,83 @@
+"""Single guarded saved-policy PR144 recovery report attempt, never retried."""
+import hashlib
+import json
+import os
+import platform
+import resource
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+RUN = Path(__file__).resolve().parent
+HEAD = '9eedd67515db0c32b7ee1ea84c21ade9e98ba086'
+RECEIPT = ROOT / 'results/pr144-report-recovery/source-checks'
+CI = RUN / 'receipt-head-ci.json'
+OUTPUT = RUN / 'report-raw'
+CAP = 3600
+for path in (OUTPUT, RUN / 'report-job.json', RUN / 'report-exit.json', RUN / 'report.log'):
+    if path.exists() or path.is_symlink():
+        raise SystemExit(f'one attempt already exists: {path}')
+if subprocess.check_output(['git', 'status', '--porcelain=v1'], cwd=ROOT):
+    raise SystemExit('recovery requires a clean checkout')
+head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+if head != HEAD:
+    raise SystemExit('qualified receipt head changed')
+manifest = json.loads((RECEIPT / 'manifest.json').read_bytes())
+if manifest['status'] != 'source_qualified' or manifest['source_head'] != '3789260ed942b576e91a18241c627fcaab4a1cba':
+    raise SystemExit('source receipt identity changed')
+relative = (RECEIPT / 'manifest.json').relative_to(ROOT).as_posix()
+if subprocess.check_output(['git', 'show', f'{HEAD}:{relative}'], cwd=ROOT) != (RECEIPT / 'manifest.json').read_bytes():
+    raise SystemExit('source receipt publication changed')
+listed = manifest['files']
+if sorted(x['file'] for x in listed) != sorted(p.relative_to(RECEIPT).as_posix() for p in RECEIPT.rglob('*') if p.is_file() and p.name != 'manifest.json'):
+    raise SystemExit('source receipt inventory changed')
+for row in listed:
+    raw = (RECEIPT / row['file']).read_bytes()
+    if len(raw) != row['bytes'] or hashlib.sha256(raw).hexdigest() != row['sha256']:
+        raise SystemExit(f'source receipt member changed: {row["file"]}')
+source_files = json.loads((RECEIPT / 'source-files.json').read_bytes())
+for relative, digest in source_files.items():
+    if hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() != digest:
+        raise SystemExit(f'qualified recovery source changed: {relative}')
+ci = json.loads(CI.read_bytes())
+required = {'Python 3.11 shard A', 'Python 3.11 shard B', 'Python 3.12 shard A', 'Python 3.12 shard B', 'Python 3.11'}
+if ci['headSha'] != HEAD or ci['status'] != 'completed' or ci['conclusion'] != 'success' or {j['name'] for j in ci['jobs']} != required or any(j['conclusion'] != 'success' for j in ci['jobs']):
+    raise SystemExit('receipt-head hosted CI incomplete')
+sys.path.insert(0, str(ROOT / 'scripts'))
+from pr144_report_recovery.gate import authenticate  # noqa: E402
+identity = authenticate(ROOT)
+if 'PYTHONPATH' in os.environ:
+    raise SystemExit('PYTHONPATH forbidden')
+env = os.environ.copy()
+env.update(UV_PROJECT_ENVIRONMENT=str(ROOT / 'results/runs/guarded-skip-requalification-20261118/envs/base311'), UV_PYTHON='3.11.17', UV_CACHE_DIR='/private/tmp/poker-uv-pr130', UV_OFFLINE='1')
+uv = ROOT / 'results/runs/dcfr-high-spr-80m-new-physical-20261201/tools/uv'
+command = [str(uv), 'run', '--locked', 'python', 'scripts/recover_pr144_report.py', '--output', str(OUTPUT)]
+record = dict(owner='active Codex session', parent_pid=os.getpid(), source_head=HEAD, original_identity=identity, command=command, environment={k:env[k] for k in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR','UV_OFFLINE')}, whole_cap_seconds=CAP, reserve_inside_cap_seconds=120, started_utc=datetime.now(timezone.utc).isoformat(), deadline_utc=(datetime.now(timezone.utc)+timedelta(seconds=CAP)).isoformat(), log=str(RUN/'report.log'), hardware=platform.platform())
+with (RUN / 'report.log').open('x') as log:
+    start = time.monotonic()
+    process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    record['pid'] = process.pid
+    (RUN / 'report-job.json').write_text(json.dumps(record, indent=2, sort_keys=True)+'\n')
+    try:
+        code = process.wait(timeout=CAP)
+        timed_out = False
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGTERM)
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
+        code, timed_out = process.returncode, True
+maxrss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+if sys.platform != 'darwin':
+    maxrss *= 1024
+record.update(exit_code=code, timed_out=timed_out, elapsed_seconds=time.monotonic()-start, peak_rss_bytes=maxrss, memory_pass=maxrss<1_500_000_000, log_sha256=hashlib.sha256((RUN/'report.log').read_bytes()).hexdigest(), finished_utc=datetime.now(timezone.utc).isoformat())
+(RUN/'report-exit.json').write_text(json.dumps(record, indent=2, sort_keys=True)+'\n')
+print(json.dumps({k:record[k] for k in ('pid','exit_code','timed_out','elapsed_seconds','peak_rss_bytes','memory_pass')}))
+if code or timed_out or maxrss >= 1_500_000_000:
+    sys.exit(1)
