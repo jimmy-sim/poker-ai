@@ -1,5 +1,16 @@
 # Learning journal: building the poker project
 
+# 2026-12-02 — Saved-policy report recovery plan
+
+**Question:** Can PR #144's already saved decisions be reported despite the
+reporter's archive-path error? The original report failed while seeking
+`own/started.json`; the authenticated archive stores that record at
+`own/raw/started.json`. This is a reporting defect, not new poker evidence.
+The [separate prospective plan](pr144-report-recovery.md) pins exact evidence,
+requires complete source qualification, and permits one data-only replay. PR #144
+remains inconclusive. No personal learning or human time is inferred. Next:
+verify the plan's publication before implementing and qualifying recovery code.
+
 **December 2, stopping when the fixed decision report cannot read a published start record.** Question: can the qualified own and independent audit evidence produce the frozen coverage, additive turn/river and strength decision report? The one [report attempt](../results/dcfr-high-spr-80m-new-physical/stop/manifest.json) exited1 after 118.917 seconds at `own/started.json`; that record exists only at `own/raw/started.json` in the immutable own archive. **Example:** a file link changes the complete archive inventory and fails its guard, so it cannot silently repair the published receipt. The own 80m scores favor the candidate in all four new physical inputs but only two clear the frozen practical-size gain; all 32 independent scalars passed. The required report and final gates did not pass, so the [bounded result](dcfr-high-spr-80m-new-physical-stopped.md) is **inconclusive before accepted strength classification**. Next decision: preserve this stop; a distinct versioned archive/source repair would need a new prospective protocol and full qualification, not a retry of PR144. Codex assisted; no human time or personal learning was reported.
 
 **December 2, independently checking saved poker scores.** Question: do all 32 saved own-policy scalars agree with the pinned open-source reference within the predeclared chip tolerance? The [audit archive](../results/dcfr-high-spr-80m-new-physical/native/manifest.json) records each comparison-only row under OpenSpiel2.0.2 and its installed Apache license. **Example:** the largest observed absolute difference was `2.49×10⁻¹⁴` chips, far below the frozen `10⁻⁹`-chip boundary, across all 32 rows. The sole audit finished in 124.245 seconds under its 900-second cap. This validates saved scalars, but the report must still check coverage and the predefined four-input strength rule; reference outputs were never training targets. Next decision: publish/qualify audit, then generate the fixed report. Codex assisted; no human time or personal learning was reported.

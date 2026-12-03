@@ -1,5 +1,15 @@
 # Development work log
 
+# 2026-12-02 — PR #144 data-only report recovery plan
+
+Published [a separate prospective protocol](pr144-report-recovery.md) after the
+retained PR #144 report-path failure. The original PR remains inconclusive. The
+plan pins its source and own/native/stop archive hashes, permits one isolated
+saved-policy replay only after complete source qualification, and preserves all
+metrics, thresholds, compute caps and publication order. No recovery result has
+been collected. Next: publish and verify this protocol, then implement isolated
+archive-path handling and regressions.
+
 **December 2, PR #144 stopped at fixed report gate.** [Native-head CI](https://github.com/jimmy-sim/poker-ai/actions/runs/46857186796) passed all five jobs on exact `ae945d33`; complete JSON/log saved. The **sole** fixed decision report launcher PID77492/uv PID77880 exited1 in **118.917/3600 seconds**, no timeout. Earliest failure: `FileNotFoundError` at `report.py:433` for `own/started.json`; the already published [own archive](../results/dcfr-high-spr-80m-new-physical/own/manifest.json) holds identical hashed bytes at `own/raw/started.json`. A file link would fail the immutable manifest inventory guard; no link/source/receipt rewrite or second report was used. The [stop archive](../results/dcfr-high-spr-80m-new-physical/stop/manifest.json) retains full traceback/job/exit/CI, and the [bounded report](dcfr-high-spr-80m-new-physical-stopped.md) separates provisional four-input gains and 32 passing independent scalars from the missing coverage/additive decision artifact and final local/optional/hosted gates. PR144 remains stopped **inconclusive before accepted strength classification**, unmerged and no default promoted. Codex assisted; human time/learning unreported.
 
 **December 2, PR #144 sole independent scalar audit.** All five [reference-admission CI jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/46853923546) passed exact `dd67cf42`. One pinned optional Python3.11/OpenSpiel2.0.2 launcher PID73465/uv PID73853 exited0 in **124.245/900 seconds**. All **32** own policies/scalars received independent comparison-only checks; max absolute error **2.4868995751603507e-14<1e-9 chips**, peak RSS **675,840,000<1.5 billion** bytes, installed Apache license SHA `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`. The [9-member archive](../results/dcfr-high-spr-80m-new-physical/native/manifest.json) retains all 32 raw rows, result, job/exit/log, launcher and predecessor CI; no reference strategy entered training. Next: publish/byte-verify, pass native-head CI, then run the one fixed decision/coverage/additive report before final source checks. Codex assisted; human time/learning unreported.
