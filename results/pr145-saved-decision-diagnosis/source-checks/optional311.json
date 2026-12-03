@@ -1,0 +1,50 @@
+{
+  "role": "optional311",
+  "owner": "active Codex session",
+  "head": "aa7ccdd389d68fd3aa0082a803a29f70445adf46",
+  "workflow_sha256": "a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a",
+  "environment": {
+    "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/optional311",
+    "UV_PYTHON": "3.11.17",
+    "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+    "UV_OFFLINE": "1"
+  },
+  "started_utc": "2026-12-03T04:38:40.457470+00:00",
+  "parent_pid": 35073,
+  "commands": [
+    [
+      "uv",
+      "run",
+      "--locked",
+      "--all-extras",
+      "python",
+      "-c"
+    ],
+    [
+      "uv",
+      "run",
+      "--locked",
+      "--all-extras",
+      "pytest",
+      "-q"
+    ],
+    [
+      "uv",
+      "run",
+      "--locked",
+      "--all-extras",
+      "python",
+      "-c"
+    ]
+  ],
+  "status": "passed",
+  "log": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/pr145-saved-decision-diagnosis-20261202/optional311.log",
+  "cap_seconds_per_command": 2400,
+  "command_index": 2,
+  "child_pid": 50843,
+  "command_deadline_utc": "2026-12-03T05:27:20.367961+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 521.890113875008,
+  "finished_utc": "2026-12-03T04:47:22.347092+00:00",
+  "log_sha256": "7f8091a5277230156bb2c026a33ca2d6f00d2f45a7cfe0c7f2e69e9698304ebd"
+}
