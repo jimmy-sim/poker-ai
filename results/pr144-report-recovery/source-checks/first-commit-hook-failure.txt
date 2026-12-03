@@ -1,0 +1,12 @@
+First exact-source commit attempt, 2026-12-02 PST; exit 1. The shell resolved uv 0.13.9 rather than the repository-pinned uv 0.13.5. Command: git commit -m 'fix: isolate PR144 saved-policy report archive paths'
+Ruff lint (locked project environment)...................................Failed
+- hook id: ruff-check
+- exit code: 2
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+Ruff format check (locked project environment)...........................Failed
+- hook id: ruff-format
+- exit code: 2
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+Second attempt used the existing isolated uv 0.13.5 on PATH; both hooks passed. No test or guard was bypassed.

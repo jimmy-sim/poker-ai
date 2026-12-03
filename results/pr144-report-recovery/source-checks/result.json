@@ -1,0 +1,81 @@
+{
+  "archive_authentication": {
+    "head": "3789260ed942b576e91a18241c627fcaab4a1cba",
+    "source_fingerprint": "6a28a881ea54f0b7adcd0b6e7b423e32e715ca5bbcbef9b47a17285da4ec42c7"
+  },
+  "hardware": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "hosted_jobs": {
+    "Python 3.11": "success",
+    "Python 3.11 shard A": "success",
+    "Python 3.11 shard B": "success",
+    "Python 3.12 shard A": "success",
+    "Python 3.12 shard B": "success"
+  },
+  "hosted_run": "https://github.com/jimmy-sim/poker-ai/actions/runs/47011866441",
+  "local": {
+    "base311": {
+      "elapsed_seconds": 958.1564477499924,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_OFFLINE": "1",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base311",
+        "UV_PYTHON": "3.11.17"
+      },
+      "log_sha256": "ffd52d5b891020237d63587faaaecf35cc86331245f3b2bab3b5ef58c262f24a"
+    },
+    "base312": {
+      "elapsed_seconds": 920.1044689589762,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_OFFLINE": "1",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base312",
+        "UV_PYTHON": "3.12.15"
+      },
+      "log_sha256": "a4b3972b2ca740543950f86c5752a36eb838fccebe88687d4485d57e20bac96c"
+    },
+    "hooks": {
+      "elapsed_seconds": 1.1120637500134762,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_OFFLINE": "1",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/base311",
+        "UV_PYTHON": "3.11.17"
+      },
+      "log_sha256": "0aa5f176f14b6626a5abae66498621fa7936e42b861ec1f0f7215f0f5ff7e5c1"
+    },
+    "optional311": {
+      "elapsed_seconds": 538.2852059169963,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_OFFLINE": "1",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/optional311",
+        "UV_PYTHON": "3.11.17"
+      },
+      "log_sha256": "5a3299208e825cbce3ffcfaa08c30e98600957c3dd28cb22caaa1cb2cf2f82f3"
+    },
+    "optional312": {
+      "elapsed_seconds": 469.0679039999959,
+      "environment": {
+        "UV_CACHE_DIR": "/private/tmp/poker-uv-pr130",
+        "UV_OFFLINE": "1",
+        "UV_PROJECT_ENVIRONMENT": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/context-reuse/results/runs/guarded-skip-requalification-20261118/envs/optional312",
+        "UV_PYTHON": "3.12.15"
+      },
+      "log_sha256": "d8f89e378dd2061c4ebb96caa1d628b0ff8512e77dafa07b0d4b3732322e3367"
+    }
+  },
+  "original_outcome": "stopped_inconclusive_before_strength_classification",
+  "original_source_fingerprint": "6a28a881ea54f0b7adcd0b6e7b423e32e715ca5bbcbef9b47a17285da4ec42c7",
+  "recovery_attempts": 0,
+  "source_files_sha256": {
+    "docs/pr144-report-recovery.md": "71457a2e6d833a08169e3d90e40faff3f2c8638d486b653e31948c588e5e68e6",
+    "scripts/pr144_report_recovery/__init__.py": "f9e10020bfe4859d25c973f81968093afd1c726de2b6b7a57d2223b039d4da99",
+    "scripts/pr144_report_recovery/gate.py": "634f263d49db2191e9b614275ae244861ba841db96dcf5e5f50701c97c64662e",
+    "scripts/pr144_report_recovery/report.py": "9bf30aaa2c81742bd6e63a2b9a669892c80252f245de4f9e529393d6d7cbbb3c",
+    "scripts/recover_pr144_report.py": "d61a5a4fdebbbcca418ae46fe09488a1840e60a8ad778adbb034a89248a9fd20",
+    "tests/test_pr144_report_recovery.py": "58d7f734662481fdc6af9cf3f2f0baa22b7a6ae052e57cb992c627e8c4340206",
+    "uv.lock": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c"
+  },
+  "source_head": "3789260ed942b576e91a18241c627fcaab4a1cba",
+  "status": "source_qualified"
+}

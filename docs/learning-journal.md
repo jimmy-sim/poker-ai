@@ -1,5 +1,7 @@
 # Learning journal: building the poker project
 
+**December 2, qualifying a saved-policy report recovery.** Question: can a two-path archive read correction be isolated without changing frozen poker calculations? An AST comparison proves the copied report has the same imports and executable body after just `own/study → own/raw/study` and `own/started.json → own/raw/started.json`; five regression tests cover the published layout and absent, changed, or unlisted records. The [source receipt](../results/pr144-report-recovery/source-checks/manifest.json) records full base and optional local suites, hooks and five hosted jobs on exact `3789260e`, all passed. The original PR144 archive guard authenticated its source and all retained evidence before replay. **Example:** missing `own/raw/started.json` must raise rather than being replaced by an invented top-level link. The original PR144 result remains inconclusive. Next: publish the qualification receipt before any recovery replay. Codex assisted; no human time or personal learning was reported.
+
 # 2026-12-02 — Saved-policy report recovery plan
 
 **Question:** Can PR #144's already saved decisions be reported despite the

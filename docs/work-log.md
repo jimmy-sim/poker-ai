@@ -1,5 +1,7 @@
 # Development work log
 
+**December 2, PR #145 exact-source recovery qualification.** [Recovery protocol](pr144-report-recovery.md) was published and GitHub blob verified at `87165104` before implementation. Isolated source `3789260e` changes only two report archive reads; focused regressions **5 passed**, Ruff/format and strict mypy passed. The first commit hook attempt failed because the shell resolved uv0.13.9; the pinned uv0.13.5 hook passed and that environment failure is retained here. Exact clean-source base3.11 and base3.12 each passed **6,021**, skipped73, deselected150 slow; optional3.11 passed **2,601**; optional3.12 passed **2,599**, skipped2; all-file hooks passed. All five [hosted source jobs](https://github.com/jimmy-sim/poker-ai/actions/runs/47011866441) passed exact `3789260e`. Complete logs, environment guards and [source receipt](../results/pr144-report-recovery/source-checks/manifest.json) retain the checks. The original PR144 source and all own/native/stop archives authenticated with no diff; no recovery replay has run. Next: publish/verify this receipt and its hosted gate, then one data-only report attempt. Codex assisted; human time/learning unreported.
+
 # 2026-12-02 — PR #144 data-only report recovery plan
 
 Published [a separate prospective protocol](pr144-report-recovery.md) after the
