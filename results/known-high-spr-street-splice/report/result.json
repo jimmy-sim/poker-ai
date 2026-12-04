@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "candidate_chips": 0.1733223023131769,
+      "control_chips": 0.021609205243465324,
+      "game": "high_dry_oop_a",
+      "linear_parent_chips": 0.037132808830546704,
+      "native_error_chips": 4.6851411639181606e-14,
+      "policy_sha256": "cb0aa85e8b0d05c0405c02726cce0ae8ad54c495da2ff4b6ab9148f080e83bd5",
+      "river_chips": 0.028336722481869494,
+      "turn_chips": 0.144985579831316,
+      "work_label": 40000000
+    },
+    {
+      "candidate_chips": 0.07951841812955518,
+      "control_chips": 0.006618212915771027,
+      "game": "high_dry_oop_a",
+      "linear_parent_chips": 0.009378362159362608,
+      "native_error_chips": 4.951594689828198e-14,
+      "policy_sha256": "44743b160c266dbdcd8c64e4bdd65426cde0d9d718cb94867280810ed9c3d9b0",
+      "river_chips": 0.005358411126140476,
+      "turn_chips": 0.07416000700342114,
+      "work_label": 80000000
+    },
+    {
+      "candidate_chips": 0.004409316870528701,
+      "control_chips": 0.003063023153296651,
+      "game": "high_wet_ip_b",
+      "linear_parent_chips": 0.007753894065998246,
+      "native_error_chips": 4.440892098500626e-16,
+      "policy_sha256": "c3ac39c6958219951050dec541da4b6e4fb1038bf1b71c0f1d04a2a01b4ecc40",
+      "river_chips": 0.0031854305180948417,
+      "turn_chips": 0.0012238863524337408,
+      "work_label": 40000000
+    },
+    {
+      "candidate_chips": 0.001790250774605373,
+      "control_chips": 0.0014451707540876768,
+      "game": "high_wet_ip_b",
+      "linear_parent_chips": 0.0028607001126729203,
+      "native_error_chips": 4.440892098500626e-16,
+      "policy_sha256": "dff6af32777fab8f52fe6f52495d82d59ab5b886ef33b6fd4b759af1ff4f2be5",
+      "river_chips": 0.0014831033647420412,
+      "turn_chips": 0.0003071474098633275,
+      "work_label": 80000000
+    }
+  ],
+  "classification": "negative",
+  "head": "4eb13d26416a2ca90be958d8a37e857b3f197d54",
+  "paired_range_pots": [
+    8.627000512942407e-05,
+    0.018225051303446038
+  ],
+  "pairs": [
+    {
+      "absolute_pass": false,
+      "candidate_minus_control_pots": 0.018225051303446038,
+      "candidate_pots": 0.019879604532388795,
+      "control_pots": 0.0016545532289427567,
+      "game": "high_dry_oop_a",
+      "paired_gain_pass": false,
+      "relative_reduction": -11.015089139859022
+    },
+    {
+      "absolute_pass": true,
+      "candidate_minus_control_pots": 8.627000512942407e-05,
+      "candidate_pots": 0.00044756269365134327,
+      "control_pots": 0.0003612926885219192,
+      "game": "high_wet_ip_b",
+      "paired_gain_pass": false,
+      "relative_reduction": -0.23878148623035356
+    }
+  ],
+  "source_fingerprint": "c4472321d8e269c5f0d80770acde1322aafbaa3003bb34458929ca55a4831eb2",
+  "status": "completed",
+  "worst_case_delta_pots": 0.018225051303446038
+}
