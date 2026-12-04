@@ -1,0 +1,58 @@
+"""Retain the exact PR153 report preflight and audit-head qualification."""
+
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+out = root / "results/high-spr-cubic-average-transfer/report-preflight"
+if out.exists():
+    raise FileExistsError("retain existing report preflight")
+preflight = json.loads((run / "report-path-preflight.log").read_text())
+ci = json.loads((run / "audit-head-ci.json").read_text())
+assert preflight["status"] == "blocked_report_path"
+assert preflight["head"] == ci["headSha"] == "dd584e16a9e0eac3f36f99cc11329107e70bc276"
+assert preflight["source_fingerprint"] == "950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d"
+assert preflight["own_members"] == 108 and preflight["native_members"] == 12
+assert ci["status"] == "completed" and ci["conclusion"] == "success"
+assert len(ci["jobs"]) == 5 and all(j["conclusion"] == "success" for j in ci["jobs"])
+assert not (root / "results/high-spr-cubic-average-transfer/own/started.json").exists()
+out.mkdir(parents=True)
+for name in ("report-path-preflight.py", "report-path-preflight.log", "audit-head-ci.json", "audit-head-ci-logs.zip"):
+    shutil.copy2(run / name, out / name)
+shutil.copy2(__file__, out / "archive-operator.py.txt")
+with (out / "audit-head-ci.log.gz").open("wb") as stream:
+    with gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0) as compressed:
+        compressed.write((run / "audit-head-ci.log").read_bytes())
+record = {
+    "status": "blocked_report_path",
+    "source_fingerprint": preflight["source_fingerprint"],
+    "audit_head": preflight["head"],
+    "audit_head_ci": ci["url"],
+    "own_archive_members_authenticated": 108,
+    "native_archive_members_authenticated": 12,
+    "qualified_reader_path": "own/started.json",
+    "authenticated_archive_path": "own/raw/started.json",
+    "raw_started_sha256": preflight["raw_started_sha256"],
+    "focused_link_check": {
+        "status": "failed",
+        "exit_code": 1,
+        "error": "ArithmeticError: river-generalization archive inventory changed",
+        "note": "First focused check output was observed in terminal but not redirected; link removed without publication. The passing read-only preflight records the incompatible original paths and authenticates both published archives.",
+    },
+    "fixed_report_started": False,
+    "final_exact_report_qualification_started": False,
+    "provisional_own_result": "inconclusive",
+    "conclusion": "inconclusive_incomplete_required_report_gate",
+}
+(out / "result.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
+files = []
+for path in sorted(out.iterdir()):
+    if path.is_file() and path.name != "manifest.json":
+        data = path.read_bytes()
+        files.append({"file": path.name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+(out / "manifest.json").write_text(json.dumps({"status": "blocked_report_path", "source_fingerprint": preflight["source_fingerprint"], "files": files}, sort_keys=True, indent=2) + "\n")
+print(json.dumps({"status": record["status"], "members": len(files)}))
