@@ -1,0 +1,14 @@
+[
+  {
+    "stage": "first receipt commit hook",
+    "failure": "ambient uv 0.13.9 rejected project requirement ==0.13.5 before Ruff ran",
+    "correction": "pinned uv 0.13.5 first on PATH",
+    "scientific_or_source_checks_repeated": false
+  },
+  {
+    "stage": "second receipt commit hook",
+    "failure": "Ruff lint/format rejected the plain archived exact launcher as new Python source; launcher was only provenance",
+    "correction": "store exact launcher bytes in run-checks.py.gz and retain its SHA; no executed launcher or tested source changed",
+    "scientific_or_source_checks_repeated": false
+  }
+]
