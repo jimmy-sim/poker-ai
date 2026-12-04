@@ -1,0 +1,69 @@
+"""Authenticate and retain the sole comparison-only 32-scalar OpenSpiel audit."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+raw = run / "audit-raw"
+archive = root / "results/high-spr-cubic-average-transfer/native"
+if archive.exists() or archive.is_symlink():
+    raise SystemExit("retain earlier native audit archive")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=root):
+    raise SystemExit("audit archive requires clean checkout")
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+if head != "2490f8d8732e6eaa9ff2e364514c83185e66f9c5":
+    raise SystemExit("published reference-admission head changed")
+sys.path.insert(0, str(root / "scripts"))
+from high_spr_cubic_average_transfer.gate import AUDIT_ADMISSION, require_own, source_fingerprint  # noqa: E402
+from river_generalization.gate import require_archive  # noqa: E402
+fingerprint = source_fingerprint(root)
+if fingerprint != "950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d":
+    raise SystemExit("qualified source changed")
+require_own(root, fingerprint)
+require_archive(root, root / AUDIT_ADMISSION, "admitted", fingerprint)
+exit_record = json.loads((run / "audit-exit.json").read_bytes())
+result = json.loads((raw / "result.json").read_bytes())
+ci = json.loads((run / "audit-admission-head-ci.json").read_bytes())
+rows = [json.loads(line) for line in (raw / "events.jsonl").read_text().splitlines()]
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A", "Python 3.12 shard B", "Python 3.11"}
+if (exit_record["exit_code"] != 0 or exit_record["timed_out"]
+    or not 0 < exit_record["elapsed_seconds"] < 900
+    or exit_record["head"] != head or ci["headSha"] != head
+    or ci["status"] != "completed" or ci["conclusion"] != "success"
+    or {j["name"] for j in ci["jobs"]} != required
+    or any(j["conclusion"] != "success" for j in ci["jobs"])
+    or result["status"] != "completed" or result["head"] != head
+    or result["source_fingerprint"] != fingerprint
+    or len(result["rows"]) != 32 or rows != result["rows"]
+    or not 0 <= result["maximum_error_chips"] < 1e-9
+    or not 0 < result["peak_rss_bytes"] < 1_500_000_000
+    or result["runtime"]["open_spiel"] != "2.0.2"
+    or result["runtime"]["license_sha256"] != "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    or exit_record["open_spiel_license_sha256"] != result["runtime"]["license_sha256"]):
+    raise SystemExit("independent scalar audit gate failed; retain raw")
+archive.mkdir(parents=True, exist_ok=False)
+for path in raw.rglob("*"):
+    if path.is_file():
+        target = archive / "raw" / path.relative_to(raw)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+for name in ("audit-job.json", "audit-exit.json", "audit.log", "audit-operator.stdout.log", "audit-admission-head-ci.json", "audit-admission-head-ci-logs.zip"):
+    shutil.copy2(run / name, archive / name)
+shutil.copy2(run / "run-audit.py", archive / "launch-operator.py.txt")
+shutil.copy2(__file__, archive / "archive-operator.py.txt")
+with (archive / "audit-admission-head-ci.log.gz").open("wb") as stream:
+    with gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0) as compressed:
+        compressed.write((run / "audit-admission-head-ci.log").read_bytes())
+shutil.copy2(raw / "result.json", archive / "result.json")
+files = []
+for path in sorted(archive.rglob("*")):
+    if path.is_file():
+        data = path.read_bytes()
+        files.append(dict(file=path.relative_to(archive).as_posix(), bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+(archive / "manifest.json").write_text(json.dumps(dict(status="native_audited", source_fingerprint=fingerprint, files=files), sort_keys=True, indent=2) + "\n")
+print("archived", len(files), "comparison-only audit files")

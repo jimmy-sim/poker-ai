@@ -1,0 +1,74 @@
+"""One comparison-only 32-scalar OpenSpiel audit after published admission CI."""
+from datetime import datetime, timedelta, timezone
+import hashlib
+from importlib.metadata import distribution, version
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+root=Path(__file__).resolve().parents[3]
+run=Path(__file__).resolve().parent
+output=run/'audit-raw'
+for p in (output,run/'audit-job.json',run/'audit-exit.json',run/'audit.log'):
+    if p.exists() or p.is_symlink():raise SystemExit(f'retain earlier audit attempt: {p}')
+if subprocess.check_output(['git','status','--porcelain=v1'],cwd=root):
+    raise SystemExit('audit requires clean published checkout')
+head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+if head!='2490f8d8732e6eaa9ff2e364514c83185e66f9c5':
+    raise SystemExit('reference-admission head changed before audit')
+sys.path.insert(0,str(root/'scripts'))
+from high_spr_cubic_average_transfer.gate import AUDIT_ADMISSION,require_archive,require_own,source_fingerprint  # noqa: E402
+fingerprint=source_fingerprint(root)
+if fingerprint!='950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d':
+    raise SystemExit('tested source fingerprint changed')
+require_own(root,fingerprint)
+require_archive(root,root/AUDIT_ADMISSION,'admitted',fingerprint)
+ci=json.loads((run/'audit-admission-head-ci.json').read_text())
+required={'Python 3.11 shard A','Python 3.11 shard B','Python 3.12 shard A','Python 3.12 shard B','Python 3.11'}
+if (ci['headSha']!=head or ci['status']!='completed' or ci['conclusion']!='success'
+    or {j['name'] for j in ci['jobs']}!=required
+    or any(j['conclusion']!='success' for j in ci['jobs'])):
+    raise SystemExit('reference-admission hosted gate incomplete')
+optional=root/'results/runs/guarded-skip-requalification-20261118/envs/optional311'
+if Path(sys.executable).resolve()!= (optional/'bin/python').resolve() or not sys.version.startswith('3.11.17'):
+    raise SystemExit('wrong optional311 interpreter')
+if version('open-spiel')!='2.0.2' or version('numba')!='0.68.1':
+    raise SystemExit('pinned optional packages changed')
+p=distribution('open-spiel')
+licenses=[f for f in p.files or () if str(f).endswith('licenses/LICENSE')]
+if len(licenses)!=1:
+    raise SystemExit('pinned license missing')
+license_hash=hashlib.sha256(Path(str(p.locate_file(licenses[0]))).read_bytes()).hexdigest()
+if license_hash!='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30':
+    raise SystemExit('pinned Apache license changed')
+env=os.environ.copy()
+if 'PYTHONPATH' in env:raise SystemExit('PYTHONPATH forbidden')
+env.update(UV_PROJECT_ENVIRONMENT=str(optional),UV_PYTHON='3.11.17',UV_CACHE_DIR='/private/tmp/poker-uv-pr153',UV_OFFLINE='1')
+command=['uv','run','--locked','--all-extras','python','scripts/audit_high_spr_cubic_average_transfer.py','audit','--output',str(output)]
+record=dict(owner='active Codex session',parent_pid=os.getpid(),head=head,command=command,
+            deadline_utc=(datetime.now(timezone.utc)+timedelta(seconds=900)).isoformat(),
+            environment={k:env[k] for k in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR','UV_OFFLINE')},
+            source_fingerprint=fingerprint,whole_cap_seconds=900,failure_reserve_inside_cap_seconds=120,
+            open_spiel_version='2.0.2',open_spiel_license_sha256=license_hash,
+            log=str(run/'audit.log'),started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+with (run/'audit.log').open('x') as log:
+    started=time.monotonic();process=subprocess.Popen(command,cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    record['pid']=process.pid
+    (run/'audit-job.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+    try:code=process.wait(timeout=900);timed_out=False
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid,signal.SIGTERM)
+        try:process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid,signal.SIGKILL);process.wait()
+        code,timed_out=process.returncode,True
+record.update(exit_code=code,timed_out=timed_out,elapsed_seconds=time.monotonic()-started,
+              log_sha256=hashlib.sha256((run/'audit.log').read_bytes()).hexdigest(),
+              finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+(run/'audit-exit.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+print(json.dumps({k:record[k] for k in ('pid','exit_code','timed_out','elapsed_seconds')}))
+if code or timed_out:sys.exit(1)
