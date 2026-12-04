@@ -96,6 +96,24 @@ and fast tests; long validation runs are separate. Python 3.11 and 3.12 are pinn
 in CI. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and
 individual reports for optional dependencies and historical checkouts.
 
+### Play a practice hand
+
+```sh
+.venv/bin/python scripts/play_heads_up.py
+```
+
+Play complete heads-up hands against an existing heuristic baseline. This does
+not load the trained restricted-spot research policies. Use `--bot always_call`
+for a passive opponent or `--bot random` for a random legal-action baseline.
+Enter `fold`, `check`, `call`, or `raise 12`; a raise is the **total** street
+commitment, not twelve extra chips. The prompt shows legal bounds. `quit` exits.
+Dashed move dividers and new-hand/result banners keep the action easy to follow.
+
+Blinds are 1/2, stacks reset to 200 each hand, and the button alternates. Opponent
+cards are revealed at showdown and stay hidden after a fold. Use `--seed 7` to
+repeat the same session given the same actions, or `--stack 100` for shorter
+stacks. Results are practice chips, not an estimate of playing strength.
+
 ### Explore the project
 
 ```sh
