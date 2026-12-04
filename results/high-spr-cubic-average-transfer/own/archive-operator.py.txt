@@ -1,0 +1,83 @@
+"""Authenticate and publish every sole 40m/80m own path before reference use."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+raw = run / "own-raw"
+archive = root / "results/high-spr-cubic-average-transfer/own"
+if archive.exists() or archive.is_symlink():
+    raise SystemExit("retain prior own archive")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=root):
+    raise SystemExit("own archive requires clean published checkout")
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+if head != "3337fae848c46f6713ed25e91b5222cecb6f079f":
+    raise SystemExit("published admission head changed")
+sys.path.insert(0, str(root / "scripts"))
+from high_spr_cubic_average_transfer.gate import require_admission, source_fingerprint  # noqa: E402
+from high_spr_cubic_average_transfer.plan import CANDIDATE, CONTROL, GAMES  # noqa: E402
+fingerprint = source_fingerprint(root)
+if fingerprint != "950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d":
+    raise SystemExit("tested source changed")
+require_admission(root, fingerprint)
+exit_record = json.loads((run / "own-exit.json").read_bytes())
+result = json.loads((raw / "result.json").read_bytes())
+ci = json.loads((run / "admission-head-ci.json").read_bytes())
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A", "Python 3.12 shard B", "Python 3.11"}
+rows = [x for w in result["workers"] for m in w["messages"] if m["kind"] == "done" for x in m["summary"]["summaries"]]
+if (exit_record["exit_code"] != 0 or exit_record["timed_out"]
+    or not 0 < exit_record["elapsed_seconds"] < 7200
+    or exit_record["head"] != head or ci["headSha"] != head
+    or ci["status"] != "completed" or ci["conclusion"] != "success"
+    or {j["name"] for j in ci["jobs"]} != required
+    or any(j["conclusion"] != "success" for j in ci["jobs"])
+    or result["status"] != "completed" or result["stage"] != "study"
+    or result["worker_count"] != 2 or result["head"] != head
+    or result["source_fingerprint"] != fingerprint
+    or len(rows) != 8 or {x["index"] for x in rows} != set(range(8))
+    or any(x["captures"] != 4 or x["final_work"] < 80_000_000 or x["worker_peak_rss_bytes"] >= 1_500_000_000 for x in rows)):
+    raise SystemExit("own run gate failed; retain raw")
+for i in range(0, 8, 2):
+    summaries = [json.loads((raw / "study" / f"path{j:02d}" / "summary.json").read_bytes()) for j in (i, i + 1)]
+    if (any(s["status"] != "completed" or s["recall_violations"] != 0 or len(s["captures"]) != 4 for s in summaries)
+        or summaries[0]["path"]["game"] != summaries[1]["path"]["game"]
+        or summaries[0]["path"]["game"] != GAMES[i // 2]
+        or [s["path"]["arm"] for s in summaries] != [CONTROL, CANDIDATE]):
+        raise SystemExit("own path status/identity/recall/captures failed")
+    for work in (40_000_000, 80_000_000):
+        actual = [{c["metadata"]["total_work"] for c in s["captures"] if c["metadata"]["work_label"] == work} for s in summaries]
+        if len(actual[0]) != 1 or actual[0] != actual[1]:
+            raise SystemExit("paired charged work changed")
+    for s in summaries:
+        folder = raw / "study" / f"path{s['path']['index']:02d}"
+        for c in s["captures"]:
+            file = folder / c["file"]
+            data = file.read_bytes()
+            if len(data) != c["receipt"]["bytes"] or hashlib.sha256(data).hexdigest() != c["receipt"]["sha256"]:
+                raise SystemExit(f"policy snapshot changed: {file}")
+archive.mkdir(parents=True, exist_ok=False)
+for path in raw.rglob("*"):
+    if path.is_file():
+        target = archive / "raw" / path.relative_to(raw)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+for name in ("own-job.json", "own-exit.json", "own.log", "own-operator.stdout.log", "admission-head-ci.json", "admission-head-ci-logs.zip"):
+    shutil.copy2(run / name, archive / name)
+shutil.copy2(run / "run-own.py", archive / "launch-operator.py.txt")
+shutil.copy2(__file__, archive / "archive-operator.py.txt")
+with (archive / "admission-head-ci.log.gz").open("wb") as stream:
+    with gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0) as compressed:
+        compressed.write((run / "admission-head-ci.log").read_bytes())
+shutil.copy2(raw / "result.json", archive / "result.json")
+files = []
+for path in sorted(archive.rglob("*")):
+    if path.is_file():
+        data = path.read_bytes()
+        files.append(dict(file=path.relative_to(archive).as_posix(), bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+(archive / "manifest.json").write_text(json.dumps(dict(status="own_published", source_fingerprint=fingerprint, files=files), sort_keys=True, indent=2) + "\n")
+print("archived", len(files), "own policies and complete path files")

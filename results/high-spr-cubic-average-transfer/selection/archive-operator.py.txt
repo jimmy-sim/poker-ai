@@ -1,0 +1,153 @@
+"""Audit and publish the sole score-free physical-input selection evidence."""
+
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
+here = pathlib.Path(__file__).resolve().parent
+root = here.parents[2]
+out = root / "results/high-spr-cubic-average-transfer/selection"
+freeze = root / "configs/high-spr-cubic-average-transfer-freeze.json"
+spots = root / "configs/high-spr-cubic-average-transfer-spots"
+head = "7726c5c05f47ddbafebfa546e7e5a7f539134dc7"
+source = "950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d"
+sys.path.insert(0, str(root / "scripts"))
+from high_spr_cubic_average_transfer.gate import SOURCE, require_archive, source_fingerprint  # noqa: E402
+from high_spr_cubic_average_transfer.plan import GAMES, MAX_RSS, contract  # noqa: E402
+from high_spr_cubic_average_transfer.selection import forbidden_signatures  # noqa: E402
+from river_generalization.selection import rank_signature, texture_matches  # noqa: E402
+from poker_ai.cards import parse_card  # noqa: E402
+
+
+def sha(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(path: pathlib.Path, value: object) -> None:
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+if out.exists() or freeze.exists() or spots.exists():
+    raise FileExistsError("retain previous source cohort or partial archive")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=root):
+    raise RuntimeError("selection archive requires clean checkout")
+if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != head:
+    raise RuntimeError("wrong selection source revision")
+if source_fingerprint(root) != source:
+    raise ArithmeticError("source fingerprint changed after selection")
+data = contract(root)
+require_archive(root, root / SOURCE, "source_qualified", source)
+ci = json.loads((here / "receipt-head-ci.json").read_text())
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A", "Python 3.12 shard B", "Python 3.11"}
+if (ci["headSha"] != head or ci["status"] != "completed" or ci["conclusion"] != "success"
+    or {job["name"] for job in ci["jobs"]} != required
+    or any(job["conclusion"] != "success" for job in ci["jobs"])):
+    raise ArithmeticError("selection prerequisite hosted gate incomplete")
+job = json.loads((here / "job.json").read_text())
+exit_record = json.loads((here / "exit.json").read_text())
+raw = json.loads((here / "raw/result.json").read_text())
+if (job["head"] != exit_record["head"] != raw["head"] != head
+    or job["source_fingerprint"] != raw["source_fingerprint"] != source
+    or exit_record["exit_code"] != 0 or exit_record["timed_out"] is not False
+    or not 0 < exit_record["elapsed_seconds"] < 900
+    or sha(here / "selection.log") != exit_record["log_sha256"]
+    or raw["status"] != "selected" or raw["selection_seed"] != data["selection"]["seed"]
+    or raw["no_policy_score_or_reference_read"] is not True
+    or not 0 < raw["seconds"] < 900 or not 0 < raw["peak_rss_bytes"] < MAX_RSS
+    or [row["name"] for row in raw["selected"]] != list(GAMES)):
+    raise ArithmeticError("sole selection attempt or resource gate failed")
+actual_raw_files = {p.relative_to(here / "raw").as_posix() for p in (here / "raw").rglob("*") if p.is_file()}
+expected_raw_files = {"started.json", "events.jsonl", "result.json"} | {f"attempts/{name}.json" for name in GAMES}
+if actual_raw_files != expected_raw_files:
+    raise ArithmeticError("unexpected raw policy, score, failure or extra candidate")
+events = [json.loads(line) for line in (here / "raw/events.jsonl").read_text().splitlines()]
+if [e["name"] for e in events if e["kind"] == "candidate_selected"] != list(GAMES):
+    raise ArithmeticError("selected-event order changed")
+if [e["stratum"] for e in events if e["kind"] == "candidate_saved"] != list(GAMES):
+    raise ArithmeticError("not exactly one saved candidate per stratum")
+forbidden = forbidden_signatures(root, data)
+rows = []
+for row in raw["selected"]:
+    name = row["name"]
+    texture = "dry" if "_dry_" in name else "wet"
+    draws = [e for e in events if e["kind"] == "board_draw" and e["stratum"] == name]
+    if len(draws) != row["board_draws"] or not 0 < len(draws) <= 10_000:
+        raise ArithmeticError("missing or excess board draw")
+    for index, event in enumerate(draws, 1):
+        cards = [parse_card(card) for card in event["board"]]
+        signature = rank_signature(cards)
+        distinct_ranks = len({card // 4 for card in cards}) == 4
+        if len(cards) != 4 or len(set(cards)) != 4 or event["draw"] != index:
+            raise ArithmeticError("invalid recorded board draw")
+        if event["signature"] != json.loads(json.dumps(signature)):
+            raise ArithmeticError("board signature differs from cards")
+        expected_reason = (
+            "duplicate_rank" if not distinct_ranks else
+            "texture" if not texture_matches(cards, texture) else
+            "excluded_signature" if signature in forbidden else "selected"
+        )
+        if event["reason"] != expected_reason or (expected_reason == "selected") != (index == len(draws)):
+            raise ArithmeticError("first-eligible selection or exclusion rule violated")
+        if expected_reason == "selected":
+            forbidden.add(signature)
+    path = here / "raw/attempts" / f"{name}.json"
+    if (row["file"] != f"attempts/{name}.json" or row["sha256"] != sha(path)
+        or row["board_signature"] != draws[-1]["signature"]
+        or row["recall_violations"] != 0
+        or not 0 < row["tree_nodes"] <= 200_000
+        or not 0 < row["exact_information_rows"]
+        or not 0 < row["peak_rss_bytes"] < MAX_RSS):
+        raise ArithmeticError("selected structural or hash gate failed")
+    spot = json.loads(path.read_text())
+    if spot["pot"] != 4 or spot["stacks"] != [198, 198] or spot["board"] != draws[-1]["board"]:
+        raise ArithmeticError("known public template or selected board changed")
+    rows.append({
+        "name": name,
+        "path": f"configs/high-spr-cubic-average-transfer-spots/{name}.json",
+        "sha256": row["sha256"],
+        "board_signature": row["board_signature"],
+        "board_draws": row["board_draws"],
+        "tree_nodes": row["tree_nodes"],
+        "exact_information_rows": row["exact_information_rows"],
+        "q8_information_rows": row["q8_information_rows"],
+        "recall_violations": 0,
+    })
+if sum(e["kind"] == "board_draw" for e in events) != sum(r["board_draws"] for r in rows):
+    raise ArithmeticError("board draw count changed")
+if len(events) != sum(r["board_draws"] for r in rows) + 2 * len(GAMES):
+    raise ArithmeticError("unrecorded selection event")
+
+spots.mkdir(parents=True)
+for row in rows:
+    shutil.copyfile(here / "raw/attempts" / f"{row['name']}.json", root / row["path"])
+save(freeze, {
+    "status": "selected", "selection_seed": raw["selection_seed"],
+    "source_fingerprint": source, "selection_head": head,
+    "events_sha256": sha(here / "raw/events.jsonl"), "spots": rows,
+})
+out.mkdir(parents=True)
+shutil.copytree(here / "raw", out / "raw")
+for name in ("job.json", "exit.json", "selection.log", "selection-operator.stdout.log", "receipt-head-ci.json", "receipt-head-ci-logs.zip"):
+    shutil.copyfile(here / name, out / name)
+(out / "receipt-head-ci.log.gz").write_bytes(gzip.compress((here / "receipt-head-ci.log").read_bytes(), mtime=0))
+shutil.copyfile(here / "run-selection.py", out / "launch-operator.py.txt")
+shutil.copyfile(__file__, out / "archive-operator.py.txt")
+save(out / "result.json", {
+    "status": "selected", "source_fingerprint": source, "head": head,
+    "selection_seed": raw["selection_seed"], "selected": rows,
+    "whole_seconds": exit_record["elapsed_seconds"], "whole_cap_seconds": 900,
+    "peak_rss_bytes": raw["peak_rss_bytes"],
+    "board_draws": sum(r["board_draws"] for r in rows),
+    "no_policy_score_or_reference_read": True,
+    "source_receipt_head_ci_url": "https://github.com/jimmy-sim/poker-ai/actions/runs/47305222635",
+})
+files = [
+    {"file": p.relative_to(out).as_posix(), "bytes": p.stat().st_size, "sha256": sha(p)}
+    for p in sorted(out.rglob("*")) if p.is_file() and p.name != "manifest.json"
+]
+save(out / "manifest.json", {"status": "selected", "source_fingerprint": source, "files": files})
+print("selection archive members", len(files), "board draws", sum(r["board_draws"] for r in rows))

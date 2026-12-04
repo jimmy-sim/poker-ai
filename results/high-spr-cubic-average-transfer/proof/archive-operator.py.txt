@@ -1,0 +1,66 @@
+"""Authenticate the sole fictional proof before publishing its complete bytes."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+raw = run / "proof-raw"
+archive = root / "results/high-spr-cubic-average-transfer/proof"
+if archive.exists() or archive.is_symlink():
+    raise SystemExit("retain prior fictional proof archive")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=root):
+    raise SystemExit("proof archive requires clean published checkout")
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+if head != "7e85272ce2f720f3fbbc01b569c1e0fa5be0c792":
+    raise SystemExit("proof prerequisite head changed")
+sys.path.insert(0, str(root / "scripts"))
+from high_spr_cubic_average_transfer.gate import require_selection, source_fingerprint  # noqa: E402
+from high_spr_cubic_average_transfer.plan import CONTROL, CANDIDATE  # noqa: E402
+fingerprint = source_fingerprint(root)
+if fingerprint != "950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d":
+    raise SystemExit("tested source changed")
+require_selection(root, fingerprint)
+exit_record = json.loads((run / "proof-exit.json").read_bytes())
+result = json.loads((raw / "result.json").read_bytes())
+ci = json.loads((run / "selection-head-ci.json").read_bytes())
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A", "Python 3.12 shard B", "Python 3.11"}
+if (exit_record["exit_code"] != 0 or exit_record["timed_out"]
+    or not 0 < exit_record["elapsed_seconds"] < 180
+    or exit_record["head"] != head or ci["headSha"] != head
+    or ci["status"] != "completed" or ci["conclusion"] != "success"
+    or {j["name"] for j in ci["jobs"]} != required
+    or any(j["conclusion"] != "success" for j in ci["jobs"])
+    or result["status"] != "completed" or result["stage"] != "proof"
+    or result["head"] != head or result["real_policy_opened"] is not False
+    or result["captures_per_arm"] != 6 or result["final_work"] != 726
+    or result["arms"] != [CONTROL, CANDIDATE]
+    or result["mass_error"] > 1e-12 or result["regret_error"] > 1e-12
+    or result["current_path_equal"] is not True or result["rng_equal"] is not True
+    or result["source_fingerprint"] != fingerprint):
+    raise SystemExit("fictional proof gate failed; retain raw")
+archive.mkdir(parents=True, exist_ok=False)
+for path in raw.rglob("*"):
+    if path.is_file():
+        target = archive / "raw" / path.relative_to(raw)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+for name in ("proof-job.json", "proof-exit.json", "proof.log", "proof-operator.stdout.log", "selection-head-ci.json", "selection-head-ci-logs.zip"):
+    shutil.copy2(run / name, archive / name)
+with (archive / "selection-head-ci.log.gz").open("wb") as stream:
+    with gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0) as compressed:
+        compressed.write((run / "selection-head-ci.log").read_bytes())
+shutil.copy2(run / "run-proof.py", archive / "launch-operator.py.txt")
+shutil.copy2(__file__, archive / "archive-operator.py.txt")
+shutil.copy2(raw / "result.json", archive / "result.json")
+files = []
+for path in sorted(archive.rglob("*")):
+    if path.is_file():
+        data = path.read_bytes()
+        files.append(dict(file=path.relative_to(archive).as_posix(), bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+(archive / "manifest.json").write_text(json.dumps(dict(status="proof_passed", source_fingerprint=fingerprint, files=files), sort_keys=True, indent=2) + "\n")
+print("archived", len(files), "fictional proof files")

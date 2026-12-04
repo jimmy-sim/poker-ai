@@ -1,0 +1,65 @@
+"""Authenticate the separate conservative own-study admission."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+raw = run / "admission-raw"
+archive = root / "results/high-spr-cubic-average-transfer/admission"
+if archive.exists() or archive.is_symlink():
+    raise SystemExit("retain earlier admission archive")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=root):
+    raise SystemExit("admission archive requires clean checkout")
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+if head != "a891c2814dbb5f1336e5ff5d9354c00863a6a635":
+    raise SystemExit("published profile head changed")
+sys.path.insert(0, str(root / "scripts"))
+from high_spr_cubic_average_transfer.gate import PROFILE, require_selection, source_fingerprint  # noqa: E402
+from high_spr_cubic_average_transfer.forecast import own_forecast  # noqa: E402
+from river_generalization.gate import require_archive  # noqa: E402
+fingerprint = source_fingerprint(root)
+if fingerprint != "950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d":
+    raise SystemExit("tested source changed")
+require_selection(root, fingerprint)
+require_archive(root, root / PROFILE, "profile_published", fingerprint)
+exit_record = json.loads((run / "admission-exit.json").read_bytes())
+decision = json.loads((raw / "decision.json").read_bytes())
+receipt = json.loads((raw / "receipt.json").read_bytes())
+ci = json.loads((run / "profile-head-ci.json").read_bytes())
+profile = json.loads((root / PROFILE / "result.json").read_bytes())
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A", "Python 3.12 shard B", "Python 3.11"}
+if (exit_record["exit_code"] != 0 or exit_record["timed_out"]
+    or not 0 < exit_record["elapsed_seconds"] < 120
+    or exit_record["head"] != head or ci["headSha"] != head
+    or ci["status"] != "completed" or ci["conclusion"] != "success"
+    or {j["name"] for j in ci["jobs"]} != required
+    or any(j["conclusion"] != "success" for j in ci["jobs"])
+    or receipt["head"] != head or receipt["decision_status"] != "admitted"
+    or receipt["source_fingerprint"] != fingerprint
+    or decision != own_forecast(profile)
+    or decision["status"] != "admitted"
+    or decision["strict_bound_seconds"] != 2 * (decision["T_seconds"] + 600)
+    or decision["strict_bound_seconds"] >= 7200):
+    raise SystemExit("conservative admission failed; retain raw")
+archive.mkdir(parents=True, exist_ok=False)
+for name in ("decision.json", "receipt.json"):
+    shutil.copy2(raw / name, archive / name)
+for name in ("admission-job.json", "admission-exit.json", "admission.log", "admission-operator.stdout.log", "profile-head-ci.json", "profile-head-ci-logs.zip"):
+    shutil.copy2(run / name, archive / name)
+shutil.copy2(run / "run-admission.py", archive / "launch-operator.py.txt")
+shutil.copy2(__file__, archive / "archive-operator.py.txt")
+with (archive / "profile-head-ci.log.gz").open("wb") as stream:
+    with gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0) as compressed:
+        compressed.write((run / "profile-head-ci.log").read_bytes())
+files = []
+for path in sorted(archive.rglob("*")):
+    if path.is_file():
+        data = path.read_bytes()
+        files.append(dict(file=path.relative_to(archive).as_posix(), bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+(archive / "manifest.json").write_text(json.dumps(dict(status="admitted", source_fingerprint=fingerprint, files=files), sort_keys=True, indent=2) + "\n")
+print("archived", len(files), "data-only admission files")

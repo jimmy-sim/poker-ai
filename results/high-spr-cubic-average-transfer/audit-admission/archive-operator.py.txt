@@ -1,0 +1,69 @@
+"""Authenticate the one data-only 32-scalar comparison admission."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+raw = run / "audit-admission-raw"
+archive = root / "results/high-spr-cubic-average-transfer/audit-admission"
+if archive.exists() or archive.is_symlink():
+    raise SystemExit("retain prior comparison admission archive")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=root):
+    raise SystemExit("comparison admission archive requires clean checkout")
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+if head != "45470b6b163c00868983231a6ca3cc2450fe9ad0":
+    raise SystemExit("published own-access head changed")
+sys.path.insert(0, str(root / "scripts"))
+from high_spr_cubic_average_transfer.gate import require_own, source_fingerprint  # noqa: E402
+from high_spr_cubic_average_transfer.forecast import audit_forecast  # noqa: E402
+fingerprint = source_fingerprint(root)
+if fingerprint != "950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d":
+    raise SystemExit("qualified source changed")
+require_own(root, fingerprint)
+exit_record = json.loads((run / "audit-admission-exit.json").read_bytes())
+decision = json.loads((raw / "decision.json").read_bytes())
+receipt = json.loads((raw / "receipt.json").read_bytes())
+ci = json.loads((run / "access-head-ci.json").read_bytes())
+replay = json.loads((run / "own-access-replay.json").read_bytes())
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A", "Python 3.12 shard B", "Python 3.11"}
+if (exit_record["exit_code"] != 0 or exit_record["timed_out"]
+    or not 0 < exit_record["elapsed_seconds"] < 120
+    or exit_record["head"] != head or ci["headSha"] != head
+    or ci["status"] != "completed" or ci["conclusion"] != "success"
+    or {j["name"] for j in ci["jobs"]} != required
+    or any(j["conclusion"] != "success" for j in ci["jobs"])
+    or receipt["head"] != head or receipt["status"] != "admitted"
+    or receipt["source_fingerprint"] != fingerprint
+    or replay["head"] != head or replay["status"] != "passed"
+    or replay["paths"] != 8 or replay["reference_opened"] is not False
+    or not 0 < replay["peak_rss_bytes"] < 1_500_000_000
+    or decision != audit_forecast(root)
+    or decision["status"] != "admitted" or decision["cases"] != 32
+    or decision["prior_48_case_seconds"] != 383.04340299998876
+    or decision["strict_bound_seconds"] != 630.726
+    or decision["native_cap_seconds"] != 900):
+    raise SystemExit("comparison admission or own-access gate failed; retain raw")
+archive.mkdir(parents=True, exist_ok=False)
+for name in ("decision.json", "receipt.json"):
+    shutil.copy2(raw / name, archive / name)
+for name in ("audit-admission-job.json", "audit-admission-exit.json", "audit-admission.log", "audit-admission-operator.stdout.log", "access-head-ci.json", "access-head-ci-logs.zip", "own-access-job.json", "own-access-exit.json", "own-access.log", "own-access-operator.stdout.log", "own-access-events.jsonl", "own-access-replay.json"):
+    shutil.copy2(run / name, archive / name)
+shutil.copy2(run / "run-audit-admission.py", archive / "launch-operator.py.txt")
+shutil.copy2(run / "verify-own-access.py", archive / "access-verifier.py.txt")
+shutil.copy2(run / "run-own-access.py", archive / "access-launcher.py.txt")
+shutil.copy2(__file__, archive / "archive-operator.py.txt")
+with (archive / "access-head-ci.log.gz").open("wb") as stream:
+    with gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0) as compressed:
+        compressed.write((run / "access-head-ci.log").read_bytes())
+files = []
+for path in sorted(archive.rglob("*")):
+    if path.is_file():
+        data = path.read_bytes()
+        files.append(dict(file=path.relative_to(archive).as_posix(), bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+(archive / "manifest.json").write_text(json.dumps(dict(status="admitted", source_fingerprint=fingerprint, files=files), sort_keys=True, indent=2) + "\n")
+print("archived", len(files), "comparison admission and access files")
