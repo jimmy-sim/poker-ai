@@ -1,0 +1,70 @@
+"""Authenticate and retain the sole fixed 24-path profile, favorable or not."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+raw = run / "profile-raw"
+archive = root / "results/high-spr-cubic-average-transfer/profile"
+if archive.exists() or archive.is_symlink():
+    raise SystemExit("retain earlier fixed profile archive")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=root):
+    raise SystemExit("profile archive requires clean checkout")
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+if head != "9cc61c24bcdc15e4ef3fe8e0b7a479b9f3dcba3b":
+    raise SystemExit("profile prerequisite head changed")
+sys.path.insert(0, str(root / "scripts"))
+from high_spr_cubic_average_transfer.gate import PROOF, require_selection, source_fingerprint  # noqa: E402
+from high_spr_cubic_average_transfer.forecast import own_forecast  # noqa: E402
+from river_generalization.gate import require_archive  # noqa: E402
+fingerprint = source_fingerprint(root)
+if fingerprint != "950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d":
+    raise SystemExit("tested source changed")
+require_selection(root, fingerprint)
+require_archive(root, root / PROOF, "proof_passed", fingerprint)
+exit_record = json.loads((run / "profile-exit.json").read_bytes())
+result = json.loads((raw / "result.json").read_bytes())
+forecast = json.loads((raw / "forecast.json").read_bytes())
+ci = json.loads((run / "proof-head-ci.json").read_bytes())
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A", "Python 3.12 shard B", "Python 3.11"}
+rows = [x for w in result["workers"] for m in w["messages"] if m["kind"] == "done" for x in m["summary"]["summaries"]]
+if (exit_record["exit_code"] != 0 or exit_record["timed_out"]
+    or not 0 < exit_record["elapsed_seconds"] < 900
+    or exit_record["head"] != head or ci["headSha"] != head
+    or ci["status"] != "completed" or ci["conclusion"] != "success"
+    or {j["name"] for j in ci["jobs"]} != required
+    or any(j["conclusion"] != "success" for j in ci["jobs"])
+    or result["status"] != "completed" or result["stage"] != "profile"
+    or result["head"] != head or result["worker_count"] != 2
+    or result["source_fingerprint"] != fingerprint
+    or len(rows) != 24 or {x["index"] for x in rows} != set(range(24))
+    or any(x["captures"] != 2 or x["final_work"] < 5_000_000 or x["worker_peak_rss_bytes"] >= 1_500_000_000 for x in rows)
+    or forecast != own_forecast(result)):
+    raise SystemExit("fixed profile or resource gate failed; retain raw")
+archive.mkdir(parents=True, exist_ok=False)
+for path in raw.rglob("*"):
+    if path.is_file():
+        target = archive / "raw" / path.relative_to(raw)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+for name in ("profile-job.json", "profile-exit.json", "profile.log", "profile-operator.stdout.log", "proof-head-ci.json", "proof-head-ci-logs.zip"):
+    shutil.copy2(run / name, archive / name)
+with (archive / "proof-head-ci.log.gz").open("wb") as stream:
+    with gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0) as compressed:
+        compressed.write((run / "proof-head-ci.log").read_bytes())
+shutil.copy2(run / "run-profile.py", archive / "launch-operator.py.txt")
+shutil.copy2(__file__, archive / "archive-operator.py.txt")
+shutil.copy2(raw / "result.json", archive / "result.json")
+shutil.copy2(raw / "forecast.json", archive / "forecast.json")
+files = []
+for path in sorted(archive.rglob("*")):
+    if path.is_file():
+        data = path.read_bytes()
+        files.append(dict(file=path.relative_to(archive).as_posix(), bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+(archive / "manifest.json").write_text(json.dumps(dict(status="profile_published", source_fingerprint=fingerprint, files=files), sort_keys=True, indent=2) + "\n")
+print("archived", len(files), "profile files; forecast", forecast["status"], forecast["strict_bound_seconds"])
