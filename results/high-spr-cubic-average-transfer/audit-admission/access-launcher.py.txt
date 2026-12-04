@@ -1,0 +1,65 @@
+"""One bounded saved-policy access replay before reference use."""
+import hashlib
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+for name in ("own-access-job.json", "own-access-exit.json", "own-access.log", "own-access-replay.json", "own-access-events.jsonl"):
+    if (run / name).exists():
+        raise SystemExit("retain earlier own access replay")
+if subprocess.check_output(["git", "status", "--porcelain=v1"], cwd=root):
+    raise SystemExit("access replay requires clean published checkout")
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+if head != "45470b6b163c00868983231a6ca3cc2450fe9ad0":
+    raise SystemExit("published access head changed")
+sys.path.insert(0, str(root / "scripts"))
+from high_spr_cubic_average_transfer.gate import require_own, source_fingerprint  # noqa: E402
+fingerprint = source_fingerprint(root)
+if fingerprint != "950bd2cc928d45ed4537e0605c7936295a395cf4bb0f5695c98ec62bb28f710d":
+    raise SystemExit("qualified source changed")
+require_own(root, fingerprint)
+ci = json.loads((run / "own-head-ci.json").read_text())
+required = {"Python 3.11 shard A", "Python 3.11 shard B", "Python 3.12 shard A", "Python 3.12 shard B", "Python 3.11"}
+if (ci["headSha"] != "073a04eb97d1e857ce794c589dcfe403677f8e46" or ci["status"] != "completed" or ci["conclusion"] != "success"
+    or {j["name"] for j in ci["jobs"]} != required or any(j["conclusion"] != "success" for j in ci["jobs"])):
+    raise SystemExit("own-head hosted gate incomplete")
+env = os.environ.copy()
+if "PYTHONPATH" in env:
+    raise SystemExit("PYTHONPATH forbidden")
+env.update(UV_PROJECT_ENVIRONMENT=str(root / "results/runs/guarded-skip-requalification-20261118/envs/base311"),
+           UV_PYTHON="3.11.17", UV_CACHE_DIR="/private/tmp/poker-uv-pr153", UV_OFFLINE="1")
+command = ["uv", "run", "--locked", "python", str(run / "verify-own-access.py")]
+record = dict(owner="active Codex session", parent_pid=os.getpid(), head=head, command=command,
+              deadline_utc=(datetime.now(timezone.utc) + timedelta(seconds=180)).isoformat(),
+              environment={k:env[k] for k in ("UV_PROJECT_ENVIRONMENT","UV_PYTHON","UV_CACHE_DIR","UV_OFFLINE")},
+              source_fingerprint=fingerprint, whole_cap_seconds=180, log=str(run / "own-access.log"),
+              started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+with (run / "own-access.log").open("x") as log:
+    started = time.monotonic()
+    process = subprocess.Popen(command, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    record["pid"] = process.pid
+    (run / "own-access-job.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
+    try:
+        code = process.wait(timeout=180)
+        timed_out = False
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGTERM)
+        try: process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
+        code, timed_out = process.returncode, True
+record.update(exit_code=code, timed_out=timed_out, elapsed_seconds=time.monotonic()-started,
+              log_sha256=hashlib.sha256((run / "own-access.log").read_bytes()).hexdigest(),
+              finished_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+(run / "own-access-exit.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
+print(json.dumps({k:record[k] for k in ("pid","exit_code","timed_out","elapsed_seconds")}))
+if code or timed_out:
+    sys.exit(1)

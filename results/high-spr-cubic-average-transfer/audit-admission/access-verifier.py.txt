@@ -1,0 +1,49 @@
+"""Replay already published own policies through the frozen audit path; no reference."""
+import json
+from pathlib import Path
+import resource
+import subprocess
+import sys
+import time
+
+root = Path(__file__).resolve().parents[3]
+run = Path(__file__).resolve().parent
+out = run / "own-access-replay.json"
+events = run / "own-access-events.jsonl"
+if out.exists() or events.exists():
+    raise SystemExit("retain earlier own access replay")
+sys.path.insert(0, str(root / "scripts"))
+from high_spr_cubic_average_transfer.gate import clean_head, require_own, source_fingerprint  # noqa: E402
+from high_spr_cubic_average_transfer.plan import MAX_RSS, context, paths  # noqa: E402
+from study_high_spr_cubic_average_transfer import replay  # noqa: E402
+
+head = clean_head(root)
+link = root / "results/high-spr-cubic-average-transfer/own/study"
+if not link.is_symlink() or link.readlink() != Path("raw/study"):
+    raise SystemExit("published relative own access path absent or changed")
+if subprocess.check_output(["git", "show", "HEAD:results/high-spr-cubic-average-transfer/own/study"], cwd=root) != b"raw/study":
+    raise SystemExit("own access link not published at current head")
+fingerprint = source_fingerprint(root)
+require_own(root, fingerprint)
+started = time.perf_counter()
+rows = []
+for spec in paths():
+    scoring = context(root, spec.game)
+    summary = replay(scoring, spec, link / f"path{spec.index:02d}")
+    if (summary["status"] != "completed" or summary["path"] != dict(index=spec.index, game=spec.game, arm=spec.arm, seed=0)
+        or len(summary["captures"]) != 4 or summary["recall_violations"] != 0):
+        raise ArithmeticError("published own path replay failed")
+    row = dict(index=spec.index, game=spec.game, arm=spec.arm,
+               policy_sha256=[c["receipt"]["policy_sha256"] for c in summary["captures"]])
+    with events.open("a") as stream:
+        stream.write(json.dumps(row, sort_keys=True) + "\n")
+        stream.flush()
+    rows.append(row)
+    if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >= MAX_RSS:
+        raise MemoryError("strict own access RSS cap reached")
+record = dict(status="passed", head=head, source_fingerprint=fingerprint, paths=len(rows), rows=rows,
+              seconds=time.perf_counter()-started, peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+              reference_opened=False)
+with out.open("x") as stream:
+    stream.write(json.dumps(record, sort_keys=True, indent=2) + "\n")
+print(json.dumps({k:record[k] for k in ("status","paths","seconds","peak_rss_bytes","reference_opened")}))
