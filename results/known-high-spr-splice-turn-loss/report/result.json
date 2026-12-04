@@ -1,0 +1,3283 @@
+{
+  "case_summaries": [
+    {
+      "concentration": "top_three_concentrated",
+      "game": "high_dry_oop_a",
+      "gamma_one_chips": 0.009378362159362608,
+      "gamma_two_chips": 0.006618212915771027,
+      "river_chips": 0.005358411126140476,
+      "splice_chips": 0.07951841812955518,
+      "turn_delta_chips": 0.07018551589288753,
+      "work_label": 80000000
+    },
+    {
+      "concentration": "top_three_concentrated",
+      "game": "high_dry_oop_a",
+      "gamma_one_chips": 0.037132808830546704,
+      "gamma_two_chips": 0.021609205243465324,
+      "river_chips": 0.028336722481869494,
+      "splice_chips": 0.1733223023131769,
+      "turn_delta_chips": 0.12256133942847523,
+      "work_label": 40000000
+    },
+    {
+      "concentration": "top_three_concentrated",
+      "game": "high_wet_ip_b",
+      "gamma_one_chips": 0.0028607001126729203,
+      "gamma_two_chips": 0.0014451707540876768,
+      "river_chips": 0.0014831033647420412,
+      "splice_chips": 0.001790250774605373,
+      "turn_delta_chips": 1.758517687205203e-05,
+      "work_label": 80000000
+    },
+    {
+      "concentration": "top_three_concentrated",
+      "game": "high_wet_ip_b",
+      "gamma_one_chips": 0.007753894065998246,
+      "gamma_two_chips": 0.003063023153296651,
+      "river_chips": 0.0031854305180948417,
+      "splice_chips": 0.004409316870528701,
+      "turn_delta_chips": 6.9439960724395e-05,
+      "work_label": 40000000
+    }
+  ],
+  "classification": "top_three_concentrated",
+  "head": "5b1e22837a940d3b27d724c8f95cca7b053a4c49",
+  "policy_readouts": [
+    {
+      "arm": "gamma2_control",
+      "best_reply_gains_chips": [
+        0.0017938047715837513,
+        0.011442621059958302
+      ],
+      "game": "high_dry_oop_a",
+      "game_value_player_zero_chips": 2.0034151396291304,
+      "path_elapsed_seconds": null,
+      "policy_bytes": 37976,
+      "post_initial_river_coverage": 1.0,
+      "whole_coverage": 1.0,
+      "work_label": 80000000
+    },
+    {
+      "arm": "gamma2_control",
+      "best_reply_gains_chips": [
+        0.020148058925088197,
+        0.02307035156184245
+      ],
+      "game": "high_dry_oop_a",
+      "game_value_player_zero_chips": 2.0223013210667258,
+      "path_elapsed_seconds": null,
+      "policy_bytes": 38107,
+      "post_initial_river_coverage": 1.0,
+      "whole_coverage": 1.0,
+      "work_label": 40000000
+    },
+    {
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "best_reply_gains_chips": [
+        0.007483315855915329,
+        0.011273408462809886
+      ],
+      "game": "high_dry_oop_a",
+      "game_value_player_zero_chips": 2.0101666108998746,
+      "path_elapsed_seconds": null,
+      "policy_bytes": 38256,
+      "post_initial_river_coverage": 1.0,
+      "whole_coverage": 1.0,
+      "work_label": 80000000
+    },
+    {
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "best_reply_gains_chips": [
+        0.03866921406639401,
+        0.0355964035946994
+      ],
+      "game": "high_dry_oop_a",
+      "game_value_player_zero_chips": 2.0311878149826708,
+      "path_elapsed_seconds": null,
+      "policy_bytes": 38331,
+      "post_initial_river_coverage": 1.0,
+      "whole_coverage": 1.0,
+      "work_label": 40000000
+    },
+    {
+      "arm": "street_splice",
+      "best_reply_gains_chips": [
+        0.010129069669760682,
+        0.14890776658934968
+      ],
+      "game": "high_dry_oop_a",
+      "game_value_player_zero_chips": 2.0075625032929416,
+      "path_elapsed_seconds": 14.772519791033119,
+      "peak_rss_bytes": 408748032,
+      "policy_bytes": 37876,
+      "post_initial_river_coverage": 0.8778260869565218,
+      "whole_coverage": 1.0,
+      "work_label": 80000000
+    },
+    {
+      "arm": "street_splice",
+      "best_reply_gains_chips": [
+        0.041516622819723015,
+        0.3051279818066308
+      ],
+      "game": "high_dry_oop_a",
+      "game_value_player_zero_chips": 2.030035204274309,
+      "path_elapsed_seconds": 13.415684457984753,
+      "peak_rss_bytes": 378798080,
+      "policy_bytes": 37972,
+      "post_initial_river_coverage": 0.8778260869565218,
+      "whole_coverage": 1.0,
+      "work_label": 40000000
+    },
+    {
+      "arm": "gamma2_control",
+      "best_reply_gains_chips": [
+        0.000558037660966404,
+        0.0023323038472089497
+      ],
+      "game": "high_wet_ip_b",
+      "game_value_player_zero_chips": 1.3538825823701512,
+      "path_elapsed_seconds": null,
+      "policy_bytes": 26543,
+      "post_initial_river_coverage": 1.0,
+      "whole_coverage": 1.0,
+      "work_label": 80000000
+    },
+    {
+      "arm": "gamma2_control",
+      "best_reply_gains_chips": [
+        0.0016741974616756305,
+        0.004451848844917672
+      ],
+      "game": "high_wet_ip_b",
+      "game_value_player_zero_chips": 1.3533251045965802,
+      "path_elapsed_seconds": null,
+      "policy_bytes": 26628,
+      "post_initial_river_coverage": 1.0,
+      "whole_coverage": 1.0,
+      "work_label": 40000000
+    },
+    {
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "best_reply_gains_chips": [
+        0.001853874661052135,
+        0.0038675255642937056
+      ],
+      "game": "high_wet_ip_b",
+      "game_value_player_zero_chips": 1.353556859853947,
+      "path_elapsed_seconds": null,
+      "policy_bytes": 26675,
+      "post_initial_river_coverage": 1.0,
+      "whole_coverage": 1.0,
+      "work_label": 80000000
+    },
+    {
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "best_reply_gains_chips": [
+        0.006255939057847826,
+        0.009251849074148666
+      ],
+      "game": "high_wet_ip_b",
+      "game_value_player_zero_chips": 1.3522488330165996,
+      "path_elapsed_seconds": null,
+      "policy_bytes": 26688,
+      "post_initial_river_coverage": 1.0,
+      "whole_coverage": 1.0,
+      "work_label": 40000000
+    },
+    {
+      "arm": "street_splice",
+      "best_reply_gains_chips": [
+        0.0007942755819674296,
+        0.0027862259672433165
+      ],
+      "game": "high_wet_ip_b",
+      "game_value_player_zero_chips": 1.3543365044901856,
+      "path_elapsed_seconds": 23.754643708001822,
+      "peak_rss_bytes": 477003776,
+      "policy_bytes": 26425,
+      "post_initial_river_coverage": 0.7811594202898551,
+      "whole_coverage": 1.0,
+      "work_label": 80000000
+    },
+    {
+      "arm": "street_splice",
+      "best_reply_gains_chips": [
+        0.0025832312128781787,
+        0.006235402528179224
+      ],
+      "game": "high_wet_ip_b",
+      "game_value_player_zero_chips": 1.3551086582798417,
+      "path_elapsed_seconds": 23.072436541027855,
+      "peak_rss_bytes": 475152384,
+      "policy_bytes": 26525,
+      "post_initial_river_coverage": 0.7811594202898551,
+      "whole_coverage": 1.0,
+      "work_label": 40000000
+    }
+  ],
+  "primary_net_chips": 0.07018551589288753,
+  "primary_ranking": {
+    "concentration": "top_three_concentrated",
+    "fixed_net_chips": 0.03010506064386124,
+    "gross_improvement_chips": 5.9299938530426006e-05,
+    "gross_positive_chips": 0.07024481583141795,
+    "negative": [
+      {
+        "exact_info": 6730,
+        "gamma_one_chips": 0.0010735173755123731,
+        "splice_chips": 0.0010143585650553323,
+        "splice_minus_gamma_one_chips": -5.91588104570408e-05
+      },
+      {
+        "exact_info": 4420,
+        "gamma_one_chips": 4.881323723133149e-05,
+        "splice_chips": 4.874192954318801e-05,
+        "splice_minus_gamma_one_chips": -7.130768814348442e-08
+      },
+      {
+        "exact_info": 1,
+        "gamma_one_chips": 2.6019367653865966e-05,
+        "splice_chips": 2.5981851431655032e-05,
+        "splice_minus_gamma_one_chips": -3.7516222210933056e-08
+      },
+      {
+        "exact_info": 4470,
+        "gamma_one_chips": 0.00012335344041062416,
+        "splice_chips": 0.00012333072950580686,
+        "splice_minus_gamma_one_chips": -2.271090481729401e-08
+      },
+      {
+        "exact_info": 101,
+        "gamma_one_chips": 5.0347533069911215e-05,
+        "splice_chips": 5.033794904760266e-05,
+        "splice_minus_gamma_one_chips": -9.584022308554345e-09
+      },
+      {
+        "exact_info": 110,
+        "gamma_one_chips": 3.1008650390685203e-10,
+        "splice_chips": 3.0085059896595044e-10,
+        "splice_minus_gamma_one_chips": -9.235904940901583e-12
+      }
+    ],
+    "net_chips": 0.07018551589288753,
+    "outside_fixed_net_chips": 0.04008045524902629,
+    "positive": [
+      {
+        "exact_info": 4455,
+        "gamma_one_chips": 0.0006436890123921236,
+        "splice_chips": 0.04069278757060241,
+        "splice_minus_gamma_one_chips": 0.04004909855821028
+      },
+      {
+        "exact_info": 71,
+        "gamma_one_chips": 0.00024906756950412133,
+        "splice_chips": 0.028651091960095076,
+        "splice_minus_gamma_one_chips": 0.028402024390590953
+      },
+      {
+        "exact_info": 0,
+        "gamma_one_chips": 0.00133203658879028,
+        "splice_chips": 0.003094231652517608,
+        "splice_minus_gamma_one_chips": 0.001762195063727328
+      },
+      {
+        "exact_info": 88,
+        "gamma_one_chips": 8.829336082806678e-05,
+        "splice_chips": 0.00011021605975590513,
+        "splice_minus_gamma_one_chips": 2.1922698927838346e-05
+      },
+      {
+        "exact_info": 22,
+        "gamma_one_chips": 8.192276871505578e-06,
+        "splice_chips": 1.4703669161606048e-05,
+        "splice_minus_gamma_one_chips": 6.51139229010047e-06
+      },
+      {
+        "exact_info": 6774,
+        "gamma_one_chips": 0.00022758119444598923,
+        "splice_chips": 0.000230399749811442,
+        "splice_minus_gamma_one_chips": 2.818555365452762e-06
+      },
+      {
+        "exact_info": 6741,
+        "gamma_one_chips": 4.903914211777473e-07,
+        "splice_chips": 7.228922915882544e-07,
+        "splice_minus_gamma_one_chips": 2.3250087041050708e-07
+      },
+      {
+        "exact_info": 52,
+        "gamma_one_chips": 2.0192693371141365e-08,
+        "splice_chips": 3.222050400909592e-08,
+        "splice_minus_gamma_one_chips": 1.2027810637954553e-08
+      },
+      {
+        "exact_info": 6756,
+        "gamma_one_chips": 7.57040659334744e-10,
+        "splice_chips": 1.0170601270487558e-09,
+        "splice_minus_gamma_one_chips": 2.6001946771401184e-10
+      },
+      {
+        "exact_info": 4439,
+        "gamma_one_chips": 1.1165530832297183e-06,
+        "splice_chips": 1.1167768179780648e-06,
+        "splice_minus_gamma_one_chips": 2.2373474834654524e-10
+      },
+      {
+        "exact_info": 39,
+        "gamma_one_chips": 5.967785500798179e-07,
+        "splice_chips": 5.968951489213992e-07,
+        "splice_minus_gamma_one_chips": 1.1659884158130876e-10
+      },
+      {
+        "exact_info": 6785,
+        "gamma_one_chips": 1.1383948928644738e-08,
+        "splice_chips": 1.1426787243598844e-08,
+        "splice_minus_gamma_one_chips": 4.2838314954105817e-11
+      },
+      {
+        "exact_info": 4450,
+        "gamma_one_chips": 2.7578998604086706e-09,
+        "splice_chips": 2.7581889125517656e-09,
+        "splice_minus_gamma_one_chips": 2.8905214309500997e-13
+      },
+      {
+        "exact_info": 61,
+        "gamma_one_chips": 1.3945258943191199e-09,
+        "splice_chips": 1.3946704203906686e-09,
+        "splice_minus_gamma_one_chips": 1.4452607154874575e-13
+      }
+    ],
+    "selected_ids": [
+      4455,
+      71,
+      0,
+      6730,
+      4420,
+      1
+    ],
+    "top10_positive_share": 0.9999999977240922,
+    "top1_positive_share": 0.5701360034073544,
+    "top3_positive_share": 0.999551599381156,
+    "turn_rows": 40,
+    "zero": [
+      {
+        "exact_info": 66,
+        "gamma_one_chips": 1.2271538707743433e-12,
+        "splice_chips": 1.2271538707743433e-12,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 67,
+        "gamma_one_chips": 2.2713309612884657e-08,
+        "splice_chips": 2.2713309612884657e-08,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 68,
+        "gamma_one_chips": 1.2272120858318264e-11,
+        "splice_chips": 1.2272120858318264e-11,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 69,
+        "gamma_one_chips": 4.755846349028489e-06,
+        "splice_chips": 4.755846349028489e-06,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 70,
+        "gamma_one_chips": 1.3508761352130261e-09,
+        "splice_chips": 1.3508761352130261e-09,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 115,
+        "gamma_one_chips": 9.185854788814264e-06,
+        "splice_chips": 9.185854788814264e-06,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 116,
+        "gamma_one_chips": 1.522586774592171e-10,
+        "splice_chips": 1.522586774592171e-10,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 117,
+        "gamma_one_chips": 7.780162793738827e-06,
+        "splice_chips": 7.780162793738827e-06,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 118,
+        "gamma_one_chips": 1.022876898230523e-09,
+        "splice_chips": 1.022876898230523e-09,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 119,
+        "gamma_one_chips": 1.552189504421892e-05,
+        "splice_chips": 1.552189504421892e-05,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 4453,
+        "gamma_one_chips": 4.506653988176099e-08,
+        "splice_chips": 4.506653988176099e-08,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 4454,
+        "gamma_one_chips": 8.923552859461659e-06,
+        "splice_chips": 8.923552859461659e-06,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 4477,
+        "gamma_one_chips": 1.8442608602874196e-05,
+        "splice_chips": 1.8442608602874196e-05,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 4478,
+        "gamma_one_chips": 2.0595480495961502e-05,
+        "splice_chips": 2.0595480495961502e-05,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 4479,
+        "gamma_one_chips": 1.6061305922077256e-05,
+        "splice_chips": 1.6061305922077256e-05,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 6763,
+        "gamma_one_chips": 3.3791384829104806e-13,
+        "splice_chips": 3.3791384829104806e-13,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 6764,
+        "gamma_one_chips": 1.0637713067270902e-11,
+        "splice_chips": 1.0637713067270902e-11,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 6765,
+        "gamma_one_chips": 1.474806292733576e-09,
+        "splice_chips": 1.474806292733576e-09,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 6788,
+        "gamma_one_chips": 6.88818403330012e-11,
+        "splice_chips": 6.88818403330012e-11,
+        "splice_minus_gamma_one_chips": 0.0
+      },
+      {
+        "exact_info": 6789,
+        "gamma_one_chips": 1.0536932885674478e-09,
+        "splice_chips": 1.0536932885674478e-09,
+        "splice_minus_gamma_one_chips": 0.0
+      }
+    ]
+  },
+  "selected_observations": [
+    {
+      "additive_contribution_chips": 2.8308552012225817e-05,
+      "alternative_action_values_chips": [
+        -2.0,
+        -2.0393195516507934,
+        -6.2091731633536416,
+        -58.21992287805973
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.5827226102192603,
+      "exact_info": 4455,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.5827226102192603,
+      "saved_probabilities": [
+        0.9980901967672408,
+        0.0019064800240821034,
+        3.1653621984620866e-06,
+        1.5784647863345916e-07
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.0038798015954700765,
+      "alternative_action_values_chips": [
+        -2.0,
+        -1.972780387640925,
+        -6.097289199471263,
+        -58.219922839232545
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.29136130510963015,
+      "exact_info": 71,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.29136130510963015,
+      "saved_probabilities": [
+        0.9775005605262203,
+        0.022495350410794143,
+        3.9320331796437755e-06,
+        1.570298058923256e-07
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.00038032624471873893,
+      "alternative_action_values_chips": [
+        2.1109809686674006,
+        2.111320200481664,
+        2.092147298503492
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.33333333333333315,
+      "exact_info": 0,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6d",
+        "Ah"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.33333333333333315,
+      "saved_probabilities": [
+        0.06464419125975528,
+        0.8174796466129132,
+        0.11787616212733154
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.00029043387343558204,
+      "alternative_action_values_chips": [
+        1.810253318484691,
+        1.952153316360244,
+        1.9440925212324558
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.6666666666666663,
+      "exact_info": 6730,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "5h",
+        "8h"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.6666666666666663,
+      "saved_probabilities": [
+        0.0006310226262931063,
+        0.9023860496868807,
+        0.09698292768682612
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 7.698006641537878e-07,
+      "alternative_action_values_chips": [
+        -1.9956215104046369,
+        -5.91577834612355,
+        -196.13184601259593
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.014645830336075858,
+      "exact_info": 4420,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.014645830336075858,
+      "saved_probabilities": [
+        0.999983553710931,
+        1.6232584051584056e-05,
+        2.1370501743145373e-07
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 4.0827379314407796e-07,
+      "alternative_action_values_chips": [
+        -1.9955464411619974,
+        -5.915255885512716,
+        -196.13184446775483
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.007322915168037929,
+      "exact_info": 1,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.007322915168037929,
+      "saved_probabilities": [
+        0.999982944777677,
+        1.6820467330314466e-05,
+        2.347549925607079e-07
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.0004251479126024327,
+      "alternative_action_values_chips": [
+        -2.0,
+        -2.0902101217362046,
+        -6.090527581723994,
+        -57.54941110279825
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.5522061054748678,
+      "exact_info": 4455,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.5522061054748678,
+      "saved_probabilities": [
+        0.9848180457944635,
+        0.015155536404432384,
+        2.5163002720211273e-05,
+        1.254798383944582e-06
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.0002586974297051278,
+      "alternative_action_values_chips": [
+        -2.0,
+        -2.009402439009884,
+        -5.975577625124675,
+        -57.549410777084816
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.2761030527374339,
+      "exact_info": 71,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.2761030527374339,
+      "saved_probabilities": [
+        0.8212575329536144,
+        0.1787099610971208,
+        3.12576430095138e-05,
+        1.2483062553608046e-06
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.0042418266400631455,
+      "alternative_action_values_chips": [
+        2.8822398201415873,
+        2.881925147835326,
+        2.73031440762699
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.33333333333333315,
+      "exact_info": 0,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6d",
+        "Ah"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.33333333333333315,
+      "saved_probabilities": [
+        0.06748398644390759,
+        0.7665810485187055,
+        0.16593496503738694
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.0038066019736139292,
+      "alternative_action_values_chips": [
+        1.1233828588425812,
+        1.6225541599169286,
+        1.556905249404827
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.6666666666666663,
+      "exact_info": 6730,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "5h",
+        "8h"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.6666666666666663,
+      "saved_probabilities": [
+        0.005016305580967306,
+        0.8591732130591,
+        0.1358104813599327
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 6.360954207988331e-06,
+      "alternative_action_values_chips": [
+        -1.970406578127608,
+        -5.430761023940045,
+        -173.85584450452737
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.017225910579076,
+      "exact_info": 4420,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.017225910579076,
+      "saved_probabilities": [
+        0.9998692604540542,
+        0.00012904070088551615,
+        1.6988450603103572e-06
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 3.372248080724848e-06,
+      "alternative_action_values_chips": [
+        -1.9698991986492087,
+        -5.427229806854477,
+        -173.8558340632249
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.008612955289538,
+      "exact_info": 1,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.008612955289538,
+      "saved_probabilities": [
+        0.9998644197476317,
+        0.00013371407082373308,
+        1.8661815444874774e-06
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.0006436890123921236,
+      "alternative_action_values_chips": [
+        -2.0,
+        -2.0730704475363697,
+        -6.180113362225483,
+        -58.0378098925334
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.5737194941699445,
+      "exact_info": 4455,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.5737194941699445,
+      "saved_probabilities": [
+        0.9914969237762387,
+        0.008392893606388632,
+        8.761958075514489e-05,
+        2.256303661752961e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.00024906756950412133,
+      "alternative_action_values_chips": [
+        -2.0,
+        -2.001864035439694,
+        -6.067581583637081,
+        -58.03780056576758
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.28685974708497225,
+      "exact_info": 71,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.28685974708497225,
+      "saved_probabilities": [
+        0.9486138886907106,
+        0.051268394837793434,
+        9.535513301345005e-05,
+        2.2361338482422393e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.00133203658879028,
+      "alternative_action_values_chips": [
+        2.2905123096362194,
+        2.3031973120141114,
+        2.248925668899843
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.33333333333333315,
+      "exact_info": 0,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6d",
+        "Ah"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.33333333333333315,
+      "saved_probabilities": [
+        0.06546916661029399,
+        0.8025697836103152,
+        0.13196104977939083
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.0010735173755123731,
+      "alternative_action_values_chips": [
+        1.6523810548343012,
+        1.8748762341266314,
+        1.8493352376125038
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.6666666666666663,
+      "exact_info": 6730,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "5h",
+        "8h"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.6666666666666663,
+      "saved_probabilities": [
+        0.0020330448712867206,
+        0.8895839700772185,
+        0.10838298505149487
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 4.881323723133149e-05,
+      "alternative_action_values_chips": [
+        -1.9526497771563098,
+        -5.748016413399584,
+        -188.18007805763165
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.015452279189526083,
+      "exact_info": 4420,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.015452279189526083,
+      "saved_probabilities": [
+        0.9997569336099572,
+        0.0002134915032526561,
+        2.957488679015822e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 2.6019367653865966e-05,
+      "alternative_action_values_chips": [
+        -1.9514468130859806,
+        -5.746479753078369,
+        -188.1797317690808
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.007726139594763042,
+      "exact_info": 1,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.007726139594763042,
+      "saved_probabilities": [
+        0.9997511539201587,
+        0.00021710278128862272,
+        3.17432985526152e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.002942341978509038,
+      "alternative_action_values_chips": [
+        -2.0,
+        -2.1393486766555547,
+        -6.034689805552374,
+        -57.157193314326044
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.5338178780802195,
+      "exact_info": 4455,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.5338178780802195,
+      "saved_probabilities": [
+        0.966130603949052,
+        0.033430517390152646,
+        0.0003490057250246907,
+        8.987293577066301e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.002161303636013451,
+      "alternative_action_values_chips": [
+        -2.0,
+        -2.0479734574161244,
+        -5.918739373263056,
+        -57.1571533871178
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.26690893904010976,
+      "exact_info": 71,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.26690893904010976,
+      "saved_probabilities": [
+        0.7953800073473898,
+        0.20415110519471905,
+        0.00037981792477626215,
+        8.906953311485876e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.007559621749924877,
+      "alternative_action_values_chips": [
+        3.157165450485715,
+        3.206130521860597,
+        2.9903833744970694
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.33333333333333315,
+      "exact_info": 0,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6d",
+        "Ah"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.33333333333333315,
+      "saved_probabilities": [
+        0.06891376574368435,
+        0.7364910168722436,
+        0.194595217384072
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.007023804417895693,
+      "alternative_action_values_chips": [
+        0.886565943396514,
+        1.501720282643303,
+        1.4005624629284996
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.6666666666666663,
+      "exact_info": 6730,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "5h",
+        "8h"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.6666666666666663,
+      "saved_probabilities": [
+        0.0080980106637807,
+        0.8328447172443724,
+        0.15905727209184686
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.00020470724487246054,
+      "alternative_action_values_chips": [
+        -1.8459084003622284,
+        -5.179971041110102,
+        -161.53448557770255
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.018913286015832333,
+      "exact_info": 4420,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.018913286015832333,
+      "saved_probabilities": [
+        0.9990318195892411,
+        0.0008503779205189721,
+        0.00011780249023978832
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.00010909920971745264,
+      "alternative_action_values_chips": [
+        -1.8419936002457504,
+        -5.174970294909238,
+        -161.53335865255772
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.009456643007916167,
+      "exact_info": 1,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.009456643007916167,
+      "saved_probabilities": [
+        0.9990087979676912,
+        0.0008647623389143342,
+        0.00012643969339444877
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.04069278757060241,
+      "alternative_action_values_chips": [
+        -2.0,
+        -1.858587696801754,
+        -6.179561327167537,
+        -58.0378098925334
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.5737194941699445,
+      "exact_info": 4455,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.5737194941699445,
+      "saved_probabilities": [
+        0.9914969237762387,
+        0.008392893606388632,
+        8.761958075514489e-05,
+        2.256303661752961e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.028651091960095076,
+      "alternative_action_values_chips": [
+        -2.0,
+        -1.7911781260244424,
+        -6.06694287419468,
+        -58.03780056576758
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.28685974708497225,
+      "exact_info": 71,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.28685974708497225,
+      "saved_probabilities": [
+        0.9486138886907106,
+        0.051268394837793434,
+        9.535513301345005e-05,
+        2.2361338482422393e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.003094231652517608,
+      "alternative_action_values_chips": [
+        2.1215127807508103,
+        2.3007099119581502,
+        2.248925668899843
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.33333333333333315,
+      "exact_info": 0,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6d",
+        "Ah"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.33333333333333315,
+      "saved_probabilities": [
+        0.06546916661029399,
+        0.8025697836103152,
+        0.13196104977939083
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.0010143585650553323,
+      "alternative_action_values_chips": [
+        1.8106158624678501,
+        1.8761824034649808,
+        1.8493352376125038
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.6666666666666663,
+      "exact_info": 6730,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "5h",
+        "8h"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.6666666666666663,
+      "saved_probabilities": [
+        0.0020330448712867206,
+        0.8895839700772185,
+        0.10838298505149487
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 4.874192954318801e-05,
+      "alternative_action_values_chips": [
+        -1.9866294951243963,
+        -5.743472533338077,
+        -188.18007805763165
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.015452279189526083,
+      "exact_info": 4420,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.015452279189526083,
+      "saved_probabilities": [
+        0.9997569336099572,
+        0.0002134915032526561,
+        2.957488679015822e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 2.5981851431655032e-05,
+      "alternative_action_values_chips": [
+        -1.9864002577006545,
+        -5.741811561038858,
+        -188.1797317690808
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.007726139594763042,
+      "exact_info": 1,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.007726139594763042,
+      "saved_probabilities": [
+        0.9997511539201587,
+        0.00021710278128862272,
+        3.17432985526152e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.08094285083031921,
+      "alternative_action_values_chips": [
+        -2.0,
+        -1.692835601517422,
+        -6.0323110680768375,
+        -57.157193314326044
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.5338178780802195,
+      "exact_info": 4455,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.5338178780802195,
+      "saved_probabilities": [
+        0.966130603949052,
+        0.033430517390152646,
+        0.0003490057250246907,
+        8.987293577066301e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.0445782052739811,
+      "alternative_action_values_chips": [
+        -2.0,
+        -1.5883227674164477,
+        -5.916010285760738,
+        -57.1571533871178
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.26690893904010976,
+      "exact_info": 71,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.26690893904010976,
+      "saved_probabilities": [
+        0.7953800073473898,
+        0.20415110519471905,
+        0.00037981792477626215,
+        8.906953311485876e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.009767116030575326,
+      "alternative_action_values_chips": [
+        2.9210678443953477,
+        3.1946492835402056,
+        2.9903833744970694
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.33333333333333315,
+      "exact_info": 0,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6d",
+        "Ah"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.33333333333333315,
+      "saved_probabilities": [
+        0.06891376574368435,
+        0.7364910168722436,
+        0.194595217384072
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.006840913318387716,
+      "alternative_action_values_chips": [
+        1.1252899791297664,
+        1.5100030988709463,
+        1.4005624629284996
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.6666666666666663,
+      "exact_info": 6730,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "5h",
+        "8h"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.6666666666666663,
+      "saved_probabilities": [
+        0.0080980106637807,
+        0.8328447172443724,
+        0.15905727209184686
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.00020357643240951712,
+      "alternative_action_values_chips": [
+        -1.9564291129763378,
+        -5.165183914351388,
+        -161.53448557770255
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.018913286015832333,
+      "exact_info": 4420,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "2c",
+        "Jh"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.018913286015832333,
+      "saved_probabilities": [
+        0.9990318195892411,
+        0.0008503779205189721,
+        0.00011780249023978832
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.00010850398376295807,
+      "alternative_action_values_chips": [
+        -1.9557424248564836,
+        -5.159778620285815,
+        -161.53335865255772
+      ],
+      "arm": "street_splice",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "counterfactual_reach": 0.009456643007916167,
+      "exact_info": 1,
+      "game": "high_dry_oop_a",
+      "hole": [
+        "6c",
+        "9d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.009456643007916167,
+      "saved_probabilities": [
+        0.9990087979676912,
+        0.0008647623389143342,
+        0.00012643969339444877
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 1.0048595097257085e-06,
+      "alternative_action_values_chips": [
+        -2.0,
+        1.0715250851519265,
+        5.208979079637014,
+        3.9493208629252976
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 5.859539133018531e-07,
+      "exact_info": 21,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 5.859539133018531e-07,
+      "saved_probabilities": [
+        0.39795851500126933,
+        0.0408956119834143,
+        0.2501519415345218,
+        0.3109939314807946
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 3.513008142780282e-09,
+      "alternative_action_values_chips": [
+        -17.999999999999964,
+        144.25908375741554,
+        131.88852234380374,
+        140.90230952455937
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 6.2712914082927675e-09,
+      "exact_info": 4060,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 2.154576787289692e-09,
+      "saved_probabilities": [
+        1.2492113774491274e-09,
+        0.028539813980667864,
+        8.281514314727756e-09,
+        0.9714601764886066
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 5.2338765758408457e-08,
+      "alternative_action_values_chips": [
+        -5.999999999999996,
+        -1.8133882490498723,
+        -22.77964262094374,
+        -66.0643631690032
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.197904613611128,
+      "exact_info": 2669,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7h",
+        "Js"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 52",
+        "raise_to 198"
+      ],
+      "pot_chips": 24,
+      "saved_prefix_reach": 5.824197267042123e-08,
+      "saved_probabilities": [
+        0.3897149447950839,
+        0.606396130803767,
+        0.0019444622005746672,
+        0.0019444622005746672
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 2.2866971170159324e-06,
+      "alternative_action_values_chips": [
+        -2.0,
+        10.513232625403626,
+        20.761199939369742,
+        8.47715604808958
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 5.859539133018531e-07,
+      "exact_info": 4045,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 5.859539133018531e-07,
+      "saved_probabilities": [
+        1.7167257338486939e-09,
+        0.12704512400031653,
+        0.34356189929886227,
+        0.5293929749840953
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 1.5813370159144944e-14,
+      "alternative_action_values_chips": [
+        -17.999999999999964,
+        -21.453758813020613,
+        -86.75415259096748,
+        -106.26076903260892
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 6.2712914082927675e-09,
+      "exact_info": 51,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 1.5687757217131986e-09,
+      "saved_probabilities": [
+        0.99999971441467,
+        5.910327823039065e-08,
+        1.7156829998177183e-09,
+        2.247663688088278e-07
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 1.5053684253450763e-06,
+      "alternative_action_values_chips": [
+        -1.1510410763727024,
+        -3.599690512831873,
+        -71.72727044997858
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.3333333333333331,
+      "exact_info": 0,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "8c",
+        "8d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.3333333333333331,
+      "saved_probabilities": [
+        0.9999970464420634,
+        2.9271371744421815e-06,
+        2.6420762007688616e-08
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 7.988992369995573e-06,
+      "alternative_action_values_chips": [
+        -2.0,
+        1.0715250851519205,
+        5.208979079637002,
+        3.949320862925306
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 4.658566262658306e-06,
+      "exact_info": 21,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 4.658566262658306e-06,
+      "saved_probabilities": [
+        0.397956112780191,
+        0.04090161799901269,
+        0.25016785111271816,
+        0.3109744181080782
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 2.7928933829568776e-08,
+      "alternative_action_values_chips": [
+        -17.999999999999996,
+        144.25908375741577,
+        131.888522343804,
+        140.90230952455937
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 4.98592567004863e-08,
+      "exact_info": 4060,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 1.7129195673379705e-08,
+      "saved_probabilities": [
+        9.93204259431808e-09,
+        0.028539917163581452,
+        6.584342282191614e-08,
+        0.9714600070609533
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 4.1605695873774607e-07,
+      "alternative_action_values_chips": [
+        -5.999999999999998,
+        -1.814027677793123,
+        -22.77805827919571,
+        -66.06100461661292
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.19790627150102855,
+      "exact_info": 2669,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7h",
+        "Js"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 52",
+        "raise_to 198"
+      ],
+      "pot_chips": 24,
+      "saved_prefix_reach": 4.630506866400895e-07,
+      "saved_probabilities": [
+        0.38971494479508373,
+        0.6063961308037669,
+        0.001944462200574667,
+        0.001944462200574667
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 1.818041235386653e-05,
+      "alternative_action_values_chips": [
+        -2.0,
+        10.513232625403639,
+        20.761199939369696,
+        8.477156048089578
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 4.658566262658306e-06,
+      "exact_info": 4045,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 4.658566262658306e-06,
+      "saved_probabilities": [
+        1.364865120684861e-08,
+        0.12705584718290627,
+        0.34355096339036667,
+        0.5293931757780759
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 9.995443607565027e-13,
+      "alternative_action_values_chips": [
+        -17.999999999999996,
+        -21.453758813020606,
+        -86.75415259096776,
+        -106.26076903260935
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 4.98592567004863e-08,
+      "exact_info": 51,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 1.2473183106838041e-08,
+      "saved_probabilities": [
+        0.99999772962763,
+        4.69864645546751e-07,
+        1.3639493590144466e-08,
+        1.786868230887509e-06
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 1.198909828466841e-05,
+      "alternative_action_values_chips": [
+        -1.1450193966326394,
+        -3.598982882120805,
+        -71.72725462187975
+      ],
+      "arm": "gamma2_control",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.3333333333333331,
+      "exact_info": 0,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "8c",
+        "8d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.3333333333333331,
+      "saved_probabilities": [
+        0.9999765180417006,
+        2.327190275117184e-05,
+        2.1005554827540918e-07
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 3.641252465375338e-05,
+      "alternative_action_values_chips": [
+        -2.0,
+        0.3649910418978192,
+        2.5380211781261277,
+        -0.5945276106518854
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 2.538547280509179e-05,
+      "exact_info": 21,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 2.538547280509179e-05,
+      "saved_probabilities": [
+        0.39794607296401474,
+        0.0409268201833676,
+        0.25021550576913876,
+        0.3109116010834789
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 4.5693286670323e-07,
+      "alternative_action_values_chips": [
+        -17.999999999999943,
+        139.14755075899663,
+        130.0845233239685,
+        135.1434474023194
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 6.839095423167963e-07,
+      "exact_info": 4060,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 2.3493329213851488e-07,
+      "saved_probabilities": [
+        5.016273095734945e-07,
+        0.02854365223702611,
+        1.2075917416570747e-06,
+        0.9714546385439227
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 9.068523453982186e-06,
+      "alternative_action_values_chips": [
+        -5.999999999999995,
+        -1.815751766838128,
+        -22.77394098845159,
+        -66.05094951410412
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.19791022011190723,
+      "exact_info": 2669,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7h",
+        "Js"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 52",
+        "raise_to 198"
+      ],
+      "pot_chips": 24,
+      "saved_prefix_reach": 5.047087376579689e-06,
+      "saved_probabilities": [
+        0.6753974183155266,
+        0.30658389207443193,
+        0.009009344805020776,
+        0.009009344805020776
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 5.0512968579753735e-05,
+      "alternative_action_values_chips": [
+        -2.0,
+        18.697654724260293,
+        21.794539453544242,
+        15.020625062713208
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 2.538547280509179e-05,
+      "exact_info": 4045,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 2.538547280509179e-05,
+      "saved_probabilities": [
+        6.892663311318123e-07,
+        0.12708862671541418,
+        0.3435151545665824,
+        0.5293955294516723
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 3.022939273732005e-07,
+      "alternative_action_values_chips": [
+        -17.999999999999943,
+        -14.469036025110253,
+        -68.0569868969156,
+        -86.43351317468617
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 6.839095423167963e-07,
+      "exact_info": 51,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 1.7112477203113766e-07,
+      "saved_probabilities": [
+        0.9999611462324196,
+        8.15178673344226e-06,
+        6.886726793899907e-07,
+        3.0013308167587398e-05
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.00010023108995386027,
+      "alternative_action_values_chips": [
+        -1.1461993207429706,
+        -3.596880359327829,
+        -71.72667429771693
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.3333333333333331,
+      "exact_info": 0,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "8c",
+        "8d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.3333333333333331,
+      "saved_probabilities": [
+        0.9998936880229274,
+        0.00010130902940993492,
+        5.002947662595183e-06
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.00014500956739098755,
+      "alternative_action_values_chips": [
+        -2.0,
+        0.3649910418978153,
+        2.538021178126137,
+        -0.5945276106518832
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.00010112215722835276,
+      "exact_info": 21,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.00010112215722835276,
+      "saved_probabilities": [
+        0.3979079214180483,
+        0.041022506862638294,
+        0.25041197667939197,
+        0.31065759503992146
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 1.8195067626194274e-06,
+      "alternative_action_values_chips": [
+        -17.99999999999991,
+        139.1475507589965,
+        130.0845233239683,
+        135.1434474023198
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 2.7243301237335327e-06,
+      "exact_info": 4060,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 9.354559562353692e-07,
+      "saved_probabilities": [
+        1.9990540228230813e-06,
+        0.028555154276293838,
+        4.812419664989998e-06,
+        0.9714380342500183
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 3.607091284866887e-05,
+      "alternative_action_values_chips": [
+        -5.999999999999994,
+        -1.8230768571386693,
+        -22.756252358256944,
+        -66.00949353754477
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.1979276585650825,
+      "exact_info": 2669,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7h",
+        "Js"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 52",
+        "raise_to 198"
+      ],
+      "pot_chips": 24,
+      "saved_prefix_reach": 2.0106670361147442e-05,
+      "saved_probabilities": [
+        0.6753974183155262,
+        0.3065838920744323,
+        0.009009344805020766,
+        0.009009344805020766
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.0002012428289014928,
+      "alternative_action_values_chips": [
+        -2.0,
+        18.69765472426033,
+        21.794539453544274,
+        15.020625062713178
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.00010112215722835276,
+      "exact_info": 4045,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.00010112215722835276,
+      "saved_probabilities": [
+        2.7456687076137363e-06,
+        0.12722301850659798,
+        0.34337099901585455,
+        0.5294032368088398
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 1.2072167814694175e-06,
+      "alternative_action_values_chips": [
+        -17.99999999999991,
+        -14.469036025110217,
+        -68.05698689691538,
+        -86.43351317468569
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 2.7243301237335327e-06,
+      "exact_info": 51,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 6.82204891411324e-07,
+      "saved_probabilities": [
+        0.9998453487872518,
+        3.244688437954023e-05,
+        2.7411515455679013e-06,
+        0.00011946317682307633
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.0003998554816886746,
+      "alternative_action_values_chips": [
+        -1.1295001709689154,
+        -3.5881926118033007,
+        -71.72488890373334
+      ],
+      "arm": "dcfr_1p5_0_1_linear_average",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.3333333333333331,
+      "exact_info": 0,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "8c",
+        "8d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.3333333333333331,
+      "saved_probabilities": [
+        0.9995765098982662,
+        0.0004035610319059492,
+        1.9929069827712458e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 5.8461598238972556e-05,
+      "alternative_action_values_chips": [
+        -2.0,
+        1.6513885457472868,
+        4.925092709217474,
+        -0.5945276106518854
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 2.538547280509179e-05,
+      "exact_info": 21,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 2.538547280509179e-05,
+      "saved_probabilities": [
+        0.39794607296401474,
+        0.0409268201833676,
+        0.25021550576913876,
+        0.3109116010834789
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 5.987164272460271e-07,
+      "alternative_action_values_chips": [
+        -17.999999999999943,
+        140.39002669813033,
+        130.01126332967902,
+        135.1434474023194
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 6.839095423167963e-07,
+      "exact_info": 4060,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 2.3493329213851488e-07,
+      "saved_probabilities": [
+        5.016273095734945e-07,
+        0.02854365223702611,
+        1.2075917416570747e-06,
+        0.9714546385439227
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 9.069877743114556e-06,
+      "alternative_action_values_chips": [
+        -5.999999999999995,
+        -1.8149775474916496,
+        -22.773919398551417,
+        -66.05094951410412
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.19791022011190723,
+      "exact_info": 2669,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7h",
+        "Js"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 52",
+        "raise_to 198"
+      ],
+      "pot_chips": 24,
+      "saved_prefix_reach": 5.047087376579689e-06,
+      "saved_probabilities": [
+        0.6753974183155266,
+        0.30658389207443193,
+        0.009009344805020776,
+        0.009009344805020776
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 4.605899037123579e-05,
+      "alternative_action_values_chips": [
+        -2.0,
+        9.877655048079255,
+        19.552554281664275,
+        15.020625062713208
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 2.538547280509179e-05,
+      "exact_info": 4045,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 2.538547280509179e-05,
+      "saved_probabilities": [
+        6.892663311318123e-07,
+        0.12708862671541418,
+        0.3435151545665824,
+        0.5293955294516723
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 2.2617734687797886e-07,
+      "alternative_action_values_chips": [
+        -17.999999999999943,
+        -15.358646955168402,
+        -68.6138798499801,
+        -86.43351317468617
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 6.839095423167963e-07,
+      "exact_info": 51,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 1.7112477203113766e-07,
+      "saved_probabilities": [
+        0.9999611462324196,
+        8.15178673344226e-06,
+        6.886726793899907e-07,
+        3.0013308167587398e-05
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.00010017714072696343,
+      "alternative_action_values_chips": [
+        -1.1510410763727024,
+        -3.5987660871165392,
+        -71.72667429771693
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.3333333333333331,
+      "exact_info": 0,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "8c",
+        "8d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.3333333333333331,
+      "saved_probabilities": [
+        0.9998936880229274,
+        0.00010130902940993492,
+        5.002947662595183e-06
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 80000000
+    },
+    {
+      "additive_contribution_chips": 0.0002328113568904791,
+      "alternative_action_values_chips": [
+        -2.0,
+        1.6513885457472823,
+        4.925092709217474,
+        -0.5945276106518832
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.00010112215722835276,
+      "exact_info": 21,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.00010112215722835276,
+      "saved_probabilities": [
+        0.3979079214180483,
+        0.041022506862638294,
+        0.25041197667939197,
+        0.31065759503992146
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 2.3840531223655546e-06,
+      "alternative_action_values_chips": [
+        -17.99999999999991,
+        140.39002669813013,
+        130.01126332967883,
+        135.1434474023198
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 2.7243301237335327e-06,
+      "exact_info": 4060,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 9.354559562353692e-07,
+      "saved_probabilities": [
+        1.9990540228230813e-06,
+        0.028555154276293838,
+        4.812419664989998e-06,
+        0.9714380342500183
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 3.609140640724509e-05,
+      "alternative_action_values_chips": [
+        -5.999999999999994,
+        -1.8201359754406545,
+        -22.756166761332228,
+        -66.00949353754477
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.1979276585650825,
+      "exact_info": 2669,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7h",
+        "Js"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 52",
+        "raise_to 198"
+      ],
+      "pot_chips": 24,
+      "saved_prefix_reach": 2.0106670361147442e-05,
+      "saved_probabilities": [
+        0.6753974183155262,
+        0.3065838920744323,
+        0.009009344805020766,
+        0.009009344805020766
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.00018354415077646434,
+      "alternative_action_values_chips": [
+        -2.0,
+        9.87765504807927,
+        19.55255428166428,
+        15.020625062713178
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.00010112215722835276,
+      "exact_info": 4045,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "Qh",
+        "Qs"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 16",
+        "raise_to 198"
+      ],
+      "pot_chips": 8,
+      "saved_prefix_reach": 0.00010112215722835276,
+      "saved_probabilities": [
+        2.7456687076137363e-06,
+        0.12722301850659798,
+        0.34337099901585455,
+        0.5294032368088398
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 9.03778684159744e-07,
+      "alternative_action_values_chips": [
+        -17.99999999999991,
+        -15.35864695516836,
+        -68.61387984997982,
+        -86.43351317468569
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 2.7243301237335327e-06,
+      "exact_info": 51,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "7c",
+        "Ac"
+      ],
+      "legal_actions": [
+        "fold",
+        "call",
+        "raise_to 160",
+        "raise_to 198"
+      ],
+      "pot_chips": 72,
+      "saved_prefix_reach": 6.82204891411324e-07,
+      "saved_probabilities": [
+        0.9998453487872518,
+        3.244688437954023e-05,
+        2.7411515455679013e-06,
+        0.00011946317682307633
+      ],
+      "seat": 0,
+      "street": "TURN",
+      "work_label": 40000000
+    },
+    {
+      "additive_contribution_chips": 0.00039924680825470006,
+      "alternative_action_values_chips": [
+        -1.1450193966326394,
+        -3.595428686697539,
+        -71.72488890373334
+      ],
+      "arm": "street_splice",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "counterfactual_reach": 0.3333333333333331,
+      "exact_info": 0,
+      "game": "high_wet_ip_b",
+      "hole": [
+        "8c",
+        "8d"
+      ],
+      "legal_actions": [
+        "check",
+        "raise_to 4",
+        "raise_to 198"
+      ],
+      "pot_chips": 4,
+      "saved_prefix_reach": 0.3333333333333331,
+      "saved_probabilities": [
+        0.9995765098982662,
+        0.0004035610319059492,
+        1.9929069827712458e-05
+      ],
+      "seat": 1,
+      "street": "TURN",
+      "work_label": 40000000
+    }
+  ],
+  "source_fingerprint": "2266baa69786e0b250803a07cc2bbc46ff066e84cf5699d6c2e4b4ec38b06fa8",
+  "status": "report_published",
+  "top_ten_share": 0.9999999977240922,
+  "top_three_share": 0.999551599381156
+}
