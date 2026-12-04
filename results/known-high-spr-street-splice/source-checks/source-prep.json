@@ -1,0 +1,34 @@
+{
+  "protocol_head": "18fe5cdad27b8adcac01f48a83ae592ee7965a21",
+  "source_uncommitted": true,
+  "attempts": [
+    {
+      "kind": "focused_fictional_tests",
+      "result": "launcher_failure",
+      "reason": "ambient uv cache temporary file was sandbox denied before pytest started",
+      "tests_started": false
+    },
+    {
+      "kind": "focused_fictional_tests",
+      "result": "passed",
+      "command": "PATH=$PWD/../../work/bootstrap/bin:$PATH UV_PROJECT_ENVIRONMENT=$PWD/results/runs/guarded-skip-requalification-20261118/envs/base311 UV_CACHE_DIR=/private/tmp/poker-uv-pr151 PYTHONPATH=src:scripts uv run --locked --no-sync pytest -q tests/test_high_spr_street_splice_math.py",
+      "passed": 7
+    },
+    {
+      "kind": "source_style",
+      "result": "first Ruff check found two import-order errors; fixed with Ruff, then strict mypy passed on four source/test files",
+      "scientific_outcome": false
+    },
+    {
+      "kind": "focused_all_isolated_source",
+      "result": "passed",
+      "tests_passed": 11,
+      "ruff": "passed",
+      "format": "passed",
+      "mypy_strict": "passed",
+      "source_commit": "c8f021235f6addd495ce6890367e893fa6510b3c",
+      "source_fingerprint": "c4472321d8e269c5f0d80770acde1322aafbaa3003bb34458929ca55a4831eb2",
+      "real_policy_opened": false
+    }
+  ]
+}
