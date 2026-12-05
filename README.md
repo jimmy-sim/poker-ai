@@ -114,6 +114,23 @@ cards are revealed at showdown and stay hidden after a fold. Use `--seed 7` to
 repeat the same session given the same actions, or `--stack 100` for shorter
 stacks. Results are practice chips, not an estimate of playing strength.
 
+### Play one saved research-policy spot
+
+```sh
+.venv/bin/python scripts/play_heads_up.py --mode saved-spot --seed 7
+```
+
+This **restricted-spot research-policy play** loads PR #137's authenticated
+80-million-work DCFR average for the known dry/out-of-position A turn game.
+You play seat 0 against the saved seat-1 policy from a weighted physical-card
+deal on `4c Ks 9d Ts`, with 36 chips in the pot and 182 behind each player.
+Only the published check/call, pot-size raise, and all-in abstraction is
+available. The bot sees its own cards and public actions, never yours; its
+cards remain hidden except at showdown. Missing archives, unsupported states,
+and actions outside the saved policy stop with an error rather than selecting
+a baseline action. See the [scope and verification record](docs/saved-policy-spot-play.md).
+This mode is not a full-game trained agent or a strength evaluation.
+
 ### Explore the project
 
 ```sh

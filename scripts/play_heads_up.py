@@ -1,7 +1,11 @@
-"""Local baseline-only heads-up practice; no trained research policy is loaded."""
+"""Local baseline hands or an explicitly restricted saved-policy turn spot."""
+
+from __future__ import annotations
 
 import argparse
 from collections.abc import Callable, Sequence
+from pathlib import Path
+from typing import TYPE_CHECKING
 
 from numpy.random import Generator, SeedSequence, default_rng
 
@@ -10,6 +14,11 @@ from poker_ai.engine import Action, ActionKind, HoldemState, LegalActions, new_h
 from poker_ai.evaluation.baselines import Baseline, Kind
 from poker_ai.evaluator import evaluate_best
 from poker_ai.training.no_limit import NoLimitRules
+
+if TYPE_CHECKING:
+    from saved_policy_capability.spot import SavedSpotPolicy
+
+    from poker_ai.postflop.game import SpotState
 
 
 def cards(values: tuple[int, ...]) -> str:
@@ -188,20 +197,150 @@ def run(
         number += 1
 
 
+def play_saved_spot_hand(
+    state: SpotState,
+    policy: SavedSpotPolicy,
+    rng: Generator,
+    *,
+    read: Callable[[str], str] = input,
+    write: Callable[[str], None] = print,
+) -> SpotState | None:
+    """Play only actions in the authenticated finite spot's concrete menu."""
+    from saved_policy_capability.spot import (
+        UnsupportedSpotState,
+        observation_actions,
+    )
+
+    while not state.terminal:
+        dealer = state.dealer
+        if dealer is None:
+            raise UnsupportedSpotState("spot chance deal is incomplete")
+        show_state(dealer, write)
+        observation = dealer.observe(state.actor)
+        concrete = observation_actions(
+            observation, policy.spot.rules.action_abstraction
+        )
+        if tuple(code for code, _ in concrete) != state.actions:
+            raise UnsupportedSpotState("spot action menu differs from saved tree")
+        if state.actor == 0:
+            options = [
+                f"raise {action.amount}"
+                if action.kind == ActionKind.RAISE_TO
+                else action.kind.value
+                for _, action in concrete
+            ]
+            write("Supported actions: " + ", ".join(options) + "; help; quit")
+            try:
+                text = read("Your action > ").strip()
+            except (EOFError, KeyboardInterrupt):
+                write("\nSession ended; unfinished spot discarded.")
+                return None
+            if text.lower() in ("q", "quit", "exit"):
+                write("Session ended; unfinished spot discarded.")
+                return None
+            if text.lower() in ("help", "?"):
+                write("Use only the exact supported action sizes shown above.")
+                continue
+            try:
+                parsed = parse_action(text, dealer.legal_actions)
+                chosen = next(code for code, action in concrete if action == parsed)
+            except (ValueError, StopIteration):
+                write("Unsupported action for this saved spot; use the menu above.")
+                continue
+            label = "You"
+            action = parsed
+        else:
+            chosen, action = policy.action(dealer.observe(1), rng)
+            if (chosen, action) not in concrete:
+                raise UnsupportedSpotState("saved bot action is outside spot menu")
+            label = "Research policy"
+        state = state.child(chosen)
+        write(f"{label}: {describe(action)}")
+    assert state.dealer is not None
+    finish(state.dealer, write)
+    return state
+
+
+def run_saved_spot(
+    *,
+    seed: int = 7,
+    read: Callable[[str], str] = input,
+    write: Callable[[str], None] = print,
+) -> None:
+    """Repeat one qualified known turn spot with reproducible independent RNGs."""
+    from saved_policy_capability.spot import deal_supported_spot, load_pr137_dry_a
+
+    if seed < 0:
+        raise ValueError("Use a nonnegative seed.")
+    policy = load_pr137_dry_a(Path(__file__).resolve().parents[1])
+    spot = policy.spot
+    deal_seed, policy_seed = SeedSequence(seed).spawn(2)
+    deal_rng, policy_rng = default_rng(deal_seed), default_rng(policy_seed)
+    write("Restricted-spot research-policy play | simulation chips only")
+    write("PR #137 DCFR(1.5,0,2), 80m average, known dry/OOP A | seed " + str(seed))
+    write("Turn-start finite spot; this is not a full-game trained agent.")
+    write(f"Board: {cards(spot.board)} | pot {spot.pot} | behind {spot.stacks}")
+    write(
+        "Action abstraction: pot-size raise and all-in when legal; "
+        "no arbitrary raise sizes."
+    )
+    for seat, hands in enumerate(spot.ranges):
+        displayed = ", ".join(
+            f"{cards(hand.cards)} (weight {hand.weight:g})" for hand in hands
+        )
+        write(f"{'Your' if seat == 0 else 'Bot'} public range: {displayed}")
+    number = 1
+    while True:
+        write("\n" + "=" * 64)
+        write(f"SUPPORTED SPOT {number} | stacks reset | bot cards hidden")
+        state = deal_supported_spot(spot, deal_rng)
+        result = play_saved_spot_hand(state, policy, policy_rng, read=read, write=write)
+        if result is None:
+            return
+        write("This practice result is not a poker-strength estimate.")
+        while True:
+            try:
+                answer = read("Another supported-spot deal? [y/n] > ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                write("\nThanks for playing.")
+                return
+            if answer in ("n", "no", "q", "quit", "exit", ""):
+                return
+            if answer in ("y", "yes"):
+                break
+            write("Enter y or n.")
+        number += 1
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--mode", choices=("baseline", "saved-spot"), default="baseline"
+    )
     parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--stack", type=int, default=200, help="reset stack, in chips")
+    parser.add_argument("--stack", type=int, help="baseline reset stack, in chips")
     parser.add_argument(
         "--bot",
         choices=("tight_aggressive", "always_call", "random"),
-        default="tight_aggressive",
+        default=None,
         help="fixed baseline, not the trained research agent",
     )
     args = parser.parse_args(argv)
-    if args.seed < 0 or args.stack < 2:
+    if args.seed < 0 or (args.stack is not None and args.stack < 2):
         parser.error("--seed must be nonnegative and --stack must be at least 2")
-    run(seed=args.seed, stack=args.stack, kind=args.bot)
+    if args.mode == "saved-spot":
+        if args.stack is not None or args.bot is not None:
+            parser.error("--stack and --bot apply only to baseline mode")
+        try:
+            run_saved_spot(seed=args.seed)
+        except (ArithmeticError, ValueError, FileNotFoundError) as error:
+            parser.error(f"saved spot unavailable: {error}")
+        return
+    run(
+        seed=args.seed,
+        stack=200 if args.stack is None else args.stack,
+        kind="tight_aggressive" if args.bot is None else args.bot,
+    )
 
 
 if __name__ == "__main__":
