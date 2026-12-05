@@ -1,5 +1,7 @@
 # Learning journal: building the poker project
 
+**December 4, making one qualified policy playable ([PR #155](https://github.com/jimmy-sim/poker-ai/pull/155)).** Question: can a published own DCFR policy drive a local hand without pretending it covers arbitrary poker states? The PR #137 path 02 80m **average** policy was authenticated from the real archive, then bound to its original dry/OOP turn tree behind an explicit `--mode saved-spot` prompt. **Example:** on `4c Ks 9d Ts`, a check/raise decision uses only the acting player's observation and the exact saved action row; an unsupported raise size is rejected rather than sent to a heuristic bot. The 23 focused capability/baseline tests and complete `make check` pass (**6,029 passed/73 skipped/150 slow deselected**), with all-file hooks passed; hosted CI remains pending. The scope is one known finite game, not evaluated full-game strength. [Capability guide](saved-policy-spot-play.md). Next decision: finish hosted qualification, then propose a separately evaluated multi-spot milestone; do not start it here. Codex assisted; no human time or personal learning was reported.
+
 **December 1, seeing complete hosted Python 3.12 coverage finish.** Question: did the exact two-shard layout pass every assigned test and hook under the unchanged 35-minute limit? The first [hosted run](https://github.com/jimmy-sim/poker-ai/actions/runs/46812276915) passed both 3.12 shards in 612/883 seconds, both unchanged 3.11 shards and the aggregate gate; each version totaled 6,006 passes, 73 skips and 150 slow deselections across all 347 files. **Example:** splitting by sorted filename allowed the larger 3.12 B shard to finish in 14 minutes 43 seconds, with the full file union still checked. This one run qualifies the workflow layout, but its time does not quantify future runner variation or repair PR #142. Next decision: publish/verify the [result](hosted-python312-coverage-shards-result.md), review/merge this infrastructure fix, then choose a distinct prospective poker question from saved evidence. Codex assisted; no human time or personal learning was reported.
 
 **December 1, qualifying the file-shard workflow locally.** Question: does the exact workflow edit preserve complete local testing and pinned environments before trying hosted shards? The [local receipt](../results/hosted-python312-shards/local-checks/manifest.json) shows both unsharded base suites passed 6,006 tests each, the fixed optional suites passed 2,601 and 2,599/two skips, and all-file hooks passed. It also records a disjoint 174/173-file split covering all 347 test files. **Example:** running the complete unsharded Python 3.12 suite locally checks the same source beyond a focused shard-list assertion; its pass does not prove both hosted jobs fit 35 minutes. Next decision: publish/verify the exact local evidence, then open the PR for the single predeclared hosted candidate run. PR #142 remains stopped. Codex assisted; no human time or personal learning was reported.
@@ -11851,3 +11853,27 @@ The single observed arm being quicker in wall time does not establish a speedup.
 work-counter identity before considering reuse. The prior forecast, accuracy
 and full-context-copy gates remain failed. Codex assisted with the report,
 checks and figure inspection; human hands-on time was not recorded.
+
+## Play complete hands in Terminal
+
+**November 29, 2026.** The practice interface connects human input to the same
+immutable engine used by the project. The opposing baseline receives only its
+own cards and public observations. It is a heuristic opponent, not a full-game
+version of the trained research candidate. For example, after posting one chip,
+`raise 6` commits five more chips to bring the street total to six. The menu
+shows legal raise bounds and rejects invalid input without changing the hand.
+Stacks reset between hands, so the session is practice rather than a freezeout.
+See the README's practice command. Sixteen interface tests and the full 5,943-test fast suite pass; strict typing,
+lint and formatting pass. Manual hands cover passive showdown, all-in settlement
+and all three baseline choices. Check details are in the work log.
+Codex assisted; this explanation is not a claim about personal practice or mastery.
+
+
+**Following the action and startup.** The user reported successfully finishing
+the guided first hand and playing the heuristic baseline. The display now marks
+every decision with a move number and whose turn it is, and separates hand
+starts/results with stronger banners. A slow launch was traced to Python's
+standard-library file reads before the bot ran. A separate practice environment
+outside Documents resolved the measured local launch delay without changing
+research environments or bot behavior. No hands-on duration or further mastery
+is inferred from this practice report.

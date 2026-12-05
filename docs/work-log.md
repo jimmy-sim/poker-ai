@@ -1,5 +1,7 @@
 # Development work log
 
+**December 4, capability #154 in progress.** [PR #155](https://github.com/jimmy-sim/poker-ai/pull/155) uses PR #137's published own, report and final archives, historical source fingerprint, path 02 final 80m average snapshot and policy probability rows authenticated before Terminal implementation. An isolated adapter now binds one known dry/OOP turn game to the existing baseline interface without changing historical `src` pins. Focused capability and baseline tests passed **23/23**; `make check` passed Ruff, formatting, strict mypy and **6,029 passed/73 skipped/150 slow deselected** in 1,579.04 seconds; all-file hooks passed. Hosted CI remains pending. The mode rejects unsupported observations/actions and missing or altered published records, keeps opponent cards hidden, and never substitutes a baseline action. [Scope and commands](saved-policy-spot-play.md). Next: publish one feature PR and verify hosted CI. Codex assisted; human time/learning unreported.
+
 **December 1, first hosted Python 3.12 shard candidate passed.** [CI46812276915](https://github.com/jimmy-sim/poker-ai/actions/runs/46812276915) passed all five exact-head jobs on `8f642b42`: Python 3.12 shard A/B in 612/883 seconds, unchanged 3.11 shard A/B in 682/970, aggregate in 2, each under the original 35-minute cap. Each version's two shards covered all 347 files once and totaled **6,006 passed, 73 skipped, 150 slow deselected**; all-file hooks passed. The [complete hosted archive](../results/hosted-python312-shards/hosted/manifest.json) retains JSON/log, file-count markers, durations and hashes. The [result](hosted-python312-coverage-shards-result.md) classifies the workflow layout qualified for future use from this one run, without a causal speedup claim or any retroactive repair of PR #142. Next: publish/byte-verify result, pass its evidence-head hosted CI, review and history-merge if eligible; then select a distinct poker-strength question. Codex assisted; human time/learning unreported.
 
 **December 1, hosted Python 3.12 candidate locally qualified.** The one clean `ec5919c4` serial operator passed both complete base `make check` suites under unchanged 2,400-second command watchdogs: Python 3.11 and 3.12 each **6,006 passed, 73 skipped, 150 slow deselected**, plus Ruff, format, strict mypy and pinned pre/post executable, package, import-path, launcher and workflow-hash guards. The fixed optional 82-file suites passed **2,601** on 3.11 and **2,599/two skipped** on 3.12, with pinned Numba/OpenSpiel/license guards; all-file hooks passed. The [20-file local receipt](../results/hosted-python312-shards/local-checks/manifest.json) retains full logs, PIDs/deadlines, tested workflow SHA `a68662c3dc27966f8b92a3600468a5c5911cda8ab40c92cfd474e5645008921a` and the 347-file disjoint coverage proof. Its 19 member hashes verified locally. No candidate hosted CI has run yet. Next: publish/byte-verify this receipt, open the focused PR to trigger one hosted five-job candidate run, then evaluate the frozen gate without retrying an unfavorable timeout. Codex assisted; human time/learning unreported.
@@ -10135,3 +10137,33 @@ All-file hooks and hosted CI 44791539576 passed both jobs/hooks. The
 retains logs and exact pins. Next: publish/verify this receipt, complete
 PR review and receipt-head CI, then history-merge if eligible. The poker
 result remains negative. Codex assisted; human hands-on time not recorded.
+
+### November 29: Terminal practice interface
+
+[Issue #127](https://github.com/jimmy-sim/poker-ai/issues/127) adds local complete
+heads-up hands against the existing observation-only baseline bots. It displays
+legal actions, validates total-street raise amounts, keeps opposing cards hidden
+until showdown, reports net chips and supports alternating-button reset-stack
+hands. The code lives in an isolated script to preserve historical source pins;
+no trained research policy, algorithm, dependency or experiment is changed.
+Codex assisted; human hands-on time is not recorded. Focused verification: 16 tests pass, Ruff lint/format and strict typing pass.
+A manual Terminal hand reached showdown with correct hidden cards and net-chip
+settlement. Full `make check` passes: 5,943 tests, 73 skipped and 150 slow deselected
+in 919.28 seconds, with Ruff/format and strict mypy on 1,183 files. Hosted CI
+will check the published feature commit before merge. An initial Documents-worktree
+check was interrupted after Git blocked reading archived files; the full rerun
+uses a disposable non-Documents checkout with the same five feature files.
+The research checkout and its environments were not modified.
+
+
+The November 29 follow-up adds move numbers/whose-turn labels and dashed
+move dividers, plus distinct new-hand and result banners. The user's startup
+trace and a read-only process inspection found the local Python waiting on
+standard-library files in Documents, before game logic. A practice-only pinned
+Python 3.11.17 / NumPy 2.4.6 environment outside Documents launched the complete
+CLI to prompt-and-quit in 0.082/0.061/0.059 seconds in three local checks.
+These are machine-local timings, not a general benchmark. The original practice
+environment is retained; no research runtime/cache was modified. `.gitignore`
+now ignores `.venv` as a directory or a symlink. Sixteen interface tests, focused
+strict typing and Ruff pass after the display change. Original hosted CI passed
+all four jobs; the follow-up gets its own hosted check before merge.
