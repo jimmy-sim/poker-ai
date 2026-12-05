@@ -264,20 +264,21 @@ def play_saved_spot_hand(
 def run_saved_spot(
     *,
     seed: int = 7,
+    spot_name: str = "dry-a",
     read: Callable[[str], str] = input,
     write: Callable[[str], None] = print,
 ) -> None:
-    """Repeat one qualified known turn spot with reproducible independent RNGs."""
-    from saved_policy_capability.spot import deal_supported_spot, load_pr137_dry_a
+    """Repeat one selected qualified turn spot with independent RNG streams."""
+    from saved_policy_capability.spot import deal_supported_spot, load_pr137_spot
 
     if seed < 0:
         raise ValueError("Use a nonnegative seed.")
-    policy = load_pr137_dry_a(Path(__file__).resolve().parents[1])
+    policy = load_pr137_spot(Path(__file__).resolve().parents[1], spot_name)
     spot = policy.spot
     deal_seed, policy_seed = SeedSequence(seed).spawn(2)
     deal_rng, policy_rng = default_rng(deal_seed), default_rng(policy_seed)
     write("Restricted-spot research-policy play | simulation chips only")
-    write("PR #137 DCFR(1.5,0,2), 80m average, known dry/OOP A | seed " + str(seed))
+    write(f"PR #137 DCFR(1.5,0,2), 80m average, known {spot_name} | seed {seed}")
     write("Turn-start finite spot; this is not a full-game trained agent.")
     write(f"Board: {cards(spot.board)} | pot {spot.pot} | behind {spot.stacks}")
     write(
@@ -318,6 +319,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--mode", choices=("baseline", "saved-spot"), default="baseline"
     )
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument(
+        "--spot",
+        choices=("dry-a", "wet-a", "dry-b", "wet-b"),
+        help="one PR #137 known turn spot; saved-spot mode only",
+    )
     parser.add_argument("--stack", type=int, help="baseline reset stack, in chips")
     parser.add_argument(
         "--bot",
@@ -332,10 +338,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         if args.stack is not None or args.bot is not None:
             parser.error("--stack and --bot apply only to baseline mode")
         try:
-            run_saved_spot(seed=args.seed)
+            run_saved_spot(seed=args.seed, spot_name=args.spot or "dry-a")
         except (ArithmeticError, ValueError, FileNotFoundError) as error:
             parser.error(f"saved spot unavailable: {error}")
         return
+    if args.spot is not None:
+        parser.error("--spot applies only to saved-spot mode")
     run(
         seed=args.seed,
         stack=200 if args.stack is None else args.stack,
