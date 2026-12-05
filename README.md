@@ -132,7 +132,8 @@ cards remain hidden except at showdown. Missing archives, unsupported states,
 and actions outside the saved policy stop with an error rather than selecting
 a baseline action. See the [scope and verification record](docs/saved-policy-spot-play.md).
 This mode is not a full-game trained agent. The [fixed-opponent evaluation
-protocol](docs/saved-policy-multispot-evaluation.md) defines the separate
+protocol](docs/saved-policy-multispot-evaluation.md) and its [inconclusive
+four-spot result](docs/saved-policy-multispot-result.md) document the separate
 conditional play comparison; interactive hands are not a strength estimate.
 
 ### Explore the project

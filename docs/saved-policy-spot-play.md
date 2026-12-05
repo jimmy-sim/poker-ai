@@ -6,6 +6,9 @@ interface. The default command still plays complete heads-up hands against a
 heuristic baseline. Issue [#156](https://github.com/jimmy-sim/poker-ai/issues/156)
 extends `--mode saved-spot` to all four known PR #137 medium OOP turn games:
 `dry-a`, `wet-a`, `dry-b`, and `wet-b`. Omitting `--spot` keeps `dry-a`.
+The [fixed four-spot opponent evaluation](saved-policy-multispot-result.md)
+is inconclusive for DCFR superiority, with a retained dry-B/uniform loss;
+this play mode makes no strength or default-promotion claim.
 
 ```sh
 make setup
@@ -51,15 +54,17 @@ selected candidate/control snapshots. The capability tests cover policy probabil
 legal-action mapping, hidden bot cards, deterministic deals, whole-hand chip
 conservation, altered and missing archive rejection, and baseline-mode
 compatibility. Final local and hosted results are recorded in the linked PR
-and dated work log. A broader capability milestone would prospectively
-define multiple supported spots and an independent evaluation protocol before
-claiming useful full-game play; it is not part of issue #154.
+and dated work log. On the measured Mac mini, first process time to prompt
+was 10.5–10.7 seconds per spot because authentication remained enabled.
+Issue #156 expanded the original one-spot interface to four qualified known
+spots and used a separate prospective evaluation; further board/range coverage
+would need its own qualification and study.
 
 ## Interview checks
 
-1. **Why can't this policy play arbitrary boards?** Its saved rows cover only
-   one finite turn tree with fixed ranges and legal action ordering. Outside
-   that tree there is no qualified probability distribution to sample.
+1. **Why can't this policy play arbitrary boards?** Each selected snapshot covers
+   only one finite turn tree with fixed ranges and legal action ordering. Outside
+   those four trees there is no qualified probability distribution to sample.
 2. **What does the archive hash prove?** It binds the loaded policy bytes to
    the published checkpoint. It does not establish how well humans fare
    against the policy.
