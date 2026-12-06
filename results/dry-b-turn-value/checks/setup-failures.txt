@@ -1,0 +1,5 @@
+December 5, 2026 Pacific — isolated setup and first source-commit hook attempts.
+
+Initial `uv sync --locked --dev` used pinned uv 0.13.5 and a new /private/tmp environment, but online build isolation could not resolve hatchling==1.27.0 because DNS to pypi.org was unavailable after three attempts. The same unchanged lockfile and source installed successfully with `--offline` from the existing cached pinned wheel. The resulting Python 3.11.17/NumPy 2.4.6 package imports from /private/tmp/poker-dry-b-turn-value/src/poker_ai, not from the paused research or practice checkout.
+
+First `git commit` hook invocation selected ambient uv 0.13.9 and both Ruff hooks exited 2 before checking files: `Required uv version ==0.13.5 does not match the running version 0.13.9`. No source commit was created. The narrow correction is to put the already installed pinned uv 0.13.5 on PATH and set UV_PROJECT_ENVIRONMENT to the isolated source-linked environment; hook definitions and checks stay unchanged.

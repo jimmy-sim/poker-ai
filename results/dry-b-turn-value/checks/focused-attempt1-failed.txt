@@ -1,0 +1,4 @@
+December 5, 2026 Pacific — first focused source test attempt, before any value calculation.
+Command: /private/tmp/poker-dry-b-value-env/bin/pytest -q tests/test_exact_dry_b_turn_value.py
+Result: 6 passed, 2 failed in 10.76s.
+Earliest cause: new `_state` constructed SpotState(spot, first, second, (river,)) directly. A direct dataclass constructor leaves `dealer=None`; the first two real-artifact tests both failed with `ArithmeticError: authenticated root state changed` at scripts/exact_dry_b_turn_value.py:152. The second failure cascaded from the same constructor defect. Corrected by advancing the actual chance children `SpotState(spot).child(first).child(second).child(river)`. No terminal payout or exact EV was calculated in this failed attempt.
