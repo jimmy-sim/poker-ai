@@ -150,7 +150,7 @@ def diagnose(root: Path) -> dict[str, Any]:
     rows = [json.loads(line) for line in raw.splitlines()]
     recomputed = summarize(rows)
     for key, value in recomputed.items():
-        if published.get(key) != value:
+        if published.get(key) != json.loads(json.dumps(value)):
             raise ArithmeticError(f"published report mismatch: {key}")
     selected = [r for r in rows if r["spot"] == "dry-b" and r["style"] == "uniform"]
     if len(selected) != 512:

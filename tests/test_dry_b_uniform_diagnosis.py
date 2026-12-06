@@ -74,3 +74,11 @@ def test_real_pair_and_illegal_extra_truncated_paths(
     changed = {**row, "difference_chips": row["difference_chips"] + 1}
     with pytest.raises(ArithmeticError, match="seeded pair"):
         d.audit_pair(changed, candidate, control)
+
+
+def test_complete_published_report_reconciles_json_seed_keys() -> None:
+    rows = [json.loads(line) for line in (ROOT / D.RAW).read_bytes().splitlines()]
+    published = json.loads((ROOT / D.REPORT).read_bytes())
+    recomputed = D.summarize(rows)
+    for key, value in recomputed.items():
+        assert published[key] == json.loads(json.dumps(value))
