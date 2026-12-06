@@ -1,0 +1,5 @@
+# Prospective source correction before any exact value — December 5, 2026 Pacific
+
+During review of source `95ae98e2` while its receipt-head CI was running, the secondary saved-opponent comparison was found to catch every `ArithmeticError` and label it unsupported. That would silently omit a corrupted saved probability row or action menu. No exact fold/call calculation had run. The first source receipt and CI attempt remain published evidence, but they do not qualify this corrected source.
+
+The narrow fix distinguishes genuinely missing saved rows and a valid zero-probability action from invalid probabilities/action order or other arithmetic defects. Only the former two may omit the optional saved-opponent comparison; corruption now fails the complete calculation. The focused corruption test checks that an invalid probability is never classified as a missing row, and that a missing row is explicitly identified. Frozen inputs, arithmetic, gates and budgets are unchanged. Re-run the complete exact-source local suite, all-file hooks and hosted CI before the one permitted value calculation.
