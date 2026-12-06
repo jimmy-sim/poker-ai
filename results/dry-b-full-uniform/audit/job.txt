@@ -1,0 +1,6 @@
+owner=issue162 PR163
+source=997927e2ab0fab3e027027a0f5988c13941f6975
+raw_sha256=ea1fb73ccdcdf4ee2b2815572806f961bea06f6a708708ce90980bf7381bb703
+command=/usr/bin/timeout -s TERM -k 5 600 /private/tmp/poker-dry-b-full-env/bin/python -m scripts.audit_exact_dry_b_full_uniform --output results/dry-b-full-uniform/audit/audit.json
+env=/private/tmp/poker-dry-b-full-env Python3.11.17 NumPy2.4.6
+started_utc=2026-12-06T07:33:50Z
