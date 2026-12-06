@@ -41,6 +41,14 @@ MASS_TOLERANCE = 1e-10
 CHIP_TOLERANCE = 1e-9
 
 
+class MissingSavedOpponentRow(ArithmeticError):
+    """The secondary saved-opponent posterior has no archived row."""
+
+
+class ZeroActionMass(ArithmeticError):
+    """A valid opponent puts zero probability on the observed action."""
+
+
 @dataclass(frozen=True)
 class Posterior:
     """Seat-0 combo probabilities after bot cards and action reach are known."""
@@ -82,8 +90,10 @@ def conditional_weights(
         indices.append(index)
         weights.append(hand.weight * probability)
     total = math.fsum(weights)
-    if not math.isfinite(total) or total <= 0 or not math.isfinite(prior):
-        raise ArithmeticError("zero or nonfinite conditional action mass")
+    if not math.isfinite(total) or not math.isfinite(prior):
+        raise ArithmeticError("nonfinite conditional action mass")
+    if total <= 0:
+        raise ZeroActionMass("zero conditional action mass")
     normalized = tuple(weight / total for weight in weights)
     if abs(math.fsum(normalized) - 1.0) > MASS_TOLERANCE:
         raise ArithmeticError("conditional hand probabilities do not normalize")
@@ -99,7 +109,7 @@ def checked_row(
         raise ArithmeticError("policy row requires a complete chance world")
     row = policy.rows.get(state.information)
     if row is None:
-        raise ArithmeticError("saved information row missing")
+        raise MissingSavedOpponentRow("saved information row missing")
     actions, probabilities = row
     concrete = observation_actions(
         dealer.observe(state.actor), state.spot.rules.action_abstraction
@@ -293,7 +303,7 @@ def calculate(root: Path) -> dict[str, Any]:
         posteriors["saved_signed_opponent"] = conditional_weights(
             BOARD, BOT_HAND, opponents, _saved_reach(control, roots)
         )
-    except ArithmeticError as exc:
+    except (MissingSavedOpponentRow, ZeroActionMass) as exc:
         secondary_gap = str(exc)
         posteriors = {"uniform": posteriors["uniform"]}
     joint_bot_mass = math.fsum(p for _, j, p in spot.joint if j == second)

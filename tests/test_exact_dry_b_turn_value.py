@@ -139,7 +139,11 @@ def test_saved_row_rejects_corrupt_action_and_probability(
     with pytest.raises(ArithmeticError, match="action order"):
         E.checked_row(corrupted, node)
     rows[node.information] = ((0, 1), (0.2, 0.2))
-    with pytest.raises(ArithmeticError, match="probability"):
+    with pytest.raises(ArithmeticError, match="probability") as invalid:
+        E.checked_row(corrupted, node)
+    assert not isinstance(invalid.value, E.MissingSavedOpponentRow)
+    rows.pop(node.information)
+    with pytest.raises(E.MissingSavedOpponentRow, match="missing"):
         E.checked_row(corrupted, node)
 
 
