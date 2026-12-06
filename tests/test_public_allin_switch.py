@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from public_allin_switch import evaluate as scoring  # noqa: E402
 from public_allin_switch import policy as switch  # noqa: E402
+from public_allin_switch import run as runner  # noqa: E402
 
 
 class _Dealer:
@@ -176,3 +177,27 @@ def test_real_dry_b_archive_structural_selection_without_score() -> None:
             zip(matrix.source.keys, selected, strict=True)
         )
     )
+
+
+def test_own_launcher_accepts_existing_log_directory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Regression for the retained no-score first launcher failure."""
+    output = tmp_path / "own"
+    output.mkdir()
+    (output / "job.txt").write_text("recorded before launch\n")
+    admission = tmp_path / "admission.json"
+    admission.write_text("{}\n")
+    calls: list[tuple[Path, Path]] = []
+    monkeypatch.setattr(
+        runner,
+        "own",
+        lambda _root, source, target, _started: calls.append((source, target)),
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["run", "own", "--input", str(admission), "--output", str(output)],
+    )
+    runner.main()
+    assert calls == [(admission, output)]

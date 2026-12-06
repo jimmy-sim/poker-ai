@@ -166,7 +166,9 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--input", type=Path)
     args = parser.parse_args()
-    if args.output.exists():
+    # The own stage keeps job/log/exit records in its output directory before
+    # launch. Reject completed per-spot results below, not that log directory.
+    if args.stage != "own" and args.output.exists():
         raise FileExistsError(args.output)
     if args.stage != "profile" and args.input is None:
         parser.error("admission and own stages require --input")

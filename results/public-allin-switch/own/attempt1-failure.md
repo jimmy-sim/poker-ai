@@ -1,0 +1,5 @@
+# Retained first own-launch failure — no policy was scored
+
+At published admission head `059e832fc4e64ea57ff5e47ec58ab1fd4e72ec33`, the fixed own command was launched once with its job log directory created in advance. [`run.py`](../../../scripts/public_allin_switch/run.py) rejected that directory at argument validation, before reading the admission file, loading an archive, or calculating any return or exploitability. [Job](job.txt), [full traceback](own.log) and [exit 1](own.exit) are retained. No spot result JSON exists from this attempt.
+
+Cause: the launcher treated the own **log directory** as a previously completed output, although its separate per-spot guard already rejected existing outcome files. The correction permits an existing own log directory while retaining the per-spot no-overwrite check. A focused regression test passes. The changed source requires complete exact-source local, optional and hosted requalification, then a new fictional proof, score-blind profile and admission before another own launch. This correction changes no saved policy, switch rule, opponent, metric, budget or acceptance threshold.
