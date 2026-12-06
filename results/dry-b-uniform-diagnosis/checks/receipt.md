@@ -1,0 +1,9 @@
+# Dry-B diagnosis local checks — December 5, 2026 Pacific
+
+Clean source/report head `0da1b3cb` passed complete `make check`: Ruff, formatting, strict mypy across 1,313 source files, **6,046 passed /73 skipped /150 slow deselected in 992.48s**. Whole command 993.423s, exit 0, original 2,400s watchdog. Runtime and every retained local-check member hash are recorded beside this receipt. The final receipt commit changes only documentation and check evidence.
+
+Focused implementation/interface checks passed 39 tests before the added JSON-report regression test; all four diagnostic tests then passed in 11.18s. After correcting imports and the environment location, seven historical source/parity checks plus all four diagnostic checks passed (11 tests in 16.47s). All-file hooks passed. An independent raw integer sum and all three breakdown partitions reconcile exactly to −2,510 chips /512 pairs. Relative report links and `git diff --check` passed.
+
+Retained failures are outside this checks directory: initial JSON-key comparison failure (no hands replayed), initial full-check namespace collision, and the later source-location failure in a non-editable environment (aborted, not counted as a pass). The corrected run imports directly from this isolated checkout; all 357 prior packaged source files were byte-verified equal before changing installation mode. No historical guards, thresholds, snapshots, training source or research/practice checkout files changed. No optional engine/solver/JIT code changed, so no additional optional study was needed.
+
+The published plan CI passed [47600738316](https://github.com/jimmy-sim/poker-ai/actions/runs/47600738316); it is not evidence for the later implementation. Final hosted checks and solo review/merge status are tracked on [PR #159](https://github.com/jimmy-sim/poker-ai/pull/159). The parent's inconclusive verdict remains unchanged.
