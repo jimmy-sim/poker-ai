@@ -160,7 +160,11 @@ def test_unqualified_source_stops_before_saved_policy_load(
     def forbidden(*_args: Any, **_kwargs: Any) -> None:
         raise AssertionError("saved policy must not load before source receipt")
 
+    def forbidden_receipt(*_args: Any, **_kwargs: Any) -> None:
+        raise FileNotFoundError("simulated missing exact-source receipt")
+
     monkeypatch.setattr("medium_audit_memory.child.context", forbidden)
+    monkeypatch.setattr("medium_audit_memory.child.require_stage", forbidden_receipt)
     with pytest.raises(FileNotFoundError):
         one_case(ROOT, 0, 0, score_blind=True)
 
