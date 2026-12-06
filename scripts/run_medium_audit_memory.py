@@ -31,6 +31,7 @@ def main() -> None:
                 int(request.args[0]),
                 int(request.args[1]),
                 score_blind=request.score_blind,
+                events=Path(request.args[2]).with_suffix(".events.jsonl"),
             ),
         )
     elif request.stage == "proof":

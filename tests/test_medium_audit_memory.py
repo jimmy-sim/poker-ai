@@ -190,7 +190,10 @@ def test_child_failure_is_retained_without_next_case(
         terminated = False
 
         def __init__(self, *_args: Any, **_kwargs: Any) -> None:
-            return None
+            from medium_audit_memory.child import append_event
+
+            case = Path(_args[0][5])
+            append_event(case.with_suffix(".events.jsonl"), dict(stage="loaded"))
 
         def poll(self) -> int | None:
             if failure == "crash":
@@ -218,4 +221,41 @@ def test_child_failure_is_retained_without_next_case(
     assert retained["status"] == "failed_retained"
     assert retained["active"]["pid"] == 12345
     assert (output / "case00-started.json").is_file()
+    assert json.loads((output / "case00.events.jsonl").read_text()) == {
+        "stage": "loaded"
+    }
     assert not (output / "case01-started.json").exists()
+
+
+def test_unresponsive_owned_child_is_killed_and_reaped() -> None:
+    from subprocess import TimeoutExpired
+
+    from medium_audit_memory.process import stop_owned_child
+
+    class HungChild:
+        terminated = False
+        killed = False
+        waits = 0
+
+        def poll(self) -> None:
+            return None
+
+        def terminate(self) -> None:
+            self.terminated = True
+
+        def kill(self) -> None:
+            self.killed = True
+
+        def wait(self, timeout: int) -> int:
+            assert timeout == 10
+            self.waits += 1
+            if self.waits == 1:
+                raise TimeoutExpired("fictional", 10)
+            return -9
+
+    from subprocess import Popen
+    from typing import cast
+
+    fake = HungChild()
+    stop_owned_child(cast(Popen[bytes], cast(object, fake)))
+    assert fake.terminated and fake.killed and fake.waits == 2

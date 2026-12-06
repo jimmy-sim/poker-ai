@@ -119,6 +119,7 @@ def require_admission(root: Path, fingerprint: str) -> None:
         or any(
             not row["score_blind"]
             or row["peak_rss_bytes"] >= settings["rss_cap_bytes_strict"]
+            or row["highest_sampled_rss_bytes"] >= settings["rss_cap_bytes_strict"]
             for row in profile["rows"]
         )
         or profile["seconds"] >= settings["score_blind_profile_cap_seconds"]

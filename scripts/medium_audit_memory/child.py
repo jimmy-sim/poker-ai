@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -29,8 +30,23 @@ from poker_ai.postflop.range_reply import compare as own_compare
 from poker_ai.solver_validation.matched_array_reference import ScalarReference, compare
 
 
+def append_event(path: Path | None, row: dict[str, Any]) -> None:
+    """Persist each completed case step before attempting the next calculation."""
+    if path is None:
+        return
+    with path.open("a") as stream:
+        stream.write(json.dumps(row, sort_keys=True, allow_nan=False) + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
 def one_case(
-    root: Path, game_index: int, arm_offset: int, *, score_blind: bool
+    root: Path,
+    game_index: int,
+    arm_offset: int,
+    *,
+    score_blind: bool,
+    events: Path | None = None,
 ) -> dict[str, Any]:
     """Load exactly one saved policy; audit only after published source/admission."""
     settings = contract(root)
@@ -45,6 +61,7 @@ def one_case(
     game = settings["games"][game_index]
     arm = settings["arms"][arm_offset]
     started = time.perf_counter()
+    cpu_started = time.process_time()
     scoring = context(root, game)
     matrix = scoring.partition
     if not isinstance(matrix, MatrixTree):
@@ -57,9 +74,11 @@ def one_case(
         game=game,
         arm=arm,
         policy_receipt=saved["receipt"],
+        source_fingerprint=fingerprint,
         tree_nodes=len(tree.states),
         score_blind=score_blind,
     )
+    append_event(events, dict(stage="loaded", **row))
     if not score_blind:
         runtime = installed_reference()
         folder = root / OWN / "study" / f"path{2 * game_index + arm_offset:02d}"
@@ -91,6 +110,20 @@ def one_case(
             (ScalarReference(scoring.exact), ScalarReference(matrix)),
             detail,
         )
+        append_event(
+            events,
+            dict(
+                stage="scalar",
+                game=game,
+                arm=arm,
+                scalar_error_chips=native["maximum_error_chips"],
+            ),
+        )
+        if (
+            native["maximum_error_chips"]
+            >= settings["absolute_error_tolerance_chips_strict"]
+        ):
+            raise ArithmeticError("independent scalar mismatch")
         published: dict[str, Any] = json.loads(
             (root / RETURNS / f"{game}.json").read_bytes()
         )
@@ -108,22 +141,31 @@ def one_case(
             expected = published["opponents"][style_index][
                 "signed_chips" if arm_offset == 0 else "candidate_chips"
             ]
-            returns.append(
-                dict(
-                    opponent=style,
-                    observed_chips=observed,
-                    published_chips=expected,
-                    error_chips=abs(observed - expected),
-                    terminal_mass=mass,
-                )
+            returned = dict(
+                opponent=style,
+                observed_chips=observed,
+                published_chips=expected,
+                error_chips=abs(observed - expected),
+                terminal_mass=mass,
             )
+            returns.append(returned)
+            append_event(events, dict(stage="return", game=game, arm=arm, **returned))
+            if (
+                returned["error_chips"]
+                >= settings["absolute_error_tolerance_chips_strict"]
+            ):
+                raise ArithmeticError("independent fixed-opponent root mismatch")
         row.update(
             scalar_error_chips=native["maximum_error_chips"],
             native_metrics=native["native_metrics"],
             returns=returns,
             reference_runtime=runtime,
         )
-    row.update(seconds=time.perf_counter() - started, peak_rss_bytes=peak_rss())
+    row.update(
+        seconds=time.perf_counter() - started,
+        cpu_seconds=time.process_time() - cpu_started,
+        peak_rss_bytes=peak_rss(),
+    )
     if row["peak_rss_bytes"] >= settings["rss_cap_bytes_strict"]:
         raise ArithmeticError("child RSS cap reached")
     if not score_blind and (

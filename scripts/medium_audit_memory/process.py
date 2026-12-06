@@ -45,6 +45,17 @@ def live_rss(pid: int) -> int:
     )
 
 
+def stop_owned_child(child: subprocess.Popen[bytes]) -> None:
+    """Reap a child even when a receipt or monitor step itself fails."""
+    if child.poll() is None:
+        child.terminate()
+        try:
+            child.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            child.kill()
+            child.wait(timeout=10)
+
+
 def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
     """Start one ordered cold child at a time, with one whole-stage deadline."""
     settings = contract(root)
@@ -63,6 +74,8 @@ def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
     reserve = 0 if score_blind else settings["audit_failure_save_reserve_seconds"]
     rows: list[dict[str, Any]] = []
     active: dict[str, Any] | None = None
+    child: subprocess.Popen[bytes] | None = None
+    parent_cpu_started = time.process_time()
     try:
         for index, (game, arm) in enumerate(
             (g, a) for g in settings["games"] for a in settings["arms"]
@@ -72,6 +85,7 @@ def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
                 raise TimeoutError("whole-stage work deadline reached")
             case = output / f"case{index:02d}.json"
             log = output / f"case{index:02d}.log"
+            events = case.with_suffix(".events.jsonl")
             command = [
                 sys.executable,
                 str(root / "scripts/run_medium_audit_memory.py"),
@@ -91,6 +105,7 @@ def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
                     game=game,
                     arm=arm,
                     log=log.as_posix(),
+                    events=events.as_posix(),
                 )
                 save(
                     output / f"case{index:02d}-started.json",
@@ -98,17 +113,18 @@ def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
                 )
                 highest_live = 0
                 while child.poll() is None:
-                    highest_live = max(highest_live, live_rss(child.pid))
+                    observed_rss = live_rss(child.pid)
+                    if observed_rss == 0 and child.poll() is None:
+                        raise RuntimeError("live child RSS sample unavailable")
+                    highest_live = max(highest_live, observed_rss)
                     if (
                         highest_live >= settings["rss_cap_bytes_strict"]
                         or parent_peak_rss() >= settings["rss_cap_bytes_strict"]
                     ):
-                        child.terminate()
-                        child.wait(timeout=10)
+                        stop_owned_child(child)
                         raise MemoryError("strict resident-memory cap reached")
                     if time.perf_counter() - started >= cap - reserve:
-                        child.terminate()
-                        child.wait(timeout=10)
+                        stop_owned_child(child)
                         raise TimeoutError("whole-stage work deadline reached")
                     time.sleep(1)
                 if child.returncode:
@@ -120,6 +136,7 @@ def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
                 row["game"] != game
                 or row["arm"] != arm
                 or row["score_blind"] != score_blind
+                or row["source_fingerprint"] != fingerprint
             ):
                 raise ArithmeticError("child case identity changed")
             if (
@@ -130,6 +147,7 @@ def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
             row["highest_sampled_rss_bytes"] = highest_live
             rows.append(row)
             active = None
+            child = None
         if parent_peak_rss() >= settings["rss_cap_bytes_strict"]:
             raise MemoryError("strict parent resident-memory cap reached")
         result: dict[str, Any] = dict(
@@ -138,6 +156,7 @@ def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
             source_fingerprint=fingerprint,
             rows=rows,
             seconds=time.perf_counter() - started,
+            parent_cpu_seconds=time.process_time() - parent_cpu_started,
             parent_peak_rss_bytes=parent_peak_rss(),
         )
         if score_blind:
@@ -149,6 +168,8 @@ def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
                 raise TimeoutError("audit work deadline reached")
         save(output / "result.json", result)
     except BaseException as error:
+        if child is not None:
+            stop_owned_child(child)
         save(
             output / "failure.json",
             dict(
@@ -158,6 +179,7 @@ def run_children(root: Path, output: Path, *, score_blind: bool) -> None:
                 rows=rows,
                 active=active,
                 seconds=time.perf_counter() - started,
+                parent_cpu_seconds=time.process_time() - parent_cpu_started,
                 parent_peak_rss_bytes=parent_peak_rss(),
                 error=dict(type=type(error).__name__, reason=str(error)),
             ),
@@ -181,6 +203,7 @@ def admit(root: Path, output: Path) -> None:
         or any(
             not row["score_blind"]
             or row["peak_rss_bytes"] >= settings["rss_cap_bytes_strict"]
+            or row["highest_sampled_rss_bytes"] >= settings["rss_cap_bytes_strict"]
             for row in profile["rows"]
         )
         or profile["seconds"] >= settings["score_blind_profile_cap_seconds"]
