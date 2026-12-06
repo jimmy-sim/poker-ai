@@ -1,0 +1,14 @@
+# Issue #164 exact own passive/pressure evidence — December 6, 2026 Pacific
+
+The [prospective protocol](../../../docs/dry-b-other-opponents.md) was published at `d8cbdafa2e943cc1f5f9b8eaed1ec4aedd981109`. Source `aee62778e54ddeaa59c00307b4eb6152ae995660` passed complete local, pinned-hook and [hosted source CI](https://github.com/jimmy-sim/poker-ai/actions/runs/47632509229). Its [source receipt](../source-checks/receipt.md) was committed at `10280226a343e3120b7c5fabde9fc5d944f58d6d`, byte verified on GitHub and passed [receipt-head CI](https://github.com/jimmy-sim/poker-ai/actions/runs/47634401200) before this one own run. No policy outcome was computed before these gates.
+
+The one process ran `python scripts/exact_dry_b_other_opponents.py --output results/dry-b-other-opponents/own` at receipt commit `10280226`, Python 3.11.17, NumPy 2.4.6, uv 0.13.5 and lock SHA-256 `db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c`. [Job record](job.txt) fixes owner shell PID 72009, UTC start/end, command and caps; [complete log](own.log) records both checked outputs. Cumulative runtime **12.238593292073347 /600 seconds**, peak RSS **543,555,584 /1,500,000,000 bytes**. Both raw records show `dirty=true` because the newly generated output/log files were untracked at evaluation time; the source scripts, policies and dependencies were unchanged from the qualified published commit.
+
+| Frozen opponent | DCFR chips/deal | Signed chips/deal | DCFR − signed chips/deal | Difference /36-chip pot | Turn component | River component |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Passive check/call | +5.707293007133986 | +5.540910811034694 | **+0.16638219609929195** | +0.004621727669424776 | +0.01934729696311225 | +0.14703489913618084 |
+| Pressure max raise | +3.0075787710454573 | +5.870551942841712 | **−2.8629731717962548** | −0.07952703254989596 | −2.862973171796246 | 0.0 |
+
+[Passive raw](passive.json) SHA-256 `b48e74ecee276769e5c84d3da032fb835cd17998508a4c9afa5a62aad40bde2a`; [pressure raw](pressure.json) SHA-256 `fa887635a4230f8251bbf1157095d5454575813303f522a4327a1b0e4e96d8e3`. Each raw retains all 4,170 bot information rows, including zero-reach and unfavorable rows, over 25 original weighted physical hand pairs, 1,100 legal-river worlds, 133,131 nodes and 8,340 total information rows. Both candidate/control forward terminal masses differ from one by less than `1e-10`; terminal engine payoffs are zero-sum and match the tree; forward/backward roots and sums of signed-continuation components agree within `1e-9` chip/deal. This is deterministic exact enumeration conditional on the frozen known game, not a confidence interval or a full-game strength claim.
+
+**Publication boundary:** publish and byte-verify both raw files and this receipt, then pass own-head hosted CI before the independent audit and historical comparison. A failed audit or final gate retains this own evidence without upgrading its status.
