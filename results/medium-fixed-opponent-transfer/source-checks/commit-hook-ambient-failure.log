@@ -1,0 +1,19 @@
+Attempt: git commit -m "Implement isolated medium fixed-opponent transfer stages"
+Status: failed before commit; staged source bytes unchanged.
+Ruff lint (locked project environment)...................................Failed
+- hook id: ruff-check
+- exit code: 2
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+Ruff format check (locked project environment)...........................Failed
+- hook id: ruff-format
+- exit code: 2
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`. Update `uv` by running `uv self update 0.13.5`.
+Cause: commit hook found ambient uv 0.13.9 rather than repository-required uv 0.13.5. The failure is launcher-only; no hooks passed in this attempt.

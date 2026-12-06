@@ -1,0 +1,128 @@
+fixed_optional_files=82 sha256=1b65cfd03c27c0a6e2337c79cb3fdb90b03e7e9241c65d6a42b3219a3b05ada1
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+.................................FFF.................................... [ 96%]
+....s.......................................................s........... [ 99%]
+.........                                                                [100%]
+=================================== FAILURES ===================================
+______________ test_seven_fresh_loads_complete_with_exact_receipt ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x116f91190>
+tmp_path = PosixPath('/private/var/folders/fd/x9x3lgzj0gd66b9mpf_sv2vh0000gn/T/pytest-of-jimmysim/pytest-214/test_seven_fresh_loads_complet0')
+
+    def test_seven_fresh_loads_complete_with_exact_receipt(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        monkeypatch.setattr(
+            "audit_receipt_prerequisites.sys",
+            SimpleNamespace(version=sys.version, modules={}),
+        )
+        (tmp_path / "uv.lock").write_text("synthetic lock")
+        monkeypatch.setattr(audit, "ROOT", tmp_path)
+        monkeypatch.setattr(audit, "revision", lambda: ("synthetic-head", False))
+        monkeypatch.setattr(audit, "pinned_bytes", lambda root: {"input": "fixed"})
+        monkeypatch.setattr(audit, "prerequisites", lambda root: synthetic())
+>       audit.child(tmp_path)
+
+tests/test_prerequisite_identity.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+folder = PosixPath('/private/var/folders/fd/x9x3lgzj0gd66b9mpf_sv2vh0000gn/T/pytest-of-jimmysim/pytest-214/test_seven_fresh_loads_complet0')
+
+    def child(folder: Path) -> None:
+        version = sys.version.split()[0]
+        if version not in VERSIONS or np.__version__ != VERSIONS[version]:
+>           raise ArithmeticError("actual locked runtime differs from prospective protocol")
+E           ArithmeticError: actual locked runtime differs from prospective protocol
+
+scripts/audit_receipt_prerequisites.py:44: ArithmeticError
+_____________ test_failed_later_load_retains_earlier_observations ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x116f90740>
+tmp_path = PosixPath('/private/var/folders/fd/x9x3lgzj0gd66b9mpf_sv2vh0000gn/T/pytest-of-jimmysim/pytest-214/test_failed_later_load_retains0')
+
+    def test_failed_later_load_retains_earlier_observations(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        monkeypatch.setattr(
+            "audit_receipt_prerequisites.sys",
+            SimpleNamespace(version=sys.version, modules={}),
+        )
+        (tmp_path / "uv.lock").write_text("synthetic lock")
+        monkeypatch.setattr(audit, "ROOT", tmp_path)
+        monkeypatch.setattr(audit, "revision", lambda: ("synthetic-head", False))
+        monkeypatch.setattr(audit, "pinned_bytes", lambda root: {"input": "fixed"})
+        calls = 0
+    
+        def load(root: Path) -> HistoryInputs:
+            nonlocal calls
+            calls += 1
+            if calls == 4:
+                raise ArithmeticError("synthetic load failure")
+            return synthetic()
+    
+        monkeypatch.setattr(audit, "prerequisites", load)
+>       with pytest.raises(ArithmeticError, match="synthetic load failure"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'synthetic load failure'
+E         Actual message: 'actual locked runtime differs from prospective protocol'
+
+tests/test_prerequisite_identity.py:165: AssertionError
+______________ test_real_child_guard_rejects_preloaded_reference _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x116f91eb0>
+tmp_path = PosixPath('/private/var/folders/fd/x9x3lgzj0gd66b9mpf_sv2vh0000gn/T/pytest-of-jimmysim/pytest-214/test_real_child_guard_rejects_0')
+
+    def test_real_child_guard_rejects_preloaded_reference(
+        monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        monkeypatch.setattr(
+            "audit_receipt_prerequisites.sys",
+            SimpleNamespace(version=sys.version, modules={"pyspiel": object()}),
+        )
+        monkeypatch.setattr(audit, "revision", lambda: ("synthetic-head", False))
+>       with pytest.raises(ArithmeticError, match="reference-free"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'reference-free'
+E         Actual message: 'actual locked runtime differs from prospective protocol'
+
+tests/test_prerequisite_identity.py:180: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_prerequisite_identity.py::test_seven_fresh_loads_complete_with_exact_receipt
+FAILED tests/test_prerequisite_identity.py::test_failed_later_load_retains_earlier_observations
+FAILED tests/test_prerequisite_identity.py::test_real_child_guard_rejects_preloaded_reference
+3 failed, 2596 passed, 2 skipped in 453.83s (0:07:33)
