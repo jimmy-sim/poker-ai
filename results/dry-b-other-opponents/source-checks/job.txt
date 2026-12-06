@@ -1,0 +1,7 @@
+owner_shell_pid=63039
+source_commit=aee62778e54ddeaa59c00307b4eb6152ae995660
+command=PATH=bootstrap/bin UV_PROJECT_ENVIRONMENT=/private/tmp/poker-dry-b-other-env UV_CACHE_DIR=/private/tmp/poker-uv-issue154 make check
+log=results/dry-b-other-opponents/source-checks/make-check.log
+wrapper_exit_code=1; cause=zsh read-only status variable after completed make check
+make_check_result=passed per complete log, 6080 passed, 73 skipped, 150 deselected
+hooks_exit_code=0
