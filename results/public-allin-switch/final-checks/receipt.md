@@ -1,0 +1,10 @@
+# Negative-report final local qualification
+
+This is PR #167's final local check on the negative own report. Corrected implementation source `4720fc6f51056924defac6dcc0e7dce7e2ec611e` and lock SHA-256 `db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c` are unchanged from qualified hosted [CI 47651688054](https://github.com/jimmy-sim/poker-ai/actions/runs/47651688054). The report and own raw are being published in the same coherent checkpoint; they do not alter policy probabilities, scientific thresholds or historical source.
+
+- Full [job](job.txt), [log](make-check.log), [exit 0](make-check.exit): pinned uv 0.13.5, source-linked isolated Python 3.11.17/NumPy 2.4.6; Ruff lint, formatting, strict mypy and complete fast suite **6,085 passed, 73 skipped, 150 slow deselected in 988.19 s**. Log SHA-256 `6ea9d1382c97edd592a5dc3c3b7ccd8b79847fc32eff7fed3d774b4565f58099`.
+- Optional original-config independent engine validation: Python 3.11.17/NumPy 2.4.6 and Python 3.12.16/NumPy 2.5.4, each PokerKit 0.7.7, each **1,000 hands/10,039 actions passed**. [3.11 raw](engine-311.json), [3.12 raw](engine-312.json), logs/exit 0 retained. Raw SHA-256 `a6f9a1e84a454ccb3d0290b17a5aa7fa715abc87c9e48eb77b2fb3eef9608453` and `08b9c9854f6c6e98447dcc57c2814a8d674176f9c5302facef9fc1ef4ec6d6b1`.
+- Pinned [all-file hooks](hooks.log) exit 0; five updated-document [relative-link check](links.log) exit 0; twelve-cell/difference/fixed-negative-gate [raw arithmetic check](report-arithmetic.log) exit 0; `git diff --check` passed before packaging.
+- The [one own log](../own/attempt2/own.log) has SHA-256 `3f4c44fbfd0744742a1bb662490b7d016c2f3ca1880b50ccea4de02eac2def6b`; all four raw result hashes and the retained first no-score failure are listed in the [own receipt](../own/receipt.md). No independent reference audit was run because the preregistered own acceptance gate failed.
+
+Hosted CI on this final evidence/report head and solo review remain required before a history-preserving merge. A passing final software check does **not** change the negative scientific verdict.
