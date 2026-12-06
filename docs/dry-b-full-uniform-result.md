@@ -10,6 +10,8 @@ Seat-1 return is final stack minus 200 chips, equivalently the negative of the t
 
 ## Root result and relation to the sampled study
 
+**Published-record correction:** the earlier own receipt called the raw attribution a “full 8,340-row” file. The authenticated tree has **8,340 total information rows across both seats**, but `exact.json` stores **4,170 seat-1 bot attribution rows**; seat-0 opponent rows are fixed uniform actions and have no bot-policy difference component. The independent audit checks all 4,170 stored bot rows. The own receipt remains unchanged to preserve its publication checkpoint; this count correction changes no raw value or conclusion.
+
 | Complete saved policy vs uniform | Exact chips per original root deal | Initial-pot units |
 |---|---:|---:|
 | DCFR final 80m average | +4.965898950508864 | +0.1379416375141351 |
