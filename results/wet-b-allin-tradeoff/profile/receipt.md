@@ -1,0 +1,7 @@
+# Score-blind profile and compute admission
+
+The fictional proof at `b7f6bc5ab7fbe8a75cad5ab715de934342571838` passed 4/4 named toy-tree tests after exact source/receipt hosted [CI 47663432699](https://github.com/jimmy-sim/poker-ai/actions/runs/47663432699) passed all five jobs. No real pressure return or node contribution was calculated in the proof or this profile.
+
+The single [profile](profile.json) authenticated PR #137/PR #167 inputs and loaded/validated dry B and wet B without scoring: dry B 10.475741667s, wet B 10.657325333s, total runtime **21.417007541s <120s**, peak RSS **558,170,112 <1,500,000,000 bytes**. Both trees have 133,131 nodes/8,340 information rows; 4,170 information rows each satisfy the preexisting switch predicate. Profile SHA-256 `ff415daf415516bbaeb671940f8d3561a17ab83d92b5153b955c35d475d6aa83`. Source code unchanged from `2d6cdf62`; runtime source HEAD was the proof commit `b7f6bc5a`, with dirty status true because new profile files were being written. Python 3.11.17/NumPy 2.4.6 and the committed lock were used.
+
+The separate data-only [admission](../admission.json) applied the fixed bound `2 × (L + 2 × 120) + 120` with L=21.133066999958828s, yielding **642.2661339999177 <900 seconds**. Its `admitted=true`; the profile time and memory tests also pass. One real diagnostic process is therefore admitted under the unchanged **900-second whole deadline and 1.5-billion-byte RSS cap**, only after this record is published and byte verified. The published PR #167 roots and failed acceptance remain unchanged.
