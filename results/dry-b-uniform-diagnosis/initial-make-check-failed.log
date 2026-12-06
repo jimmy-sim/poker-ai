@@ -1,0 +1,8 @@
+/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/bootstrap/bin/uv run --locked ruff check .
+All checks passed!
+/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/bootstrap/bin/uv run --locked ruff format --check .
+1606 files already formatted
+/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/bootstrap/bin/uv run --locked mypy --strict src tests scripts
+/private/tmp/poker-dry-b-env/lib/python3.11/site-packages/hypothesis/strategies/__init__.py: error: Source file found twice under different module names: "saved_policy_capability.evaluate" and "scripts.saved_policy_capability.evaluate"
+Found 1 error in 1 file (errors prevented further checking)
+make: *** [typecheck] Error 2

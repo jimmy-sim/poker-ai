@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/tmp/poker-dry-b-diagnosis/scripts/diagnose_dry_b_uniform.py", line 233, in <module>
+    main()
+  File "/private/tmp/poker-dry-b-diagnosis/scripts/diagnose_dry_b_uniform.py", line 225, in main
+    result = diagnose(Path(__file__).resolve().parents[1])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/poker-dry-b-diagnosis/scripts/diagnose_dry_b_uniform.py", line 154, in diagnose
+    raise ArithmeticError(f"published report mismatch: {key}")
+ArithmeticError: published report mismatch: cells

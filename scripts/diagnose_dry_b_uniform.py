@@ -8,6 +8,7 @@ import json
 import platform
 import resource
 import subprocess
+import sys
 import time
 from collections import defaultdict
 from collections.abc import Sequence
@@ -16,10 +17,13 @@ from typing import Any
 
 from poker_ai.cards import format_card
 from poker_ai.postflop.game import Spot, SpotState
-from scripts.saved_policy_capability.admit import _published
-from scripts.saved_policy_capability.evaluate import PairRecord, pair, root_return
-from scripts.saved_policy_capability.report import summarize
-from scripts.saved_policy_capability.spot import (
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from saved_policy_capability.admit import _published  # noqa: E402
+from saved_policy_capability.evaluate import PairRecord, pair, root_return  # noqa: E402
+from saved_policy_capability.report import summarize  # noqa: E402
+from saved_policy_capability.spot import (  # noqa: E402
     SavedSpotPolicy,
     load_pr137_pair,
     observation_actions,

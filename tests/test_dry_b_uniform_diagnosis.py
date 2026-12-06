@@ -10,9 +10,9 @@ from types import ModuleType
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from scripts.saved_policy_capability.evaluate import PairRecord  # noqa: E402
-from scripts.saved_policy_capability.spot import (  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+from saved_policy_capability.evaluate import PairRecord  # noqa: E402
+from saved_policy_capability.spot import (  # noqa: E402
     SavedSpotPolicy,
     load_pr137_pair,
 )
