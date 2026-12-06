@@ -1,0 +1,7 @@
+# Score-blind four-spot profile
+
+Executed once after the [fictional proof](../proof/receipt.md) was published and byte verified at `10d35ccd9ed9e62218aec909876c49abe730571c`. The fixed source implementation remains `b10c7d55a0b2b2b5ebf40251ec6414b8e7ac36b4`; source-receipt-head [CI 47647563809](https://github.com/jimmy-sim/poker-ai/actions/runs/47647563809) passed all five jobs. Isolated source-linked Python 3.11.17, NumPy 2.4.6, uv 0.13.5 and unchanged lock SHA-256 `db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c`.
+
+The [job](job.txt), [raw output](profile.json), [log](profile.log) and [exit 0](profile.exit) are retained. Each of dry A, wet A, dry B and wet B loaded an authenticated PR #137 game and two pinned average policies, constructed the public-row switch and validated every physical state without calling any return or exploitability scorer. Every spot had 133,131 tree nodes, 8,340 information rows and 4,170 selected rows. Measured load/switch/validate seconds in fixed order: **10.599550, 10.385789, 10.761633, 10.718246**. Whole runtime **42.654752 seconds** under the 180-second cap; peak RSS **553,156,608 bytes** under 1.5 billion. Raw SHA-256 `c4ce3620d3523375672f85beb66c055860444780ff19d4d2556f6cb14a3cfe93`.
+
+The raw metadata reports `dirty=true` because untracked output/log files were present while profiling; the committed implementation source and lockfile were unchanged. This profile contains no real policy strength measurement.

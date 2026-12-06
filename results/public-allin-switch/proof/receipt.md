@@ -1,0 +1,5 @@
+# Fictional proof — one fixed toy tree, no real policy values
+
+Run after exact source-head hosted [CI 47647563809](https://github.com/jimmy-sim/poker-ai/actions/runs/47647563809) passed all five jobs at receipt head `bb2bedf69ce932fc8f5e94ed61c88a1791316ed1`. Command and PID are in [job.txt](job.txt); [proof.log](proof.log) records **2 passed, 2 deselected in 0.04 s**, [exit 0](proof.exit).
+
+The toy has two public branches and a two-action bot response in each. D chooses the second action with probability 3/4 on ordinary and all-in branches; S chooses it with probability 1/4. The hard switch therefore takes D on the ordinary branch and S on the public all-in branch, with no opponent card or style input. A root opponent choosing the second branch with probability 3/4 gives bot return `1/4 × 3/4 × 10 + 3/4 × 1/4 × 20 = 5.625` fictional chips. A uniform root gives `1/2 × 3/4 × 10 + 1/2 × 1/4 × 20 = 6.25` and reaches the switched row with mass 1/2. The tests verify these values, an identical-policy no-change case, missing/misordered/unnormalized rows and unsupported observation menus. No actual PR #137 policy was scored in this proof.
