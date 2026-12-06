@@ -1,0 +1,5 @@
+# Corrected-source score-blind profile
+
+Run once after corrected-source [proof](../../proof/attempt2/receipt.md) was published/byte verified at `63abf4e2aa80eca33526e017384b854e0dec65fb`. Corrected implementation source `4720fc6f51056924defac6dcc0e7dce7e2ec611e` had passed complete local/optional/hooks and exact-head hosted CI 47651688054. This profile authenticated archives, built four trees and validated the unchanged switch rows, with **no return or exploitability calculation**.
+
+[Job](job.txt), [raw profile](profile.json), [log](profile.log), [exit 0](profile.exit) retained. Dry A, wet A, dry B, wet B load/switch/validate times: **10.472812, 10.389090, 10.755515, 10.725583 seconds**. Each has 133,131 tree nodes, 8,340 information rows and 4,170 selected rows. Whole runtime **42.535257 seconds** (<180); peak RSS **553,336,832 bytes** (<1.5 billion). Raw SHA-256 `90b02a09a5d67d3ada145519efd74e72688709fbf1be70575628151550571763`. The original-source profile remains in the parent folder. `dirty=true` reflects untracked generated output/logs, not a change to qualified source or lock.
