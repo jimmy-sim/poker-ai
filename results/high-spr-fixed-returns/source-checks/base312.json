@@ -1,0 +1,46 @@
+{
+  "role": "base312",
+  "owner": "active Codex session",
+  "head": "07c710ceff7e30fb3160aabc27d9770473ac77d3",
+  "source_fingerprint": "de618f63b4904b4c0fdfe4b105a42273a251114b4695555bda59ee7074384cca",
+  "environment": {
+    "UV_PROJECT_ENVIRONMENT": "/private/tmp/poker-high-spr-env312",
+    "UV_PYTHON": "/private/tmp/poker-high-spr-runtimes/cpython-3.12.15-macos-aarch64-none/bin/python3.12",
+    "UV_CACHE_DIR": "/private/tmp/poker-high-spr-cache",
+    "UV_OFFLINE": "1"
+  },
+  "started_utc": "2026-12-07T02:54:37.907984+00:00",
+  "parent_pid": 4052,
+  "commands": [
+    [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import hashlib,json,pathlib,sys,numpy,poker_ai,pytest,mypy\nfrom importlib.metadata import distribution,version\nr=pathlib.Path.cwd(); e=pathlib.Path('/private/tmp/poker-high-spr-env312'); sys.path.insert(0,str(r/'scripts'))\nfrom high_spr_fixed_returns.gate import source_fingerprint\nfrom high_spr_fixed_returns.stages import clean_head\nassert clean_head(r)=='07c710ceff7e30fb3160aabc27d9770473ac77d3' and source_fingerprint(r)=='de618f63b4904b4c0fdfe4b105a42273a251114b4695555bda59ee7074384cca'\nassert pathlib.Path(sys.executable).absolute()==e/'bin/python' and pathlib.Path(sys.prefix).absolute()==e\nassert sys.version.split()[0]=='3.12.15'\nassert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')\nassert pathlib.Path(pytest.__file__).resolve().is_relative_to(e)\nassert pathlib.Path(mypy.__file__).resolve().is_relative_to(e)\nfor name in ('pytest','mypy'):\n lines=(e/'bin'/name).read_text().splitlines(); assert len(lines)>1 and lines[0]=='#!'+str(e/'bin/python')\nassert numpy.__version__=='2.5.4'\nif False:\n assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'\n p=distribution('open-spiel'); licenses=[f for f in p.files or () if str(f).endswith('licenses/LICENSE')]; assert len(licenses)==1\n assert hashlib.sha256(pathlib.Path(str(p.locate_file(licenses[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'\nprint(json.dumps(dict(head='07c710ceff7e30fb3160aabc27d9770473ac77d3',role='base312',executable=sys.executable,prefix=sys.prefix,python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),poker_ai_path=str(poker_ai.__file__))))\n"
+    ],
+    [
+      "make",
+      "check"
+    ],
+    [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import hashlib,json,pathlib,sys,numpy,poker_ai,pytest,mypy\nfrom importlib.metadata import distribution,version\nr=pathlib.Path.cwd(); e=pathlib.Path('/private/tmp/poker-high-spr-env312'); sys.path.insert(0,str(r/'scripts'))\nfrom high_spr_fixed_returns.gate import source_fingerprint\nfrom high_spr_fixed_returns.stages import clean_head\nassert clean_head(r)=='07c710ceff7e30fb3160aabc27d9770473ac77d3' and source_fingerprint(r)=='de618f63b4904b4c0fdfe4b105a42273a251114b4695555bda59ee7074384cca'\nassert pathlib.Path(sys.executable).absolute()==e/'bin/python' and pathlib.Path(sys.prefix).absolute()==e\nassert sys.version.split()[0]=='3.12.15'\nassert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')\nassert pathlib.Path(pytest.__file__).resolve().is_relative_to(e)\nassert pathlib.Path(mypy.__file__).resolve().is_relative_to(e)\nfor name in ('pytest','mypy'):\n lines=(e/'bin'/name).read_text().splitlines(); assert len(lines)>1 and lines[0]=='#!'+str(e/'bin/python')\nassert numpy.__version__=='2.5.4'\nif False:\n assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'\n p=distribution('open-spiel'); licenses=[f for f in p.files or () if str(f).endswith('licenses/LICENSE')]; assert len(licenses)==1\n assert hashlib.sha256(pathlib.Path(str(p.locate_file(licenses[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'\nprint(json.dumps(dict(head='07c710ceff7e30fb3160aabc27d9770473ac77d3',role='base312',executable=sys.executable,prefix=sys.prefix,python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),poker_ai_path=str(poker_ai.__file__))))\n"
+    ]
+  ],
+  "status": "passed",
+  "log": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/high-spr-fixed-returns-stages/qualification-2/base312.log",
+  "cap_seconds_per_command": 2400,
+  "command_index": 2,
+  "child_pid": 20129,
+  "command_deadline_utc": "2026-12-07T03:52:05.463471+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1049.4806307500003,
+  "finished_utc": "2026-12-07T03:12:07.390841+00:00",
+  "log_sha256": "73cc599044709332d5552512e001d346ddd2d7bd61d36fc3ca38ac239b514e12"
+}
