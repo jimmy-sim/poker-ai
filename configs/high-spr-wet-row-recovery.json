@@ -1,0 +1,89 @@
+{
+  "base_commit": "2af4d478f8c78fbcfc363208732d6146c53fa3f0",
+  "caps": {
+    "admission_seconds": 30,
+    "compression_save_reserve_seconds": 120,
+    "compression_whole_seconds": 600,
+    "proof_seconds": 120,
+    "rss_bytes_strict": 1500000000,
+    "science_retries": 0,
+    "score_blind_profile_seconds": 120,
+    "stored_row_audit_seconds": 120
+  },
+  "checks": {
+    "component_abs_chips_strict": 1e-09,
+    "concentration_top_five_unfavorable_share_min": 0.8,
+    "probability_sum_abs_max": 1e-12,
+    "terminal_mass_abs_max": 1e-10
+  },
+  "default_promotion": false,
+  "file_order": [
+    "prior_path00",
+    "prior_path01"
+  ],
+  "forecast": "2*(2*max_full_file_read_seconds+6*30)+120 < 600",
+  "issue": 178,
+  "new_random_deals": false,
+  "new_training": false,
+  "policy_reload": false,
+  "pr175_result": "return_negative_unaudited",
+  "prior_result": "pr177_archive_failed_inconclusive",
+  "reference_solver": false,
+  "source_pins": {
+    "pr175_own_result": {
+      "path": "results/high-spr-fixed-returns/own/result.json",
+      "sha256": "89171d3b9e0d07d5252c5b3c17e0cb2cfb4a7faa20ed1e56709bb3cc8a9d29cc"
+    },
+    "pr177_contract": {
+      "path": "configs/high-spr-wet-decisions.json",
+      "sha256": "3319d500685896b01c53ff4965a7e28854124e526916c0530222d2ca3d58caf2"
+    },
+    "pr177_final_receipt": {
+      "path": "results/high-spr-wet-decisions/final-checks/manifest.json",
+      "sha256": "ab0df48c4e2f6ec0b171a1b7c3969d5cbf5ab5105d9cb1e1625674f321f2ddc3"
+    },
+    "pr177_protocol": {
+      "path": "docs/high-spr-wet-decisions.md",
+      "sha256": "65cfb81494f74a2d0fc47d68b10d266a6a2f0bb5e420a105ce87b72235c782b9"
+    },
+    "pr177_source_receipt": {
+      "path": "results/high-spr-wet-decisions/source-checks/manifest.json",
+      "sha256": "d8922fa44d0a88b33324c371b7dd593c650519795cd97aa2f7105076762ee016"
+    },
+    "prior_failure": {
+      "path": "results/high-spr-wet-decisions/archive-failure/result.json",
+      "sha256": "46e635150932d23598bd9394c051081fe9fb5f9de18321c57ff511c5e8b15fb6"
+    },
+    "prior_own_manifest": {
+      "path": "results/high-spr-wet-decisions/own/manifest.json",
+      "sha256": "0d69567fb194e968ea37c10ebe8f067169a1e3b03f158b4b10e98b64053500f0"
+    },
+    "prior_own_result": {
+      "path": "results/high-spr-wet-decisions/own/result.json",
+      "sha256": "500ee72a22081ca9010ba09ded9c0a6530ebde82f0f88ad318e6210475c25bea"
+    },
+    "prior_path00": {
+      "path": "results/high-spr-wet-decisions/own/path00.json",
+      "sha256": "b9bd1808ecbd34f828c284a8d25987d3c21ab1827071d2af8be9c19848a934cf"
+    },
+    "prior_path01": {
+      "path": "results/high-spr-wet-decisions/own/path01.json",
+      "sha256": "6b13c51daeefe4b1c79aff735ac84d34d110416cf3731f485fc69f656f254b39"
+    },
+    "uv_lock": {
+      "path": "uv.lock",
+      "sha256": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c"
+    }
+  },
+  "spots": [
+    "high_wet_ip_a",
+    "high_wet_ip_b"
+  ],
+  "starting_pot_chips": 4,
+  "styles": [
+    "passive",
+    "pressure",
+    "uniform"
+  ],
+  "tree_root_re_evaluation": false
+}

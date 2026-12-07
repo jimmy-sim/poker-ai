@@ -1,0 +1,9 @@
+{
+  "stage": "prequalification_focused",
+  "source_head": "b7a58e3e29cb55d60c55222f400fd1ff1df62fbf",
+  "command": "ruff format new files && ruff check new files && strict mypy && focused pytest",
+  "status": "failed_before_mypy_or_pytest",
+  "earliest_cause": "Ruff F401: unused BASE import in new gate.py",
+  "scientific_saved_rows_parsed": false,
+  "correction": "remove unused import; then rerun focused checks and full exact-source qualification"
+}
