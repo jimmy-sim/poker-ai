@@ -1,0 +1,51 @@
+{
+  "schema": "medium-audit-memory-v1",
+  "issue": 172,
+  "base_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b",
+  "source_fingerprint": "3e9e6d1b8daf6320ef8a2060cd176314fb3f0f28586cce5abc3aea0d81729591",
+  "lock_sha256": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c",
+  "archive_sha256": {
+    "configs/medium-fixed-opponent-transfer-freeze.json": "2e6d02f34a4aa7883088ed0451e466ece031ed05f2ed44270b179a7eea595ffd",
+    "results/medium-fixed-opponent-transfer/source-checks/manifest.json": "74368d472ebc21d6783fa8a5baf3ed78c833701cce1c388ad1cc393078370acc",
+    "results/medium-fixed-opponent-transfer/selection/manifest.json": "d43803bcfc4a23b76fe6a52a9057a1ae155dd75c8c6989af4906632b55043f8a",
+    "results/medium-fixed-opponent-transfer/own/manifest.json": "4433bc9a2596520c384ff6f06c4e9705a9b6b358b9bc1cd9f02ca94934a76478",
+    "results/medium-fixed-opponent-transfer/returns/manifest.json": "6df258f60147226b3e50f3e4d5cf5f117451ef0bf2877a0da17c801f6ce92af1",
+    "results/medium-fixed-opponent-transfer/native/manifest.json": "aa15d7a74e30e23d83e30097b72a4cca2bb79f96a9923e6fd8be28850c65c6a8"
+  },
+  "reference": {
+    "distribution": "open_spiel",
+    "version": "2.0.2",
+    "installed_license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "use": "comparison_only"
+  },
+  "games": [
+    "medium_dry_oop_a",
+    "medium_wet_oop_a",
+    "medium_dry_oop_b",
+    "medium_wet_oop_b"
+  ],
+  "arms": [
+    "signed_full_exact_turn_river",
+    "standard_dcfr_1p5_0_2_exact_turn_river"
+  ],
+  "opponents": [
+    "passive",
+    "pressure",
+    "uniform"
+  ],
+  "primary_work": 80144862,
+  "initial_pot_chips": 36,
+  "absolute_error_tolerance_chips_strict": 1e-9,
+  "probability_tolerance": 1e-10,
+  "rss_cap_bytes_strict": 1500000000,
+  "fictional_proof_cap_seconds": 180,
+  "score_blind_profile_cap_seconds": 120,
+  "audit_whole_cap_seconds": 900,
+  "audit_failure_save_reserve_seconds": 120,
+  "prior_48_case_native_seconds": 383.04340299998876,
+  "native_case_count": 8,
+  "forward_root_count": 24,
+  "forward_allowance_each_seconds": 10,
+  "conservative_multiplier": 2,
+  "forecast_fixed_reserve_seconds": 120
+}

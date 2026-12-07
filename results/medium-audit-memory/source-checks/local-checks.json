@@ -1,0 +1,77 @@
+{
+  "ambient_uv_hook_failure": {
+    "full_output_redirected": false,
+    "note": "Tool output retained in active session; an initial command did not redirect it to a persistent file. Pinned-path same-source hook then passed.",
+    "required_uv": "0.13.5",
+    "running_uv": "0.13.9",
+    "status": "failed_before_hooks"
+  },
+  "durable_log_copy": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/medium-audit-memory-qualification-logs",
+  "github_source_blobs_verified": 11,
+  "hooks": {
+    "log": "hooks-reviewed.log",
+    "status": "passed"
+  },
+  "hosted_head_sha": "18712e058124d457737709ac9d5812e50cf3b052",
+  "hosted_jobs": [
+    "Python 3.11 shard A",
+    "Python 3.11 shard B",
+    "Python 3.12 shard A",
+    "Python 3.12 shard B",
+    "Python 3.11 aggregate"
+  ],
+  "hosted_source_run": "https://github.com/jimmy-sim/poker-ai/actions/runs/47710598487",
+  "hosted_status": "success",
+  "lanes": {
+    "base311-reviewed": {
+      "environment": "/private/tmp/poker-medium-audit-memory-env",
+      "job_file": "base311-reviewed.job",
+      "log_file": "base311-reviewed.log",
+      "log_sha256": "d2e8185296b06fbf364958c3563d288e8cf7678a109a76c37f6ad86277f04cd8",
+      "pytest_seconds": 1016.62,
+      "summary": "6110 passed, 73 skipped, 150 deselected"
+    },
+    "base312-reviewed": {
+      "environment": "/private/tmp/poker-medium-audit-memory-base312",
+      "job_file": "base312-reviewed.job",
+      "log_file": "base312-reviewed.log",
+      "log_sha256": "4df2e64facf7c53b1f7cd9222491e6c676fc71285aad2b9f0609993580ae37a7",
+      "pytest_seconds": 1026.71,
+      "summary": "6110 passed, 73 skipped, 150 deselected"
+    },
+    "optional311": {
+      "environment": "/private/tmp/poker-medium-audit-memory-optional311",
+      "job_file": "optional311.job",
+      "log_file": "optional311.log",
+      "log_sha256": "170e7e354539d6b4c284b0733c4e71115ea298e8dd433bcb09b84ddd3b8f7284",
+      "pytest_seconds": 503.32,
+      "summary": "2601 passed"
+    },
+    "optional312": {
+      "environment": "/private/tmp/poker-medium-audit-memory-optional312",
+      "job_file": "optional312.job",
+      "log_file": "optional312.log",
+      "log_sha256": "3272eee87ca7151d74efc81bb7ab7deb109a528b736a7c17c01de1dd91a6a075",
+      "pytest_seconds": 454.69,
+      "summary": "2599 passed, 2 skipped"
+    }
+  },
+  "lock_sha256": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c",
+  "optional_82_list_sha256": "1b65cfd03c27c0a6e2337c79cb3fdb90b03e7e9241c65d6a42b3219a3b05ada1",
+  "retained_earlier_source_attempts": [
+    "base311-corrected.job",
+    "base311-corrected.log"
+  ],
+  "retained_obsolete_attempts": [
+    "base311.job",
+    "base311.log",
+    "base312.job",
+    "base312.log"
+  ],
+  "source_commit": "18712e058124d457737709ac9d5812e50cf3b052",
+  "source_fingerprint": "5e0f815b7895acc6d9ad4efd80cb41d4f26ce38a8f27e6776a843da9b416639f",
+  "source_tree_sha": "4383a245c6c4941b5b2fdcce9f53f834c6064bb1",
+  "status": "source_qualified",
+  "uv_version": "0.13.5",
+  "watchdog_seconds_each": 2400
+}
