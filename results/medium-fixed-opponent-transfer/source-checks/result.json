@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "base311": {
+      "log": "base311-exact.log",
+      "record": "base311-exact.json",
+      "result": "6100 passed, 73 skipped, 150 deselected in 1001.32s",
+      "watchdog_seconds": null
+    },
+    "base312315": {
+      "log": "base312315-requalification.log",
+      "record": "base312315-requalification.json",
+      "result": "6100 passed, 73 skipped, 150 deselected in 972.70s",
+      "watchdog_seconds": 2400
+    },
+    "optional311": {
+      "log": "optional311-fixed.log",
+      "record": "optional311-fixed.json",
+      "result": "2601 passed in 532.99s",
+      "watchdog_seconds": 2400
+    },
+    "optional312315": {
+      "log": "optional312315-fixed.log",
+      "record": "optional312315-fixed.json",
+      "result": "2599 passed, 2 skipped in 442.68s",
+      "watchdog_seconds": 2400
+    }
+  },
+  "focused": "10 focused tests passed on source commit",
+  "head": "67548a639f9200d14b2e46539c35f2140a17580d",
+  "hooks": "pinned all-file pre-commit Ruff lint/format passed on source commit",
+  "protocol_commit": "63a28281dbf8eaa5a11503f9258faa3f4d1de415",
+  "protocol_head_ci": "https://github.com/jimmy-sim/poker-ai/actions/runs/47672345177",
+  "real_selection_or_strength_measurement_started": false,
+  "retained_failed_attempts": [
+    "base311.log: ambient uv 0.13.9 stopped before tests",
+    "commit-hook-ambient-failure.log: ambient uv 0.13.9 stopped before hooks",
+    "optional311-unfiltered-extra.log: extra all-extras suite failed historical publication and cumulative RSS guards; not the prescribed 82-file list",
+    "optional312-fixed.log: Python 3.12.16 failed exact 3.12.15 prerequisite guard; full pinned 3.12.15 suite passed later",
+    "base312315-exact.log: first full 3.12.15 suite failed historical cumulative peak RSS guard; one unchanged full requalification passed later"
+  ],
+  "source_fingerprint": "3e9e6d1b8daf6320ef8a2060cd176314fb3f0f28586cce5abc3aea0d81729591",
+  "source_head_ci": "https://github.com/jimmy-sim/poker-ai/actions/runs/47688908061",
+  "status": "source_qualified"
+}

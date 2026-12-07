@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/private/tmp/poker-medium-fixed-opponent-transfer/scripts/run_medium_fixed_opponent_audit.py", line 37, in <module>
+    main()
+  File "/private/tmp/poker-medium-fixed-opponent-transfer/scripts/run_medium_fixed_opponent_audit.py", line 31, in main
+    audit(root, args.output.resolve())
+  File "/private/tmp/poker-medium-fixed-opponent-transfer/scripts/medium_fixed_opponent_transfer/native.py", line 195, in audit
+    raise ArithmeticError("native audit time or RSS cap reached")
+ArithmeticError: native audit time or RSS cap reached

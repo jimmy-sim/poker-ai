@@ -1,0 +1,11 @@
+{
+  "command": "PYTHONUNBUFFERED=1 /usr/bin/timeout 180 /private/tmp/poker-medium-fixed-opponent-env/bin/python scripts/study_medium_fixed_opponent_transfer.py proof --output results/medium-fixed-opponent-transfer/proof",
+  "correction": "retain attempt and repeat fictional proof once with same source, original timeout and /usr/bin/time -l peak RSS; do not begin profile before passing",
+  "driver_log": "/private/tmp/pr171-proof-driver.log (empty)",
+  "exit_code": 0,
+  "head": "0ac0adf3b50fe4c03f33f50f33454230cefec8f0",
+  "no_real_policy_opened": true,
+  "reason": "fictional proof had correct math/zero errors and exited 0 under 180-second watchdog, but launch did not record peak RSS required by the fixed 1.5-billion-byte cap",
+  "source_fingerprint": "3e9e6d1b8daf6320ef8a2060cd176314fb3f0f28586cce5abc3aea0d81729591",
+  "status": "failed_unmetered"
+}

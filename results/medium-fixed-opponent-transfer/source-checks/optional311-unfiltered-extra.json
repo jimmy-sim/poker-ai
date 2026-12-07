@@ -1,0 +1,20 @@
+{
+  "owner": "active Codex session",
+  "stage": "exact_source_optional311",
+  "head": "67548a639f9200d14b2e46539c35f2140a17580d",
+  "source_fingerprint": "3e9e6d1b8daf6320ef8a2060cd176314fb3f0f28586cce5abc3aea0d81729591",
+  "pid": 49900,
+  "child_pid": 49903,
+  "log": "results/medium-fixed-opponent-transfer/source-checks/optional311-unfiltered-extra.log",
+  "command": "UV_PROJECT_ENVIRONMENT=/private/tmp/poker-medium-fixed-opponent-optional311 UV_CACHE_DIR=/private/tmp/poker-medium-fixed-opponent-uv-cache /private/tmp/poker-medium-fixed-opponent-bin/uv run --locked --all-extras pytest -q",
+  "started_before_utc": "2026-12-06T17:27:07.279453+00:00",
+  "status": "failed_extra_unfiltered",
+  "finished_utc": "2026-12-06T18:01:09.558669+00:00",
+  "exit_code": 1,
+  "result": "6333 passed, 2 failed in 1991.22s",
+  "log_sha256": "a8dc96ff66b4a83310285d800b2996bdd76a8ba5879e64357929b00a5486816d",
+  "earliest_causes": [
+    "historical matched-update publication guard: local source HEAD absent from origin refs",
+    "historical public-allin launcher guard: process-wide peak RSS over fixed 1.5 GB in unfiltered all-extras process"
+  ]
+}
