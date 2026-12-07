@@ -102,6 +102,7 @@ def context(root: Path, game: str) -> ScoringContext:
         exact.source is not source
         or recall_violations(exact)
         or len(exact.player) > 200_000
+        or not len(exact.keys)
     ):
         raise ArithmeticError("frozen exact-turn representation invalid")
     masks = river_mask(exact, 0), river_mask(exact, 1)
