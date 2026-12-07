@@ -1,0 +1,12 @@
+2026-12-07 Pacific, first exact-source commit attempt on staged test correction failed before a commit.
+Both repository hooks ran the ambient uv 0.13.9 and rejected the pyproject requirement ==0.13.5. No source test failed and no commit was created. The staged diff is preserved. Next attempt will put the already verified isolated-cache uv 0.13.5 first on PATH and rerun the unchanged hooks; no skip or bypass.
+
+Ruff lint (locked project environment)...................................Failed
+- hook id: ruff-check
+- exit code: 2
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`.
+
+Ruff format check (locked project environment)...........................Failed
+- hook id: ruff-format
+- exit code: 2
+error: Required uv version `==0.13.5` does not match the running version `0.13.9`.

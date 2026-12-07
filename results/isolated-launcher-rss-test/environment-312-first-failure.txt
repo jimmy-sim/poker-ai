@@ -1,0 +1,3 @@
+Initial environment identity helper failed before any test outcome:
+AttributeError: module 'mypy' has no attribute 'version'
+The helper used `mypy.version.__version__` after importing the package root; the locked distribution version must be read through importlib.metadata. No source/test/lock/package change was made.
