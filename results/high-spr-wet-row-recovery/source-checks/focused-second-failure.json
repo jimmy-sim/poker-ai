@@ -1,0 +1,9 @@
+{
+  "stage": "prequalification_focused",
+  "source_head": "b7a58e3e29cb55d60c55222f400fd1ff1df62fbf",
+  "command": "ruff check/format new files && strict mypy && focused pytest",
+  "status": "failed_before_pytest",
+  "earliest_causes": ["strict mypy Optional float comparison in ranking", "strict mypy tests imported constants through stages without explicit re-export"],
+  "scientific_saved_rows_parsed": false,
+  "correction": "use nonoptional local share and import constants directly from plan; then rerun focused and complete source qualification"
+}

@@ -1,0 +1,10 @@
+{
+  "stage": "source_receipt_archiver",
+  "status": "failed",
+  "command": "python3 archive_source_receipt.py",
+  "failure_type": "ModuleNotFoundError",
+  "failure": "No module named poker_ai while importing inherited source guards; system Python did not have source-linked package import path",
+  "source_changed": false,
+  "qualification_outcome_changed": false,
+  "correction": "rerun unchanged archiver with isolated source-linked Python 3.11 environment"
+}

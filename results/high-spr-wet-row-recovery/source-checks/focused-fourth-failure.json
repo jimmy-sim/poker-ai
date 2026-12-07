@@ -1,0 +1,9 @@
+{
+  "stage": "prequalification_focused",
+  "source_head": "b7a58e3e29cb55d60c55222f400fd1ff1df62fbf",
+  "status": "failed_one_toy_fixture",
+  "earliest_cause": "toy compressed-grid fixture omitted path_index and source SHA fields newly required by compressed-copy identity guard",
+  "passed_before_failure": ["focused Ruff lint", "focused Ruff format check", "focused strict mypy", "16 focused tests"],
+  "scientific_saved_rows_parsed": false,
+  "correction": "populate all compressed-copy identity fields in the toy fixture; rerun focused and full source qualification"
+}

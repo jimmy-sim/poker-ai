@@ -1,0 +1,9 @@
+{
+  "stage": "prequalification_focused",
+  "source_head": "b7a58e3e29cb55d60c55222f400fd1ff1df62fbf",
+  "status": "failed_during_pytest_collection",
+  "earliest_cause": "test_stages imported sibling test module without putting tests directory on sys.path",
+  "passed_before_failure": ["focused Ruff lint", "focused Ruff format check", "focused strict mypy"],
+  "scientific_saved_rows_parsed": false,
+  "correction": "explicitly add tests directory to test import path, then rerun focused and complete source qualification"
+}
