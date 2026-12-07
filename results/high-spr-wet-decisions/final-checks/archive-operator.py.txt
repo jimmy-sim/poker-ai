@@ -1,0 +1,67 @@
+"""Seal final report checks while preserving the failed scientific archive gate."""
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+root = Path('/private/tmp/poker-high-spr-wet-decisions')
+out = root / 'results/high-spr-wet-decisions/final-checks'
+head = '546bc1172326da5335a5493e3f1dc64e8f741090'
+fingerprint = '813e2af2cbd1880ab29652d172c0175220b278e76ad063381aa7ef022c6bf42c'
+roles = ('base311', 'base312', 'optional311', 'optional312', 'hooks')
+expected_jobs = {'Python 3.11 shard A', 'Python 3.11 shard B', 'Python 3.12 shard A', 'Python 3.12 shard B', 'Python 3.11'}
+sys.path.insert(0, str(root / 'scripts'))
+from high_spr_wet_decisions.gate import source_fingerprint
+from high_spr_fixed_returns.stages import clean_head
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+
+if out.exists():
+    raise FileExistsError('retain prior final receipt')
+if clean_head(root) != head or source_fingerprint(root) != fingerprint:
+    raise ArithmeticError('clean exact report source changed')
+operator = json.loads((here / 'operator.json').read_text())
+if operator['status'] != 'passed' or operator['head'] != head:
+    raise ArithmeticError('complete local report operator required')
+local = {}
+for role in roles:
+    row = json.loads((here / f'{role}.json').read_text())
+    if row['status'] != 'passed' or row['head'] != head or row['source_fingerprint'] != fingerprint or row['exit_code'] != 0 or sha(here / f'{role}.log') != row['log_sha256']:
+        raise ArithmeticError('failed or changed local role ' + role)
+    local[role] = {'seconds': row['elapsed_seconds'], 'log_sha256': row['log_sha256'], 'environment': row['environment']}
+ci = json.loads((here / 'report-head-ci.json').read_text())
+if ci['status'] != 'completed' or ci['conclusion'] != 'success' or ci['headSha'] != head or {j['name'] for j in ci['jobs']} != expected_jobs or any(j['conclusion'] != 'success' for j in ci['jobs']):
+    raise ArithmeticError('hosted report CI failed or changed')
+failure = json.loads((root / 'results/high-spr-wet-decisions/archive-failure/result.json').read_text())
+if failure['status'] != 'archive_failed_inconclusive' or failure['independent_arithmetic_audit'] != 'not_run_after_required_archive_failure':
+    raise ArithmeticError('failed scientific gate changed')
+for row in failure['raw']:
+    path = root / row['path']
+    if row['compressed'] or path.stat().st_size != row['bytes'] or sha(path) != row['sha256']:
+        raise ArithmeticError('original own raw changed')
+if (root / 'results/high-spr-wet-decisions/audit').exists():
+    raise ArithmeticError('audit must not run after archive failure')
+out.mkdir(parents=True, exist_ok=False)
+for path in sorted(here.iterdir()):
+    if not path.is_file() or path.name == 'archive_final_receipt.py':
+        continue
+    if path.suffix == '.log':
+        with (out / (path.name + '.gz')).open('xb') as stream:
+            with gzip.GzipFile(fileobj=stream, mode='wb', mtime=0) as zipped:
+                zipped.write(path.read_bytes())
+    elif path.suffix in ('.json', '.txt', '.gz'):
+        shutil.copyfile(path, out / path.name)
+shutil.copyfile(here / 'qualification_runner.py', out / 'operator-source.py.txt')
+shutil.copyfile(__file__, out / 'archive-operator.py.txt')
+save(out / 'result.json', {'status': 'report_qualified_inconclusive', 'head': head, 'source_fingerprint': fingerprint, 'local': local, 'hosted': ci['url'], 'scientific_gate': failure['status'], 'original_raw_preserved': True, 'independent_audit_run': False})
+files = [{'file': p.name, 'bytes': p.stat().st_size, 'sha256': sha(p)} for p in sorted(out.iterdir()) if p.name != 'manifest.json']
+save(out / 'manifest.json', {'status': 'report_qualified_inconclusive', 'source_fingerprint': fingerprint, 'files': files})
+print('final receipt members', len(files))
