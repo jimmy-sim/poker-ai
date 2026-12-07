@@ -1,0 +1,64 @@
+"""Archive complete issue-176 source qualification with retained prep failures."""
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+here=Path(__file__).resolve().parent
+parent=here.parent
+root=Path('/private/tmp/poker-high-spr-wet-decisions')
+out=root/'results/high-spr-wet-decisions/source-checks'
+head='baa574552d0349f26b54cb93b32c7473a9903083'
+protocol='c5923da60951612ab3d71ce4cadc75f4dafb27ac'
+fingerprint='813e2af2cbd1880ab29652d172c0175220b278e76ad063381aa7ef022c6bf42c'
+roles=('base311','base312','optional311','optional312','hooks')
+expected_jobs={'Python 3.11 shard A','Python 3.11 shard B','Python 3.12 shard A','Python 3.12 shard B','Python 3.11'}
+sys.path.insert(0,str(root/'scripts'))
+from high_spr_wet_decisions.gate import source_fingerprint,source_files
+from high_spr_fixed_returns.stages import clean_head
+
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def save(path,value):path.write_text(json.dumps(value,indent=2,sort_keys=True)+'\n')
+if out.exists():raise FileExistsError('retain previous source receipt')
+if clean_head(root)!=head or source_fingerprint(root)!=fingerprint:raise ArithmeticError('clean exact source changed')
+operator=json.loads((here/'operator.json').read_text())
+if operator['status']!='passed' or operator['head']!=head:raise ArithmeticError('complete local operator required')
+local={}
+for role in roles:
+ row=json.loads((here/f'{role}.json').read_text())
+ if row['status']!='passed' or row['head']!=head or row['source_fingerprint']!=fingerprint or row['exit_code']!=0 or sha(here/f'{role}.log')!=row['log_sha256']:
+  raise ArithmeticError('failed or changed local role '+role)
+ local[role]={'seconds':row['elapsed_seconds'],'log_sha256':row['log_sha256'],'environment':row['environment']}
+hosted={}
+for name,expected_head in (('protocol',protocol),('source',head)):
+ row=json.loads((here/f'{name}-head-ci.json').read_text())
+ if row['status']!='completed' or row['conclusion']!='success' or row['headSha']!=expected_head or {j['name'] for j in row['jobs']}!=expected_jobs or any(j['conclusion']!='success' for j in row['jobs']):
+  raise ArithmeticError('hosted CI failed/changed '+name)
+ hosted[name]=row['url']
+out.mkdir(parents=True,exist_ok=False)
+for path in sorted(here.iterdir()):
+ if not path.is_file() or path.name=='archive_source_receipt.py':continue
+ if path.suffix=='.log':
+  with (out/(path.name+'.gz')).open('xb') as stream:
+   with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as zipped:zipped.write(path.read_bytes())
+ elif path.suffix in ('.json','.txt','.gz'):
+  shutil.copyfile(path,out/path.name)
+failed=parent/'qualification-1'
+for path in sorted(failed.iterdir()):
+ if path.name in ('operator.json','base311.json','qualification_runner.py','archive_source_receipt.py'):
+  shutil.copyfile(path,out/('failed-first-'+path.name+'.txt'))
+ elif path.name=='base311.log':
+  with (out/'failed-first-base311.log.gz').open('xb') as stream:
+   with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as zipped:zipped.write(path.read_bytes())
+for name in ('focused-first-failure.json','precommit-first-failure.json'):
+ shutil.copyfile(parent/name,out/name)
+shutil.copyfile(here/'qualification_runner.py',out/'operator-source.py.txt')
+shutil.copyfile(__file__,out/'archive-operator.py.txt')
+save(out/'source-files.json',source_files(root))
+save(out/'result.json',{'status':'source_qualified','head':head,'source_fingerprint':fingerprint,'local':local,'hosted':hosted,'pretest_failures_retained':True,'real_policy_opened':False})
+files=[{'file':p.name,'bytes':p.stat().st_size,'sha256':sha(p)} for p in sorted(out.iterdir()) if p.name!='manifest.json']
+save(out/'manifest.json',{'status':'source_qualified','source_fingerprint':fingerprint,'files':files})
+print('source receipt members',len(files))

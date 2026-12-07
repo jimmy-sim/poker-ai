@@ -1,0 +1,8 @@
+{
+  "command": "git add ... && git commit -m Implement isolated high-SPR wet decision attribution",
+  "exit_code": 1,
+  "stage": "pre-commit hooks before source commit",
+  "failure": "ruff-check and ruff-format hooks invoked uv 0.13.9; repository requires exactly 0.13.5",
+  "correction": "reinvoke the same commit with PATH pointing first to pinned uv 0.13.5 and the new isolated source-linked environment; no hook or source safeguard changes",
+  "scientific_stage_started": false
+}
