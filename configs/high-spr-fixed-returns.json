@@ -1,0 +1,194 @@
+{
+  "acceptance": {
+    "aggregate_mean_min_pots_inclusive": 0.01,
+    "cell_min_pots_inclusive": -0.01,
+    "game_mean_min_pots_inclusive": 0,
+    "negative_aggregate_pots_inclusive": -0.01,
+    "negative_cell_pots_exclusive": -0.01,
+    "weighting": "equal_12_cells"
+  },
+  "base_commit": "a5ec22ff6d1458ce642058649275b2865436bc4d",
+  "default_promotion": false,
+  "gates": {
+    "admission_formula": "2*(8*max_child_cold_load_seconds+24*10)+120<900",
+    "audit_absolute_chips_exclusive": 1e-09,
+    "audit_whole_seconds": 900,
+    "child_count": 8,
+    "failure_save_seconds_inside_each_cap": 120,
+    "own_whole_seconds": 900,
+    "probability_mass_absolute_max_inclusive": 1e-10,
+    "profile_whole_seconds": 120,
+    "proof_whole_seconds": 180,
+    "rss_bytes_exclusive": 1500000000
+  },
+  "hero_seat_by_spot": {
+    "high_dry_oop_a": 0,
+    "high_dry_oop_b": 0,
+    "high_wet_ip_a": 1,
+    "high_wet_ip_b": 1
+  },
+  "issue": 174,
+  "new_random_deals": false,
+  "new_training": false,
+  "opponent_rules": {
+    "passive": "check_else_call",
+    "pressure": "largest_supported_raise_else_check_or_call",
+    "uniform": "equal_probability_supported_legal_actions"
+  },
+  "opponents": [
+    "passive",
+    "pressure",
+    "uniform"
+  ],
+  "payoff": {
+    "hero_return": "hero_final_stack_minus_200",
+    "hero_starting_stack_chips": 200,
+    "initial_pot_chips": 4,
+    "zero_sum": true
+  },
+  "policies": [
+    {
+      "actual_work": 40004124,
+      "archive_sha256": "4c8bb53dfacd86220847e152cb5e6229408e9a05b49d5e08def63db265619e51",
+      "arm": "signed",
+      "path": "results/dcfr-high-spr-physical-transfer/own/study/path00/40000000-linear_average.json.gz",
+      "path_index": 0,
+      "policy_sha256": "032986a876005ac396c95fd9097e6dae99f78a43500a5ef3f0f26e27f334e0cf",
+      "readout": "linear_average",
+      "seed_label": 0,
+      "spot": "high_dry_oop_a",
+      "work_label": 40000000
+    },
+    {
+      "actual_work": 40004124,
+      "archive_sha256": "c3f2c94e438c876cd96a9dd2df17f82e36de7b1494b4d995e461647f05128a8b",
+      "arm": "dcfr",
+      "path": "results/dcfr-high-spr-physical-transfer/own/study/path01/40000000-average.json.gz",
+      "path_index": 1,
+      "policy_sha256": "2f675b497a7eebfa701576ec444f99c5f1df5aaf8f203fd5b282e9ca70d0f82a",
+      "readout": "average",
+      "seed_label": 0,
+      "spot": "high_dry_oop_a",
+      "work_label": 40000000
+    },
+    {
+      "actual_work": 40058284,
+      "archive_sha256": "20f0c87db2bad7f987970d0368e473bb8d3b8f70ab5322406ae4b3b64970d7e9",
+      "arm": "signed",
+      "path": "results/dcfr-high-spr-physical-transfer/own/study/path02/40000000-linear_average.json.gz",
+      "path_index": 2,
+      "policy_sha256": "e691f571e9abd5e0ca1a154356b13c19323b6aa12d5219a773164500252aeb5c",
+      "readout": "linear_average",
+      "seed_label": 0,
+      "spot": "high_wet_ip_a",
+      "work_label": 40000000
+    },
+    {
+      "actual_work": 40058284,
+      "archive_sha256": "82ef5e2d65e5b9d12449fb710d8e38452fdbbc84fbadd8fdfa079782c7a956d0",
+      "arm": "dcfr",
+      "path": "results/dcfr-high-spr-physical-transfer/own/study/path03/40000000-average.json.gz",
+      "path_index": 3,
+      "policy_sha256": "d92190c6ded95437baa4563cbc39666240d1370d67888afdaf0552da9dbc2102",
+      "readout": "average",
+      "seed_label": 0,
+      "spot": "high_wet_ip_a",
+      "work_label": 40000000
+    },
+    {
+      "actual_work": 40004124,
+      "archive_sha256": "782f95cb31ed266b4b1ab5274fe9eb07517e4fdee6d80f2435a3ee6be8974eb3",
+      "arm": "signed",
+      "path": "results/dcfr-high-spr-physical-transfer/own/study/path04/40000000-linear_average.json.gz",
+      "path_index": 4,
+      "policy_sha256": "a6f6d7801ef619191e25c89545c6510f6eb6ddc6be232df79ea659a5509fd172",
+      "readout": "linear_average",
+      "seed_label": 0,
+      "spot": "high_dry_oop_b",
+      "work_label": 40000000
+    },
+    {
+      "actual_work": 40004124,
+      "archive_sha256": "97ce21ab88053ccc3a1a8484f41f8d54af30b9b58d8381ba732b2f813c02b2c2",
+      "arm": "dcfr",
+      "path": "results/dcfr-high-spr-physical-transfer/own/study/path05/40000000-average.json.gz",
+      "path_index": 5,
+      "policy_sha256": "9f24413ca693d6676a111d8e2e68fd61d58cdcf241c7a4a8c6dff7b3d8b85fd7",
+      "readout": "average",
+      "seed_label": 0,
+      "spot": "high_dry_oop_b",
+      "work_label": 40000000
+    },
+    {
+      "actual_work": 40058284,
+      "archive_sha256": "bfb644e3e86eb85400ab7871debe1dbece15a47fd643c357690295acda2b7539",
+      "arm": "signed",
+      "path": "results/dcfr-high-spr-physical-transfer/own/study/path06/40000000-linear_average.json.gz",
+      "path_index": 6,
+      "policy_sha256": "13ae3aad24284d6dbfc6dd3b00d7ce5f43bd5e2b7a70aa3ab4b83aade9f5c45d",
+      "readout": "linear_average",
+      "seed_label": 0,
+      "spot": "high_wet_ip_b",
+      "work_label": 40000000
+    },
+    {
+      "actual_work": 40058284,
+      "archive_sha256": "c6a207db3bf9875fe8fbf4e2f6d8cc1c5b4e6e8b77c61a35ddafa548654df798",
+      "arm": "dcfr",
+      "path": "results/dcfr-high-spr-physical-transfer/own/study/path07/40000000-average.json.gz",
+      "path_index": 7,
+      "policy_sha256": "9778f3e7218c58c5d00d0cd9284d1ee7a3dc6c9c6f973273d6e178635db7ae8d",
+      "readout": "average",
+      "seed_label": 0,
+      "spot": "high_wet_ip_b",
+      "work_label": 40000000
+    }
+  ],
+  "publication_order": [
+    "protocol",
+    "qualified_source_and_receipt",
+    "fictional_proof",
+    "score_blind_profile",
+    "conservative_admission",
+    "own_roots_and_provisional_verdict",
+    "independent_audit_if_not_negative",
+    "report_and_final_checks"
+  ],
+  "reference_strategies_in_training": false,
+  "registered_date_pacific": "2026-12-06",
+  "schema_version": 1,
+  "science_retries": 0,
+  "scope": "four_known_dependent_high_spr_physical_games_no_unseen_or_full_game_claim",
+  "source_pins": {
+    "final_receipt": {
+      "path": "results/dcfr-high-spr-physical-transfer/final-checks/manifest.json",
+      "sha256": "2101b53220186b8876e69db6f34cb35be2f15c51b987a6f2d61ead0bd577000e"
+    },
+    "freeze": {
+      "path": "configs/dcfr-high-spr-physical-transfer-freeze.json",
+      "sha256": "a2a558216ecb0e54c5b52df0f95269b94d90771c5e837ccc8fe0e9a994014428"
+    },
+    "lockfile": {
+      "path": "uv.lock",
+      "sha256": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c"
+    },
+    "native_scalar_audit": {
+      "path": "results/dcfr-high-spr-physical-transfer/native/manifest.json",
+      "sha256": "7e434c1813feafe921f3870603463226ed33e80677ebc9060a9102cbdde7ded3"
+    },
+    "own_archive": {
+      "path": "results/dcfr-high-spr-physical-transfer/own/manifest.json",
+      "sha256": "c91f7ba1de56b34239ab80e656ec692b21320aa5ccfc184eb79b92b17d8d54ed"
+    },
+    "source_receipt": {
+      "path": "results/dcfr-high-spr-physical-transfer/source-checks/manifest.json",
+      "sha256": "53750f062dc08602583c3d814f9610797b802ce6cfdc4e37f6396a6f413ab2dd"
+    }
+  },
+  "spot_order": [
+    "high_dry_oop_a",
+    "high_wet_ip_a",
+    "high_dry_oop_b",
+    "high_wet_ip_b"
+  ]
+}
