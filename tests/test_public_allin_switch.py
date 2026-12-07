@@ -1,7 +1,11 @@
 """Analytic observation-only switch and published-archive structural guards."""
 
+import json
+import subprocess
 import sys
+import time
 from pathlib import Path
+from textwrap import dedent
 from types import SimpleNamespace
 from typing import Any, cast
 
@@ -180,24 +184,59 @@ def test_real_dry_b_archive_structural_selection_without_score() -> None:
 
 
 def test_own_launcher_accepts_existing_log_directory(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path,
 ) -> None:
-    """Regression for the retained no-score first launcher failure."""
+    """Exercise the real launcher guard in a fresh process with an existing log."""
     output = tmp_path / "own"
     output.mkdir()
     (output / "job.txt").write_text("recorded before launch\n")
     admission = tmp_path / "admission.json"
     admission.write_text("{}\n")
-    calls: list[tuple[Path, Path]] = []
-    monkeypatch.setattr(
-        runner,
-        "own",
-        lambda _root, source, target, _started: calls.append((source, target)),
+    child_code = dedent(
+        """\
+        import json
+        import sys
+        from pathlib import Path
+
+        sys.path.insert(0, str(Path.cwd() / "scripts"))
+        from public_allin_switch import run as runner
+
+        calls = []
+        runner.own = lambda _root, source, target, _started: calls.append(
+            (str(source), str(target))
+        )
+        sys.argv = ["run", "own", "--input", sys.argv[1], "--output", sys.argv[2]]
+        runner.main()
+        print(json.dumps({
+            "calls": calls,
+            "peak_rss_bytes": runner.peak_rss(),
+            "rss_cap_bytes": runner.RSS_CAP,
+        }))
+        """
     )
-    monkeypatch.setattr(
-        sys,
-        "argv",
-        ["run", "own", "--input", str(admission), "--output", str(output)],
+    completed = subprocess.run(
+        [sys.executable, "-c", child_code, str(admission), str(output)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
     )
-    runner.main()
-    assert calls == [(admission, output)]
+    assert completed.returncode == 0, completed.stderr
+    result = json.loads(completed.stdout)
+    assert result["calls"] == [[str(admission), str(output)]]
+    assert result["rss_cap_bytes"] == 1_500_000_000
+    assert 0 < result["peak_rss_bytes"] < result["rss_cap_bytes"]
+    assert (output / "job.txt").read_text() == "recorded before launch\n"
+    assert sorted(path.name for path in output.iterdir()) == ["job.txt"]
+    assert admission.read_text() == "{}\n"
+
+
+def test_own_launcher_rejects_frozen_peak_cap(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An observed peak at the original threshold still stops the launcher."""
+    assert runner.RSS_CAP == 1_500_000_000
+    monkeypatch.setattr(runner, "peak_rss", lambda: runner.RSS_CAP)
+    with pytest.raises(MemoryError, match="frozen peak RSS cap reached"):
+        runner.guard(time.monotonic(), runner.OWN_CAP)
