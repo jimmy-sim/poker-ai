@@ -240,7 +240,7 @@ def test_capped_child_records_success_and_timeout(
     monkeypatch.setattr(stage_run, "CLI", script)
     monkeypatch.setattr(stage_run, "clean_head", lambda _root: "fictional-source")
     monkeypatch.setattr(
-        stage_run.subprocess,
+        subprocess,
         "run",
         lambda *_args, **_kwargs: SimpleNamespace(returncode=1, stdout=""),
     )
