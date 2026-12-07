@@ -1,0 +1,110 @@
+"""One source-bound PR185 qualification attempt; persistent records outside tmp."""
+from __future__ import annotations
+import datetime as dt
+import hashlib
+import json
+import os
+import pathlib
+import signal
+import subprocess
+import time
+from importlib.metadata import version
+
+ROOT = pathlib.Path('/private/tmp/poker-medium-fixed-audit-recovery')
+STAGE = pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/medium-fixed-audit-recovery-stages/source-v4')
+UV = '/private/tmp/poker-isolated-launcher-cache/archive-v0/VMSvTodi2bxeP7jh/bin/uv'
+CACHE = '/private/tmp/poker-medium-fixed-audit-cache'
+HEAD = 'aabae2e3'
+LOCK_SHA = 'db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c'
+ROLES = ('base311', 'base312', 'optional311', 'optional312', 'hooks')
+CAP_PER_COMMAND = 2400
+CAP_AGGREGATE_LOCAL = 7620
+OPTIONAL = json.loads((STAGE / 'optional-suites.json').read_text())
+assert len(OPTIONAL) == len(set(OPTIONAL)) == 82
+assert not (STAGE / 'qualification-operator.json').exists()
+assert not any((STAGE / f'{role}.json').exists() for role in ROLES)
+assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip().startswith(HEAD)
+assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)
+assert hashlib.sha256((ROOT / 'uv.lock').read_bytes()).hexdigest() == LOCK_SHA
+assert subprocess.check_output([UV, '--version'], text=True).split()[:2] == ['uv', '0.13.5']
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+def save(path: pathlib.Path, value: dict[str, object]) -> None:
+    path.write_text(json.dumps(value, indent=2) + '\n')
+
+def env_for(role: str) -> tuple[dict[str, str], pathlib.Path, str]:
+    py = '3.12.15' if role.endswith('312') or role == 'hooks' else '3.11.17'
+    suffix = '312' if py.startswith('3.12') else '311'
+    env_path = pathlib.Path('/private/tmp/poker-medium-fixed-audit-env' + suffix)
+    python = ('/private/tmp/poker-high-spr-runtimes/cpython-3.12.15-macos-aarch64-none/bin/python3.12' if suffix == '312' else '/Users/jimmysim/.local/bin/python3.11')
+    env = dict(os.environ)
+    assert 'PYTHONPATH' not in env
+    env.update(UV_PROJECT_ENVIRONMENT=str(env_path), UV_PYTHON=python, UV_CACHE_DIR=CACHE, UV_OFFLINE='1', PATH=str(pathlib.Path(UV).parent) + ':' + env['PATH'])
+    return env, env_path, py
+
+def guard_code(role: str, env_path: pathlib.Path, py: str) -> str:
+    optional = role.startswith('optional')
+    return f'''import hashlib,json,pathlib,sys,numpy,pytest,poker_ai
+from importlib.metadata import version,distribution
+r=pathlib.Path.cwd(); e=pathlib.Path({str(env_path)!r})
+assert pathlib.Path(sys.executable)==e/'bin/python' and pathlib.Path(sys.prefix)==e
+assert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')
+assert sys.version.split()[0]=={py!r}
+assert numpy.__version__=={'2.5.4' if py.startswith('3.12') else '2.4.6'!r}
+assert version('pytest')=='9.2.0' and version('mypy')=='1.20.2'
+assert hashlib.sha256((r/'uv.lock').read_bytes()).hexdigest()=={LOCK_SHA!r}
+if {optional!r}:
+ assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'
+ d=distribution('open-spiel'); files=[f for f in d.files or () if str(f).endswith('licenses/LICENSE')]
+ assert len(files)==1
+ assert hashlib.sha256(pathlib.Path(str(d.locate_file(files[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+print(json.dumps(dict(role={role!r},python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),source=str(poker_ai.__file__),executable=sys.executable)))'''
+
+def commands(role: str, env_path: pathlib.Path, py: str) -> list[list[str]]:
+    if role == 'hooks':
+        return [[UV, 'run', '--locked', 'pre-commit', 'run', '--all-files']]
+    prefix = [UV, 'run', '--locked']
+    if role.startswith('optional'):
+        prefix.append('--all-extras')
+    identity = prefix + ['python', '-c', guard_code(role, env_path, py)]
+    task = (['make', 'check'] if role.startswith('base') else [UV, 'run', '--locked', '--all-extras', 'pytest', '-q', *OPTIONAL])
+    return [identity, task, identity]
+
+operator: dict[str, object] = {'owner': 'active Codex session', 'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), 'roles': list(ROLES), 'started_utc': now(), 'parent_pid': os.getpid(), 'status': 'running', 'per_command_cap_seconds': CAP_PER_COMMAND, 'aggregate_local_cap_seconds': CAP_AGGREGATE_LOCAL}
+save(STAGE / 'qualification-operator.json', operator)
+start = time.monotonic()
+for role in ROLES:
+    env, env_path, py = env_for(role)
+    sequence = commands(role, env_path, py)
+    record: dict[str, object] = {'role': role, 'head': operator['head'], 'owner': 'active Codex session', 'environment': {key: env[key] for key in ('UV_PROJECT_ENVIRONMENT', 'UV_PYTHON', 'UV_CACHE_DIR', 'UV_OFFLINE')}, 'commands': [cmd[:6] for cmd in sequence], 'started_utc': now(), 'parent_pid': os.getpid(), 'status': 'running', 'log': str(STAGE / f'{role}.log'), 'per_command_cap_seconds': CAP_PER_COMMAND}
+    save(STAGE / f'{role}.json', record)
+    role_start = time.monotonic()
+    with (STAGE / f'{role}.log').open('x') as stream:
+        for index, command in enumerate(sequence):
+            if time.monotonic() - start >= CAP_AGGREGATE_LOCAL:
+                code = 125
+                break
+            stream.write(json.dumps({'command_index': index, 'prefix': command[:6]}) + '\n')
+            stream.flush()
+            child = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+            record.update(command_index=index, child_pid=child.pid, command_deadline_utc=(dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=CAP_PER_COMMAND)).isoformat())
+            save(STAGE / f'{role}.json', record)
+            try:
+                code = child.wait(timeout=min(CAP_PER_COMMAND, max(1, CAP_AGGREGATE_LOCAL - (time.monotonic() - start))))
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGTERM)
+                child.wait()
+                code = 124
+            if code:
+                break
+    record.update(status='passed' if code == 0 else 'failed', exit_code=code, wall_seconds=time.monotonic() - role_start, finished_utc=now(), log_sha256=hashlib.sha256((STAGE / f'{role}.log').read_bytes()).hexdigest())
+    save(STAGE / f'{role}.json', record)
+    print(json.dumps({'role': role, 'status': record['status'], 'wall_seconds': record['wall_seconds'], 'exit_code': code}), flush=True)
+    if code:
+        operator.update(status='failed', failed_role=role, finished_utc=now(), wall_seconds=time.monotonic() - start)
+        save(STAGE / 'qualification-operator.json', operator)
+        raise SystemExit(code)
+operator.update(status='passed', finished_utc=now(), wall_seconds=time.monotonic() - start)
+save(STAGE / 'qualification-operator.json', operator)
