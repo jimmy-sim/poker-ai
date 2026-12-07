@@ -1,0 +1,56 @@
+"""Archive complete exact-report local and hosted checks without changing source."""
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+root = Path('/private/tmp/poker-high-spr-fixed-returns')
+out = root / 'results/high-spr-fixed-returns/final-checks'
+head = 'b3c860e2754f862d54409409420cda0d9d8507f7'
+fingerprint = 'de618f63b4904b4c0fdfe4b105a42273a251114b4695555bda59ee7074384cca'
+roles = ('base311','base312','optional311','optional312','hooks')
+expected_jobs = {'Python 3.11 shard A','Python 3.11 shard B','Python 3.12 shard A','Python 3.12 shard B','Python 3.11'}
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2, sort_keys=True)+'\n')
+
+if out.exists():
+    raise FileExistsError('retain existing final receipt')
+if subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()!=head or subprocess.check_output(['git','status','--porcelain=v1'],cwd=root):
+    raise ArithmeticError('clean report head required')
+operator=json.loads((here/'operator.json').read_text())
+if operator['status']!='passed' or operator['head']!=head:
+    raise ArithmeticError('final operator not complete on report head')
+local={}
+for role in roles:
+    row=json.loads((here/f'{role}.json').read_text())
+    if row['status']!='passed' or row['head']!=head or row['source_fingerprint']!=fingerprint or row['exit_code']!=0 or sha(here/f'{role}.log')!=row['log_sha256']:
+        raise ArithmeticError('failed/changed final role '+role)
+    local[role]={'seconds':row['elapsed_seconds'],'log_sha256':row['log_sha256']}
+hosted={}
+for name,expected_head in (('own','45da29f413dd056700c3f6886643eadad8f1d6bc'),('report',head)):
+    row=json.loads((here/f'{name}-head-ci.json').read_text())
+    if row['status']!='completed' or row['conclusion']!='success' or row['headSha']!=expected_head or {j['name'] for j in row['jobs']}!=expected_jobs or any(j['conclusion']!='success' for j in row['jobs']):
+        raise ArithmeticError('hosted CI failed/changed: '+name)
+    hosted[name]=row['url']
+out.mkdir(parents=True,exist_ok=False)
+for path in sorted(here.iterdir()):
+    if not path.is_file() or path.name=='archive_final_receipt.py':
+        continue
+    if path.suffix=='.log':
+        with (out/(path.name+'.gz')).open('xb') as stream:
+            with gzip.GzipFile(fileobj=stream,mode='wb',mtime=0) as zipped:
+                zipped.write(path.read_bytes())
+    elif path.suffix in ('.json','.txt'):
+        shutil.copyfile(path,out/path.name)
+shutil.copyfile(__file__,out/'archive-operator.py.txt')
+save(out/'result.json',{'status':'final_report_qualified','report_head':head,'source_fingerprint':fingerprint,'local':local,'hosted':hosted,'scientific_classification':'return_negative','independent_audit_run':False})
+files=[{'file':p.name,'bytes':p.stat().st_size,'sha256':sha(p)} for p in sorted(out.iterdir()) if p.name!='manifest.json']
+save(out/'manifest.json',{'status':'final_report_qualified','source_fingerprint':fingerprint,'files':files})
+print('final receipt members',len(files))
