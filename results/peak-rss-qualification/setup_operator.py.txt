@@ -1,0 +1,48 @@
+"""One bounded isolated diagnostic environment setup, without test execution."""
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+ROOT=Path('/private/tmp/poker-peak-rss-measure')
+CACHE=Path('/private/tmp/poker-peak-rss-cache')
+ENV=Path('/private/tmp/poker-peak-rss-env312')
+UV='/private/tmp/poker-high-spr-cache/archive-v0/VMSvTodi2bxeP7jh/bin/uv'
+PYTHON='/private/tmp/poker-high-spr-runtimes/cpython-3.12.15-macos-aarch64-none/bin/python3.12'
+CAP=300
+
+def now():return datetime.now(timezone.utc).isoformat()
+def save(path,row):path.write_text(json.dumps(row,indent=2,sort_keys=True)+'\n')
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()=='8801f968400c966c5f10559dd926e6a4b07b5304'
+assert not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT)
+assert hashlib.sha256((ROOT/'uv.lock').read_bytes()).hexdigest()=='db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c'
+assert not CACHE.exists() and not ENV.exists()
+record={'owner':'active Codex session','status':'running','pid':os.getpid(),'source_head':'8801f968400c966c5f10559dd926e6a4b07b5304','started_utc':now(),'deadline_utc':(datetime.now(timezone.utc)+timedelta(seconds=CAP)).isoformat(),'cap_seconds':CAP,'cache':str(CACHE),'environment':str(ENV),'commands':[['ditto','/private/tmp/poker-high-spr-cache',str(CACHE)],[UV,'sync','--locked','--dev','--offline']]}
+save(HERE/'setup.json',record)
+start=time.perf_counter()
+try:
+ for index,command in enumerate(record['commands']):
+  env=os.environ.copy();env.update(UV_PROJECT_ENVIRONMENT=str(ENV),UV_PYTHON=PYTHON,UV_CACHE_DIR=str(CACHE),UV_OFFLINE='1',UV_PYTHON_INSTALL_DIR='/private/tmp/poker-peak-rss-runtimes')
+  with (HERE/f'setup-{index}.log').open('x') as log:
+   child=subprocess.Popen(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+   record.update(command_index=index,child_pid=child.pid);save(HERE/'setup.json',record)
+   try:code=child.wait(timeout=max(1,CAP-(time.perf_counter()-start)))
+   except subprocess.TimeoutExpired:
+    os.killpg(child.pid,signal.SIGTERM);child.wait();code=124
+  if code:raise RuntimeError(f'setup step {index} failed {code}')
+ if time.perf_counter()-start>=CAP:raise TimeoutError('setup cap reached')
+ record['status']='passed'
+except Exception as exc:
+ record.update(status='failed',failure=str(exc))
+finally:
+ record.update(finished_utc=now(),wall_seconds=time.perf_counter()-start)
+ for index in range(2):
+  path=HERE/f'setup-{index}.log'
+  if path.exists():record[f'log_{index}_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+ save(HERE/'setup.json',record)
+if record['status']!='passed':raise SystemExit(1)

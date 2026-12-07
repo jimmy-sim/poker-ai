@@ -1,0 +1,34 @@
+{
+  "focused": {
+    "exit_code": 0,
+    "max_observed_current_rss_bytes": 67239936,
+    "pytest_pid": 50767,
+    "pytest_samples": 6,
+    "test": "1 passed in 2.37s",
+    "wall_seconds": 3.7610673750023125
+  },
+  "frozen_guard_bytes": 1500000000,
+  "full": {
+    "exit_code": 0,
+    "first_sampled_at_or_above_guard_bytes": 1564950528,
+    "first_sampled_at_or_above_guard_utc": "2026-12-07T13:31:23.029092+00:00",
+    "max_observed_current_rss_bytes": 1740210176,
+    "max_observed_utc": "2026-12-07T13:34:38.302967+00:00",
+    "pytest_pid": 50820,
+    "pytest_samples": 1840,
+    "tests": "6135 passed, 73 skipped, 150 deselected in 965.43s",
+    "wall_seconds": 975.3095208750019
+  },
+  "interpretation": "both attempts passed in changed checkout/environment locations; original failure did not reproduce. Full pytest process later exceeded guard threshold after historical guard test had passed, consistent with lifetime-peak order sensitivity. Original trigger remains unknown.",
+  "lock_sha256": "db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c",
+  "measured_source_head": "8801f968400c966c5f10559dd926e6a4b07b5304",
+  "poker_policy_or_training_changed": false,
+  "pr179_failed_final_head": "8801f968400c966c5f10559dd926e6a4b07b5304",
+  "pr179_failure_publication_head": "21911eb4667cb321e253d11a9e6970fe4330f871",
+  "pr179_hosted_failure_publication": "https://github.com/jimmy-sim/poker-ai/actions/runs/47823775973",
+  "pr179_status": "inconclusive_final_local_qualification_unchanged",
+  "protocol_head": "7f1fe0efb7d98aee4ab528e7e93d12a2acf2bbaa",
+  "question": "historical Python 3.12 full-suite peak-RSS guard failure",
+  "retries": 0,
+  "status": "completed_nonreproduction_original_cause_unresolved"
+}

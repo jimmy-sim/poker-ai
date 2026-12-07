@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "step": "environment_identity_preflight",
+  "failure": "AssertionError: helper compared complete uv --version string to uv 0.13.5; actual output was uv 0.13.5 (46776a95d 2026-10-21 aarch64-apple-darwin)",
+  "observed_uv_version": "0.13.5",
+  "expected_uv_version": "0.13.5",
+  "source_or_environment_changed": false,
+  "correction": "parse exact first two version tokens, retain remaining build metadata as provenance, rerun all identity assertions before tests"
+}

@@ -1,0 +1,82 @@
+"""Single-attempt read-only descendant RSS observation for issue #180."""
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT=Path('/private/tmp/poker-peak-rss-measure')
+HERE=Path(__file__).resolve().parent
+UV='/private/tmp/poker-high-spr-cache/archive-v0/VMSvTodi2bxeP7jh/bin/uv'
+PYTHON='/private/tmp/poker-high-spr-runtimes/cpython-3.12.15-macos-aarch64-none/bin/python3.12'
+ENV='/private/tmp/poker-peak-rss-env312'
+CACHE='/private/tmp/poker-peak-rss-cache'
+HEAD='8801f968400c966c5f10559dd926e6a4b07b5304'
+LOCK='db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c'
+CAPS={'focused':120,'full':2400}
+COMMANDS={'focused':[UV,'run','--locked','pytest','-q','tests/test_public_allin_switch.py::test_own_launcher_accepts_existing_log_directory'],'full':['make','check']}
+
+def now():return datetime.now(timezone.utc).isoformat()
+def save(path,value):path.write_text(json.dumps(value,indent=2,sort_keys=True)+'\n')
+def processes():
+    raw=subprocess.check_output(['ps','-axo','pid=,ppid=,rss=,command='],text=True)
+    found={}
+    for line in raw.splitlines():
+        parts=line.strip().split(None,3)
+        if len(parts)==4:
+            try:found[int(parts[0])]=(int(parts[1]),int(parts[2])*1024,parts[3])
+            except ValueError:continue
+    return found
+
+def family(tree,root):
+    selected={root}
+    while True:
+        grown=selected|{pid for pid,(ppid,_,_) in tree.items() if ppid in selected}
+        if grown==selected:return selected
+        selected=grown
+
+stage=sys.argv[1]
+if stage not in CAPS:raise ValueError('unregistered attempt')
+if stage=='full':
+    focused=json.loads((HERE/'focused-record.json').read_text())
+    if focused['status']=='timed_out' or focused['samples']==0:raise ArithmeticError('focused attempt did not complete observably')
+if subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()!=HEAD or subprocess.check_output(['git','status','--porcelain'],cwd=ROOT):raise ArithmeticError('measured checkout changed')
+if hashlib.sha256((ROOT/'uv.lock').read_bytes()).hexdigest()!=LOCK:raise ArithmeticError('measured lock changed')
+if json.loads((HERE/'environment-guard.json').read_text())['status']!='passed':raise ArithmeticError('environment identity not verified')
+record_path=HERE/f'{stage}-record.json';log_path=HERE/f'{stage}-test.log';samples_path=HERE/f'{stage}-samples.jsonl'
+if any(p.exists() for p in (record_path,log_path,samples_path)):raise FileExistsError('attempt already exists')
+env=os.environ.copy()
+if 'PYTHONPATH' in env:raise ArithmeticError('PYTHONPATH forbidden')
+env.update(UV_PROJECT_ENVIRONMENT=ENV,UV_PYTHON=PYTHON,UV_CACHE_DIR=CACHE,UV_OFFLINE='1',UV_PYTHON_INSTALL_DIR='/private/tmp/poker-peak-rss-runtimes',PATH=str(Path(UV).parent)+':'+env['PATH'])
+cap=CAPS[stage];cmd=COMMANDS[stage]
+record={'owner':'active Codex session','stage':stage,'status':'running','head':HEAD,'lock_sha256':LOCK,'command':cmd,'cwd':str(ROOT),'environment':{key:env[key] for key in ('UV_PROJECT_ENVIRONMENT','UV_PYTHON','UV_CACHE_DIR','UV_OFFLINE')},'operator_pid':os.getpid(),'started_utc':now(),'deadline_utc':(datetime.now(timezone.utc)+timedelta(seconds=cap)).isoformat(),'whole_cap_seconds':cap,'interval_seconds':0.5,'test_log':str(log_path),'samples_log':str(samples_path)}
+save(record_path,record)
+start=time.perf_counter();maximum=0;pytest_maximum=0;count=0
+with log_path.open('x') as log,samples_path.open('x') as samples:
+    child=subprocess.Popen(cmd,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    record['child_pid']=child.pid;save(record_path,record)
+    while True:
+        snapshot=processes()
+        for pid in sorted(family(snapshot,child.pid)):
+            if pid not in snapshot:continue
+            ppid,rss,command=snapshot[pid]
+            samples.write(json.dumps({'utc':now(),'pid':pid,'ppid':ppid,'rss_bytes':rss,'command':command})+'\n')
+            maximum=max(maximum,rss)
+            if 'pytest' in command:pytest_maximum=max(pytest_maximum,rss)
+            count+=1
+        samples.flush()
+        code=child.poll()
+        elapsed=time.perf_counter()-start
+        if code is not None:break
+        if elapsed>=cap:
+            os.killpg(child.pid,signal.SIGTERM);child.wait();code=124;break
+        time.sleep(min(0.5,max(0.0,cap-elapsed)))
+wall=time.perf_counter()-start
+record.update(status='timed_out' if code==124 or wall>=cap else 'completed',exit_code=code,wall_seconds=wall,finished_utc=now(),samples=count,max_observed_family_rss_bytes=maximum,max_observed_pytest_rss_bytes=pytest_maximum,test_log_sha256=hashlib.sha256(log_path.read_bytes()).hexdigest(),samples_log_sha256=hashlib.sha256(samples_path.read_bytes()).hexdigest())
+save(record_path,record)
+print(json.dumps({'stage':stage,'status':record['status'],'exit_code':code,'wall_seconds':wall,'samples':count,'max_observed_pytest_rss_bytes':pytest_maximum}))
+if record['status']=='timed_out':raise SystemExit(124)
