@@ -1,0 +1,59 @@
+import datetime
+import hashlib
+import json
+import os
+import pathlib
+import signal
+import subprocess
+import time
+
+root = pathlib.Path('/private/tmp/poker-isolated-launcher-rss-test')
+stage = pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/isolated-launcher-rss-stages')
+record_path = stage / 'focused-record.json'
+log_path = stage / 'focused.log'
+assert not record_path.exists() and not log_path.exists()
+command = [
+    '/private/tmp/poker-isolated-launcher-cache/archive-v0/VMSvTodi2bxeP7jh/bin/uv',
+    'run', '--locked', 'pytest', '-q',
+    'tests/test_public_allin_switch.py::test_own_launcher_accepts_existing_log_directory',
+    'tests/test_public_allin_switch.py::test_own_launcher_rejects_frozen_peak_cap',
+]
+env = dict(os.environ)
+env.update(
+    UV_PROJECT_ENVIRONMENT='/private/tmp/poker-isolated-launcher-env312',
+    UV_PYTHON='/private/tmp/poker-high-spr-runtimes/cpython-3.12.15-macos-aarch64-none/bin/python3.12',
+    UV_CACHE_DIR='/private/tmp/poker-isolated-launcher-cache',
+    UV_OFFLINE='1',
+)
+assert 'PYTHONPATH' not in env
+started = time.monotonic()
+with log_path.open('x') as stream:
+    child = subprocess.Popen(command, cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+    record = {
+        'owner': 'active Codex session',
+        'command': command,
+        'cwd': str(root),
+        'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
+        'dirty': bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=root, text=True).strip()),
+        'pid': child.pid,
+        'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'deadline_seconds': 120,
+        'log': str(log_path),
+        'status': 'running',
+    }
+    record_path.write_text(json.dumps(record, indent=2) + '\n')
+    try:
+        code = child.wait(timeout=120)
+    except subprocess.TimeoutExpired:
+        os.killpg(child.pid, signal.SIGTERM)
+        child.wait()
+        code = 124
+record.update(
+    status='passed' if code == 0 else 'failed',
+    exit_code=code,
+    wall_seconds=time.monotonic() - started,
+    finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    log_sha256=hashlib.sha256(log_path.read_bytes()).hexdigest(),
+)
+record_path.write_text(json.dumps(record, indent=2) + '\n')
+print(json.dumps(record))
