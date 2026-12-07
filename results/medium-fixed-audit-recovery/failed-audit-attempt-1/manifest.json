@@ -1,0 +1,53 @@
+{
+  "complete_arm_count": 0,
+  "files": [
+    {
+      "bytes": 304,
+      "file": "audit-raw/failure.json",
+      "sha256": "962b9dd04a48b80ccef130375388abcad73a4cb486c4f0ae722bf14f0708044b"
+    },
+    {
+      "bytes": 242,
+      "file": "audit-raw/arm00/failure.json",
+      "sha256": "318646e971ec6435295e274f77ba8a46be5612af4cf0d92a028616280d9e5144"
+    },
+    {
+      "bytes": 870,
+      "file": "audit-jobs/audit-arm-00-launch.json",
+      "sha256": "335f4b1c2fd77c287adee3bfb2d711c8ac10e61a403dabe802e598038b63b3be"
+    },
+    {
+      "bytes": 974,
+      "file": "audit-jobs/audit-arm-00-finished.json",
+      "sha256": "086041b8e4b6b1007a997c4cdbe3a5c7df4d3ceaf5ff2b3d61d86e1fbf158882"
+    },
+    {
+      "bytes": 1748,
+      "file": "audit-jobs/audit-arm-00.log",
+      "sha256": "0f86fe5fea6df496a245cdba88834fb1fc9aa21728ed80d13528421cfb488001"
+    },
+    {
+      "bytes": 1084,
+      "file": "audit-operator-launch.json",
+      "sha256": "425d01bc6fa896b5b1e002b36451a31af4cbb8b19933cc2776b59fb94e4e76c4"
+    },
+    {
+      "bytes": 464,
+      "file": "audit-operator-finished.json",
+      "sha256": "316478c636cb885a4d1448bb0342593fe24d9c9149537d8cf67b5c91a45cb895"
+    },
+    {
+      "bytes": 718,
+      "file": "audit-operator.log",
+      "sha256": "41f9c0090e52ef7f4f8d925c02adfdd357870cc00eccaaff09fb9b191fe65d36"
+    },
+    {
+      "bytes": 3547,
+      "file": "audit-operator.py.txt",
+      "sha256": "90b9aae9cead7a795d0ed032417a80753625a9adf796079ac3a2edf346d92cf7"
+    }
+  ],
+  "root_cause": "wrong launch interpreter omitted pinned open-spiel optional package",
+  "source_head": "a6c3aa942d7fad13f14804cfcb1ea9f8d54014fe",
+  "status": "failed_retained"
+}
