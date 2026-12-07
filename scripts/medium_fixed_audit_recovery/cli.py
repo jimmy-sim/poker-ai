@@ -7,9 +7,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+if sys.path[0] == str(Path(__file__).resolve().parent):
+    sys.path.pop(0)  # Do not shadow stdlib `profile` with this package's module.
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from medium_fixed_audit_recovery.archive import prepare  # noqa: E402
 from medium_fixed_audit_recovery.audit import audit_arm  # noqa: E402
+from medium_fixed_audit_recovery.plan import INPUT  # noqa: E402
 from medium_fixed_audit_recovery.profile import (  # noqa: E402
     admit,
     profile_arm,
@@ -22,7 +26,8 @@ def main() -> None:
     """Dispatch one named stage; ownership and watchdogs live in the operator."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "stage", choices=("proof", "profile-arm", "admit", "audit-arm", "assemble")
+        "stage",
+        choices=("input", "proof", "profile-arm", "admit", "audit-arm", "assemble"),
     )
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--index", type=int)
@@ -43,7 +48,11 @@ def main() -> None:
         args.wall_seconds is not None or args.peak_rss is not None
     ):
         parser.error("only assemble accepts wall and RSS measurements")
-    if args.stage == "proof":
+    if args.stage == "input":
+        if args.output.resolve() != (ROOT / INPUT).resolve():
+            parser.error("input output must be the fixed repository input folder")
+        prepare(ROOT)
+    elif args.stage == "proof":
         proof(ROOT, args.output)
     elif args.stage == "profile-arm":
         assert index is not None

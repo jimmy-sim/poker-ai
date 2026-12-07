@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -15,6 +17,8 @@ from poker_ai.postflop.tree import Policy, SpotTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from medium_fixed_audit_recovery import package as stage_package  # noqa: E402
+from medium_fixed_audit_recovery import run as stage_run  # noqa: E402
 from medium_fixed_audit_recovery.archive import (  # noqa: E402
     expected_hash,
     original_file,
@@ -225,3 +229,148 @@ def test_reconcile_rejects_missing_unreachable_and_changed_results() -> None:
     arms[2]["rows"].pop()
     with pytest.raises(ArithmeticError, match="uncapped"):
         reconcile(arms, published)
+
+
+def test_capped_child_records_success_and_timeout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    script = tmp_path / "fake.py"
+    script.write_text("print('fictional child complete')\n")
+    monkeypatch.setattr(stage_run, "ROOT", tmp_path)
+    monkeypatch.setattr(stage_run, "CLI", script)
+    monkeypatch.setattr(stage_run, "clean_head", lambda _root: "fictional-source")
+    monkeypatch.setattr(
+        stage_run.subprocess,
+        "run",
+        lambda *_args, **_kwargs: SimpleNamespace(returncode=1, stdout=""),
+    )
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    result = stage_run.child(
+        "proof", None, tmp_path / "output", logs, timeout_seconds=5
+    )
+    assert result["status"] == "finished"
+    assert result["returncode"] == 0
+    assert "fictional child complete" in (logs / "proof.log").read_text()
+    script.write_text("import time;time.sleep(2)\n")
+    with pytest.raises(TimeoutError, match="wall cap"):
+        stage_run.child(
+            "profile-arm", 0, tmp_path / "unused", logs, timeout_seconds=0.05
+        )
+    retained = json.loads((logs / "profile-arm-00-finished.json").read_text())
+    assert retained["status"] == "failed_retained"
+
+
+def test_profile_parent_reconciles_eight_unscored_rows(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(stage_run, "ROOT", tmp_path)
+    monkeypatch.setattr(stage_run, "clean_head", lambda _root: "fictional-source")
+    monkeypatch.setattr(stage_run, "require_source", lambda _root: "fingerprint")
+    monkeypatch.setattr(stage_run, "require_input", lambda _root: {})
+    monkeypatch.setattr(stage_run, "require_stage", lambda *_args: None)
+    monkeypatch.setattr(stage_run, "peak_rss_bytes", lambda: 100_000_000)
+
+    def fake_child(
+        _stage: str,
+        index: int | None,
+        output: Path,
+        _logs: Path,
+        *,
+        timeout_seconds: float,
+    ) -> dict[str, Any]:
+        assert index is not None and timeout_seconds > 0
+        output.mkdir()
+        (output / "result.json").write_text(
+            json.dumps(
+                {
+                    "index": index,
+                    "game": GAMES[index // 2],
+                    "load_seconds": 0.1,
+                    "peak_rss_bytes": 100_000_000,
+                    "no_score_or_reference": True,
+                }
+            )
+        )
+        return {}
+
+    monkeypatch.setattr(stage_run, "child", fake_child)
+    output = tmp_path / "profile"
+    stage_run.run_profile(output, tmp_path / "logs")
+    result = json.loads((output / "result.json").read_text())
+    assert len(result["rows"]) == 8
+    assert result["source_fingerprint"] == "fingerprint"
+    assert result["no_score_or_reference"]
+
+
+def test_audit_parent_uses_one_child_per_fixed_arm(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(stage_run, "ROOT", tmp_path)
+    monkeypatch.setattr(stage_run, "clean_head", lambda _root: "fictional-source")
+    monkeypatch.setattr(stage_run, "require_admission", lambda _root: "fingerprint")
+    monkeypatch.setattr(stage_run, "peak_rss_bytes", lambda: 100_000_000)
+    visited: list[int] = []
+    assembled: list[tuple[Path, Path]] = []
+
+    def fake_child(
+        stage: str,
+        index: int | None,
+        _output: Path,
+        _logs: Path,
+        *,
+        timeout_seconds: float,
+    ) -> dict[str, Any]:
+        assert stage == "audit-arm"
+        assert index is not None and timeout_seconds <= 90
+        visited.append(index)
+        return {}
+
+    monkeypatch.setattr(stage_run, "child", fake_child)
+    monkeypatch.setattr(
+        stage_run,
+        "assemble",
+        lambda root, output, **_kwargs: assembled.append((root, output)),
+    )
+    output = tmp_path / "audit"
+    stage_run.run_audit(output, tmp_path / "logs")
+    assert visited == list(range(8))
+    assert assembled == [(tmp_path, output)]
+
+
+def test_source_receipt_requires_all_five_passing_logs(tmp_path: Path) -> None:
+    durable = tmp_path / "durable"
+    durable.mkdir()
+    (durable / "qualification-operator.json").write_text(
+        json.dumps({"status": "passed", "head": "fixed-head"})
+    )
+    for role in ("base311", "base312", "optional311", "optional312", "hooks"):
+        raw = f"{role} passed\n".encode()
+        (durable / f"{role}.log").write_bytes(raw)
+        (durable / f"{role}.json").write_text(
+            json.dumps(
+                {
+                    "status": "passed",
+                    "head": "fixed-head",
+                    "log_sha256": hashlib.sha256(raw).hexdigest(),
+                }
+            )
+        )
+    (durable / "hooks.log").write_text("altered")
+    with pytest.raises(ArithmeticError, match="log changed"):
+        stage_package.verify_source_qualification(durable, "fixed-head")
+
+
+def test_real_entry_rejects_wrong_input_destination(tmp_path: Path) -> None:
+    """Exercise the actual direct-launch path without copying any real input."""
+    command = [
+        sys.executable,
+        str(ROOT / "scripts/medium_fixed_audit_recovery/cli.py"),
+        "input",
+        "--output",
+        str(tmp_path / "wrong"),
+    ]
+    completed = subprocess.run(command, capture_output=True, text=True, check=False)
+    assert completed.returncode == 2
+    assert "fixed repository input folder" in completed.stderr
+    assert not (tmp_path / "wrong").exists()
