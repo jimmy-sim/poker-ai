@@ -1,0 +1,11 @@
+{
+  "status": "prelaunch_failed_retained",
+  "exit_code": 1,
+  "head": "07c710ceff7e30fb3160aabc27d9770473ac77d3",
+  "source_fingerprint": "de618f63b4904b4c0fdfe4b105a42273a251114b4695555bda59ee7074384cca",
+  "command": "/private/tmp/poker-high-spr-env311/bin/python .../qualification/operator.py",
+  "cause": "External launcher basename operator.py shadowed Python standard library operator during import json -> re -> enum; ImportError: cannot import name IntEnum from partially initialized module enum.",
+  "qualification_tests_started": false,
+  "scientific_stage_started": false,
+  "correction": "Renamed unchanged helper to qualification_runner.py; source and protocol unchanged."
+}
