@@ -3,6 +3,7 @@
 # ruff: noqa: E402
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -53,7 +54,7 @@ def test_missing_source_pin_rejected_before_policy_load(
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((ROOT / relative).read_bytes())
     monkeypatch.setattr(
-        plan.subprocess,
+        subprocess,
         "check_output",
         lambda args, **_: (tmp_path / str(args[-1]).split(":", 1)[1]).read_bytes(),
     )

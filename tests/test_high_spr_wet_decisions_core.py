@@ -11,7 +11,7 @@ import pytest
 
 from poker_ai.abstraction.actions import ActionAbstraction
 from poker_ai.engine import Action, ActionKind, Observation
-from poker_ai.postflop.game import Spot
+from poker_ai.postflop.game import Spot, SpotState
 from poker_ai.postflop.tree import SpotTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,10 +68,18 @@ def _actions(*_: object) -> tuple[tuple[int, Action], ...]:
 def _tree_with_unreachable() -> SpotTree:
     base = _tree()
     dealer = _Dealer()
-    states = base.states + (
-        SimpleNamespace(actor=1, terminal=False, chance=False, dealer=dealer),
-        SimpleNamespace(actor=1, terminal=True, chance=False, dealer=dealer, payoff=7),
-        SimpleNamespace(actor=1, terminal=True, chance=False, dealer=dealer, payoff=-7),
+    states = cast(
+        tuple[SpotState, ...],
+        base.states
+        + (
+            SimpleNamespace(actor=1, terminal=False, chance=False, dealer=dealer),
+            SimpleNamespace(
+                actor=1, terminal=True, chance=False, dealer=dealer, payoff=7
+            ),
+            SimpleNamespace(
+                actor=1, terminal=True, chance=False, dealer=dealer, payoff=-7
+            ),
+        ),
     )
     return SpotTree(
         spot=base.spot,
