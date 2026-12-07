@@ -1,0 +1,54 @@
+{
+  "arm": "standard_dcfr_1p5_0_2_exact_turn_river",
+  "cpu_seconds": 14.938793,
+  "game": "medium_wet_oop_b",
+  "native_metrics": {
+    "exact_exploitability_chips": 6.184655459584576e-05,
+    "extra_information_gap_chips": 0.0,
+    "river_only_gain_exact_prefix_chips": 0.0,
+    "value_player_zero_chips": 18.00001687110605,
+    "within_partition_gain_chips": 6.184655459584576e-05
+  },
+  "peak_rss_bytes": 859684864,
+  "policy_receipt": {
+    "bytes": 29593,
+    "policy_sha256": "29e19141b7e787808ee774635990e69334fdce7c116bd5de4d9c14f4121141b1",
+    "sha256": "9a60a7f68384efabeca3039940b79e8cc4c7a7d458bfdb749f3913728fbe1ba2"
+  },
+  "reference_runtime": {
+    "license_bytes": 11358,
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "numba": "0.68.1",
+    "numpy": "2.4.6",
+    "open_spiel": "2.0.2",
+    "python": "3.11.17"
+  },
+  "returns": [
+    {
+      "error_chips": 0.0,
+      "observed_chips": -8.115971238378858,
+      "opponent": "passive",
+      "published_chips": -8.115971238378858,
+      "terminal_mass": 1.0
+    },
+    {
+      "error_chips": 3.552713678800501e-15,
+      "observed_chips": -18.000025426441194,
+      "opponent": "pressure",
+      "published_chips": -18.00002542644119,
+      "terminal_mass": 1.0000000000000002
+    },
+    {
+      "error_chips": 1.7763568394002505e-15,
+      "observed_chips": -15.114944903399476,
+      "opponent": "uniform",
+      "published_chips": -15.114944903399474,
+      "terminal_mass": 1.0
+    }
+  ],
+  "scalar_error_chips": 7.105427357601002e-15,
+  "score_blind": false,
+  "seconds": 15.412766708992422,
+  "source_fingerprint": "5e0f815b7895acc6d9ad4efd80cb41d4f26ce38a8f27e6776a843da9b416639f",
+  "tree_nodes": 133131
+}
