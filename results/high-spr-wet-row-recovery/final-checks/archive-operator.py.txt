@@ -1,0 +1,57 @@
+"""Preserve exact failed final qualification without rerunning its suite."""
+import gzip
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+root = Path('/private/tmp/poker-high-spr-wet-row-recovery')
+out = root / 'results/high-spr-wet-row-recovery/final-checks'
+head = '8801f968400c966c5f10559dd926e6a4b07b5304'
+fingerprint = '643c02eb736acb0d163316931ca7ee1d063d8cc5fb9829c519c344f570ccccd3'
+operator = json.loads((here / 'operator.json').read_text())
+base311 = json.loads((here / 'base311.json').read_text())
+base312 = json.loads((here / 'base312.json').read_text())
+ci = json.loads((here / 'report-head-ci.json').read_text())
+assert operator['head'] == head and operator['status'] == 'failed' and operator['failure'] == 'base312 failed 2'
+assert base311['status'] == 'passed' and base311['exit_code'] == 0
+assert base312['status'] == 'failed' and base312['exit_code'] == 2
+assert all(x['source_fingerprint'] == fingerprint and x['head'] == head for x in (base311, base312))
+assert ci['status'] == 'completed' and ci['conclusion'] == 'success' and ci['headSha'] == head and len(ci['jobs']) == 5 and all(j['conclusion'] == 'success' for j in ci['jobs'])
+for role, record in (('base311', base311), ('base312', base312)):
+    assert hashlib.sha256((here / f'{role}.log').read_bytes()).hexdigest() == record['log_sha256']
+assert not any((here / f'{role}.json').exists() for role in ('optional311','optional312','hooks'))
+assert not out.exists()
+out.mkdir(parents=True)
+for name in ('operator.json','base311.json','base312.json','optional-suites.json','report-head-ci.json'):
+    shutil.copyfile(here / name, out / name)
+for name in ('base311.log','base312.log'):
+    with (out / (name + '.gz')).open('xb') as target:
+        with gzip.GzipFile(fileobj=target, mode='wb', mtime=0, filename='') as zipped:
+            zipped.write((here / name).read_bytes())
+shutil.copyfile(here / 'report-head-ci.log.gz', out / 'report-head-ci.log.gz')
+shutil.copyfile(here / 'qualification_runner.py', out / 'qualification-runner.py.txt')
+shutil.copyfile(__file__, out / 'archive-operator.py.txt')
+result = {
+    'status': 'final_qualification_failed_inconclusive',
+    'head': head,
+    'source_fingerprint': fingerprint,
+    'hosted_report_head': ci['url'],
+    'base311': 'passed: 6135 passed, 73 skipped, 150 deselected',
+    'base312': 'failed: 1 failed, 6134 passed, 73 skipped, 150 deselected',
+    'earliest_failure': 'tests/test_public_allin_switch.py::test_own_launcher_accepts_existing_log_directory',
+    'exception': 'MemoryError: frozen peak RSS cap reached',
+    'historical_guard_cap_bytes': 1500000000,
+    'optional311': 'not_run_after_required_failure',
+    'optional312': 'not_run_after_required_failure',
+    'hooks': 'not_run_after_required_failure',
+    'retry': 'not_permitted_by_frozen_recovery_protocol',
+    'pr175_result': 'return_negative_unaudited_unchanged',
+    'pr177_result': 'inconclusive_archive_gate_unchanged',
+    'stored_row_audit': 'published_partial_evidence_not_fully_final_qualified',
+}
+(out / 'result.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+files = [{'file': p.name, 'bytes': p.stat().st_size, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.iterdir())]
+(out / 'manifest.json').write_text(json.dumps({'status': result['status'], 'source_fingerprint': fingerprint, 'files': files},indent=2,sort_keys=True)+'\n')
+print(len(files), 'failed final-check evidence members')
