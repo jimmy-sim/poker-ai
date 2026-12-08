@@ -1,0 +1,74 @@
+"""One operational watchdog for the published issue #184 audit, without score logic."""
+import json
+import os
+import pathlib
+import signal
+import subprocess
+import time
+
+ROOT = pathlib.Path('/private/tmp/poker-medium-fixed-audit-recovery')
+BASE = pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/medium-fixed-audit-recovery-stages')
+OUTPUT = BASE / 'audit-corrected-raw'
+LOG_DIR = BASE / 'audit-corrected-jobs'
+PYTHON = '/private/tmp/poker-medium-fixed-audit-env311/bin/python'
+COMMAND = [PYTHON, 'scripts/medium_fixed_audit_recovery/run.py', 'audit', '--output', str(OUTPUT), '--log-dir', str(LOG_DIR)]
+CAP_SECONDS = 900
+CAP_RSS_BYTES = 1_500_000_000
+
+def save_once(path, record):
+    with path.open('x') as stream:
+        json.dump(record, stream, indent=2, sort_keys=True)
+        stream.write('\n')
+
+def owned_children():
+    if not LOG_DIR.exists():
+        return []
+    return [json.loads(path.read_text())['pid'] for path in LOG_DIR.glob('audit-arm-*-launch.json')]
+
+def stop_owned(parent_pid):
+    for pid in [parent_pid, *owned_children()]:
+        try:
+            os.killpg(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+
+head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+if subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT).strip():
+    raise RuntimeError('audit requires clean exact published HEAD')
+if head != '055733ee0c43afb2f791c31986873ebf603c2cff':
+    raise RuntimeError('audit admission publication changed')
+if OUTPUT.exists() or LOG_DIR.exists():
+    raise RuntimeError('one-time audit output or job log directory already exists')
+preflight = json.loads((BASE / 'corrected-audit-preflight.json').read_text())
+if preflight.get('status') != 'passed' or preflight.get('source_head') != head or preflight.get('executable') != PYTHON:
+    raise RuntimeError('exact optional child preflight missing or changed')
+started = time.monotonic()
+launch = {'owner': 'active Codex session', 'source_head': head, 'command': COMMAND, 'cwd': str(ROOT), 'python': PYTHON, 'output': str(OUTPUT), 'log_dir': str(LOG_DIR), 'cap_seconds': CAP_SECONDS, 'cap_rss_bytes': CAP_RSS_BYTES, 'operator_pid': os.getpid(), 'started_unix': time.time()}
+with (BASE / 'corrected-audit-operator.log').open('x') as stream:
+    child = subprocess.Popen(COMMAND, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+    launch['parent_pid'] = child.pid
+    save_once(BASE / 'corrected-audit-operator-launch.json', launch)
+    maximum_rss = 0
+    reason = None
+    try:
+        while child.poll() is None:
+            if time.monotonic() - started >= CAP_SECONDS:
+                reason = 'whole 900-second wall cap reached'
+                break
+            reading = subprocess.run(['ps', '-o', 'rss=', '-p', str(child.pid)], capture_output=True, text=True, check=False)
+            if reading.returncode == 0 and reading.stdout.strip():
+                maximum_rss = max(maximum_rss, int(reading.stdout.strip()) * 1024)
+                if maximum_rss >= CAP_RSS_BYTES:
+                    reason = 'parent strict RSS cap reached'
+                    break
+            time.sleep(0.1)
+    except BaseException as error:
+        reason = f'operator interrupted: {type(error).__name__}: {error}'
+    if reason is not None:
+        stop_owned(child.pid)
+    child.wait()
+    finished = {'parent_pid': child.pid, 'returncode': child.returncode, 'wall_seconds': time.monotonic() - started, 'sampled_parent_peak_rss_bytes': maximum_rss, 'ended_unix': time.time(), 'reason': reason, 'output': str(OUTPUT), 'log': str(BASE / 'corrected-audit-operator.log')}
+    save_once(BASE / 'corrected-audit-operator-finished.json', finished)
+    print(json.dumps(finished), flush=True)
+    if reason is not None or child.returncode != 0:
+        raise SystemExit(1)

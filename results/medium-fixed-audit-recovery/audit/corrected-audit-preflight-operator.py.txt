@@ -1,0 +1,49 @@
+"""One exact child-interpreter/package check before any corrected policy audit."""
+import json
+import pathlib
+import subprocess
+import time
+import os
+
+ROOT=pathlib.Path('/private/tmp/poker-medium-fixed-audit-recovery')
+BASE=pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/medium-fixed-audit-recovery-stages')
+PYTHON='/private/tmp/poker-medium-fixed-audit-env311/bin/python'
+HEAD='055733ee0c43afb2f791c31986873ebf603c2cff'
+CODE=r'''import importlib.metadata as m,inspect,json,pathlib,sys,numpy
+root=pathlib.Path.cwd()
+assert pathlib.Path(sys.executable)==pathlib.Path('/private/tmp/poker-medium-fixed-audit-env311/bin/python')
+assert pathlib.Path(sys.prefix)==pathlib.Path('/private/tmp/poker-medium-fixed-audit-env311')
+assert sys.version.split()[0]=='3.11.17' and numpy.__version__=='2.4.6'
+sys.path.insert(0,str(root/'scripts'))
+import pyspiel,poker_ai
+from medium_fixed_audit_recovery.audit import audit_arm
+from river_generalization.native import installed_reference
+assert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(root/'src')
+assert pathlib.Path(inspect.getfile(audit_arm)).resolve().is_relative_to(root/'scripts/medium_fixed_audit_recovery')
+ref=installed_reference()
+assert ref['open_spiel']=='2.0.2' and ref['license_sha256']=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+print(json.dumps({'executable':sys.executable,'python':sys.version.split()[0],'numpy':numpy.__version__,'numba':m.version('numba'),'open_spiel':m.version('open-spiel'),'license_sha256':ref['license_sha256'],'source':poker_ai.__file__,'audit_source':inspect.getfile(audit_arm),'pyspiel':pyspiel.__file__,'policy_loaded':False,'solver_calculated':False}))'''
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()==HEAD
+assert not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT)
+assert not (BASE/'corrected-audit-preflight.json').exists()
+command=[PYTHON,'-c',CODE]
+start=time.time()
+with (BASE/'corrected-audit-preflight.log').open('x') as log:
+ child=subprocess.Popen(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+ (BASE/'corrected-audit-preflight-launch.json').write_text(json.dumps({'owner':'active Codex session','command':command,'cwd':str(ROOT),'source_head':HEAD,'child_pid':child.pid,'started_unix':start,'timeout_seconds':30,'log':str(BASE/'corrected-audit-preflight.log')},indent=2)+'\n')
+ try:
+  code=child.wait(timeout=30)
+ except subprocess.TimeoutExpired:
+  import signal
+  os.killpg(child.pid,signal.SIGTERM)
+  child.wait()
+  code=124
+raw=(BASE/'corrected-audit-preflight.log').read_text()
+result={'status':'passed' if code==0 else 'failed_retained','source_head':HEAD,'executable':PYTHON,'child_pid':child.pid,'exit_code':code,'wall_seconds':time.time()-start,'log':str(BASE/'corrected-audit-preflight.log')}
+if code==0:
+ result['runtime']=json.loads(raw)
+else:
+ result['failure_log']=raw
+(BASE/'corrected-audit-preflight.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'status':result['status'],'child_pid':child.pid,'exit_code':code,'wall_seconds':result['wall_seconds'],'executable':PYTHON}))
+raise SystemExit(code)
