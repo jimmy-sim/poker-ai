@@ -1,0 +1,87 @@
+{
+  "action_abstraction": {
+    "fractions": [
+      [
+        1,
+        1
+      ]
+    ],
+    "include_all_in": true,
+    "include_minimum": false
+  },
+  "actor": 0,
+  "blinds": [
+    1,
+    2
+  ],
+  "board": [
+    "Ah",
+    "9c",
+    "6s",
+    "2h"
+  ],
+  "button": 1,
+  "hero": 0,
+  "max_tree_nodes": 200000,
+  "name": "high_dry_oop_b",
+  "pot": 4,
+  "prefix_actions": [
+    {
+      "kind": "call"
+    },
+    {
+      "kind": "check"
+    },
+    {
+      "kind": "check"
+    },
+    {
+      "kind": "check"
+    }
+  ],
+  "range_conditioning": "product_weights_conditioned_on_card_removal",
+  "ranges": [
+    [
+      {
+        "cards": [
+          "4c",
+          "6c"
+        ],
+        "weight": 3
+      },
+      {
+        "cards": [
+          "Ad",
+          "4d"
+        ],
+        "weight": 2
+      }
+    ],
+    [
+      {
+        "cards": [
+          "7d",
+          "Ac"
+        ],
+        "weight": 2
+      },
+      {
+        "cards": [
+          "8c",
+          "6h"
+        ],
+        "weight": 3
+      }
+    ]
+  ],
+  "schema_version": 1,
+  "stacks": [
+    198,
+    198
+  ],
+  "starting_stacks": [
+    200,
+    200
+  ],
+  "texture": "dry"
+}

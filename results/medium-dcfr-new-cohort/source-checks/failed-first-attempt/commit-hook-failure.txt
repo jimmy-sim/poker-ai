@@ -1,0 +1,4 @@
+2026-12-08 source commit attempt on PR #187, before publication.
+Command: git -c user.name=Codex -c user.email=codex@users.noreply.github.com commit -m "Implement isolated medium DCFR new-cohort qualification and audit adapters"
+Exit: 1. Ruff lint and Ruff format hooks both failed before code checks because ambient uv reported 0.13.9 while pyproject.toml requires exactly 0.13.5. The hook repeated: error: Required uv version `==0.13.5` does not match the running version `0.13.9`.
+No commit was created; staged content remained intact. This is an interpreter/launcher environment mismatch, not a test result or scientific outcome. Correction: set PATH to the separately verified uv 0.13.5 launcher and retain all hooks.
