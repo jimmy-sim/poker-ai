@@ -126,6 +126,7 @@ def test_child_preflight_rejects_wrong_source_import(
 
 
 def test_child_preflight_real_optional_runtime() -> None:
+    pytest.importorskip("pyspiel", reason="OpenSpiel belongs to the optional suite")
     if sys.version_info[:2] != (3, 11):
         with pytest.raises(ArithmeticError, match="runtime/license changed"):
             check_runtime(ROOT)
