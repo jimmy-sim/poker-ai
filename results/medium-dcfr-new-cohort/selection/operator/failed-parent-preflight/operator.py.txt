@@ -1,0 +1,67 @@
+"""Own one frozen PR187 first-eligible selection with durable PID/log records."""
+from __future__ import annotations
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+ROOT=Path('/private/tmp/poker-medium-dcfr-new-cohort')
+STAGE=Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/medium-dcfr-new-cohort-stages/selection-attempt-1')
+PYTHON=Path('/private/tmp/poker-medium-dcfr-new-cohort-env311/bin/python')
+OUTPUT=ROOT/'results/medium-dcfr-new-cohort/selection'
+HEAD='fc774fa363853435e1af09be8c4b2c2054c80c88'
+FINGERPRINT='670d13e1316bfddf1ac777a7cf513c07f33ee2e5e1a4ecd7d7fd377e602bf45b'
+CAP=900
+RSS_CAP=1_500_000_000
+
+def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
+def save(path,value):
+    with path.open('x') as stream:
+        stream.write(json.dumps(value,sort_keys=True,indent=2)+'\n');stream.flush();os.fsync(stream.fileno())
+assert not STAGE.exists() and not OUTPUT.exists()
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()==HEAD
+assert not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT)
+assert hashlib.sha256((ROOT/'uv.lock').read_bytes()).hexdigest()=='db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c'
+assert PYTHON.is_file()
+preflight=subprocess.run([str(PYTHON),'-c',"import sys,numpy,poker_ai;from importlib.metadata import version;print(sys.executable,sys.version.split()[0],numpy.__version__,version('numba'),poker_ai.__file__)"] ,cwd=ROOT,capture_output=True,text=True,check=True)
+assert str(PYTHON) in preflight.stdout and '3.11.17 2.4.6 0.68.1' in preflight.stdout and str(ROOT/'src/poker_ai/__init__.py') in preflight.stdout
+sys.path.insert(0,str(ROOT/'scripts'))
+from medium_dcfr_new_cohort.gate import require_source,source_fingerprint
+assert source_fingerprint(ROOT)==FINGERPRINT
+require_source(ROOT,FINGERPRINT)
+STAGE.mkdir(parents=True,exist_ok=False)
+command=[str(PYTHON),str(ROOT/'scripts/select_medium_dcfr_new_cohort.py'),'select','--output',str(OUTPUT)]
+record={'owner':'active Codex session','stage':'selection','status':'running','source_head':HEAD,'source_fingerprint':FINGERPRINT,'command':command,'python_preflight':preflight.stdout.strip(),'parent_pid':os.getpid(),'start_utc':now(),'wall_cap_seconds':CAP,'inner_deadline_seconds':780,'rss_cap_bytes':RSS_CAP,'log':str(STAGE/'selection.log'),'output':str(OUTPUT)}
+start=time.monotonic()
+with (STAGE/'selection.log').open('x') as stream:
+    child=subprocess.Popen(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+    record['child_pid']=child.pid
+    record['deadline_utc']=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=CAP)).isoformat()
+    save(STAGE/'launch.json',record)
+    peak=0
+    error=None
+    try:
+        while child.poll() is None:
+            if time.monotonic()-start>=CAP:
+                raise TimeoutError('selection whole wall cap reached')
+            observed=subprocess.run(['ps','-o','rss=','-p',str(child.pid)],capture_output=True,text=True,check=False)
+            if observed.returncode==0 and observed.stdout.strip():
+                peak=max(peak,int(observed.stdout.strip())*1024)
+                if peak>=RSS_CAP: raise MemoryError('selection strict RSS cap reached')
+            time.sleep(0.2)
+    except BaseException as exc:
+        error={'type':type(exc).__name__,'reason':str(exc)}
+        if child.poll() is None:
+            os.killpg(child.pid,signal.SIGTERM)
+            child.wait()
+    finally:
+        record.update(status='completed' if child.returncode==0 and error is None else 'failed_retained',returncode=child.returncode,wall_seconds=time.monotonic()-start,sampled_peak_rss_bytes=peak,error=error,finish_utc=now())
+        save(STAGE/'finished.json',record)
+if record['status']!='completed':
+    raise SystemExit(f"selection failed and evidence retained: {record['error']}, child code {record['returncode']}")
+print(json.dumps({'status':'completed','source_head':HEAD,'output':str(OUTPUT),'wall_seconds':record['wall_seconds'],'sampled_peak_rss_bytes':peak}))

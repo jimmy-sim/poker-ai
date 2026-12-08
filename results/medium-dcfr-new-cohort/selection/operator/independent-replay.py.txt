@@ -1,0 +1,75 @@
+"""Read-only replay of PR187's one completed selection stream; never draw anew."""
+import hashlib
+import json
+from pathlib import Path
+import numpy as np
+from numpy.random import Generator, PCG64
+from medium_dcfr_new_cohort.plan import GAMES, SELECTION_SEED, contract
+from medium_dcfr_new_cohort.selection import forbidden_signatures
+from river_generalization.selection import rank_signature, texture_matches
+from poker_ai.cards import format_card
+
+root = Path.cwd()
+folder = root / 'results/medium-dcfr-new-cohort/selection'
+events = [json.loads(x) for x in (folder/'events.jsonl').read_text().splitlines()]
+result = json.loads((folder/'result.json').read_text())
+rng = Generator(PCG64(SELECTION_SEED))
+forbidden = forbidden_signatures(contract(root))
+current = None
+draws = 0
+selected = []
+for event in events:
+    kind = event['kind']
+    if kind == 'board_draw':
+        board = [int(x) for x in rng.choice(52, 4, replace=False)]
+        signature = rank_signature(board)
+        texture = 'dry' if '_dry_' in event['stratum'] else 'wet'
+        reason = ('duplicate_rank' if len({c//4 for c in board}) != 4 else
+                  'texture' if not texture_matches(board, texture) else
+                  'excluded_signature' if signature in forbidden else 'selected')
+        assert event['board'] == [format_card(x) for x in board]
+        assert event['signature'] == [list(signature[0]), signature[1]]
+        assert event['reason'] == reason
+        forbidden.add(signature)
+        draws += 1
+        if reason == 'selected':
+            current = (event['stratum'], board, signature)
+    elif kind == 'candidate_saved':
+        assert current is not None and event['stratum'] == current[0]
+        board = current[1]
+        available = np.array([c for c in range(52) if c not in board])
+        holes = [int(x) for x in rng.choice(available, 20, replace=False)]
+        weights = [int(x) for x in rng.integers(1, 4, size=10)]
+        raw = (folder/event['file']).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == event['sha256']
+        spot = json.loads(raw)
+        assert spot['board'] == [format_card(x) for x in board]
+        expected = [
+            [[format_card(holes[10*seat+2*combo+offset]) for offset in (0, 1)],
+             weights[5*seat+combo]]
+            for seat in range(2) for combo in range(5)
+        ]
+        observed = [[row['cards'], row['weight']] for seat in spot['ranges'] for row in seat]
+        assert observed == expected
+    elif kind == 'candidate_selected':
+        assert current is not None and event['name'] == current[0]
+        assert event['board_signature'] == [list(current[2][0]), current[2][1]]
+        selected.append(event['name'])
+        current = None
+    else:
+        raise AssertionError(kind)
+assert selected == list(GAMES) == [r['name'] for r in result['selected']]
+assert draws == sum(r['board_draws'] for r in result['selected'])
+record = {
+    'status': 'passed',
+    'method': 'PCG64 stream replay; board rejection, within-study exclusions, twenty disjoint cards, ten weight draws and every saved byte matched',
+    'draws': draws,
+    'selected': selected,
+    'event_count': len(events),
+    'source_head': result['head'],
+    'selection_seed': SELECTION_SEED,
+    'policy_score_or_reference_read': False,
+}
+with (folder/'independent-replay.json').open('x') as stream:
+    stream.write(json.dumps(record, sort_keys=True, indent=2)+'\n')
+print(json.dumps(record))
