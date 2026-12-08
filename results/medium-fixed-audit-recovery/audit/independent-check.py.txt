@@ -1,0 +1,58 @@
+"""Independent saved-number arithmetic for the fixed corrected PR #185 audit."""
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT=Path(sys.argv[1]) if len(sys.argv)==3 else Path(__file__).resolve().parents[3]
+AUDIT=Path(sys.argv[2]) if len(sys.argv)==3 else Path(__file__).resolve().parent
+PUBLISHED=ROOT/'results/medium-fixed-audit-recovery/input/results/medium-fixed-opponent-transfer/returns/summary.json'
+result=json.loads((AUDIT/'result.json').read_bytes())
+published=json.loads(PUBLISHED.read_bytes())
+outer=json.loads((AUDIT/'corrected-audit-operator-finished.json').read_bytes())
+assert result['status']=='independently_corroborated'
+assert result['original_pr171_status']=='inconclusive_final_audit_unchanged'
+assert result['reference_comparison_only'] is True
+assert result['source_fingerprint']=='0fa8b1acc5708ed692917e554699636ac2059a37e44882d074eec60652a75ae2'
+assert outer['returncode']==0 and outer['reason'] is None and outer['wall_seconds']<900
+assert result['whole_wall_seconds']<780 and result['parent_peak_rss_bytes']<1_500_000_000
+styles=('passive','pressure','uniform')
+games=('medium_dry_oop_a','medium_wet_oop_a','medium_dry_oop_b','medium_wet_oop_b')
+max_root=max_pair=max_native=0.0
+roots=0
+native=0
+max_child=0
+max_arm_seconds=0.0
+for index in range(8):
+ arm=json.loads((AUDIT/f'arm{index:02d}'/'result.json').read_bytes())
+ assert arm['status']=='completed' and arm['index']==index and arm['game']==games[index//2]
+ assert len(arm['rows'])==3 and arm['seconds']<90 and arm['peak_rss_bytes']<1_500_000_000
+ max_child=max(max_child,arm['peak_rss_bytes']);max_arm_seconds=max(max_arm_seconds,arm['seconds'])
+ native_error=arm['rows'][0]['native_max_error_chips'];assert native_error<1e-9
+ assert all(row['native_max_error_chips']==native_error for row in arm['rows'])
+ max_native=max(max_native,native_error);native+=1
+ for style_index,style in enumerate(styles):
+  row=arm['rows'][style_index]
+  assert row['opponent']==style and row['index']==index
+  fixed=json.loads((AUDIT/f'arm{index:02d}'/(style+'.json')).read_bytes());assert fixed==row
+  old=published['cells'][3*(index//2)+style_index]
+  target=old['signed_chips' if index%2==0 else 'candidate_chips']
+  max_root=max(max_root,abs(row['forward_chips']-target))
+  roots+=1
+assert len(result['cells'])==len(published['cells'])==12
+for current,old in zip(result['cells'],published['cells'],strict=True):
+ assert current['game']==old['game'] and current['opponent']==old['opponent']
+ max_pair=max(max_pair,abs(current['difference_chips']-old['difference_chips']))
+ assert abs((current['candidate_chips']-current['signed_chips'])-current['difference_chips'])<1e-12
+ assert abs(current['difference_chips']/36-current['difference_initial_pots'])<1e-12
+mean=math.fsum(x['difference_initial_pots'] for x in result['cells'])/12
+mean_gap=abs(mean-published['equal_weight_mean_difference_pots'])
+assert roots==24 and native==8 and max_root<1e-9 and max_pair<1e-9 and mean_gap<1e-9/36
+summary={'status':'independent_arithmetic_passed','source_head':'055733ee0c43afb2f791c31986873ebf603c2cff','roots':roots,'native_scalars':native,'cells':len(result['cells']),'max_root_gap_chips':max_root,'max_paired_gap_chips':max_pair,'max_native_error_chips':max_native,'mean_difference_initial_pots':mean,'mean_gap_initial_pots':mean_gap,'positive_cells':sum(x['difference_chips']>0 for x in result['cells']),'negative_cells':sum(x['difference_chips']<0 for x in result['cells']),'max_child_peak_rss_bytes':max_child,'max_arm_seconds':max_arm_seconds,'whole_wall_seconds':result['whole_wall_seconds'],'outer_wall_seconds':outer['wall_seconds']}
+output=AUDIT/'independent-check.json'
+rendered=json.dumps(summary,sort_keys=True,indent=2)+'\n'
+if output.exists():
+ assert output.read_text()==rendered
+else:
+ output.write_text(rendered)
+print(json.dumps(summary,sort_keys=True))

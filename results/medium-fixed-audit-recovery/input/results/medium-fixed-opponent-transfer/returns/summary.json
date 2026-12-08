@@ -1,0 +1,3364 @@
+{
+  "cells": [
+    {
+      "candidate_chips": 36.44298790347737,
+      "component_sum_chips": 0.5514876284535278,
+      "decision_rows": 4170,
+      "difference_chips": 0.551487628453529,
+      "difference_initial_pots": 0.015319100790375807,
+      "game": "medium_dry_oop_a",
+      "opponent": "passive",
+      "signed_chips": 35.891500275023844,
+      "street_components_chips": {
+        "river": 0.30708641648879015,
+        "turn": 0.24440121196473769
+      },
+      "terminal_mass_candidate": 1.00000000000001,
+      "terminal_mass_signed": 1.000000000000005,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.17699610926475084,
+            0.8229891006104868,
+            1.4790124762305878e-05
+          ],
+          "component_chips": 0.3000555570122418,
+          "conditional_action_values": [
+            23.32814933714338,
+            36.13268934954708,
+            69.42148760330603
+          ],
+          "hand": [
+            "3s",
+            "5s"
+          ],
+          "info": 4026,
+          "pot": 36,
+          "reach": 0.24999999999999936,
+          "signed_probabilities": [
+            0.2715626474143863,
+            0.7281023708624259,
+            0.0003349817231878182
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 108,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 146,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c",
+            "As"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.25586421289589045,
+            0.2741050818941692,
+            0.4700307052099403
+          ],
+          "component_chips": 0.06315252404197479,
+          "conditional_action_values": [
+            14.727272727272727,
+            44.18181818181819,
+            54.54545454545455
+          ],
+          "hand": [
+            "3s",
+            "5s"
+          ],
+          "info": 4812,
+          "pot": 108,
+          "reach": 0.004676074435286857,
+          "signed_probabilities": [
+            0.6339912073784579,
+            0.12445953553831869,
+            0.2415492570832234
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 108,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 146,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c",
+            "Jc"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.9347210795478589,
+            0.05537600526416585,
+            0.009902915187975283
+          ],
+          "component_chips": 0.06312147719810578,
+          "conditional_action_values": [
+            -34.36363636363636,
+            -103.09090909090908,
+            -127.27272727272725
+          ],
+          "hand": [
+            "6s",
+            "Tc"
+          ],
+          "info": 3762,
+          "pot": 108,
+          "reach": 0.005495093247834721,
+          "signed_probabilities": [
+            0.7939585016221709,
+            0.12117928983700424,
+            0.08486220854082485
+          ],
+          "street": "river"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.19888838073611856,
+            0.8011060791469313,
+            5.540116950098747e-06
+          ],
+          "component_chips": -0.17101206632544017,
+          "conditional_action_values": [
+            3.923001722347247,
+            -22.882475211308414,
+            -46.280991735537015
+          ],
+          "hand": [
+            "8h",
+            "Js"
+          ],
+          "info": 1,
+          "pot": 36,
+          "reach": 0.16666666666666743,
+          "signed_probabilities": [
+            0.2373427364967146,
+            0.7624502170907661,
+            0.0002070464125192412
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 108,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 146,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c",
+            "2h"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.9044186674245067,
+            0.09325791966717212,
+            0.0023234129083211917
+          ],
+          "component_chips": -0.03397308582256261,
+          "conditional_action_values": [
+            34.36363636363636,
+            103.0909090909091,
+            127.27272727272728
+          ],
+          "hand": [
+            "3s",
+            "5s"
+          ],
+          "info": 4074,
+          "pot": 108,
+          "reach": 0.004676074435286857,
+          "signed_probabilities": [
+            0.8049416659382557,
+            0.175014274096115,
+            0.020044059965629277
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c",
+            "Qh"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.9772690640304691,
+            0.0023563166132903237,
+            0.020374619356240638
+          ],
+          "component_chips": -0.02883750109640455,
+          "conditional_action_values": [
+            9.999999999999998,
+            29.999999999999993,
+            111.11111111111107
+          ],
+          "hand": [
+            "2h",
+            "Ad"
+          ],
+          "info": 2268,
+          "pot": 36,
+          "reach": 0.0014429250866708969,
+          "signed_probabilities": [
+            0.7558961714196651,
+            0.03191839905178452,
+            0.2121854295285504
+          ],
+          "street": "river"
+        }
+      ]
+    },
+    {
+      "candidate_chips": 43.32046804590298,
+      "component_sum_chips": 9.087719857905107,
+      "decision_rows": 4170,
+      "difference_chips": 9.087719857905107,
+      "difference_initial_pots": 0.2524366627195863,
+      "game": "medium_dry_oop_a",
+      "opponent": "pressure",
+      "signed_chips": 34.23274818799787,
+      "street_components_chips": {
+        "river": 0.0,
+        "turn": 9.087719857905107
+      },
+      "terminal_mass_candidate": 1.0000000000000007,
+      "terminal_mass_signed": 0.999999999999991,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.2799662226232564,
+            0.7200337773767437
+          ],
+          "component_chips": 7.468651974953608,
+          "conditional_action_values": [
+            -17.99999999999999,
+            69.42148760330603
+          ],
+          "hand": [
+            "3s",
+            "5s"
+          ],
+          "info": 4049,
+          "pot": 218,
+          "reach": 0.24999999999999936,
+          "signed_probabilities": [
+            0.6216969425965542,
+            0.3783030574034457
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.47436495970983317,
+            0.5256350402901668
+          ],
+          "component_chips": 1.618151412563066,
+          "conditional_action_values": [
+            -17.999999999999982,
+            19.00826446280979
+          ],
+          "hand": [
+            "2h",
+            "Ad"
+          ],
+          "info": 1619,
+          "pot": 218,
+          "reach": 0.08333333333333372,
+          "signed_probabilities": [
+            0.9990536267579729,
+            0.0009463732420270356
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            2.1675860482890457e-07,
+            0.9999997832413953
+          ],
+          "component_chips": 0.0004740993147861896,
+          "conditional_action_values": [
+            -17.99999999999999,
+            157.85123966942206
+          ],
+          "hand": [
+            "Ac",
+            "As"
+          ],
+          "info": 2453,
+          "pot": 218,
+          "reach": 0.24999999999999936,
+          "signed_probabilities": [
+            1.1000858066929194e-05,
+            0.9999889991419331
+          ],
+          "street": "turn"
+        }
+      ],
+      "top_unfavorable": []
+    },
+    {
+      "candidate_chips": 31.69025441935896,
+      "component_sum_chips": 1.0960416329977027,
+      "decision_rows": 4170,
+      "difference_chips": 1.0960416329977036,
+      "difference_initial_pots": 0.03044560091660288,
+      "game": "medium_dry_oop_a",
+      "opponent": "uniform",
+      "signed_chips": 30.594212786361258,
+      "street_components_chips": {
+        "river": -0.04373257161152821,
+        "turn": 1.139774204609231
+      },
+      "terminal_mass_candidate": 1.0000000000000029,
+      "terminal_mass_signed": 0.9999999999998945,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.2799662226232564,
+            0.7200337773767437
+          ],
+          "component_chips": 2.489550658317868,
+          "conditional_action_values": [
+            -17.999999999999982,
+            69.42148760330537
+          ],
+          "hand": [
+            "3s",
+            "5s"
+          ],
+          "info": 4049,
+          "pot": 218,
+          "reach": 0.08333333333333372,
+          "signed_probabilities": [
+            0.6216969425965542,
+            0.3783030574034457
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.47436495970983317,
+            0.5256350402901668
+          ],
+          "component_chips": 0.5393838041876869,
+          "conditional_action_values": [
+            -18.00000000000002,
+            19.008264462809947
+          ],
+          "hand": [
+            "2h",
+            "Ad"
+          ],
+          "info": 1619,
+          "pot": 218,
+          "reach": 0.027777777777777672,
+          "signed_probabilities": [
+            0.9990536267579729,
+            0.0009463732420270356
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.663207857109361,
+            0.11748457352397984,
+            0.10099311832697057,
+            0.11831445103968864
+          ],
+          "component_chips": 0.18363276135356715,
+          "conditional_action_values": [
+            -18.00000000000002,
+            -22.841994862449496,
+            -5.252908064324132,
+            3.8595041322313963
+          ],
+          "hand": [
+            "8h",
+            "Js"
+          ],
+          "info": 31,
+          "pot": 72,
+          "reach": 0.055555555555555344,
+          "signed_probabilities": [
+            0.9984588044725488,
+            0.0012148941097881614,
+            0.00020147095031390643,
+            0.00012483046734921899
+          ],
+          "street": "turn"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.467009139739395,
+            0.18425445116883918,
+            0.1594319153100306,
+            0.18930449378173522
+          ],
+          "component_chips": -1.74977280733923,
+          "conditional_action_values": [
+            -17.999999999999982,
+            27.184778914315824,
+            61.06000512446493,
+            61.71074380165246
+          ],
+          "hand": [
+            "3s",
+            "5s"
+          ],
+          "info": 4041,
+          "pot": 72,
+          "reach": 0.08333333333333372,
+          "signed_probabilities": [
+            0.24383032203578692,
+            0.08810821778843678,
+            0.33157067626844333,
+            0.3364907839073329
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.34338356432603134,
+            0.16601875446799907,
+            0.31157133895195155,
+            0.179026342254018
+          ],
+          "component_chips": -0.2860578753960314,
+          "conditional_action_values": [
+            -18.00000000000002,
+            -7.649197735192077,
+            20.966101241643777,
+            36.504132231405165
+          ],
+          "hand": [
+            "2h",
+            "Ad"
+          ],
+          "info": 1611,
+          "pot": 72,
+          "reach": 0.027777777777777672,
+          "signed_probabilities": [
+            0.24130700057139146,
+            0.0355423613322361,
+            0.37763365109461483,
+            0.3455169870017576
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "4h",
+            "9s",
+            "Qc",
+            "3c"
+          ],
+          "call_amount": 38,
+          "candidate_probabilities": [
+            0.9999527288277248,
+            4.727117227529097e-05
+          ],
+          "component_chips": -0.2658684772497833,
+          "conditional_action_values": [
+            -161.99999999999957,
+            -52.892561983470856
+          ],
+          "hand": [
+            "6s",
+            "Tc"
+          ],
+          "info": 3250,
+          "pot": 362,
+          "reach": 0.002868121087812489,
+          "signed_probabilities": [
+            0.15035174348444236,
+            0.8496482565155576
+          ],
+          "street": "turn"
+        }
+      ]
+    },
+    {
+      "candidate_chips": 9.741757893800065,
+      "component_sum_chips": 0.7854530155985899,
+      "decision_rows": 4170,
+      "difference_chips": 0.7854530155985913,
+      "difference_initial_pots": 0.02181813932218309,
+      "game": "medium_wet_oop_a",
+      "opponent": "passive",
+      "signed_chips": 8.956304878201474,
+      "street_components_chips": {
+        "river": -0.24701818137948167,
+        "turn": 1.0324711969780715
+      },
+      "terminal_mass_candidate": 1.0000000000000058,
+      "terminal_mass_signed": 1.0000000000000113,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.6993231797007753,
+            0.30067456505040374,
+            2.255248821006454e-06
+          ],
+          "component_chips": 0.5652741059458254,
+          "conditional_action_values": [
+            -25.397107433845328,
+            -73.29630917708748,
+            -112.1212121212119
+          ],
+          "hand": [
+            "4d",
+            "As"
+          ],
+          "info": 3228,
+          "pot": 36,
+          "reach": 0.1818181818181816,
+          "signed_probabilities": [
+            0.6344786529488129,
+            0.3654416540333895,
+            7.969301779768628e-05
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.36074087232135515,
+            0.6392498530406838,
+            9.27463796092423e-06
+          ],
+          "component_chips": 0.4602496938835863,
+          "conditional_action_values": [
+            -10.899724172958352,
+            -96.62763664403414,
+            -115.15151515151496
+          ],
+          "hand": [
+            "5c",
+            "Js"
+          ],
+          "info": 1,
+          "pot": 36,
+          "reach": 0.1818181818181816,
+          "signed_probabilities": [
+            0.3312717088076254,
+            0.6684467492721139,
+            0.0002815419202606194
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 108,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 146,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s",
+            "Qc"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.2879544109707368,
+            0.663668123956307,
+            0.048377465072956226
+          ],
+          "component_chips": 0.06986271922553738,
+          "conditional_action_values": [
+            -54.0,
+            -162.0,
+            -200.0
+          ],
+          "hand": [
+            "5c",
+            "Js"
+          ],
+          "info": 1213,
+          "pot": 108,
+          "reach": 0.0026415283183499334,
+          "signed_probabilities": [
+            0.17186467997329544,
+            0.41370129191712124,
+            0.41443402810958335
+          ],
+          "street": "river"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 108,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 146,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s",
+            "8s"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.7008007407735579,
+            0.295283737552932,
+            0.003915521673510034
+          ],
+          "component_chips": -0.17048667229860484,
+          "conditional_action_values": [
+            40.50000000000001,
+            121.50000000000003,
+            150.0
+          ],
+          "hand": [
+            "3d",
+            "3s"
+          ],
+          "info": 4416,
+          "pot": 108,
+          "reach": 0.004136590176373979,
+          "signed_probabilities": [
+            0.23546113937394564,
+            0.6370516476036595,
+            0.12748721302239485
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 108,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 146,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s",
+            "3c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.27264003699805334,
+            0.6612704263900684,
+            0.06608953661187818
+          ],
+          "component_chips": -0.08493078142641167,
+          "conditional_action_values": [
+            42.0,
+            126.0,
+            155.55555555555554
+          ],
+          "hand": [
+            "8h",
+            "Jd"
+          ],
+          "info": 1662,
+          "pot": 108,
+          "reach": 0.005827641629167009,
+          "signed_probabilities": [
+            0.1853602151074554,
+            0.5035107862661321,
+            0.3111289986264125
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 108,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 146,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s",
+            "3h"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.27264003699805334,
+            0.6612704263900684,
+            0.06608953661187818
+          ],
+          "component_chips": -0.08493078142641167,
+          "conditional_action_values": [
+            42.0,
+            126.0,
+            155.55555555555554
+          ],
+          "hand": [
+            "8h",
+            "Jd"
+          ],
+          "info": 1698,
+          "pot": 108,
+          "reach": 0.005827641629167009,
+          "signed_probabilities": [
+            0.1853602151074554,
+            0.5035107862661321,
+            0.3111289986264125
+          ],
+          "street": "river"
+        }
+      ]
+    },
+    {
+      "candidate_chips": 22.283458394093305,
+      "component_sum_chips": 4.9403702278353405,
+      "decision_rows": 4170,
+      "difference_chips": 4.94037022783532,
+      "difference_initial_pots": 0.13723250632875889,
+      "game": "medium_wet_oop_a",
+      "opponent": "pressure",
+      "signed_chips": 17.343088166257985,
+      "street_components_chips": {
+        "river": 0.0,
+        "turn": 4.9403702278353405
+      },
+      "terminal_mass_candidate": 1.0000000000000075,
+      "terminal_mass_signed": 1.0000000000000013,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.5681620210712248,
+            0.4318379789287751
+          ],
+          "component_chips": 5.049951089100992,
+          "conditional_action_values": [
+            -17.999999999999975,
+            35.35353535353571
+          ],
+          "hand": [
+            "3d",
+            "3s"
+          ],
+          "info": 4049,
+          "pot": 218,
+          "reach": 0.2727272727272721,
+          "signed_probabilities": [
+            0.9152146990991789,
+            0.08478530090082106
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.9999997832413952,
+            2.1675860482890584e-07
+          ],
+          "component_chips": 0.00019048938223379056,
+          "conditional_action_values": [
+            -18.000000000000107,
+            -115.15151515151496
+          ],
+          "hand": [
+            "5c",
+            "Js"
+          ],
+          "info": 47,
+          "pot": 218,
+          "reach": 0.1818181818181816,
+          "signed_probabilities": [
+            0.999988999141933,
+            1.1000858066929225e-05
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.9999997832413952,
+            2.1675860482890584e-07
+          ],
+          "component_chips": 0.00018454772963759198,
+          "conditional_action_values": [
+            -18.000000000000107,
+            -112.1212121212119
+          ],
+          "hand": [
+            "4d",
+            "As"
+          ],
+          "info": 3251,
+          "pot": 218,
+          "reach": 0.1818181818181816,
+          "signed_probabilities": [
+            0.999988999141933,
+            1.1000858066929225e-05
+          ],
+          "street": "turn"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.003236123390345239,
+            0.9967638766096548
+          ],
+          "component_chips": -0.11000955150046664,
+          "conditional_action_values": [
+            -17.999999999999975,
+            107.0707070707075
+          ],
+          "hand": [
+            "8h",
+            "Jd"
+          ],
+          "info": 1619,
+          "pot": 218,
+          "reach": 0.2727272727272721,
+          "signed_probabilities": [
+            1.1000858066929222e-05,
+            0.9999889991419331
+          ],
+          "street": "turn"
+        }
+      ]
+    },
+    {
+      "candidate_chips": 15.411763586891048,
+      "component_sum_chips": 1.2188167518844317,
+      "decision_rows": 4170,
+      "difference_chips": 1.2188167518844253,
+      "difference_initial_pots": 0.03385602088567848,
+      "game": "medium_wet_oop_a",
+      "opponent": "uniform",
+      "signed_chips": 14.192946835006623,
+      "street_components_chips": {
+        "river": 0.16151949874906985,
+        "turn": 1.0572972531353617
+      },
+      "terminal_mass_candidate": 0.9999999999998564,
+      "terminal_mass_signed": 0.9999999999999388,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.5681620210712248,
+            0.4318379789287751
+          ],
+          "component_chips": 1.6833170297003277,
+          "conditional_action_values": [
+            -18.000000000000107,
+            35.35353535353542
+          ],
+          "hand": [
+            "3d",
+            "3s"
+          ],
+          "info": 4049,
+          "pot": 218,
+          "reach": 0.0909090909090908,
+          "signed_probabilities": [
+            0.9152146990991789,
+            0.08478530090082106
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 38,
+          "candidate_probabilities": [
+            0.004291316972886674,
+            0.9957086830271132
+          ],
+          "component_chips": 0.1316003504692022,
+          "conditional_action_values": [
+            -162.00000000000068,
+            35.3535353535355
+          ],
+          "hand": [
+            "3d",
+            "3s"
+          ],
+          "info": 4048,
+          "pot": 362,
+          "reach": 0.001326467400553712,
+          "signed_probabilities": [
+            0.5069990362286644,
+            0.4930009637713355
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.6993231797007753,
+            0.30067456505040374,
+            2.255248821006454e-06
+          ],
+          "component_chips": 0.06574522242124922,
+          "conditional_action_values": [
+            -16.04198665132469,
+            -32.75408803280191,
+            -47.06060606060594
+          ],
+          "hand": [
+            "4d",
+            "As"
+          ],
+          "info": 3228,
+          "pot": 36,
+          "reach": 0.0606060606060609,
+          "signed_probabilities": [
+            0.6344786529488129,
+            0.3654416540333895,
+            7.969301779768628e-05
+          ],
+          "street": "turn"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.6368234142787457,
+            0.24384772961253198,
+            0.043773424218272655,
+            0.0755554318904497
+          ],
+          "component_chips": -0.5275589404501796,
+          "conditional_action_values": [
+            -18.000000000000107,
+            5.705121372836823,
+            8.363417117370215,
+            44.67676767676747
+          ],
+          "hand": [
+            "3d",
+            "3s"
+          ],
+          "info": 4041,
+          "pot": 72,
+          "reach": 0.0909090909090908,
+          "signed_probabilities": [
+            0.5579126375550898,
+            0.15776807416454836,
+            0.11254675200437053,
+            0.1717725362759913
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.4639634546797429,
+            0.10119126807084286,
+            0.1915757350123356,
+            0.24326954223707853
+          ],
+          "component_chips": -0.14782903503708106,
+          "conditional_action_values": [
+            -17.999999999999872,
+            -25.33175494606729,
+            -38.85273197131685,
+            -30.575757575757386
+          ],
+          "hand": [
+            "5c",
+            "Js"
+          ],
+          "info": 31,
+          "pot": 72,
+          "reach": 0.0606060606060609,
+          "signed_probabilities": [
+            0.6306275516281257,
+            0.06041733960102205,
+            0.12427210933918922,
+            0.18468299943166291
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "9d",
+            "7s",
+            "8d",
+            "2s"
+          ],
+          "call_amount": 146,
+          "candidate_probabilities": [
+            0.870748630450214,
+            0.12925136954978594
+          ],
+          "component_chips": -0.08136323469689946,
+          "conditional_action_values": [
+            -53.99999999999979,
+            35.35353535353546
+          ],
+          "hand": [
+            "3d",
+            "3s"
+          ],
+          "info": 4040,
+          "pot": 254,
+          "reach": 0.01706343447754269,
+          "signed_probabilities": [
+            0.8173844287984844,
+            0.18261557120151564
+          ],
+          "street": "turn"
+        }
+      ]
+    },
+    {
+      "candidate_chips": 37.655171023103804,
+      "component_sum_chips": 0.02619228196017685,
+      "decision_rows": 4170,
+      "difference_chips": 0.02619228196017076,
+      "difference_initial_pots": 0.0007275633877825211,
+      "game": "medium_dry_oop_b",
+      "opponent": "passive",
+      "signed_chips": 37.628978741143634,
+      "street_components_chips": {
+        "river": -0.28019971783418574,
+        "turn": 0.3063919997943626
+      },
+      "terminal_mass_candidate": 0.9999999999999959,
+      "terminal_mass_signed": 1.0000000000000009,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.9620009278639057,
+            0.03799647023728496,
+            2.6018988094348373e-06
+          ],
+          "component_chips": 0.3785441225470543,
+          "conditional_action_values": [
+            6.349284276219676,
+            -7.143477379462203,
+            -18.18181818181815
+          ],
+          "hand": [
+            "7c",
+            "Qd"
+          ],
+          "info": 3228,
+          "pot": 36,
+          "reach": 0.2500000000000004,
+          "signed_probabilities": [
+            0.8498351656086341,
+            0.15009423367249844,
+            7.060071886739395e-05
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.1737606818764276,
+            0.8262183484926132,
+            2.0969630959301854e-05
+          ],
+          "component_chips": 0.2668027174296371,
+          "conditional_action_values": [
+            89.10954904346686,
+            168.26940139908666,
+            177.68595041322283
+          ],
+          "hand": [
+            "3d",
+            "As"
+          ],
+          "info": 4026,
+          "pot": 36,
+          "reach": 0.16666666666666652,
+          "signed_probabilities": [
+            0.19417224272590436,
+            0.8042181123660195,
+            0.0016096449080762142
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 108,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 146,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c",
+            "Qc"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            7.60216566207715e-08,
+            0.5032163571749609,
+            0.49678356680338237
+          ],
+          "component_chips": 0.016684458055368435,
+          "conditional_action_values": [
+            54.0,
+            162.0,
+            200.0
+          ],
+          "hand": [
+            "9d",
+            "Ts"
+          ],
+          "info": 1249,
+          "pot": 108,
+          "reach": 0.0036000947381097537,
+          "signed_probabilities": [
+            4.437312397044097e-06,
+            0.6251588038266352,
+            0.3748367588609678
+          ],
+          "street": "river"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.36637465236725353,
+            0.6336166739073167,
+            8.673725429787226e-06
+          ],
+          "component_chips": -0.2452631874510393,
+          "conditional_action_values": [
+            17.681848109346436,
+            5.482937341438861,
+            -14.876033057851167
+          ],
+          "hand": [
+            "9d",
+            "Ts"
+          ],
+          "info": 1,
+          "pot": 36,
+          "reach": 0.2500000000000004,
+          "signed_probabilities": [
+            0.44821442968823333,
+            0.5509269817497543,
+            0.00085858856201242
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.02700129818674268,
+            0.9729970636561982,
+            1.638157059113448e-06
+          ],
+          "component_chips": -0.09780868571661865,
+          "conditional_action_values": [
+            -7.338693138909919,
+            -14.921758022413416,
+            -23.140495867768603
+          ],
+          "hand": [
+            "5c",
+            "Qh"
+          ],
+          "info": 1596,
+          "pot": 36,
+          "reach": 0.08333333333333326,
+          "signed_probabilities": [
+            0.18185177985457796,
+            0.818081240917794,
+            6.697922762796358e-05
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c",
+            "Qs"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            5.007123952684173e-08,
+            0.3757579815404672,
+            0.6242419683882933
+          ],
+          "component_chips": -0.0514558437392166,
+          "conditional_action_values": [
+            18.0,
+            54.0,
+            200.0
+          ],
+          "hand": [
+            "7c",
+            "Qd"
+          ],
+          "info": 5784,
+          "pot": 36,
+          "reach": 0.004472111751433446,
+          "signed_probabilities": [
+            2.876599162889988e-06,
+            0.2969466586417382,
+            0.7030504647590989
+          ],
+          "street": "river"
+        }
+      ]
+    },
+    {
+      "candidate_chips": 19.675291645977513,
+      "component_sum_chips": 0.23432379670196626,
+      "decision_rows": 4170,
+      "difference_chips": 0.23432379670196823,
+      "difference_initial_pots": 0.006508994352832451,
+      "game": "medium_dry_oop_b",
+      "opponent": "pressure",
+      "signed_chips": 19.440967849275545,
+      "street_components_chips": {
+        "river": 0.0,
+        "turn": 0.23432379670196626
+      },
+      "terminal_mass_candidate": 1.0000000000000142,
+      "terminal_mass_signed": 1.000000000000005,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.7847151432610799,
+            0.21528485673892003
+          ],
+          "component_chips": 0.23401202627744103,
+          "conditional_action_values": [
+            -17.999999999999915,
+            76.03305785123976
+          ],
+          "hand": [
+            "2d",
+            "8s"
+          ],
+          "info": 2453,
+          "pot": 218,
+          "reach": 0.2500000000000004,
+          "signed_probabilities": [
+            0.794669601049644,
+            0.20533039895035604
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            2.167586048289053e-07,
+            0.999999783241395
+          ],
+          "component_chips": 0.0003517161254284108,
+          "conditional_action_values": [
+            -18.000000000000007,
+            177.68595041322283
+          ],
+          "hand": [
+            "3d",
+            "As"
+          ],
+          "info": 4049,
+          "pot": 218,
+          "reach": 0.16666666666666652,
+          "signed_probabilities": [
+            1.1000858066929211e-05,
+            0.9999889991419331
+          ],
+          "street": "turn"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.9999896686046882,
+            1.0331395311779227e-05
+          ],
+          "component_chips": -3.738898024590825e-05,
+          "conditional_action_values": [
+            -17.999999999999915,
+            -14.876033057851167
+          ],
+          "hand": [
+            "9d",
+            "Ts"
+          ],
+          "info": 47,
+          "pot": 218,
+          "reach": 0.2500000000000004,
+          "signed_probabilities": [
+            0.9999417948839495,
+            5.820511605055542e-05
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.9999839240635733,
+            1.6075936426637327e-05
+          ],
+          "component_chips": -2.1740349446093864e-06,
+          "conditional_action_values": [
+            -18.000000000000007,
+            -23.140495867768603
+          ],
+          "hand": [
+            "5c",
+            "Qh"
+          ],
+          "info": 1619,
+          "pot": 218,
+          "reach": 0.08333333333333326,
+          "signed_probabilities": [
+            0.9999889991419331,
+            1.1000858066929211e-05
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.9999805800562539,
+            1.9419943746088424e-05
+          ],
+          "component_chips": -3.826857126508021e-07,
+          "conditional_action_values": [
+            -17.999999999999915,
+            -18.18181818181815
+          ],
+          "hand": [
+            "7c",
+            "Qd"
+          ],
+          "info": 3251,
+          "pot": 218,
+          "reach": 0.2500000000000004,
+          "signed_probabilities": [
+            0.9999889991419331,
+            1.1000858066929235e-05
+          ],
+          "street": "turn"
+        }
+      ]
+    },
+    {
+      "candidate_chips": 19.094541755413857,
+      "component_sum_chips": -0.2895214724773448,
+      "decision_rows": 4170,
+      "difference_chips": -0.2895214724773503,
+      "difference_initial_pots": -0.008042263124370841,
+      "game": "medium_dry_oop_b",
+      "opponent": "uniform",
+      "signed_chips": 19.384063227891208,
+      "street_components_chips": {
+        "river": -0.5241983827192725,
+        "turn": 0.2346769102419278
+      },
+      "terminal_mass_candidate": 1.000000000000108,
+      "terminal_mass_signed": 0.9999999999999974,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.9620009278639057,
+            0.03799647023728496,
+            2.6018988094348373e-06
+          ],
+          "component_chips": 0.2290200978972911,
+          "conditional_action_values": [
+            -3.0628725170063515,
+            -27.581142824532865,
+            -0.0909090909091079
+          ],
+          "hand": [
+            "7c",
+            "Qd"
+          ],
+          "info": 3228,
+          "pot": 36,
+          "reach": 0.08333333333333326,
+          "signed_probabilities": [
+            0.8498351656086341,
+            0.15009423367249844,
+            7.060071886739395e-05
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.2216263583145496,
+            0.7750452115287235,
+            0.0014287813851694808,
+            0.0018996487715574207
+          ],
+          "component_chips": 0.20424352773952373,
+          "conditional_action_values": [
+            -18.000000000000007,
+            24.941148813381922,
+            73.53351736092117,
+            65.0165289256198
+          ],
+          "hand": [
+            "2d",
+            "8s"
+          ],
+          "info": 2445,
+          "pot": 72,
+          "reach": 0.08333333333333326,
+          "signed_probabilities": [
+            0.2757529724974591,
+            0.7238100629859124,
+            0.00016228279180100362,
+            0.0002746817248275267
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            1.0837930241445242e-07,
+            0.7928070689228245,
+            0.12249513033455263,
+            0.08469769236332055
+          ],
+          "component_chips": 0.16940297561898876,
+          "conditional_action_values": [
+            -17.99999999999996,
+            143.08693288675204,
+            131.76039913436347,
+            115.84297520661079
+          ],
+          "hand": [
+            "3d",
+            "As"
+          ],
+          "info": 4041,
+          "pot": 72,
+          "reach": 0.05555555555555576,
+          "signed_probabilities": [
+            5.500429033464603e-06,
+            0.5926399881658367,
+            0.2735755824763468,
+            0.13377892892878296
+          ],
+          "street": "turn"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.36637465236725353,
+            0.6336166739073167,
+            8.673725429787226e-06
+          ],
+          "component_chips": -0.2096843399669564,
+          "conditional_action_values": [
+            14.06625347905769,
+            -16.491843646144954,
+            1.561983471074358
+          ],
+          "hand": [
+            "9d",
+            "Ts"
+          ],
+          "info": 1,
+          "pot": 36,
+          "reach": 0.08333333333333326,
+          "signed_probabilities": [
+            0.44821442968823333,
+            0.5509269817497543,
+            0.00085858856201242
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.28200490993041266,
+            0.6745045187892871,
+            0.02566699135574431,
+            0.017823579924556077
+          ],
+          "component_chips": -0.11423261146708723,
+          "conditional_action_values": [
+            -18.000000000000007,
+            0.9931178732407498,
+            4.192056735795377,
+            19.5619834710744
+          ],
+          "hand": [
+            "9d",
+            "Ts"
+          ],
+          "info": 31,
+          "pot": 72,
+          "reach": 0.08333333333333326,
+          "signed_probabilities": [
+            0.2555198772969377,
+            0.5915195510321037,
+            0.10146278097744096,
+            0.051497790693517655
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "Jc",
+            "8h",
+            "Ad",
+            "6c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.02700129818674268,
+            0.9729970636561982,
+            1.638157059113448e-06
+          ],
+          "component_chips": -0.09822888762282901,
+          "conditional_action_values": [
+            -4.750937668007575,
+            -27.57686599032744,
+            -2.570247933884274
+          ],
+          "hand": [
+            "5c",
+            "Qh"
+          ],
+          "info": 1596,
+          "pot": 36,
+          "reach": 0.02777777777777788,
+          "signed_probabilities": [
+            0.18185177985457796,
+            0.818081240917794,
+            6.697922762796358e-05
+          ],
+          "street": "turn"
+        }
+      ]
+    },
+    {
+      "candidate_chips": -8.115971238378858,
+      "component_sum_chips": 0.22183285373802958,
+      "decision_rows": 4170,
+      "difference_chips": 0.22183285373802875,
+      "difference_initial_pots": 0.006162023714945243,
+      "game": "medium_wet_oop_b",
+      "opponent": "passive",
+      "signed_chips": -8.337804092116887,
+      "street_components_chips": {
+        "river": 0.21916395593084784,
+        "turn": 0.0026688978071817563
+      },
+      "terminal_mass_candidate": 0.9999999999999721,
+      "terminal_mass_signed": 1.0000000000000404,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "8c"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            4.816863686919871e-08,
+            0.4437743802149108,
+            0.5562255716164523
+          ],
+          "component_chips": 0.0427253386856727,
+          "conditional_action_values": [
+            18.0,
+            54.000000000000014,
+            200.0
+          ],
+          "hand": [
+            "9c",
+            "Jh"
+          ],
+          "info": 1962,
+          "pot": 36,
+          "reach": 0.005681811338161631,
+          "signed_probabilities": [
+            2.4447719528313465e-06,
+            0.49527597257239137,
+            0.5047215826556559
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "8d"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            4.816863686919871e-08,
+            0.4437743802149108,
+            0.5562255716164523
+          ],
+          "component_chips": 0.0427253386856727,
+          "conditional_action_values": [
+            18.0,
+            54.000000000000014,
+            200.0
+          ],
+          "hand": [
+            "9c",
+            "Jh"
+          ],
+          "info": 1980,
+          "pot": 36,
+          "reach": 0.005681811338161631,
+          "signed_probabilities": [
+            2.4447719528313465e-06,
+            0.49527597257239137,
+            0.5047215826556559
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "8h"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            4.816863686919871e-08,
+            0.4437743802149108,
+            0.5562255716164523
+          ],
+          "component_chips": 0.0427253386856727,
+          "conditional_action_values": [
+            18.0,
+            54.000000000000014,
+            200.0
+          ],
+          "hand": [
+            "9c",
+            "Jh"
+          ],
+          "info": 1998,
+          "pot": 36,
+          "reach": 0.005681811338161631,
+          "signed_probabilities": [
+            2.4447719528313465e-06,
+            0.49527597257239137,
+            0.5047215826556559
+          ],
+          "street": "river"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "Ts"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.9999950855664976,
+            5.144542803635701e-08,
+            4.862988074386811e-06
+          ],
+          "component_chips": -3.318229839795918e-05,
+          "conditional_action_values": [
+            4.5,
+            13.499999999999996,
+            50.0
+          ],
+          "hand": [
+            "Tc",
+            "Ks"
+          ],
+          "info": 5820,
+          "pot": 36,
+          "reach": 0.00454544945934077,
+          "signed_probabilities": [
+            0.9998325215865976,
+            2.6965760985228375e-06,
+            0.0001647818373038973
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "Qc"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.999995165470156,
+            4.911495111968754e-08,
+            4.7854148929673e-06
+          ],
+          "component_chips": -3.309616262168306e-05,
+          "conditional_action_values": [
+            3.6,
+            10.799999999999997,
+            39.999999999999986
+          ],
+          "hand": [
+            "4d",
+            "Qs"
+          ],
+          "info": 3030,
+          "pot": 36,
+          "reach": 0.0056818118562701105,
+          "signed_probabilities": [
+            0.999833094435373,
+            2.59892864328316e-06,
+            0.00016430663598383287
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "check"
+            },
+            {
+              "amount": 36,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "Qd"
+          ],
+          "call_amount": 0,
+          "candidate_probabilities": [
+            0.9999951405917782,
+            4.8168632476835703e-08,
+            4.811239589358886e-06
+          ],
+          "component_chips": -3.3092327295329986e-05,
+          "conditional_action_values": [
+            3.6,
+            10.799999999999997,
+            39.999999999999986
+          ],
+          "hand": [
+            "4d",
+            "Qs"
+          ],
+          "info": 3048,
+          "pot": 36,
+          "reach": 0.0056818118562701105,
+          "signed_probabilities": [
+            0.9998330885271974,
+            2.5974515994311004e-06,
+            0.00016431402120309322
+          ],
+          "street": "river"
+        }
+      ]
+    },
+    {
+      "candidate_chips": -18.00002542644119,
+      "component_sum_chips": 0.0012650075459928094,
+      "decision_rows": 4170,
+      "difference_chips": 0.0012650075459958998,
+      "difference_initial_pots": 3.513909849988611e-05,
+      "game": "medium_wet_oop_b",
+      "opponent": "pressure",
+      "signed_chips": -18.001290433987187,
+      "street_components_chips": {
+        "river": 0.0,
+        "turn": 0.0012650075459928094
+      },
+      "terminal_mass_candidate": 1.0000000000000213,
+      "terminal_mass_signed": 0.9999999999999871,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.9999997832413953,
+            2.1675860482890457e-07
+          ],
+          "component_chips": 0.0003485224871610551,
+          "conditional_action_values": [
+            -18.000000000000075,
+            -147.2727272727274
+          ],
+          "hand": [
+            "4d",
+            "Qs"
+          ],
+          "info": 2453,
+          "pot": 218,
+          "reach": 0.24999999999999947,
+          "signed_probabilities": [
+            0.9999889991419331,
+            1.10008580669292e-05
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.9999997832413953,
+            2.1675860482890457e-07
+          ],
+          "component_chips": 0.00034116969207325943,
+          "conditional_action_values": [
+            -18.000000000000075,
+            -144.54545454545467
+          ],
+          "hand": [
+            "Tc",
+            "Ks"
+          ],
+          "info": 4049,
+          "pot": 218,
+          "reach": 0.24999999999999947,
+          "signed_probabilities": [
+            0.9999889991419331,
+            1.10008580669292e-05
+          ],
+          "street": "turn"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s"
+          ],
+          "call_amount": 182,
+          "candidate_probabilities": [
+            0.9999997832413953,
+            2.1675860482890457e-07
+          ],
+          "component_chips": 0.0002725436045871669,
+          "conditional_action_values": [
+            -18.000000000000075,
+            -119.09090909090925
+          ],
+          "hand": [
+            "9c",
+            "Jh"
+          ],
+          "info": 1619,
+          "pot": 218,
+          "reach": 0.24999999999999947,
+          "signed_probabilities": [
+            0.9999889991419331,
+            1.10008580669292e-05
+          ],
+          "street": "turn"
+        }
+      ],
+      "top_unfavorable": []
+    },
+    {
+      "candidate_chips": -15.114944903399474,
+      "component_sum_chips": 0.0016673443850809774,
+      "decision_rows": 4170,
+      "difference_chips": 0.0016673443850816483,
+      "difference_initial_pots": 4.6315121807823566e-05,
+      "game": "medium_wet_oop_b",
+      "opponent": "uniform",
+      "signed_chips": -15.116612247784555,
+      "street_components_chips": {
+        "river": 0.0007976729774743184,
+        "turn": 0.0008696714076066591
+      },
+      "terminal_mass_candidate": 1.0000000000000844,
+      "terminal_mass_signed": 0.9999999999998509,
+      "top_favorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "8c"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            3.612647765189892e-08,
+            3.612647765189892e-08,
+            0.3342641775419099,
+            0.6657357502051348
+          ],
+          "component_chips": 0.0008963114916912265,
+          "conditional_action_values": [
+            -18.0,
+            53.99999999999999,
+            138.66614631573734,
+            127.00000000000001
+          ],
+          "hand": [
+            "9c",
+            "Jh"
+          ],
+          "info": 1965,
+          "pot": 72,
+          "reach": 0.0006313123709068479,
+          "signed_probabilities": [
+            1.8335789646235099e-06,
+            1.8335789646235099e-06,
+            0.21259869951181357,
+            0.787397633330257
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "8d"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            3.612647765189892e-08,
+            3.612647765189892e-08,
+            0.3342641775419099,
+            0.6657357502051348
+          ],
+          "component_chips": 0.0008963114916912265,
+          "conditional_action_values": [
+            -18.0,
+            53.99999999999999,
+            138.66614631573734,
+            127.00000000000001
+          ],
+          "hand": [
+            "9c",
+            "Jh"
+          ],
+          "info": 1983,
+          "pot": 72,
+          "reach": 0.0006313123709068479,
+          "signed_probabilities": [
+            1.8335789646235099e-06,
+            1.8335789646235099e-06,
+            0.21259869951181357,
+            0.787397633330257
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "8h"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            3.612647765189892e-08,
+            3.612647765189892e-08,
+            0.3342641775419099,
+            0.6657357502051348
+          ],
+          "component_chips": 0.0008963114916912265,
+          "conditional_action_values": [
+            -18.0,
+            53.99999999999999,
+            138.66614631573734,
+            127.00000000000001
+          ],
+          "hand": [
+            "9c",
+            "Jh"
+          ],
+          "info": 2001,
+          "pot": 72,
+          "reach": 0.0006313123709068479,
+          "signed_probabilities": [
+            1.8335789646235099e-06,
+            1.8335789646235099e-06,
+            0.21259869951181357,
+            0.787397633330257
+          ],
+          "street": "river"
+        }
+      ],
+      "top_unfavorable": [
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "Kh"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.9999895453773757,
+            7.768008634365464e-06,
+            3.612647456169015e-08,
+            2.650487515353235e-06
+          ],
+          "component_chips": -0.00248511168615648,
+          "conditional_action_values": [
+            -18.0,
+            -5.1521344886064e-15,
+            -2.199099516036507,
+            26.99999999999999
+          ],
+          "hand": [
+            "Tc",
+            "Ks"
+          ],
+          "info": 4737,
+          "pot": 72,
+          "reach": 0.0005050499399267522,
+          "signed_probabilities": [
+            0.7267397781590537,
+            0.2731771779037169,
+            4.790152142959586e-06,
+            7.82537850863857e-05
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "9c"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.999989481816714,
+            8.048739669403302e-06,
+            1.22551444634429e-07,
+            2.346892171948879e-06
+          ],
+          "component_chips": -0.0005978687466252237,
+          "conditional_action_values": [
+            -18.0,
+            10.8,
+            8.548975089008774,
+            47.0
+          ],
+          "hand": [
+            "9d",
+            "Qc"
+          ],
+          "info": 3651,
+          "pot": 72,
+          "reach": 0.00042087491393789857,
+          "signed_probabilities": [
+            0.9507541092370507,
+            0.04916671844345184,
+            5.779654361429713e-06,
+            7.339266513601216e-05
+          ],
+          "street": "river"
+        },
+        {
+          "actions": [
+            {
+              "amount": null,
+              "code": 0,
+              "kind": "fold"
+            },
+            {
+              "amount": null,
+              "code": 1,
+              "kind": "call"
+            },
+            {
+              "amount": 144,
+              "code": 2,
+              "kind": "raise_to"
+            },
+            {
+              "amount": 182,
+              "code": 3,
+              "kind": "raise_to"
+            }
+          ],
+          "board": [
+            "4c",
+            "7h",
+            "5h",
+            "6s",
+            "Jc"
+          ],
+          "call_amount": 36,
+          "candidate_probabilities": [
+            0.9999899835579676,
+            7.494501258229475e-06,
+            1.1765501260734911e-07,
+            2.40428576142813e-06
+          ],
+          "component_chips": -0.0004658577606587037,
+          "conditional_action_values": [
+            -18.0,
+            10.8,
+            9.798909003135885,
+            47.00000000000001
+          ],
+          "hand": [
+            "9c",
+            "Jh"
+          ],
+          "info": 2145,
+          "pot": 72,
+          "reach": 0.0006313123709068479,
+          "signed_probabilities": [
+            0.9744570021445355,
+            0.025463687032026516,
+            5.763741142714638e-06,
+            7.35470822953955e-05
+          ],
+          "street": "river"
+        }
+      ]
+    }
+  ],
+  "decomposition": "D reach, S continuation; local action values condition on fixed opponent and S downstream",
+  "equal_weight_mean_difference_pots": 0.04137881695955688,
+  "initial_pot_chips": 36,
+  "interpretation": "four dependent trained physical-card development games, not unseen transfer",
+  "payoff": "seat-1 net final stack minus 200 chips; opponent is seat 0",
+  "status": "positive"
+}

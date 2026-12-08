@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/Users/jimmysim/Library/Application Support/poker-ai/terminal-play-311/runtimes/cpython-3.11.17-macos-aarch64-none/lib/python3.11/importlib/metadata/__init__.py", line 563, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/private/tmp/poker-medium-fixed-audit-recovery/scripts/medium_fixed_audit_recovery/cli.py", line 72, in <module>
+    main()
+  File "/private/tmp/poker-medium-fixed-audit-recovery/scripts/medium_fixed_audit_recovery/cli.py", line 64, in main
+    audit_arm(ROOT, index, args.output)
+  File "/private/tmp/poker-medium-fixed-audit-recovery/scripts/medium_fixed_audit_recovery/audit.py", line 192, in audit_arm
+    runtime = installed_reference()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/poker-medium-fixed-audit-recovery/scripts/river_generalization/native.py", line 33, in installed_reference
+    provider = distribution("open-spiel")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jimmysim/Library/Application Support/poker-ai/terminal-play-311/runtimes/cpython-3.11.17-macos-aarch64-none/lib/python3.11/importlib/metadata/__init__.py", line 982, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jimmysim/Library/Application Support/poker-ai/terminal-play-311/runtimes/cpython-3.11.17-macos-aarch64-none/lib/python3.11/importlib/metadata/__init__.py", line 565, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for open-spiel

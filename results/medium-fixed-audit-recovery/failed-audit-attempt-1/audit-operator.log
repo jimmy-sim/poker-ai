@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/private/tmp/poker-medium-fixed-audit-recovery/scripts/medium_fixed_audit_recovery/run.py", line 240, in <module>
+    main()
+  File "/private/tmp/poker-medium-fixed-audit-recovery/scripts/medium_fixed_audit_recovery/run.py", line 236, in main
+    run_audit(args.output, log_dir)
+  File "/private/tmp/poker-medium-fixed-audit-recovery/scripts/medium_fixed_audit_recovery/run.py", line 189, in run_audit
+    child(
+  File "/private/tmp/poker-medium-fixed-audit-recovery/scripts/medium_fixed_audit_recovery/run.py", line 106, in child
+    raise ArithmeticError(f"{name} child failed; retained log and output")
+ArithmeticError: audit-arm-00 child failed; retained log and output

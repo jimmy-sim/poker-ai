@@ -1,0 +1,75 @@
+"""Seal exact-report-head local and hosted checks for PR #185."""
+
+import gzip
+import hashlib
+import json
+import pathlib
+import subprocess
+import sys
+
+ROOT = pathlib.Path('/private/tmp/poker-medium-fixed-audit-recovery')
+BASE = pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/medium-fixed-audit-recovery-stages')
+STAGE = BASE / 'final-report-checks'
+TARGET = ROOT / 'results/medium-fixed-audit-recovery/final-checks'
+HEAD = '037e832b5aa91da165fc67f042b39ce0965402f3'
+ROLES = ('base311', 'base312', 'optional311', 'optional312', 'hooks')
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip() == HEAD
+assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)
+sys.path.insert(0, str(ROOT / 'scripts'))
+from medium_fixed_audit_recovery.gate import require_source  # noqa: E402
+
+fingerprint = require_source(ROOT)
+operator = json.loads((STAGE / 'qualification-operator.json').read_bytes())
+assert operator['status'] == 'passed' and operator['head'] == HEAD
+assert operator['wall_seconds'] < operator['aggregate_local_cap_seconds']
+for role in ROLES:
+    row = json.loads((STAGE / f'{role}.json').read_bytes())
+    raw = (STAGE / f'{role}.log').read_bytes()
+    assert row['status'] == 'passed' and row['head'] == HEAD and row['exit_code'] == 0
+    assert row['wall_seconds'] < row['per_command_cap_seconds']
+    assert digest(raw) == row['log_sha256']
+ci = json.loads((BASE / 'report-head-ci.json').read_bytes())
+assert ci['headSha'] == HEAD and ci['conclusion'] == 'success'
+assert len(ci['jobs']) == 5 and all(job['conclusion'] == 'success' for job in ci['jobs'])
+assert not TARGET.exists()
+TARGET.mkdir(parents=True)
+files = []
+
+
+def add(source, name, compress=False):
+    raw = source.read_bytes()
+    payload = gzip.compress(raw, mtime=0) if compress else raw
+    path = TARGET / name
+    path.write_bytes(payload)
+    assert path.read_bytes() == payload
+    row = {'file': name, 'bytes': len(payload), 'sha256': digest(payload)}
+    if compress:
+        row.update(raw_bytes=len(raw), raw_sha256=digest(raw))
+    files.append(row)
+
+
+add(STAGE / 'qualification-operator.py', 'qualification-operator.py.txt')
+add(STAGE / 'optional-suites.json', 'optional-suites.json')
+add(STAGE / 'qualification-operator.json', 'qualification-operator.json')
+for role in ROLES:
+    add(STAGE / f'{role}.json', f'{role}.json')
+    add(STAGE / f'{role}.log', f'{role}.log.gz', True)
+add(BASE / 'report-head-ci.json', 'report-head-ci.json')
+add(BASE / 'report-head-ci.log', 'report-head-ci.log.gz', True)
+add(STAGE / 'package-final.py', 'package-final.py.txt')
+manifest = {'status': 'final_checks_passed', 'source_head': HEAD,
+            'source_fingerprint': fingerprint,
+            'lock_sha256': 'db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c',
+            'operator_wall_seconds': operator['wall_seconds'],
+            'aggregate_cap_seconds': operator['aggregate_local_cap_seconds'],
+            'roles': list(ROLES), 'file_count': len(files), 'files': files}
+(TARGET / 'manifest.json').write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n')
+print(json.dumps({'status': manifest['status'], 'file_count': len(files),
+                  'operator_wall_seconds': operator['wall_seconds'],
+                  'source_fingerprint': fingerprint}))

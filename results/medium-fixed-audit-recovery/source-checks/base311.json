@@ -1,0 +1,45 @@
+{
+  "role": "base311",
+  "head": "aabae2e3596d49ea625a560e62a953edd8bd5b74",
+  "owner": "active Codex session",
+  "environment": {
+    "UV_PROJECT_ENVIRONMENT": "/private/tmp/poker-medium-fixed-audit-env311",
+    "UV_PYTHON": "/Users/jimmysim/.local/bin/python3.11",
+    "UV_CACHE_DIR": "/private/tmp/poker-medium-fixed-audit-cache",
+    "UV_OFFLINE": "1"
+  },
+  "commands": [
+    [
+      "/private/tmp/poker-isolated-launcher-cache/archive-v0/VMSvTodi2bxeP7jh/bin/uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import hashlib,json,pathlib,sys,numpy,pytest,poker_ai\nfrom importlib.metadata import version,distribution\nr=pathlib.Path.cwd(); e=pathlib.Path('/private/tmp/poker-medium-fixed-audit-env311')\nassert pathlib.Path(sys.executable)==e/'bin/python' and pathlib.Path(sys.prefix)==e\nassert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')\nassert sys.version.split()[0]=='3.11.17'\nassert numpy.__version__=='2.4.6'\nassert version('pytest')=='9.2.0' and version('mypy')=='1.20.2'\nassert hashlib.sha256((r/'uv.lock').read_bytes()).hexdigest()=='db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c'\nif False:\n assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'\n d=distribution('open-spiel'); files=[f for f in d.files or () if str(f).endswith('licenses/LICENSE')]\n assert len(files)==1\n assert hashlib.sha256(pathlib.Path(str(d.locate_file(files[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'\nprint(json.dumps(dict(role='base311',python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),source=str(poker_ai.__file__),executable=sys.executable)))"
+    ],
+    [
+      "make",
+      "check"
+    ],
+    [
+      "/private/tmp/poker-isolated-launcher-cache/archive-v0/VMSvTodi2bxeP7jh/bin/uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import hashlib,json,pathlib,sys,numpy,pytest,poker_ai\nfrom importlib.metadata import version,distribution\nr=pathlib.Path.cwd(); e=pathlib.Path('/private/tmp/poker-medium-fixed-audit-env311')\nassert pathlib.Path(sys.executable)==e/'bin/python' and pathlib.Path(sys.prefix)==e\nassert pathlib.Path(poker_ai.__file__).resolve().is_relative_to(r/'src')\nassert sys.version.split()[0]=='3.11.17'\nassert numpy.__version__=='2.4.6'\nassert version('pytest')=='9.2.0' and version('mypy')=='1.20.2'\nassert hashlib.sha256((r/'uv.lock').read_bytes()).hexdigest()=='db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c'\nif False:\n assert version('numba')=='0.68.1' and version('open-spiel')=='2.0.2'\n d=distribution('open-spiel'); files=[f for f in d.files or () if str(f).endswith('licenses/LICENSE')]\n assert len(files)==1\n assert hashlib.sha256(pathlib.Path(str(d.locate_file(files[0]))).read_bytes()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'\nprint(json.dumps(dict(role='base311',python=sys.version.split()[0],numpy=numpy.__version__,pytest=version('pytest'),mypy=version('mypy'),source=str(poker_ai.__file__),executable=sys.executable)))"
+    ]
+  ],
+  "started_utc": "2026-12-07T16:18:52.759682+00:00",
+  "parent_pid": 88978,
+  "status": "passed",
+  "log": "/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/medium-fixed-audit-recovery-stages/source-v4/base311.log",
+  "per_command_cap_seconds": 2400,
+  "command_index": 2,
+  "child_pid": 96430,
+  "command_deadline_utc": "2026-12-07T17:16:35.557231+00:00",
+  "exit_code": 0,
+  "wall_seconds": 1062.9472016660002,
+  "finished_utc": "2026-12-07T16:36:35.706773+00:00",
+  "log_sha256": "8df7f0fb20053a61203d8d16fcbb951b40b150517b85cb696314c800736b1206"
+}
