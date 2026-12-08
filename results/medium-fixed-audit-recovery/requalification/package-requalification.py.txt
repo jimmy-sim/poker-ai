@@ -1,0 +1,69 @@
+"""Seal exact-head local/hosted correction checks without changing scientific source."""
+import gzip
+import hashlib
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
+ROOT = pathlib.Path('/private/tmp/poker-medium-fixed-audit-recovery')
+BASE = pathlib.Path('/Users/jimmysim/Documents/Codex/2026-11-02/files-pasted-by-the-user-role/work/medium-fixed-audit-recovery-stages')
+STAGE = BASE / 'requal-after-launch-defect'
+TARGET = ROOT / 'results/medium-fixed-audit-recovery/requalification'
+ROLES = ('base311', 'base312', 'optional311', 'optional312', 'hooks')
+HEAD = '1e164c44fc72c6eaabed4239483ac4e0fe5f3c35'
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip() == HEAD
+assert not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT)
+sys.path.insert(0,str(ROOT/'scripts'))
+from medium_fixed_audit_recovery.gate import require_source  # noqa: E402
+fingerprint=require_source(ROOT)
+operator=json.loads((STAGE/'qualification-operator.json').read_bytes())
+assert operator['status']=='passed' and operator['head']==HEAD
+assert operator['wall_seconds']<operator['aggregate_local_cap_seconds']
+for role in ROLES:
+    record=json.loads((STAGE/(role+'.json')).read_bytes())
+    raw=(STAGE/(role+'.log')).read_bytes()
+    assert record['status']=='passed' and record['head']==HEAD and record['exit_code']==0
+    assert record['wall_seconds']<record['per_command_cap_seconds']
+    assert record['log_sha256']==digest(raw)
+    if role.startswith('optional'):
+        source=(STAGE/'qualification-operator.py').read_text()
+        assert 'open-spiel' in source and 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30' in source
+ci=json.loads((BASE/'correction-head-ci-recovery.json').read_bytes())
+assert ci['headSha']==HEAD and ci['conclusion']=='success' and len(ci['jobs'])==5 and all(x['conclusion']=='success' for x in ci['jobs'])
+failed=json.loads((BASE/'correction-head-ci-startup-failure.json').read_bytes())
+assert failed['headSha']==HEAD and failed['conclusion']=='startup_failure' and not failed['jobs']
+incident=json.loads((BASE/'github-actions-incident-53t083fsgv4t.json').read_bytes())['incident']
+assert incident['status']=='resolved' and incident['created_at']<'2026-12-07T19:29:55Z'<incident['resolved_at']
+TARGET.mkdir(parents=True,exist_ok=False)
+rows=[]
+def add(source,name,compress=False):
+    original=source.read_bytes()
+    payload=gzip.compress(original,mtime=0) if compress else original
+    dest=TARGET/name
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    dest.write_bytes(payload)
+    assert dest.read_bytes()==payload
+    row={'file':name,'bytes':len(payload),'sha256':digest(payload)}
+    if compress: row.update(raw_bytes=len(original),raw_sha256=digest(original))
+    rows.append(row)
+add(STAGE/'qualification-operator.py','qualification-operator.py.txt')
+add(STAGE/'optional-suites.json','optional-suites.json')
+add(STAGE/'qualification-operator.json','qualification-operator.json')
+for role in ROLES:
+    add(STAGE/(role+'.json'),role+'.json')
+    add(STAGE/(role+'.log'),role+'.log.gz',True)
+add(BASE/'correction-head-ci-startup-failure.json','failed-ci.json')
+add(BASE/'correction-head-ci-startup-failure.txt','failed-ci.txt')
+add(BASE/'correction-head-ci-recovery.json','passed-ci.json')
+add(BASE/'correction-head-ci-recovery.log','passed-ci.log.gz',True)
+add(BASE/'github-actions-incident-53t083fsgv4t.json','github-actions-incident.json')
+add(STAGE/'package-requalification.py','package-requalification.py.txt')
+manifest={'status':'fully_requalified','source_head':HEAD,'source_fingerprint':fingerprint,'lock_sha256':'db5529861ae56225daaf8a18513013e52bee88ef667227855b719a7e1364250c','operator_wall_seconds':operator['wall_seconds'],'aggregate_cap_seconds':operator['aggregate_local_cap_seconds'],'roles':list(ROLES),'file_count':len(rows),'files':rows}
+(TARGET/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'status':manifest['status'],'file_count':len(rows),'operator_wall_seconds':operator['wall_seconds'],'source_fingerprint':fingerprint}))
