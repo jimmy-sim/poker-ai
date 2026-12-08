@@ -1,0 +1,134 @@
+{
+  "action_abstraction": {
+    "fractions": [
+      [
+        1,
+        1
+      ]
+    ],
+    "include_all_in": true,
+    "include_minimum": false
+  },
+  "actor": 0,
+  "blinds": [
+    1,
+    2
+  ],
+  "board": [
+    "Jc",
+    "8h",
+    "Ad",
+    "6c"
+  ],
+  "button": 1,
+  "hero": 0,
+  "max_tree_nodes": 200000,
+  "name": "medium_dry_oop_b",
+  "pot": 36,
+  "prefix_actions": [
+    {
+      "amount": 6,
+      "kind": "raise_to"
+    },
+    {
+      "amount": 18,
+      "kind": "raise_to"
+    },
+    {
+      "kind": "call"
+    },
+    {
+      "kind": "check"
+    },
+    {
+      "kind": "check"
+    }
+  ],
+  "range_conditioning": "product_weights_conditioned_on_card_removal",
+  "ranges": [
+    [
+      {
+        "cards": [
+          "5s",
+          "Qs"
+        ],
+        "weight": 2
+      },
+      {
+        "cards": [
+          "Kh",
+          "9c"
+        ],
+        "weight": 2
+      },
+      {
+        "cards": [
+          "2c",
+          "Th"
+        ],
+        "weight": 1
+      },
+      {
+        "cards": [
+          "Jd",
+          "9s"
+        ],
+        "weight": 3
+      },
+      {
+        "cards": [
+          "4d",
+          "5h"
+        ],
+        "weight": 3
+      }
+    ],
+    [
+      {
+        "cards": [
+          "9d",
+          "Ts"
+        ],
+        "weight": 3
+      },
+      {
+        "cards": [
+          "5c",
+          "Qh"
+        ],
+        "weight": 1
+      },
+      {
+        "cards": [
+          "8s",
+          "2d"
+        ],
+        "weight": 3
+      },
+      {
+        "cards": [
+          "Qd",
+          "7c"
+        ],
+        "weight": 3
+      },
+      {
+        "cards": [
+          "As",
+          "3d"
+        ],
+        "weight": 2
+      }
+    ]
+  ],
+  "schema_version": 1,
+  "stacks": [
+    182,
+    182
+  ],
+  "starting_stacks": [
+    200,
+    200
+  ],
+  "texture": "dry"
+}

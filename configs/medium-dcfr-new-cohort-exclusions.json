@@ -1,0 +1,3437 @@
+{
+  "description": "Conservative file- and board-signature exclusion before issue #186 selection. 103 previously pinned input files plus PR171/PR144/PR153 frozen and raw selected files; five historical board-draw logs add rejected board signatures. Listed files include configured or screened inputs and do not imply training.",
+  "draw_logs": [
+    {
+      "archive_path": "results/turn-dcfr-physical-transfer/screen/events.jsonl",
+      "board_draw_count": 0,
+      "path": "results/turn-dcfr-physical-transfer/screen/events.jsonl",
+      "prior": "PR130 screened boards",
+      "sha256": "b2b87f8c7c04b008e76c3d43a0b689375a39dd90bd68afb258e77099d9492255",
+      "source_commit": "1b0b320e021aeb2ee39d87138aba5f31fbedce6c"
+    },
+    {
+      "archive_path": "results/dcfr-high-spr-physical-transfer/selection/raw/events.jsonl",
+      "board_draw_count": 54,
+      "path": "results/dcfr-high-spr-physical-transfer/selection/raw/events.jsonl",
+      "prior": "PR141 screened boards",
+      "sha256": "1ff7bd241102a61ffaa07804b539413fb35543eefb2f0a8d196837067a724210",
+      "source_commit": "1b0b320e021aeb2ee39d87138aba5f31fbedce6c"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr171/results/medium-fixed-opponent-transfer/selection/events.jsonl",
+      "board_draw_count": 29,
+      "path": "results/medium-fixed-opponent-transfer/selection/events.jsonl",
+      "prior": "PR171 screened boards",
+      "sha256": "c627b1eeb23fc84d16c4bccc1c0714fb1049b06409f164dbbb444c4b9cc94418",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr144/results/dcfr-high-spr-80m-new-physical/selection/raw/events.jsonl",
+      "board_draw_count": 61,
+      "path": "results/dcfr-high-spr-80m-new-physical/selection/raw/events.jsonl",
+      "prior": "PR144 screened boards",
+      "sha256": "8cdae8ab901fddbf06dd990bc56ef29722f753157c3ba2e67fcaa8c61ad3b6ca",
+      "source_commit": "7357ab541a875667a61b29ff3ee51e72833fdb69"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr153/results/high-spr-cubic-average-transfer/selection/raw/events.jsonl",
+      "board_draw_count": 76,
+      "path": "results/high-spr-cubic-average-transfer/selection/raw/events.jsonl",
+      "prior": "PR153 screened boards",
+      "sha256": "6f0dccd3637b3a2b3d5bb5a6831604942d3699c9a591876ed451e3bf252095c3",
+      "source_commit": "89fbd0d5cd6d7f62d6ea6cfe6a50dee87709a4f2"
+    }
+  ],
+  "files": [
+    {
+      "archive_path": "configs/dcfr-high-spr-physical-transfer-spots/high_dry_oop_a.json",
+      "board": [
+        "8h",
+        "Qs",
+        "2d",
+        "9d"
+      ],
+      "path": "configs/dcfr-high-spr-physical-transfer-spots/high_dry_oop_a.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "87e2db19fff28f4754b243551b0bc1c8d5d807d22448a085dcffd1ca61e63755",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/dcfr-high-spr-physical-transfer-spots/high_dry_oop_b.json",
+      "board": [
+        "9c",
+        "2d",
+        "As",
+        "5c"
+      ],
+      "path": "configs/dcfr-high-spr-physical-transfer-spots/high_dry_oop_b.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "382f7bc7bc357ee2207f5246e8d6a4888c77dcd47bc99d2e61e6c9d1297843f4",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/dcfr-high-spr-physical-transfer-spots/high_wet_ip_a.json",
+      "board": [
+        "8s",
+        "9d",
+        "6s",
+        "Tc"
+      ],
+      "path": "configs/dcfr-high-spr-physical-transfer-spots/high_wet_ip_a.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "b8631d189017e980a8b024aa46e343d3a0019e2d5bb17a78af34580df37b1527",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/dcfr-high-spr-physical-transfer-spots/high_wet_ip_b.json",
+      "board": [
+        "Kc",
+        "Js",
+        "As",
+        "6c"
+      ],
+      "path": "configs/dcfr-high-spr-physical-transfer-spots/high_wet_ip_b.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "d2ecb858f0a37dfa308d9abb69dbd389898c0f11b7f487f510ebbbdb51995137",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/fresh-spots/fresh_low_dry_oop.json",
+      "board": [
+        "8d",
+        "4h",
+        "Js",
+        "9h"
+      ],
+      "path": "configs/fresh-spots/fresh_low_dry_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "b083875528b75f454752d75c43aa17c64caf092dfe3ba3413b5ef6da50d94eda",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/fresh-spots/fresh_low_wet_ip.json",
+      "board": [
+        "8h",
+        "7d",
+        "Jh",
+        "Ts"
+      ],
+      "path": "configs/fresh-spots/fresh_low_wet_ip.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "dd6aa7a11b93b12e9d144698fef14bd4ff74d392ede1cf0d5546382095c523a5",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/fresh-spots/fresh_medium_dry_ip.json",
+      "board": [
+        "Jh",
+        "8d",
+        "2c",
+        "3s"
+      ],
+      "path": "configs/fresh-spots/fresh_medium_dry_ip.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "b62121338cd26b5f1cb95dc27c19bc2fe15781edf063b44ff98b590decb99e0d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/fresh-spots/fresh_medium_wet_oop.json",
+      "board": [
+        "4h",
+        "2s",
+        "3s",
+        "7s"
+      ],
+      "path": "configs/fresh-spots/fresh_medium_wet_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "a36e1b1eba445c2d9e0a02ba591842ef4ae49634ae08828a01ec91dc9b221326",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_dry_oop_a.json",
+      "board": [
+        "4c",
+        "Ks",
+        "9d",
+        "Ts"
+      ],
+      "path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_dry_oop_a.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "ef6d85948f38e73cc6203f49cfcbd311c4d5f6b96e76a11ae95704b653c801e5",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_dry_oop_b.json",
+      "board": [
+        "5c",
+        "8s",
+        "Jh",
+        "9c"
+      ],
+      "path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_dry_oop_b.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "c715d5148ad37baa7ada61408522d6ca7b7f65e155ee503a21c70bbefb35947d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_wet_oop_a.json",
+      "board": [
+        "7s",
+        "9h",
+        "6s",
+        "2s"
+      ],
+      "path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_wet_oop_a.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "b220c7c91ddfbefa8333b6ca27db81c94151421f966042f06c81d1b3ae6ac7ad",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_wet_oop_b.json",
+      "board": [
+        "Ad",
+        "Kc",
+        "Jd",
+        "9s"
+      ],
+      "path": "configs/known-turn-collision-medium-transfer-spots/collision_medium_wet_oop_b.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "34abd09c0d5817f410f8e344c2057ab9a2b82c64821d46e2c4cb65ce2037dba9",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/learning-spots/dev_low_oop.json",
+      "board": [
+        "Qc",
+        "8d",
+        "3s",
+        "Th"
+      ],
+      "path": "configs/learning-spots/dev_low_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "f1b7d0c30a2e1e4216bd1f8b9aa5e2a92e29ffc5b214945b86bddbe897c4121a",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/learning-spots/dev_medium_oop.json",
+      "board": [
+        "Ts",
+        "9s",
+        "4d",
+        "2h"
+      ],
+      "path": "configs/learning-spots/dev_medium_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "22b41495f3f6536e672dd4757bb33f21470f1e6665ba681ee71360ed717f7fad",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/learning-spots/heldout_low_oop.json",
+      "board": [
+        "Js",
+        "6c",
+        "2d",
+        "8h"
+      ],
+      "path": "configs/learning-spots/heldout_low_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "8ac7aa9ab62a007dd0ef9fda6064ce2bf8706adb757a4384d526bd1316ff467c",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/learning-spots/heldout_medium_ip.json",
+      "board": [
+        "Kh",
+        "8h",
+        "5c",
+        "2s"
+      ],
+      "path": "configs/learning-spots/heldout_medium_ip.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "ebb6e3d2685f230738763a0f1ea5874ea3613c6821946dd27e5c3fcdfc921936",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/river-full-broader-spots/full_new_low_wet_ip.json",
+      "board": [
+        "Qs",
+        "Ah",
+        "Kh",
+        "Js"
+      ],
+      "path": "configs/river-full-broader-spots/full_new_low_wet_ip.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "a0fa08d603341787beb064a6ca911418c9d2ded1ac8daf624aaef66616300674",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/river-full-broader-spots/full_new_medium_dry_oop.json",
+      "board": [
+        "As",
+        "Jc",
+        "5d",
+        "3h"
+      ],
+      "path": "configs/river-full-broader-spots/full_new_medium_dry_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "b7c74e0de96e9949f8eb0e359d085b4e3281ea3172b9979f8a23f394bb642dea",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/river-generalization-spots/new_low_wet_ip.json",
+      "board": [
+        "9s",
+        "7d",
+        "Jd",
+        "5d"
+      ],
+      "path": "configs/river-generalization-spots/new_low_wet_ip.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "817e0a007b757e71fb7860eb7ab46ee6a078a5f7de2588a31c31104c63d27d8f",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/river-generalization-spots/new_medium_dry_oop.json",
+      "board": [
+        "2s",
+        "6h",
+        "Jc",
+        "3c"
+      ],
+      "path": "configs/river-generalization-spots/new_medium_dry_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "395727a4fa22d0d4aa6bd182740a5463ef97f7b90e37d6b42ac8a81916d4b51d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/river-uniform-readout-spots/uniform_low_wet_ip.json",
+      "board": [
+        "5h",
+        "6c",
+        "8h",
+        "Ts"
+      ],
+      "path": "configs/river-uniform-readout-spots/uniform_low_wet_ip.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "627c02ff58a7cd3f9a2ce8696a676c4f011288d8952c264dce245c2867bfcf63",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/river-uniform-readout-spots/uniform_medium_dry_oop_a.json",
+      "board": [
+        "Ad",
+        "4h",
+        "9c",
+        "3c"
+      ],
+      "path": "configs/river-uniform-readout-spots/uniform_medium_dry_oop_a.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "4db23d866b322ca0dfc232d84b316b2ee9789581b3e4a6bd5a7c4053c8f478b4",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/river-uniform-readout-spots/uniform_medium_dry_oop_b.json",
+      "board": [
+        "9d",
+        "Qc",
+        "6h",
+        "Ks"
+      ],
+      "path": "configs/river-uniform-readout-spots/uniform_medium_dry_oop_b.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "5a92acdb2a850ad929b299381a14829924bc79b7d0e7c68dd7f456d344610e3a",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/river-uniform-readout-spots/uniform_medium_wet_oop.json",
+      "board": [
+        "8s",
+        "Ts",
+        "6d",
+        "7d"
+      ],
+      "path": "configs/river-uniform-readout-spots/uniform_medium_wet_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "74e602cea9d37ef34530945919bdda5abe919193f023e73464914d265dc9ee08",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/spots/dry_high_oop.json",
+      "board": [
+        "As",
+        "7d",
+        "2c",
+        "9h"
+      ],
+      "path": "configs/spots/dry_high_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "616a0c161f44f8bc25a3feda8d391bb06166a4f9e2a963bd3cd29c56ca9e8aea",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/spots/dry_low_oop.json",
+      "board": [
+        "Ks",
+        "7d",
+        "2c",
+        "9h"
+      ],
+      "path": "configs/spots/dry_low_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "83c6762f6b844bb1e5d7c238ad62e1ac498c13db63cb1b36560c31945405c465",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/spots/dry_medium_ip.json",
+      "board": [
+        "Ad",
+        "9c",
+        "4s",
+        "6h"
+      ],
+      "path": "configs/spots/dry_medium_ip.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "325fa0a0cc9e8828b0690b97a54c869238f106bee0b02749d79d218d12da7ef5",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/spots/wet_high_ip.json",
+      "board": [
+        "Jh",
+        "Th",
+        "8s",
+        "8h"
+      ],
+      "path": "configs/spots/wet_high_ip.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "c011141588266d56c86deca8d174f071948cd90c121679196d539e8760375865",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/spots/wet_medium_oop.json",
+      "board": [
+        "Qs",
+        "Js",
+        "8d",
+        "3s"
+      ],
+      "path": "configs/spots/wet_medium_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "8c5ad66befed131f47527f799aa4bc30c750aa8df1bc7da226cd464c04a273e1",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/turn-dcfr-physical-transfer-spots/medium_dry_oop_a.json",
+      "board": [
+        "4s",
+        "9d",
+        "Qc",
+        "Jd"
+      ],
+      "path": "configs/turn-dcfr-physical-transfer-spots/medium_dry_oop_a.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "5ca6b29cc2a00ec6dc951572b97aad913c3fa98c729d406ba9b04fb23f9b02ae",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/turn-dcfr-physical-transfer-spots/medium_dry_oop_b.json",
+      "board": [
+        "9h",
+        "Ks",
+        "6c",
+        "2h"
+      ],
+      "path": "configs/turn-dcfr-physical-transfer-spots/medium_dry_oop_b.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "8b0e7a53a0650c3867358ed1a0e03d8e9eb0f0609bd787b69e5c8dea6823d57e",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/turn-dcfr-physical-transfer-spots/medium_wet_oop_a.json",
+      "board": [
+        "6h",
+        "9s",
+        "7h",
+        "Qs"
+      ],
+      "path": "configs/turn-dcfr-physical-transfer-spots/medium_wet_oop_a.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "bf286bfce7037173d58ebbc16e474d837410b1c76e201177545562e773fc8eed",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/turn-dcfr-physical-transfer-spots/medium_wet_oop_b.json",
+      "board": [
+        "8h",
+        "Td",
+        "Jh",
+        "Qs"
+      ],
+      "path": "configs/turn-dcfr-physical-transfer-spots/medium_wet_oop_b.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "f74f35e34650c7bbaedd69bcad5f01dc9a9d5a5efcae27d346fb4a616d2fce84",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/turn-exact-transfer-spots/turn_exact_new_low_wet_ip.json",
+      "board": [
+        "5h",
+        "6c",
+        "7h",
+        "3d"
+      ],
+      "path": "configs/turn-exact-transfer-spots/turn_exact_new_low_wet_ip.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "6aabbf8a79ea222bc411b020a977e5c97a945abba38bd6b24464b3f765251402",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/turn-exact-transfer-spots/turn_exact_new_medium_dry_oop.json",
+      "board": [
+        "6s",
+        "Kc",
+        "2h",
+        "Jd"
+      ],
+      "path": "configs/turn-exact-transfer-spots/turn_exact_new_medium_dry_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "93e8da353f329f78abcfbcc25cb54adc5ac12335226039c44a9ab520de26555e",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "configs/turn-exact-transfer-spots/turn_exact_new_medium_wet_oop.json",
+      "board": [
+        "Qd",
+        "Ad",
+        "Jh",
+        "Kh"
+      ],
+      "path": "configs/turn-exact-transfer-spots/turn_exact_new_medium_wet_oop.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "e1a5faab91fcfaf23821d17c0e0497f0e9191a0e89e9e145148e82e13e80f255",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/dcfr-high-spr-physical-transfer/selection/raw/attempts/high_dry_oop_a.json",
+      "board": [
+        "8h",
+        "Qs",
+        "2d",
+        "9d"
+      ],
+      "path": "results/dcfr-high-spr-physical-transfer/selection/raw/attempts/high_dry_oop_a.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "87e2db19fff28f4754b243551b0bc1c8d5d807d22448a085dcffd1ca61e63755",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/dcfr-high-spr-physical-transfer/selection/raw/attempts/high_dry_oop_b.json",
+      "board": [
+        "9c",
+        "2d",
+        "As",
+        "5c"
+      ],
+      "path": "results/dcfr-high-spr-physical-transfer/selection/raw/attempts/high_dry_oop_b.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "382f7bc7bc357ee2207f5246e8d6a4888c77dcd47bc99d2e61e6c9d1297843f4",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/dcfr-high-spr-physical-transfer/selection/raw/attempts/high_wet_ip_a.json",
+      "board": [
+        "8s",
+        "9d",
+        "6s",
+        "Tc"
+      ],
+      "path": "results/dcfr-high-spr-physical-transfer/selection/raw/attempts/high_wet_ip_a.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "b8631d189017e980a8b024aa46e343d3a0019e2d5bb17a78af34580df37b1527",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/dcfr-high-spr-physical-transfer/selection/raw/attempts/high_wet_ip_b.json",
+      "board": [
+        "Kc",
+        "Js",
+        "As",
+        "6c"
+      ],
+      "path": "results/dcfr-high-spr-physical-transfer/selection/raw/attempts/high_wet_ip_b.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "d2ecb858f0a37dfa308d9abb69dbd389898c0f11b7f487f510ebbbdb51995137",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_dry_oop_a-01.json",
+      "board": [
+        "2s",
+        "5h",
+        "9c",
+        "Qd"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_dry_oop_a-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "06f076cc5c421562cb5b4882eae59c0530bc7f669e661612f278c7a3a3028160",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_dry_oop_a-02.json",
+      "board": [
+        "5h",
+        "8s",
+        "Jd",
+        "Qd"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_dry_oop_a-02.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "a120a3352b3b2355fddc65d741da85c6f32b0bc62d89401c204dc80bd29b8234",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_dry_oop_a-03.json",
+      "board": [
+        "4c",
+        "Ks",
+        "9d",
+        "Ts"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_dry_oop_a-03.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "ef6d85948f38e73cc6203f49cfcbd311c4d5f6b96e76a11ae95704b653c801e5",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_dry_oop_b-01.json",
+      "board": [
+        "5c",
+        "8s",
+        "Jh",
+        "9c"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_dry_oop_b-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "c715d5148ad37baa7ada61408522d6ca7b7f65e155ee503a21c70bbefb35947d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-01.json",
+      "board": [
+        "Ts",
+        "Qs",
+        "Ac",
+        "4d"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "e9c2033f4f4890797f9314374118f821e651d8a8873fa51cb18b15752237167a",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-02.json",
+      "board": [
+        "8c",
+        "7h",
+        "9h",
+        "6d"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-02.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "0dd8704e8960cdb29172800be9185110c85fb0108edd7e8a534bb94c23e77a4b",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-03.json",
+      "board": [
+        "5s",
+        "2h",
+        "6h",
+        "8d"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-03.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "81ff9f00a5146a59d01ead56c1ab12458d2cc2ad9e3a5d424e5bf77742efdcb8",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-04.json",
+      "board": [
+        "6d",
+        "7s",
+        "5d",
+        "4c"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-04.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "51125524210f7de182881844c489354ce9f56435173c708d12f666756e847bde",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-05.json",
+      "board": [
+        "3c",
+        "4c",
+        "5s",
+        "Ks"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-05.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "e543eb86ed563b38bb4ff9ca3cd70aeec75382879951bf5b1a3cd24a9fb796cf",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-06.json",
+      "board": [
+        "Qd",
+        "Js",
+        "Ks",
+        "Ad"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-06.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "181fd73a11e1ee884db459ccc63ad0efafb6b82c8926a670c2df3aed59b7dd9a",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-07.json",
+      "board": [
+        "Ks",
+        "Ts",
+        "Jd",
+        "2s"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-07.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "a21813590613ef7a81b6d3f6dbffb7f137b3d31dd6aaac4de663c49a99772adf",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-08.json",
+      "board": [
+        "5c",
+        "2c",
+        "4s",
+        "6s"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-08.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "d2c4c0bac17b12118729b06cfb686edcc8f2558594b19e3111864b88868a9d3d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-09.json",
+      "board": [
+        "Qc",
+        "Jd",
+        "Ac",
+        "7h"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-09.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "1fe07c5be232bbf6e8a53c0623d0f61765bdf255c35e949d6e19f53f3f79b8d5",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-10.json",
+      "board": [
+        "8d",
+        "Jh",
+        "9h",
+        "2c"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-10.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "a67b236295130f98cdf430e5f73c011085397674973693c024449a698c295ce8",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-11.json",
+      "board": [
+        "Td",
+        "9c",
+        "Jd",
+        "5s"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-11.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "adf1fee84ff3b4c9fe0b628c435eb99c74d0f3e19fc86447992584ed6e3dda71",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-12.json",
+      "board": [
+        "7c",
+        "8s",
+        "Ts",
+        "4c"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-12.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "3dc4c55d5a3cb0dac4e1dcb0f1c255e9b5ce3b65c68ee573a41edf857800bc42",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-13.json",
+      "board": [
+        "Qd",
+        "8c",
+        "Jd",
+        "Ac"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-13.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "60bab0a816352cbeea14020531dc63fe59274735f160bf786d0be7d740e748d2",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-14.json",
+      "board": [
+        "5d",
+        "4h",
+        "8h",
+        "Th"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-14.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "36b8887a2a99c4f92f75321f74a801a37a2c8dae10aea29255bdc3abd451da91",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-15.json",
+      "board": [
+        "7s",
+        "9h",
+        "6s",
+        "2s"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_a-15.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "b220c7c91ddfbefa8333b6ca27db81c94151421f966042f06c81d1b3ae6ac7ad",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-01.json",
+      "board": [
+        "6s",
+        "5c",
+        "3s",
+        "9h"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "e860a115477a9980d4382eedc27d77e33e495d5b3718a94d6d0db05f8d91a575",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-02.json",
+      "board": [
+        "Jd",
+        "9s",
+        "7d",
+        "Qh"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-02.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "1b3e6d1ae9be4914dbe70cef3c9f41df1378a5407b6b5f2fb986682bed9865d0",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-03.json",
+      "board": [
+        "8s",
+        "5h",
+        "4h",
+        "9h"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-03.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "a0e41146097d4681b729adbc6a33d4ee53d2233f49d788744d0937ee1a2d2e11",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-04.json",
+      "board": [
+        "8h",
+        "7c",
+        "6h",
+        "2s"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-04.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "59fb1150648964849d56bb8e67729a4daea77233e4c910d11b2e134939b63406",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-05.json",
+      "board": [
+        "Jd",
+        "8h",
+        "7d",
+        "2c"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-05.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "8cee220e4a82387a1a2333289d707393366221e49f661cbeb99cd837f36d1baf",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-06.json",
+      "board": [
+        "Qd",
+        "9h",
+        "Kh",
+        "3d"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-06.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "72a8d85909e78e6799569bfc0d03604769937dc321e37a0f626774c3fe14aab1",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-07.json",
+      "board": [
+        "8h",
+        "7d",
+        "6d",
+        "4d"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-07.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "ca48554eb85313b1ba5bd7add802b35af2717e482e7f1720a155fa49963d32b8",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-08.json",
+      "board": [
+        "Qs",
+        "Th",
+        "8s",
+        "4h"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-08.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "c80442eaee08c0478f63fe2ead21f4ba2131adf4e2b63cd6779ade67bedae1a7",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-09.json",
+      "board": [
+        "7h",
+        "6d",
+        "3d",
+        "Tc"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-09.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "9f264d365616db33ea31e95df168b6c8ffa092f3ec442f0f2098932bd4050fb9",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-10.json",
+      "board": [
+        "4c",
+        "8d",
+        "6d",
+        "Qd"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-10.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "2b9c7b0102362fe9981c8b84b65ed41c1fcd5a35c8f7304a3a5d051fa45db59e",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-11.json",
+      "board": [
+        "Kc",
+        "Js",
+        "Qs",
+        "9s"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-11.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "8a5a1497f049e653dc734de12b9bf78ce329491d352693a192f078d682af86f6",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-12.json",
+      "board": [
+        "6h",
+        "Td",
+        "7d",
+        "3c"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-12.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "22fbc8c13b6ff2b1ac374a88281c352ca0c3f53c13231c9dfc9868788611e8a9",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-13.json",
+      "board": [
+        "8d",
+        "9s",
+        "7s",
+        "3c"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-13.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "f9e8c26f9041cf5b38388e6569f1775ae8f8e209cac7493b8de05535c019bdb2",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-14.json",
+      "board": [
+        "Qd",
+        "Kc",
+        "9d",
+        "5c"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-14.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "a93a84badda73d701ba7af1a89b45e2283f08389f28360d637389cf4d7a24093",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-15.json",
+      "board": [
+        "Ad",
+        "Kc",
+        "Jd",
+        "9s"
+      ],
+      "path": "results/known-turn-collision-medium-transfer/screen/attempts/collision_medium_wet_oop_b-15.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "34abd09c0d5817f410f8e344c2057ab9a2b82c64821d46e2c4cb65ce2037dba9",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-01.json",
+      "board": [
+        "Kd",
+        "Qs",
+        "Ts",
+        "6s"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "ec49eca712de21a4d3fcb94547567551b384687e7546468f26b7b8bd0e47a84b",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-02.json",
+      "board": [
+        "9c",
+        "Js",
+        "Ks",
+        "6s"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-02.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "815abb5e772c6871540ae1637133c85f08893215db16f190747d748d2ca43359",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-03.json",
+      "board": [
+        "8h",
+        "Js",
+        "Qh",
+        "Kd"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-03.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "7ff64163c707089d99db4937088da3c9efbab625877d54e18a719d408668073f",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-04.json",
+      "board": [
+        "3c",
+        "4c",
+        "2h",
+        "6h"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-04.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "83e41c53d7f32c912830bc75be776ffaa222e7561c18ace5de3b25de6961e9f9",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-05.json",
+      "board": [
+        "3d",
+        "6s",
+        "5s",
+        "Kd"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-05.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "0827408e1e6f8f8ad41fd7b946e203dec3802e2cfeea609f5de5165d3b6e9aec",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-06.json",
+      "board": [
+        "7c",
+        "3d",
+        "5c",
+        "9s"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-06.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "e1d7aa48cb9439163a1f87debc5ece5427e513014053225fb8c3ca4cd80bc0ac",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-07.json",
+      "board": [
+        "7c",
+        "5s",
+        "8s",
+        "3h"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-07.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "e6aa963b5302ce4e1015e15230a12108d3fe85429ed890398bb747627bf7f8cc",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-08.json",
+      "board": [
+        "Kd",
+        "Jc",
+        "9c",
+        "4s"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-08.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "1f85ae22666d6f3bfbba2a1888d4d1ca19f2d64b8b3707638c20939543bea8f5",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-09.json",
+      "board": [
+        "Ts",
+        "Qs",
+        "8d",
+        "6c"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-09.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "13e021e17c62f2107cb78dec0d793edce97e9df963043e9e40c12888b93061c6",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-10.json",
+      "board": [
+        "9h",
+        "8d",
+        "Qd",
+        "2h"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-10.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "730003c6ffa781b65738ba30b63fb236371499b1ea8082ac8be04095f490fb9d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-11.json",
+      "board": [
+        "Kd",
+        "Jd",
+        "Ts",
+        "5s"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-11.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "463afcc2e54a0458dfcfc58996e4d3e61c3c64034ae0f73a6aee53b844790202",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-12.json",
+      "board": [
+        "5c",
+        "6s",
+        "9c",
+        "3d"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-12.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "e472d26ad921eabcf704fc21de78c8e0a8d672f3fc7dffd79847bd567d16d569",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-13.json",
+      "board": [
+        "7h",
+        "9c",
+        "8c",
+        "Ks"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-13.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "28a47814996e5ae80511312a378c42fa860dcdb63be4a49e92ea4e9ea366c78a",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-14.json",
+      "board": [
+        "Qs",
+        "Jc",
+        "Ts",
+        "4c"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-14.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "79d737ef55e1a6bad3dd572af457c203fc5103b9a1edbc60859c9ad716c8bb9f",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-15.json",
+      "board": [
+        "Jc",
+        "7d",
+        "8c",
+        "Kh"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-15.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "61f53bcc22341dc9a540ab91332cdf37d113aec49fe94fd7df68802f6713644d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-16.json",
+      "board": [
+        "9h",
+        "Th",
+        "Qs",
+        "Jd"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-16.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "5b6ec4014fec0783b4f2276375f11ad8250727520ad3cf2de3cd887a59691b5d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-17.json",
+      "board": [
+        "7c",
+        "4c",
+        "5d",
+        "8c"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-17.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "b0e1bdf524f86a1422c43009c9ac637e5a99ccee980cee66de1efa54e5ca40fa",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-18.json",
+      "board": [
+        "6s",
+        "9d",
+        "5d",
+        "Kc"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-18.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "44dbd5d1b5caf8314d518ead4b304c887c07d2dbbe5763c7614516d239e127fd",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-19.json",
+      "board": [
+        "7s",
+        "9h",
+        "8s",
+        "5d"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-19.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "c7c88e01baf9684bfdafad2724b51ccb991266fde3d952adab887d805f4a3767",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-20.json",
+      "board": [
+        "7h",
+        "Td",
+        "9d",
+        "Qh"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_low_wet_ip-20.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "c5317a4aa9ece8a66d435f5d7847d51853b519397c10dfa23e063da381ffe2b6",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_medium_dry_oop-01.json",
+      "board": [
+        "2c",
+        "6d",
+        "Ts",
+        "Qh"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_medium_dry_oop-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "615a7544f31776ad7eef88a518039402a7c50e2fe216d75d89619db804971755",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_medium_dry_oop-02.json",
+      "board": [
+        "Jd",
+        "8c",
+        "5h",
+        "2d"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_medium_dry_oop-02.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "0568cc05ab65b9f7431f9de45e1c604fb90074fa5fbb009ee6fe1ed801301f3f",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_medium_dry_oop-03.json",
+      "board": [
+        "2s",
+        "Th",
+        "5c",
+        "9h"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_medium_dry_oop-03.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "60c75364455564e4c49720684105f4ce67feb8366dd30e33c1394a60ac6f336e",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_medium_wet_oop-01.json",
+      "board": [
+        "Ts",
+        "9c",
+        "8c",
+        "7s"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_medium_wet_oop-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "ef08dd8f1f270c3b4a6f70484565995caab48b5b06fa1b108153e670ddf69e74",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-collision-transfer/screen/attempts/collision_medium_wet_oop-02.json",
+      "board": [
+        "Qs",
+        "Kd",
+        "As",
+        "3c"
+      ],
+      "path": "results/turn-collision-transfer/screen/attempts/collision_medium_wet_oop-02.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "cea60f6a69d07904078f6930238c7dcbbbb2dba6b36eceb215198b329564a616",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-dcfr-physical-transfer/screen/attempts/medium_dry_oop_a-01.json",
+      "board": [
+        "4s",
+        "9d",
+        "Qc",
+        "Jd"
+      ],
+      "path": "results/turn-dcfr-physical-transfer/screen/attempts/medium_dry_oop_a-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "5ca6b29cc2a00ec6dc951572b97aad913c3fa98c729d406ba9b04fb23f9b02ae",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-dcfr-physical-transfer/screen/attempts/medium_dry_oop_b-01.json",
+      "board": [
+        "9h",
+        "Ks",
+        "6c",
+        "2h"
+      ],
+      "path": "results/turn-dcfr-physical-transfer/screen/attempts/medium_dry_oop_b-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "8b0e7a53a0650c3867358ed1a0e03d8e9eb0f0609bd787b69e5c8dea6823d57e",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-dcfr-physical-transfer/screen/attempts/medium_wet_oop_a-01.json",
+      "board": [
+        "6h",
+        "9s",
+        "7h",
+        "Qs"
+      ],
+      "path": "results/turn-dcfr-physical-transfer/screen/attempts/medium_wet_oop_a-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "bf286bfce7037173d58ebbc16e474d837410b1c76e201177545562e773fc8eed",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/turn-dcfr-physical-transfer/screen/attempts/medium_wet_oop_b-01.json",
+      "board": [
+        "8h",
+        "Td",
+        "Jh",
+        "Qs"
+      ],
+      "path": "results/turn-dcfr-physical-transfer/screen/attempts/medium_wet_oop_b-01.json",
+      "prior": "PR171 published 103-file preselection inventory",
+      "sha256": "f74f35e34650c7bbaedd69bcad5f01dc9a9d5a5efcae27d346fb4a616d2fce84",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr171/configs/medium-fixed-opponent-transfer-spots/medium_dry_oop_a.json",
+      "board": [
+        "4h",
+        "9s",
+        "Qc",
+        "3c"
+      ],
+      "path": "configs/medium-fixed-opponent-transfer-spots/medium_dry_oop_a.json",
+      "prior": "PR171 selected or raw candidate",
+      "sha256": "bd78a4d4fa8cb7530a6df45f308113f7a23ae4bd48838f4024e014d120dc4676",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr171/results/medium-fixed-opponent-transfer/selection/attempts/medium_dry_oop_a.json",
+      "board": [
+        "4h",
+        "9s",
+        "Qc",
+        "3c"
+      ],
+      "path": "results/medium-fixed-opponent-transfer/selection/attempts/medium_dry_oop_a.json",
+      "prior": "PR171 selected or raw candidate",
+      "sha256": "bd78a4d4fa8cb7530a6df45f308113f7a23ae4bd48838f4024e014d120dc4676",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr171/configs/medium-fixed-opponent-transfer-spots/medium_wet_oop_a.json",
+      "board": [
+        "9d",
+        "7s",
+        "8d",
+        "2s"
+      ],
+      "path": "configs/medium-fixed-opponent-transfer-spots/medium_wet_oop_a.json",
+      "prior": "PR171 selected or raw candidate",
+      "sha256": "5e710cf75956bb6a9e5d8115bd5cb110625459dabdb8aae1e9f3d07229775c9d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr171/results/medium-fixed-opponent-transfer/selection/attempts/medium_wet_oop_a.json",
+      "board": [
+        "9d",
+        "7s",
+        "8d",
+        "2s"
+      ],
+      "path": "results/medium-fixed-opponent-transfer/selection/attempts/medium_wet_oop_a.json",
+      "prior": "PR171 selected or raw candidate",
+      "sha256": "5e710cf75956bb6a9e5d8115bd5cb110625459dabdb8aae1e9f3d07229775c9d",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr171/configs/medium-fixed-opponent-transfer-spots/medium_dry_oop_b.json",
+      "board": [
+        "Jc",
+        "8h",
+        "Ad",
+        "6c"
+      ],
+      "path": "configs/medium-fixed-opponent-transfer-spots/medium_dry_oop_b.json",
+      "prior": "PR171 selected or raw candidate",
+      "sha256": "b471a90585c6a433100aa4fb9fcd3a773e1d75f9f6ab7c036bac432cec5c20cc",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr171/results/medium-fixed-opponent-transfer/selection/attempts/medium_dry_oop_b.json",
+      "board": [
+        "Jc",
+        "8h",
+        "Ad",
+        "6c"
+      ],
+      "path": "results/medium-fixed-opponent-transfer/selection/attempts/medium_dry_oop_b.json",
+      "prior": "PR171 selected or raw candidate",
+      "sha256": "b471a90585c6a433100aa4fb9fcd3a773e1d75f9f6ab7c036bac432cec5c20cc",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr171/configs/medium-fixed-opponent-transfer-spots/medium_wet_oop_b.json",
+      "board": [
+        "4c",
+        "7h",
+        "5h",
+        "6s"
+      ],
+      "path": "configs/medium-fixed-opponent-transfer-spots/medium_wet_oop_b.json",
+      "prior": "PR171 selected or raw candidate",
+      "sha256": "83c16e8c3671e72c19ecb70c8b51c61c007f58b7653130c1286bdaa49853b5e5",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr171/results/medium-fixed-opponent-transfer/selection/attempts/medium_wet_oop_b.json",
+      "board": [
+        "4c",
+        "7h",
+        "5h",
+        "6s"
+      ],
+      "path": "results/medium-fixed-opponent-transfer/selection/attempts/medium_wet_oop_b.json",
+      "prior": "PR171 selected or raw candidate",
+      "sha256": "83c16e8c3671e72c19ecb70c8b51c61c007f58b7653130c1286bdaa49853b5e5",
+      "source_commit": "646e83f23f5abb2bca68eb617eb5d99e6498d04b"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr144/configs/dcfr-high-spr-80m-new-physical-spots/high_dry_oop_a.json",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "path": "configs/dcfr-high-spr-80m-new-physical-spots/high_dry_oop_a.json",
+      "prior": "PR144 selected or raw candidate",
+      "sha256": "b4cd7a58c83752216ee639583a8ce2143df62523e8838ff848ebcaad8b5d29b8",
+      "source_commit": "7357ab541a875667a61b29ff3ee51e72833fdb69"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr144/results/dcfr-high-spr-80m-new-physical/selection/raw/attempts/high_dry_oop_a.json",
+      "board": [
+        "4h",
+        "7c",
+        "Ad",
+        "Kd"
+      ],
+      "path": "results/dcfr-high-spr-80m-new-physical/selection/raw/attempts/high_dry_oop_a.json",
+      "prior": "PR144 selected or raw candidate",
+      "sha256": "b4cd7a58c83752216ee639583a8ce2143df62523e8838ff848ebcaad8b5d29b8",
+      "source_commit": "7357ab541a875667a61b29ff3ee51e72833fdb69"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr144/configs/dcfr-high-spr-80m-new-physical-spots/high_wet_ip_a.json",
+      "board": [
+        "2c",
+        "4c",
+        "5s",
+        "7h"
+      ],
+      "path": "configs/dcfr-high-spr-80m-new-physical-spots/high_wet_ip_a.json",
+      "prior": "PR144 selected or raw candidate",
+      "sha256": "5970ad952bd647a0b7e49afaf28222d04c898d52b600b4fa4c198b615a776e7f",
+      "source_commit": "7357ab541a875667a61b29ff3ee51e72833fdb69"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr144/results/dcfr-high-spr-80m-new-physical/selection/raw/attempts/high_wet_ip_a.json",
+      "board": [
+        "2c",
+        "4c",
+        "5s",
+        "7h"
+      ],
+      "path": "results/dcfr-high-spr-80m-new-physical/selection/raw/attempts/high_wet_ip_a.json",
+      "prior": "PR144 selected or raw candidate",
+      "sha256": "5970ad952bd647a0b7e49afaf28222d04c898d52b600b4fa4c198b615a776e7f",
+      "source_commit": "7357ab541a875667a61b29ff3ee51e72833fdb69"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr144/configs/dcfr-high-spr-80m-new-physical-spots/high_dry_oop_b.json",
+      "board": [
+        "2s",
+        "5d",
+        "Jh",
+        "7h"
+      ],
+      "path": "configs/dcfr-high-spr-80m-new-physical-spots/high_dry_oop_b.json",
+      "prior": "PR144 selected or raw candidate",
+      "sha256": "77c3cc3f60f90b545cc5c09a4f30006bccb9df2d10732dac8e52cc23a58aba2f",
+      "source_commit": "7357ab541a875667a61b29ff3ee51e72833fdb69"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr144/results/dcfr-high-spr-80m-new-physical/selection/raw/attempts/high_dry_oop_b.json",
+      "board": [
+        "2s",
+        "5d",
+        "Jh",
+        "7h"
+      ],
+      "path": "results/dcfr-high-spr-80m-new-physical/selection/raw/attempts/high_dry_oop_b.json",
+      "prior": "PR144 selected or raw candidate",
+      "sha256": "77c3cc3f60f90b545cc5c09a4f30006bccb9df2d10732dac8e52cc23a58aba2f",
+      "source_commit": "7357ab541a875667a61b29ff3ee51e72833fdb69"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr144/configs/dcfr-high-spr-80m-new-physical-spots/high_wet_ip_b.json",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "path": "configs/dcfr-high-spr-80m-new-physical-spots/high_wet_ip_b.json",
+      "prior": "PR144 selected or raw candidate",
+      "sha256": "464a40467ae57bfe298833c4ed4de8530aaaa4a4b4f826af774e32cd035eefa9",
+      "source_commit": "7357ab541a875667a61b29ff3ee51e72833fdb69"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr144/results/dcfr-high-spr-80m-new-physical/selection/raw/attempts/high_wet_ip_b.json",
+      "board": [
+        "6d",
+        "5h",
+        "4h",
+        "Ks"
+      ],
+      "path": "results/dcfr-high-spr-80m-new-physical/selection/raw/attempts/high_wet_ip_b.json",
+      "prior": "PR144 selected or raw candidate",
+      "sha256": "464a40467ae57bfe298833c4ed4de8530aaaa4a4b4f826af774e32cd035eefa9",
+      "source_commit": "7357ab541a875667a61b29ff3ee51e72833fdb69"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr153/configs/high-spr-cubic-average-transfer-spots/high_dry_oop_a.json",
+      "board": [
+        "2c",
+        "9s",
+        "Kd",
+        "5d"
+      ],
+      "path": "configs/high-spr-cubic-average-transfer-spots/high_dry_oop_a.json",
+      "prior": "PR153 selected or raw candidate",
+      "sha256": "21e85fbb8095d9b6402731d8eb54ac45583299783c2095d2fdf2358bce0c2d94",
+      "source_commit": "89fbd0d5cd6d7f62d6ea6cfe6a50dee87709a4f2"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr153/results/high-spr-cubic-average-transfer/selection/raw/attempts/high_dry_oop_a.json",
+      "board": [
+        "2c",
+        "9s",
+        "Kd",
+        "5d"
+      ],
+      "path": "results/high-spr-cubic-average-transfer/selection/raw/attempts/high_dry_oop_a.json",
+      "prior": "PR153 selected or raw candidate",
+      "sha256": "21e85fbb8095d9b6402731d8eb54ac45583299783c2095d2fdf2358bce0c2d94",
+      "source_commit": "89fbd0d5cd6d7f62d6ea6cfe6a50dee87709a4f2"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr153/configs/high-spr-cubic-average-transfer-spots/high_wet_ip_a.json",
+      "board": [
+        "Ts",
+        "Kh",
+        "9s",
+        "7d"
+      ],
+      "path": "configs/high-spr-cubic-average-transfer-spots/high_wet_ip_a.json",
+      "prior": "PR153 selected or raw candidate",
+      "sha256": "a98fcc14e1a155aa4d1dd73c7db613101ebbe763e87790c1c7202ee35d992a97",
+      "source_commit": "89fbd0d5cd6d7f62d6ea6cfe6a50dee87709a4f2"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr153/results/high-spr-cubic-average-transfer/selection/raw/attempts/high_wet_ip_a.json",
+      "board": [
+        "Ts",
+        "Kh",
+        "9s",
+        "7d"
+      ],
+      "path": "results/high-spr-cubic-average-transfer/selection/raw/attempts/high_wet_ip_a.json",
+      "prior": "PR153 selected or raw candidate",
+      "sha256": "a98fcc14e1a155aa4d1dd73c7db613101ebbe763e87790c1c7202ee35d992a97",
+      "source_commit": "89fbd0d5cd6d7f62d6ea6cfe6a50dee87709a4f2"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr153/configs/high-spr-cubic-average-transfer-spots/high_dry_oop_b.json",
+      "board": [
+        "Ah",
+        "9c",
+        "6s",
+        "2h"
+      ],
+      "path": "configs/high-spr-cubic-average-transfer-spots/high_dry_oop_b.json",
+      "prior": "PR153 selected or raw candidate",
+      "sha256": "33d78d52a045ce2af19370440364efb9b38bbfc677ca0864a76763ae93d69ae8",
+      "source_commit": "89fbd0d5cd6d7f62d6ea6cfe6a50dee87709a4f2"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr153/results/high-spr-cubic-average-transfer/selection/raw/attempts/high_dry_oop_b.json",
+      "board": [
+        "Ah",
+        "9c",
+        "6s",
+        "2h"
+      ],
+      "path": "results/high-spr-cubic-average-transfer/selection/raw/attempts/high_dry_oop_b.json",
+      "prior": "PR153 selected or raw candidate",
+      "sha256": "33d78d52a045ce2af19370440364efb9b38bbfc677ca0864a76763ae93d69ae8",
+      "source_commit": "89fbd0d5cd6d7f62d6ea6cfe6a50dee87709a4f2"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr153/configs/high-spr-cubic-average-transfer-spots/high_wet_ip_b.json",
+      "board": [
+        "9c",
+        "6c",
+        "Td",
+        "8c"
+      ],
+      "path": "configs/high-spr-cubic-average-transfer-spots/high_wet_ip_b.json",
+      "prior": "PR153 selected or raw candidate",
+      "sha256": "ebac66f28c8b31c6572296456641c4ae85ee3489b85bf0611ce88e3878138a54",
+      "source_commit": "89fbd0d5cd6d7f62d6ea6cfe6a50dee87709a4f2"
+    },
+    {
+      "archive_path": "results/medium-dcfr-new-cohort/exclusions/pr153/results/high-spr-cubic-average-transfer/selection/raw/attempts/high_wet_ip_b.json",
+      "board": [
+        "9c",
+        "6c",
+        "Td",
+        "8c"
+      ],
+      "path": "results/high-spr-cubic-average-transfer/selection/raw/attempts/high_wet_ip_b.json",
+      "prior": "PR153 selected or raw candidate",
+      "sha256": "ebac66f28c8b31c6572296456641c4ae85ee3489b85bf0611ce88e3878138a54",
+      "source_commit": "89fbd0d5cd6d7f62d6ea6cfe6a50dee87709a4f2"
+    }
+  ],
+  "schema": "medium-dcfr-new-cohort-exclusions-v1",
+  "screened_signatures": [
+    {
+      "flop_ranks": [
+        2,
+        2,
+        6
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        2,
+        3,
+        8
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        2,
+        3,
+        8
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        2,
+        3,
+        12
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        2,
+        3,
+        13
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        2,
+        4,
+        5
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        2,
+        4,
+        6
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        2,
+        4,
+        8
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        2,
+        4,
+        8
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        2,
+        4,
+        10
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        2,
+        4,
+        12
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        7
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        7
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        8
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        9
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        10
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        11
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        11
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        11
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        11
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        13
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        13
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        13
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        2,
+        5,
+        14
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        2,
+        6,
+        13
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        2,
+        6,
+        13
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        2,
+        7,
+        13
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        2,
+        8,
+        11
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        2,
+        8,
+        12
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        2,
+        8,
+        12
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        2,
+        8,
+        13
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        2,
+        8,
+        13
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        2,
+        8,
+        13
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        2,
+        9,
+        10
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        2,
+        9,
+        11
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        2,
+        9,
+        13
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        2,
+        9,
+        14
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        2,
+        10,
+        10
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        2,
+        10,
+        10
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        2,
+        10,
+        10
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        2,
+        10,
+        12
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        2,
+        10,
+        13
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        2,
+        10,
+        14
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        2,
+        11,
+        12
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        2,
+        11,
+        12
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        2,
+        13,
+        13
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        2,
+        13,
+        14
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        2,
+        13,
+        14
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        2,
+        13,
+        14
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        3,
+        3,
+        6
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        3,
+        3,
+        9
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        3,
+        3,
+        9
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        3,
+        3,
+        11
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        3,
+        3,
+        14
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        3,
+        3,
+        14
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        3,
+        4,
+        4
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        3,
+        4,
+        5
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        3,
+        4,
+        6
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        3,
+        4,
+        6
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        3,
+        4,
+        13
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        3,
+        5,
+        6
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        3,
+        5,
+        7
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        3,
+        5,
+        7
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        3,
+        5,
+        8
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        3,
+        5,
+        10
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        3,
+        5,
+        11
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        3,
+        5,
+        11
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        3,
+        5,
+        12
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        3,
+        5,
+        13
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        3,
+        6,
+        7
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        3,
+        6,
+        8
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        3,
+        6,
+        10
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        3,
+        6,
+        10
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        3,
+        6,
+        12
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        3,
+        6,
+        13
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        3,
+        6,
+        13
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        3,
+        7,
+        8
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        3,
+        7,
+        8
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        3,
+        7,
+        12
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        3,
+        8,
+        13
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        3,
+        8,
+        13
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        3,
+        8,
+        14
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        3,
+        9,
+        11
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        3,
+        9,
+        14
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        3,
+        10,
+        11
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        3,
+        10,
+        12
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        3,
+        10,
+        12
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        3,
+        10,
+        13
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        3,
+        10,
+        13
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        3,
+        10,
+        14
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        3,
+        10,
+        14
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        3,
+        10,
+        14
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        3,
+        11,
+        14
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        3,
+        12,
+        13
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        3,
+        12,
+        13
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        3,
+        12,
+        14
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        3,
+        13,
+        13
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        3,
+        13,
+        14
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        3,
+        13,
+        14
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        4,
+        4,
+        12
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        4,
+        5,
+        6
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        4,
+        5,
+        6
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        4,
+        5,
+        7
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        4,
+        5,
+        7
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        4,
+        5,
+        7
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        4,
+        5,
+        11
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        4,
+        5,
+        12
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        4,
+        5,
+        14
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        4,
+        6,
+        6
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        4,
+        6,
+        9
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        4,
+        6,
+        9
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        4,
+        6,
+        10
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        4,
+        6,
+        12
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        4,
+        6,
+        14
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        4,
+        7,
+        7
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        4,
+        7,
+        8
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        4,
+        7,
+        8
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        4,
+        7,
+        11
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        4,
+        7,
+        11
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        4,
+        7,
+        13
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        4,
+        7,
+        14
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        4,
+        8,
+        9
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        4,
+        8,
+        10
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        4,
+        8,
+        12
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        4,
+        9,
+        12
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        4,
+        9,
+        12
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        4,
+        9,
+        14
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        4,
+        9,
+        14
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        4,
+        10,
+        10
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        4,
+        10,
+        11
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        4,
+        12,
+        14
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        4,
+        13,
+        14
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        5,
+        5,
+        7
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        5,
+        6,
+        7
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        5,
+        6,
+        9
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        5,
+        6,
+        13
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        5,
+        7,
+        9
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        5,
+        7,
+        9
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        5,
+        7,
+        10
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        5,
+        7,
+        11
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        5,
+        7,
+        12
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        5,
+        7,
+        12
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        5,
+        8,
+        11
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        5,
+        8,
+        11
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        5,
+        9,
+        12
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        5,
+        9,
+        13
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        5,
+        9,
+        13
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        5,
+        10,
+        11
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        5,
+        10,
+        13
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        5,
+        13,
+        13
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        5,
+        13,
+        13
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        5,
+        13,
+        14
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        6,
+        6,
+        9
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        6,
+        7,
+        9
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        6,
+        7,
+        11
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        6,
+        7,
+        12
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        6,
+        7,
+        12
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        6,
+        7,
+        12
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        6,
+        8,
+        9
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        6,
+        8,
+        9
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        6,
+        8,
+        10
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        6,
+        8,
+        13
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        6,
+        9,
+        9
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        6,
+        9,
+        10
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        6,
+        9,
+        13
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        6,
+        9,
+        14
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        6,
+        9,
+        14
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        6,
+        10,
+        12
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        6,
+        10,
+        12
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        6,
+        10,
+        13
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        6,
+        10,
+        13
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        6,
+        10,
+        14
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        6,
+        10,
+        14
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        6,
+        11,
+        12
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        6,
+        11,
+        12
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        6,
+        11,
+        14
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        6,
+        12,
+        14
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        6,
+        12,
+        14
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        6,
+        13,
+        13
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        6,
+        13,
+        14
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        7,
+        8,
+        8
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        7,
+        8,
+        9
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        7,
+        8,
+        9
+      ],
+      "turn_rank": 11
+    },
+    {
+      "flop_ranks": [
+        7,
+        9,
+        9
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        7,
+        9,
+        10
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        7,
+        9,
+        14
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        7,
+        9,
+        14
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        7,
+        9,
+        14
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        7,
+        10,
+        12
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        7,
+        11,
+        12
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        7,
+        12,
+        12
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        7,
+        12,
+        14
+      ],
+      "turn_rank": 2
+    },
+    {
+      "flop_ranks": [
+        7,
+        12,
+        14
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        7,
+        12,
+        14
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        7,
+        13,
+        13
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        7,
+        14,
+        14
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        8,
+        8,
+        10
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        8,
+        9,
+        12
+      ],
+      "turn_rank": 8
+    },
+    {
+      "flop_ranks": [
+        8,
+        9,
+        13
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        8,
+        9,
+        13
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        8,
+        9,
+        14
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        8,
+        10,
+        11
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        8,
+        10,
+        13
+      ],
+      "turn_rank": 13
+    },
+    {
+      "flop_ranks": [
+        8,
+        11,
+        13
+      ],
+      "turn_rank": 12
+    },
+    {
+      "flop_ranks": [
+        8,
+        11,
+        14
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        8,
+        13,
+        14
+      ],
+      "turn_rank": 3
+    },
+    {
+      "flop_ranks": [
+        9,
+        9,
+        13
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        9,
+        10,
+        13
+      ],
+      "turn_rank": 5
+    },
+    {
+      "flop_ranks": [
+        9,
+        10,
+        13
+      ],
+      "turn_rank": 7
+    },
+    {
+      "flop_ranks": [
+        9,
+        10,
+        14
+      ],
+      "turn_rank": 4
+    },
+    {
+      "flop_ranks": [
+        9,
+        11,
+        11
+      ],
+      "turn_rank": 14
+    },
+    {
+      "flop_ranks": [
+        9,
+        11,
+        12
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        9,
+        12,
+        14
+      ],
+      "turn_rank": 10
+    },
+    {
+      "flop_ranks": [
+        9,
+        13,
+        14
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        11,
+        12,
+        14
+      ],
+      "turn_rank": 9
+    },
+    {
+      "flop_ranks": [
+        11,
+        13,
+        14
+      ],
+      "turn_rank": 6
+    },
+    {
+      "flop_ranks": [
+        12,
+        14,
+        14
+      ],
+      "turn_rank": 4
+    }
+  ]
+}
