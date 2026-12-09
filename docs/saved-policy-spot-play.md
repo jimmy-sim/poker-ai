@@ -22,6 +22,18 @@ historical Git objects needed by the archive verifier. On the staged Mac mini
 installation, the menu appeared in 0.076–0.087 seconds and the four selected
 spots took 10.997–11.181 seconds from selection to the action prompt.
 
+After a completed saved-spot hand, `Review bot decisions? [y/n]` optionally
+shows each bot turn/river decision. It displays the public board at that time,
+the exact supported actions and raise-to amounts, the saved probability of
+each action, the action sampled during play, and every action tied for the
+largest probability. The review records the authenticated policy row from the
+same acting observation used for sampling; it consumes no additional random
+draws. It never shows private cards or future public cards from a decision
+point, and a fold does not reveal the bot's hand. An aborted hand has no review.
+These are saved strategy frequencies, not action values: a less-likely sampled
+action is not automatically a mistake. Declining review proceeds to the usual
+repeat-deal prompt. Nothing is stored as a persistent hand history.
+
 ```sh
 make setup
 .venv/bin/python scripts/play_heads_up.py --mode saved-spot --seed 7
@@ -83,3 +95,12 @@ would need its own qualification and study.
 3. **Why hide opponent cards at a local prompt?** The acting bot lookup must
    use the same information available to a poker player; private-card access
    would invalidate the intended decision model.
+4. **Does a lower-probability sampled move mean the bot erred?** No. The
+   probabilities describe how often this saved mixed strategy selects each
+   supported action; they do not provide counterfactual values or optimality.
+5. **Why capture the review at the decision?** The acting observation binds
+   the row to that street, board and legal menu. A later state can have a
+   different board or action set.
+6. **Does viewing a review change the next deal?** No. Recording and printing
+   the row consumes no chance or policy random numbers; the usual two RNG
+   streams and seed reproduce the same play for the same human actions.

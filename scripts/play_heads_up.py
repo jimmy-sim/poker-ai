@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -13,6 +14,7 @@ from poker_ai.cards import Deck, format_card
 from poker_ai.engine import Action, ActionKind, HoldemState, LegalActions, new_hand
 from poker_ai.evaluation.baselines import Baseline, Kind
 from poker_ai.evaluator import evaluate_best
+from poker_ai.training.holdem import exact_information
 from poker_ai.training.no_limit import NoLimitRules
 
 if TYPE_CHECKING:
@@ -60,6 +62,45 @@ def describe(action: Action) -> str:
         if action.kind == ActionKind.RAISE_TO
         else action.kind.value
     )
+
+
+@dataclass(frozen=True)
+class SavedDecisionReview:
+    """Public decision context and authenticated row captured when the bot acts."""
+
+    street: str
+    board: tuple[int, ...]
+    actions: tuple[Action, ...]
+    probabilities: tuple[float, ...]
+    sampled: Action
+
+
+def show_saved_decisions(
+    decisions: Sequence[SavedDecisionReview], write: Callable[[str], None]
+) -> None:
+    """Describe saved strategy frequencies, without claiming action values."""
+    write("\n" + "-" * 64)
+    write("SAVED POLICY DECISION REVIEW")
+    write(
+        "These are saved strategy probabilities; a less-likely sampled "
+        "action is not automatically a mistake."
+    )
+    if not decisions:
+        write("The bot made no decisions in this hand.")
+    for number, decision in enumerate(decisions, start=1):
+        write(f"Decision {number} | {decision.street} | Board: {cards(decision.board)}")
+        highest = max(decision.probabilities)
+        for action, probability in zip(
+            decision.actions, decision.probabilities, strict=True
+        ):
+            labels = []
+            if action == decision.sampled:
+                labels.append("sampled")
+            if probability == highest:
+                labels.append("highest probability")
+            suffix = f" | {', '.join(labels)}" if labels else ""
+            write(f"  {describe(action)}: {probability:.6%}{suffix}")
+    write("-" * 64)
 
 
 def show_state(state: HoldemState, write: Callable[[str], None]) -> None:
@@ -202,6 +243,7 @@ def play_saved_spot_hand(
     policy: SavedSpotPolicy,
     rng: Generator,
     *,
+    review: list[SavedDecisionReview] | None = None,
     read: Callable[[str], str] = input,
     write: Callable[[str], None] = print,
 ) -> SpotState | None:
@@ -250,9 +292,24 @@ def play_saved_spot_hand(
             label = "You"
             action = parsed
         else:
-            chosen, action = policy.action(dealer.observe(1), rng)
+            chosen, action = policy.action(observation, rng)
             if (chosen, action) not in concrete:
                 raise UnsupportedSpotState("saved bot action is outside spot menu")
+            if review is not None:
+                codes, probabilities = policy.rows[exact_information(observation)]
+                if codes != tuple(code for code, _ in concrete):
+                    raise UnsupportedSpotState(
+                        "saved review row differs from action menu"
+                    )
+                review.append(
+                    SavedDecisionReview(
+                        street=observation.street.name,
+                        board=observation.board,
+                        actions=tuple(item for _, item in concrete),
+                        probabilities=probabilities,
+                        sampled=action,
+                    )
+                )
             label = "Research policy"
         state = state.child(chosen)
         write(f"{label}: {describe(action)}")
@@ -298,9 +355,26 @@ def run_saved_spot(
         write("\n" + "=" * 64)
         write(f"SUPPORTED SPOT {number} | stacks reset | bot cards hidden")
         state = deal_supported_spot(spot, deal_rng)
-        result = play_saved_spot_hand(state, policy, policy_rng, read=read, write=write)
+        review: list[SavedDecisionReview] = []
+        result = play_saved_spot_hand(
+            state, policy, policy_rng, review=review, read=read, write=write
+        )
         if result is None:
             return
+        while True:
+            try:
+                answer = read("Review bot decisions? [y/n] > ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                write("\nThanks for playing.")
+                return
+            if answer in ("y", "yes"):
+                show_saved_decisions(review, write)
+                break
+            if answer in ("n", "no", ""):
+                break
+            if answer in ("q", "quit", "exit"):
+                return
+            write("Enter y or n.")
         write("This practice result is not a poker-strength estimate.")
         while True:
             try:
