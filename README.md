@@ -110,6 +110,14 @@ commands such as `poker --mode baseline`,
 menu. In a repository checkout, use
 `.venv/bin/python scripts/play_heads_up.py --mode menu` for the same menu.
 
+Use `poker --save` to opt into a readable local session history while keeping
+the normal menu. The command prints the unique file path under
+`~/Library/Application Support/poker-ai/sessions/`; completed hands are written
+after settlement, including the saved-policy decision review even if you
+decline the on-screen review. An unfinished hand is omitted. Plain `poker`
+does not save history. Open the newest file with
+`open -t "$(ls -t "$HOME/Library/Application Support/poker-ai/sessions/"*.txt | head -1)"`.
+
 ```sh
 .venv/bin/python scripts/play_heads_up.py
 ```
