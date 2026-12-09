@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from numpy.random import Generator, SeedSequence, default_rng
+from practice_session_history import SessionHistory
 
 from poker_ai.cards import Deck, format_card
 from poker_ai.engine import Action, ActionKind, HoldemState, LegalActions, new_hand
@@ -198,6 +199,7 @@ def run(
     kind: Kind = "tight_aggressive",
     read: Callable[[str], str] = input,
     write: Callable[[str], None] = print,
+    history: SessionHistory | None = None,
 ) -> None:
     if seed < 0 or stack < 2:
         raise ValueError("Use a nonnegative seed and at least 2 chips per seat.")
@@ -210,18 +212,40 @@ def run(
     number, total = 1, 0
     while True:
         button = (number - 1) % 2
-        write("\n" + "=" * 64)
-        write("NEW HAND | stacks reset")
-        write(
+        displayed: list[str] = []
+
+        def hand_write(line: str, captured: list[str] = displayed) -> None:
+            if history is not None:
+                captured.append(line)
+            write(line)
+
+        hand_write("\n" + "=" * 64)
+        hand_write("NEW HAND | stacks reset")
+        hand_write(
             f"Hand {number} | Button / small blind: {'you' if button == 0 else 'bot'}"
         )
         state = new_hand((stack, stack), Deck.shuffled(deal_rng), button=button)
         bot = Baseline(kind, NoLimitRules(stacks=(stack, stack), button=button))
         result = play_hand(
-            state, bot, bot_rng, episode_seed=seed, read=read, write=write
+            state, bot, bot_rng, episode_seed=seed, read=read, write=hand_write
         )
         if result is None:
+            if history is not None:
+                write("Unfinished hand was not saved.")
             return
+        if history is not None:
+            try:
+                history.append_completed(
+                    mode="baseline",
+                    identity=f"{kind}, stack {stack}",
+                    seed=seed,
+                    hand_number=number,
+                    displayed=displayed,
+                )
+            except OSError as error:
+                write(f"History save failed: {error}. Session ended.")
+                return
+            write(f"Saved completed hand {number} to {history.path}")
         total += result.net_payoffs[0]
         write(f"Session net: {total:+d} chips (practice only; not a strength estimate)")
         while True:
@@ -325,6 +349,7 @@ def run_saved_spot(
     explain_limit: bool = True,
     read: Callable[[str], str] = input,
     write: Callable[[str], None] = print,
+    history: SessionHistory | None = None,
 ) -> None:
     """Repeat one selected qualified turn spot with independent RNG streams."""
     from saved_policy_capability.spot import deal_supported_spot, load_pr137_spot
@@ -352,15 +377,40 @@ def run_saved_spot(
         write(f"{'Your' if seat == 0 else 'Bot'} public range: {displayed}")
     number = 1
     while True:
-        write("\n" + "=" * 64)
-        write(f"SUPPORTED SPOT {number} | stacks reset | bot cards hidden")
+        hand_lines: list[str] = []
+
+        def hand_write(line: str, captured: list[str] = hand_lines) -> None:
+            if history is not None:
+                captured.append(line)
+            write(line)
+
+        hand_write("\n" + "=" * 64)
+        hand_write(f"SUPPORTED SPOT {number} | stacks reset | bot cards hidden")
         state = deal_supported_spot(spot, deal_rng)
         review: list[SavedDecisionReview] = []
         result = play_saved_spot_hand(
-            state, policy, policy_rng, review=review, read=read, write=write
+            state, policy, policy_rng, review=review, read=read, write=hand_write
         )
         if result is None:
+            if history is not None:
+                write("Unfinished hand was not saved.")
             return
+        if history is not None:
+            review_lines: list[str] = []
+            show_saved_decisions(review, review_lines.append)
+            try:
+                history.append_completed(
+                    mode="saved-spot",
+                    identity=spot_name,
+                    seed=seed,
+                    hand_number=number,
+                    displayed=hand_lines,
+                    review=review_lines,
+                )
+            except OSError as error:
+                write(f"History save failed: {error}. Session ended.")
+                return
+            write(f"Saved completed hand {number} to {history.path}")
         while True:
             try:
                 answer = read("Review bot decisions? [y/n] > ").strip().lower()
@@ -395,6 +445,7 @@ def run_entry_menu(
     seed: int = 7,
     read: Callable[[str], str] = input,
     write: Callable[[str], None] = print,
+    history: SessionHistory | None = None,
 ) -> None:
     """Choose an existing authenticated spot or baseline without loading policies."""
     from saved_policy_capability.spot import SPOTS
@@ -423,7 +474,7 @@ def run_entry_menu(
             write("Menu closed.")
             return
         if answer == "5":
-            run(seed=seed, read=read, write=write)
+            run(seed=seed, read=read, write=write, history=history)
             return
         if answer in ("1", "2", "3", "4"):
             run_saved_spot(
@@ -432,6 +483,7 @@ def run_entry_menu(
                 explain_limit=False,
                 read=read,
                 write=write,
+                history=history,
             )
             return
         write("Choose 1, 2, 3, 4, 5, or 6.")
@@ -443,6 +495,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--mode", choices=("baseline", "saved-spot", "menu"), default="baseline"
     )
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument(
+        "--save",
+        action="store_true",
+        help="save completed hands to a unique local text file",
+    )
     parser.add_argument(
         "--spot",
         choices=("dry-a", "wet-a", "dry-b", "wet-b"),
@@ -458,26 +515,43 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = parser.parse_args(argv)
     if args.seed < 0 or (args.stack is not None and args.stack < 2):
         parser.error("--seed must be nonnegative and --stack must be at least 2")
-    if args.mode == "menu":
-        if args.spot is not None or args.stack is not None or args.bot is not None:
-            parser.error("--spot, --stack, and --bot need an explicit play mode")
-        run_entry_menu(seed=args.seed)
-        return
-    if args.mode == "saved-spot":
-        if args.stack is not None or args.bot is not None:
-            parser.error("--stack and --bot apply only to baseline mode")
-        try:
-            run_saved_spot(seed=args.seed, spot_name=args.spot or "dry-a")
-        except (ArithmeticError, ValueError, FileNotFoundError) as error:
-            parser.error(f"saved spot unavailable: {error}")
-        return
-    if args.spot is not None:
+    if args.mode == "menu" and (
+        args.spot is not None or args.stack is not None or args.bot is not None
+    ):
+        parser.error("--spot, --stack, and --bot need an explicit play mode")
+    if args.mode == "saved-spot" and (args.stack is not None or args.bot is not None):
+        parser.error("--stack and --bot apply only to baseline mode")
+    if args.mode == "baseline" and args.spot is not None:
         parser.error("--spot applies only to saved-spot mode")
-    run(
-        seed=args.seed,
-        stack=200 if args.stack is None else args.stack,
-        kind="tight_aggressive" if args.bot is None else args.bot,
-    )
+    try:
+        history = SessionHistory.create() if args.save else None
+    except OSError as error:
+        parser.error(f"cannot create local history: {error}")
+    if history is not None:
+        print(f"Saving completed hands to: {history.path}")
+    try:
+        if args.mode == "menu":
+            run_entry_menu(seed=args.seed, history=history)
+        elif args.mode == "saved-spot":
+            try:
+                run_saved_spot(
+                    seed=args.seed, spot_name=args.spot or "dry-a", history=history
+                )
+            except (ArithmeticError, ValueError, FileNotFoundError) as error:
+                parser.error(f"saved spot unavailable: {error}")
+        else:
+            run(
+                seed=args.seed,
+                stack=200 if args.stack is None else args.stack,
+                kind="tight_aggressive" if args.bot is None else args.bot,
+                history=history,
+            )
+    finally:
+        if history is not None:
+            try:
+                history.close()
+            except OSError as error:
+                parser.error(f"local history could not be closed: {error}")
 
 
 if __name__ == "__main__":

@@ -16,6 +16,8 @@ from poker_ai.training.no_limit import NoLimitRules
 
 def load_play() -> ModuleType:
     path = Path(__file__).resolve().parents[1] / "scripts/play_heads_up.py"
+    if str(path.parent) not in sys.path:
+        sys.path.insert(0, str(path.parent))
     spec = importlib.util.spec_from_file_location("terminal_play", path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
