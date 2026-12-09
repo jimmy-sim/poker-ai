@@ -101,7 +101,9 @@ individual reports for optional dependencies and historical checkouts.
 On the locally installed practice setup, type `poker` from any Terminal folder.
 Its menu offers the four qualified saved DCFR spots, complete baseline play,
 and quit. The saved spots are restricted turn/river situations, not a trained
-full-game agent. The menu opens without loading a policy; selecting a spot
+full-game agent. After a completed saved-spot hand, you may review the bot's
+saved action probabilities and sampled actions; this is not an optimality
+judgment. The menu opens without loading a policy; selecting a spot
 shows a loading notice while its published archive is authenticated. Explicit
 commands such as `poker --mode baseline`,
 `poker --mode saved-spot --spot wet-b --seed 7`, and `poker --help` bypass the
