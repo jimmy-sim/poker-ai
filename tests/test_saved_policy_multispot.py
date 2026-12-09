@@ -168,6 +168,23 @@ def test_cli_routes_one_requested_spot_and_keeps_baseline_separate(
     assert baseline_spot.value.code == 2
 
 
+@pytest.mark.parametrize(
+    ("choice", "name"),
+    (("1", "dry-a"), ("2", "wet-a"), ("3", "dry-b"), ("4", "wet-b")),
+)
+def test_entry_menu_loads_only_chosen_real_policy_to_action_prompt(
+    choice: str, name: str
+) -> None:
+    answers = iter((choice, "quit"))
+    output: list[str] = []
+    PLAY.run_entry_menu(read=lambda _: next(answers), write=output.append)
+    assert any(f"Loading {name} saved policy" in line for line in output)
+    assert any(f"known {name}" in line for line in output)
+    assert any("Supported actions:" in line for line in output)
+    assert any("Bot cards: [hidden]" in line for line in output)
+    assert not any("HAND RESULT" in line for line in output)
+
+
 def test_unsupported_spot_and_changed_board_fail_closed(
     policies: dict[str, tuple[SavedSpotPolicy, SavedSpotPolicy]],
 ) -> None:

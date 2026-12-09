@@ -265,6 +265,7 @@ def run_saved_spot(
     *,
     seed: int = 7,
     spot_name: str = "dry-a",
+    explain_limit: bool = True,
     read: Callable[[str], str] = input,
     write: Callable[[str], None] = print,
 ) -> None:
@@ -273,13 +274,15 @@ def run_saved_spot(
 
     if seed < 0:
         raise ValueError("Use a nonnegative seed.")
+    write(f"Loading {spot_name} saved policy; verifying published archive...")
     policy = load_pr137_spot(Path(__file__).resolve().parents[1], spot_name)
     spot = policy.spot
     deal_seed, policy_seed = SeedSequence(seed).spawn(2)
     deal_rng, policy_rng = default_rng(deal_seed), default_rng(policy_seed)
     write("Restricted-spot research-policy play | simulation chips only")
     write(f"PR #137 DCFR(1.5,0,2), 80m average, known {spot_name} | seed {seed}")
-    write("Turn-start finite spot; this is not a full-game trained agent.")
+    if explain_limit:
+        write("Turn-start finite spot; this is not a full-game trained agent.")
     write(f"Board: {cards(spot.board)} | pot {spot.pot} | behind {spot.stacks}")
     write(
         "Action abstraction: pot-size raise and all-in when legal; "
@@ -313,10 +316,57 @@ def run_saved_spot(
         number += 1
 
 
+def run_entry_menu(
+    *,
+    seed: int = 7,
+    read: Callable[[str], str] = input,
+    write: Callable[[str], None] = print,
+) -> None:
+    """Choose an existing authenticated spot or baseline without loading policies."""
+    from saved_policy_capability.spot import SPOTS
+
+    names = ("dry-a", "wet-a", "dry-b", "wet-b")
+    write("Poker practice | choose a game")
+    write(
+        "Saved DCFR strategies cover restricted turn/river spots, "
+        "not a trained full-game agent."
+    )
+    for number, name in enumerate(names, start=1):
+        write(
+            f"{number}. {name.replace('-', ' ').title()} | "
+            f"turn board {cards(SPOTS[name].board)} | "
+            "pot 36, 182 chips behind each"
+        )
+    write("5. Baseline play | complete heads-up hands, stacks reset")
+    write("6. Quit")
+    while True:
+        try:
+            answer = read("Choose 1-6 > ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            write("\nMenu closed.")
+            return
+        if answer in ("6", "q", "quit", "exit"):
+            write("Menu closed.")
+            return
+        if answer == "5":
+            run(seed=seed, read=read, write=write)
+            return
+        if answer in ("1", "2", "3", "4"):
+            run_saved_spot(
+                seed=seed,
+                spot_name=names[int(answer) - 1],
+                explain_limit=False,
+                read=read,
+                write=write,
+            )
+            return
+        write("Choose 1, 2, 3, 4, 5, or 6.")
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--mode", choices=("baseline", "saved-spot"), default="baseline"
+        "--mode", choices=("baseline", "saved-spot", "menu"), default="baseline"
     )
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument(
@@ -334,6 +384,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = parser.parse_args(argv)
     if args.seed < 0 or (args.stack is not None and args.stack < 2):
         parser.error("--seed must be nonnegative and --stack must be at least 2")
+    if args.mode == "menu":
+        if args.spot is not None or args.stack is not None or args.bot is not None:
+            parser.error("--spot, --stack, and --bot need an explicit play mode")
+        run_entry_menu(seed=args.seed)
+        return
     if args.mode == "saved-spot":
         if args.stack is not None or args.bot is not None:
             parser.error("--stack and --bot apply only to baseline mode")

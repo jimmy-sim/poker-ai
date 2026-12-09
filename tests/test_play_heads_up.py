@@ -167,3 +167,92 @@ def test_help_and_bad_input_leave_same_action_available() -> None:
     assert result is None
     assert sum("Pot: 3 |" in line for line in output) == 3
     assert not state.history
+
+
+@pytest.mark.parametrize(
+    ("choice", "name", "board"),
+    (
+        ("1", "dry-a", "4c Ks 9d Ts"),
+        ("2", "wet-a", "7s 9h 6s 2s"),
+        ("3", "dry-b", "5c 8s Jh 9c"),
+        ("4", "wet-b", "Ad Kc Jd 9s"),
+    ),
+)
+def test_entry_menu_routes_one_spot_without_preloading(
+    choice: str, name: str, board: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    routed: list[dict[str, object]] = []
+
+    def selected(**kwargs: object) -> None:
+        routed.append(kwargs)
+
+    monkeypatch.setattr(play, "run_saved_spot", selected)
+    output: list[str] = []
+    play.run_entry_menu(seed=19, read=lambda _: choice, write=output.append)
+    assert len(routed) == 1
+    assert routed[0]["spot_name"] == name
+    assert routed[0]["seed"] == 19
+    assert routed[0]["explain_limit"] is False
+    assert any(board in line for line in output)
+    assert sum("not a trained full-game agent" in line for line in output) == 1
+
+
+def test_entry_menu_baseline_settles_and_invalid_choice_reprompts() -> None:
+    answers = iter(("bad", "5", "fold", "n"))
+    output: list[str] = []
+    play.run_entry_menu(read=lambda _: next(answers), write=output.append)
+    assert "Choose 1, 2, 3, 4, 5, or 6." in output
+    assert any("HAND RESULT" in line for line in output)
+    assert any("Net chips: you -1, bot +1" in line for line in output)
+    assert any("Bot cards stay hidden" in line for line in output)
+
+
+@pytest.mark.parametrize("answer", ("6", "quit"))
+def test_entry_menu_quit_does_not_start_play(answer: str) -> None:
+    output: list[str] = []
+    play.run_entry_menu(read=lambda _: answer, write=output.append)
+    assert output[-1] == "Menu closed."
+    assert not any("NEW HAND" in line for line in output)
+
+
+def test_entry_menu_eof_exits_cleanly() -> None:
+    def eof(_: str) -> str:
+        raise EOFError
+
+    output: list[str] = []
+    play.run_entry_menu(read=eof, write=output.append)
+    assert output[-1] == "\nMenu closed."
+
+
+def test_explicit_cli_modes_and_help_bypass_menu(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    calls: list[tuple[str, dict[str, object]]] = []
+
+    def saved(**kwargs: object) -> None:
+        calls.append(("saved", kwargs))
+
+    def baseline(**kwargs: object) -> None:
+        calls.append(("baseline", kwargs))
+
+    def entry(**kwargs: object) -> None:
+        calls.append(("menu", kwargs))
+
+    monkeypatch.setattr(play, "run_saved_spot", saved)
+    monkeypatch.setattr(play, "run", baseline)
+    monkeypatch.setattr(play, "run_entry_menu", entry)
+    play.main(["--mode", "saved-spot", "--spot", "wet-b", "--seed", "11"])
+    play.main(["--mode", "baseline", "--bot", "always_call", "--stack", "40"])
+    play.main(["--mode", "menu", "--seed", "12"])
+    assert [mode for mode, _ in calls] == ["saved", "baseline", "menu"]
+    assert calls[0][1]["spot_name"] == "wet-b"
+    assert calls[0][1]["seed"] == 11
+    assert calls[1][1]["stack"] == 40
+    assert calls[2][1]["seed"] == 12
+    with pytest.raises(SystemExit) as help_exit:
+        play.main(["--help"])
+    assert help_exit.value.code == 0
+    assert "--spot" in capsys.readouterr().out
+    with pytest.raises(SystemExit) as invalid:
+        play.main(["--mode", "menu", "--spot", "dry-a"])
+    assert invalid.value.code == 2

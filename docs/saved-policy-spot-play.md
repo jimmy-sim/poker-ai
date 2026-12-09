@@ -10,6 +10,18 @@ The [fixed four-spot opponent evaluation](saved-policy-multispot-result.md)
 is inconclusive for DCFR superiority, with a retained dry-B/uniform loss;
 this play mode makes no strength or default-promotion claim.
 
+The installed `poker` command opens a short menu when given no arguments.
+It lists each spot's four-card turn board, 36-chip starting pot and 182 chips
+behind each player, plus baseline play and quit. It does not open a saved
+policy until a spot is selected, then displays a loading notice while the
+existing authenticated loader verifies that spot. Explicit `--mode`, `--spot`,
+`--seed` and `--help` use the command-line route without menu interaction.
+The menu explains the restricted turn/river scope once; the saved action and
+observation safeguards below are unchanged. The installed copy retains the
+historical Git objects needed by the archive verifier. On the staged Mac mini
+installation, the menu appeared in 0.076–0.087 seconds and the four selected
+spots took 10.997–11.181 seconds from selection to the action prompt.
+
 ```sh
 make setup
 .venv/bin/python scripts/play_heads_up.py --mode saved-spot --seed 7
