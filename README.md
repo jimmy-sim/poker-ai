@@ -156,6 +156,27 @@ protocol](docs/saved-policy-multispot-evaluation.md) and its [inconclusive
 four-spot result](docs/saved-policy-multispot-result.md) document the separate
 conditional play comparison; interactive hands are not a strength estimate.
 
+### Read one local Poker Now screenshot
+
+On the separately installed Mac practice setup, run `poker-image "/path/to/image.png"`
+from any folder. The command uses local Apple Vision OCR and simple card/dealer
+shape checks on one explicitly selected image. It prints a draft table state,
+asks which seat is yours, and lets you correct fields before confirming. Use `?`
+when a field or seat is unknown. Add `--user-folded` if you already folded;
+that separate report yields “No current action needed.” Action buttons alone
+do not establish whose turn it is. To save confirmed observations, answer `y`
+at the final prompt or pass `--export "/path/to/new-state.json"`. Automatic
+exports go to `~/Library/Application Support/poker-ai/screenshot-states/` as
+private, unique JSON files. The JSON keeps image observations, your report,
+corrections, and the confirmed state separate. The selected image is not copied.
+
+This is a manual, local import for play-money study, tested on two related
+Poker Now layouts. Small or darkened text/cards may stay unknown; check every
+field before saving. It does not watch the screen, connect to a table, infer
+missing betting history, provide move advice, or use the saved heads-up policies.
+In a checkout with the helper compiled beside the Python script, run
+`.venv/bin/python scripts/poker_now_reader.py IMAGE`.
+
 ### Explore the project
 
 ```sh
