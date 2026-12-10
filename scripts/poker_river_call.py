@@ -1,4 +1,4 @@
-"""Exact weighted river showdown for one closed heads-up call-or-fold decision.
+"""Exact weighted turn or river showdown for a closed heads-up call-or-fold.
 
 All EVs are incremental hero chips at the decision. Earlier contributions are
 sunk: fold is zero; call wins P on a win, loses C on a loss, and receives
@@ -30,6 +30,8 @@ class WeightedCombo:
 
 @dataclass(frozen=True, slots=True)
 class RiverCallResult:
+    street: str
+    legal_worlds: int
     input_combinations: int
     legal_combinations: int
     blocked_combinations: int
@@ -109,18 +111,19 @@ def analyze_river_call(
     call: float,
     opponent_range: tuple[WeightedCombo, ...],
 ) -> RiverCallResult:
-    """Enumerate specified showdown combos after card removal, with no sampling.
+    """Enumerate specified showdown combos and legal rivers without sampling.
 
     Assumes the caller has independently established one contestable heads-up
     pot, an all-in call that closes betting, and chip-EV utility. P includes the
     opponent's matched all-in contribution but excludes hero's pending call C.
     The opponent range is conditional on reaching this betting decision.
     """
-    if len(hero) != 2 or len(board) != 5:
+    if len(hero) != 2 or len(board) not in (4, 5):
         raise ValueError(
-            "require exactly two hero cards and a complete five-card board"
+            "require exactly two hero cards and a four- or five-card board"
         )
-    known = tuple(hero) + tuple(board)
+    board_cards = tuple(board)
+    known = tuple(hero) + board_cards
     cards_to_mask(known)
     if not all(
         type(amount) in (int, float) and math.isfinite(amount) for amount in (pot, call)
@@ -158,16 +161,36 @@ def analyze_river_call(
         raise ValueError(
             "no positive legal opponent range mass remains after card removal"
         )
-    hero_rank = evaluate_best(known)
+    street = "turn" if len(board_cards) == 4 else "river"
+    worlds = 0
     win = tie = loss = 0.0
     for combo in legal:
-        opponent_rank = evaluate_best(tuple(board) + combo.cards)
-        if hero_rank > opponent_rank:
-            win += combo.weight
-        elif hero_rank == opponent_rank:
-            tie += combo.weight
-        else:
-            loss += combo.weight
+        rivers: tuple[int | None, ...] = (
+            tuple(
+                card
+                for card in range(52)
+                if card not in known_cards and card not in combo.cards
+            )
+            if street == "turn"
+            else (None,)
+        )
+        worlds += len(rivers)
+        hand_win = hand_tie = hand_loss = 0
+        for river in rivers:
+            final_board = board_cards if river is None else board_cards + (river,)
+            hero_rank = evaluate_best(tuple(hero) + final_board)
+            opponent_rank = evaluate_best(combo.cards + final_board)
+            if hero_rank > opponent_rank:
+                hand_win += 1
+            elif hero_rank == opponent_rank:
+                hand_tie += 1
+            else:
+                hand_loss += 1
+        # Each conditional hand has total mass weight, split uniformly among
+        # only its legal rivers; outcome counts do not reweight that hand.
+        win += combo.weight * hand_win / len(rivers)
+        tie += combo.weight * hand_tie / len(rivers)
+        loss += combo.weight * hand_loss / len(rivers)
     win_p, tie_p, loss_p = (mass / legal_mass for mass in (win, tie, loss))
     equity = win_p + tie_p / 2
     break_even = call / (pot + call)
@@ -180,6 +203,8 @@ def analyze_river_call(
         else "indifferent within tolerance"
     )
     return RiverCallResult(
+        street,
+        worlds,
         len(opponent_range),
         len(legal),
         len(blocked),
@@ -203,7 +228,7 @@ def analyze_river_call(
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hero", nargs=2, required=True, metavar="CARD")
-    parser.add_argument("--board", nargs=5, required=True, metavar="CARD")
+    parser.add_argument("--board", nargs="+", required=True, metavar="CARD")
     parser.add_argument("--pot", required=True, type=float, metavar="CHIPS")
     parser.add_argument("--call", required=True, type=float, metavar="CHIPS")
     ranges = parser.add_mutually_exclusive_group(required=True)
@@ -234,7 +259,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         result = analyze_river_call(hero, board, args.pot, args.call, opponent_range)
     except (OSError, ValueError, TypeError) as error:
         parser.error(str(error))
-    print("Offline heads-up river call/fold; chip EV, no opponent-range inference")
+    print("Offline heads-up turn/river call/fold; chip EV, no range inference")
+    print(
+        f"Street: {result.street}; legal opponent-hand/river worlds: "
+        f"{result.legal_worlds}"
+    )
     print(
         f"Range: {result.legal_combinations} legal / "
         f"{result.input_combinations} supplied combinations; "

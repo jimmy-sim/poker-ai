@@ -197,10 +197,27 @@ is still editable but its image preview is unavailable. Missing or damaged
 copies are reported without losing the saved state. Personal images and local
 state never go to a hosting service.
 
-### Calculate one offline river call
+### Calculate one offline turn or river all-in call
 
-On the separately installed Mac setup, run this complete synthetic example from
-any Terminal folder:
+On the separately installed Mac setup, run this complete synthetic **turn**
+example from any Terminal folder:
+
+```sh
+poker-call --hero As Ad --board 2c 3d 4h 5s --pot 60 --call 20 --range 'QcQd:2,AhKd:1,6c7d:1,AsKh:3' --single-pot-chip-ev
+```
+
+`AsKh` is blocked by hero's ace. The other three physical hands each have 44
+legal river cards after both hands and the four-card board are removed, giving
+132 hand/river worlds. The calculator first normalizes the surviving hand
+weights 2:1:1, then deals each hand's remaining river uniformly. For `QcQd`,
+38 rivers win and six tie (the four sixes and two remaining aces put a straight
+on the board). `AhKd` ties on all 44 and `6c7d` loses on all 44. The result is
+43.181818% win, 31.818182% tie, 25% loss and **59.090909% equity**. Calling
+20 into a current contestable pot of 60 has 25% break-even equity and
+`(13/22)*(60+20)-20 = +27.272727` incremental chips. This is complete
+enumeration under the supplied range, not proof that the range is correct.
+
+The original **river** example remains:
 
 ```sh
 poker-call --hero As Ad --board 2c 3d 4h 5s 9c --pot 60 --call 20 --range 'QcQd:2,AhKd:1,6c7d:1' --single-pot-chip-ev
@@ -225,7 +242,7 @@ returns. At absolute call-EV magnitude at most `1e-9` chip, the command reports
 “indifferent within tolerance.” In a checkout, use
 `.venv/bin/python scripts/poker_river_call.py` with the same arguments.
 
-`--single-pot-chip-ev` is a required assertion that this is heads-up, the river
+`--single-pot-chip-ev` is a required assertion that this is heads-up, the turn or river
 all-in call closes betting, P is the **single contestable pot before hero calls**
 and includes only the opponent's matched all-in contribution, C is hero's
 additional call, and chip EV is the intended objective. The calculator checks
