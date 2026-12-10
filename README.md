@@ -177,6 +177,26 @@ missing betting history, provide move advice, or use the saved heads-up policies
 In a checkout with the helper compiled beside the Python script, run
 `.venv/bin/python scripts/poker_now_reader.py IMAGE`.
 
+### Review a screenshot beside its table state
+
+On the separate local Mac installation, run `poker-review` from any Terminal
+folder. It opens a compact page on `127.0.0.1` only. Select or drop one PNG/JPEG,
+review the image beside the reader's draft, identify your seat, correct fields,
+then validate and save. Reopen a prior JSON from the page without repeating OCR.
+Close the browser tab **and press Ctrl+C in the Terminal** to stop the local
+server. The existing `poker` and `poker-image` commands remain separate.
+
+The page labels image observations, inferences, user reports, corrections and
+unknowns. An editable field is not proof that OCR read it correctly. It does not
+infer whose turn it is from buttons, reconstruct betting history or provide
+move advice. Saved JSON uses unique mode-0600 files in
+`~/Library/Application Support/poker-ai/screenshot-states/`. The image remains
+in memory for the current session; **keeping a private image copy is an
+explicit, unchecked option** when saving. Without that copy, a reopened state
+is still editable but its image preview is unavailable. Missing or damaged
+copies are reported without losing the saved state. Personal images and local
+state never go to a hosting service.
+
 ### Explore the project
 
 ```sh
