@@ -197,6 +197,46 @@ is still editable but its image preview is unavailable. Missing or damaged
 copies are reported without losing the saved state. Personal images and local
 state never go to a hosting service.
 
+### Calculate one offline river call
+
+On the separately installed Mac setup, run this complete synthetic example from
+any Terminal folder:
+
+```sh
+poker-call --hero As Ad --board 2c 3d 4h 5s 9c --pot 60 --call 20 --range 'QcQd:2,AhKd:1,6c7d:1' --single-pot-chip-ev
+```
+
+The range lists **physical** opponent two-card hands and nonnegative weights;
+`QcQd:2` has twice the raw weight of a `:1` hand. Cards use `T` for ten and
+`c/d/h/s` for suits. Alternatively, `--range-file path.json` reads
+`{"hands":[{"cards":["Qc","Qd"],"weight":2}]}`; each physical combination
+appears once, in either card order. These weights must reflect what the opponent
+could hold **after reaching this betting action**. The command removes hands
+blocked by hero or the board and renormalizes the legal weights; it never
+supplies a missing or empty range.
+
+For the example, two weighted wins, one tie and one loss give 50% win, 25% tie,
+25% loss, and 62.5% equity. With 60 chips already in the pot and 20 more to
+call, break-even equity is 20/(60+20) = 25%. Fold EV is zero and call EV is
+`0.625*(60+20)-20 = +30` **incremental hero chips**, so this one supplied
+range favors a call. The equal-weight split of a tie is included. Previously
+committed chips are sunk; these numbers are not the research subgame-root
+returns. At absolute call-EV magnitude at most `1e-9` chip, the command reports
+“indifferent within tolerance.” In a checkout, use
+`.venv/bin/python scripts/poker_river_call.py` with the same arguments.
+
+`--single-pot-chip-ev` is a required assertion that this is heads-up, the river
+all-in call closes betting, P is the **single contestable pot before hero calls**
+and includes only the opponent's matched all-in contribution, C is hero's
+additional call, and chip EV is the intended objective. The calculator checks
+finite positive P/C and P >= C, but those numbers cannot prove the absence of
+side pots, unmatched excess or tournament-payout effects. Do not use it when
+those facts are unresolved. It does not infer a range or call amount from a
+screenshot, connect to a game, model future actions, or give general strategy.
+Confirmed screenshot JSON is not auto-imported: its board may be incomplete and
+it does not reliably establish this call amount, range or pot accounting.
+Use it only for historical or simulated hands, away from live tables.
+
 ### Explore the project
 
 ```sh
